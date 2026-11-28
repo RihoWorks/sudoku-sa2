@@ -114,10 +114,8 @@ def main():
         for future in as_completed(futures):
             item = future.result()
             results.append(item)
-            with partial.open("a", encoding="utf-8", newline="
-") as stream:
-                stream.write(json.dumps(item) + "
-")
+            with partial.open("a", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(item) + "\n")
             if "error" in item:
                 print(f"{item['group']} {item['dataset']} #{item['line']} seed {item['seed']} {item['variant']}: "
                       f"ERROR {item['error']}", file=sys.stderr, flush=True)
