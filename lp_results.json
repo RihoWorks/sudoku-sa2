@@ -1,0 +1,260 @@
+{
+  "complete_grids": 288,
+  "fractional_control": {
+    "completions_supported_by_point": 0,
+    "integer_completions": 12,
+    "point": [
+      [
+        "2/3",
+        "0",
+        "0",
+        "1/3"
+      ],
+      [
+        "0",
+        "2/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "1/3",
+        "1/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "0",
+        "0",
+        "2/3",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "0",
+        "2/3",
+        "0"
+      ],
+      [
+        "0",
+        "1/3",
+        "0",
+        "2/3"
+      ],
+      [
+        "2/3",
+        "0",
+        "1/3",
+        "0"
+      ],
+      [
+        "0",
+        "2/3",
+        "0",
+        "1/3"
+      ],
+      [
+        "0",
+        "0",
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "0",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "2/3",
+        "1/3"
+      ],
+      [
+        "0",
+        "0",
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "puzzle": [
+      "....",
+      "....",
+      ".1..",
+      "2..1"
+    ]
+  },
+  "unique_puzzles": {
+    "by_clue_count": {
+      "4": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 926208,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 25728,
+        "unique": 25728
+      },
+      "5": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 9377280,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 284160,
+        "unique": 284160
+      },
+      "6": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 31242240,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 1041408,
+        "unique": 1041408
+      },
+      "7": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 57811968,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 2141184,
+        "unique": 2141184
+      },
+      "8": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 71064576,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 2961024,
+        "unique": 2961024
+      },
+      "9": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 62125056,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 2958336,
+        "unique": 2958336
+      },
+      "10": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 39688704,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 2204928,
+        "unique": 2204928
+      },
+      "11": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 18593280,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 1239552,
+        "unique": 1239552
+      },
+      "12": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 6271488,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 522624,
+        "unique": 522624
+      },
+      "13": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 1451520,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 161280,
+        "unique": 161280
+      },
+      "14": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 207360,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 34560,
+        "unique": 34560
+      },
+      "15": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 13824,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 4608,
+        "unique": 4608
+      },
+      "16": {
+        "additional_lp_eliminations": 0,
+        "fractional_relaxation": 0,
+        "singles_eliminations": 0,
+        "solved_by_lp_only": 0,
+        "solved_by_singles": 288,
+        "unique": 288
+      }
+    },
+    "direct_lp_checks": 26,
+    "fractional_witness": null,
+    "lp_calls_for_unresolved_puzzles": 0,
+    "orbits": [
+      {
+        "masks_checked_by_lp": 0,
+        "size": 96,
+        "unique_masks": 41401
+      },
+      {
+        "masks_checked_by_lp": 0,
+        "size": 192,
+        "unique_masks": 50027
+      }
+    ],
+    "totals": {
+      "additional_lp_eliminations": 0,
+      "fractional_relaxation": 0,
+      "singles_eliminations": 298773504,
+      "solved_by_lp_only": 0,
+      "solved_by_singles": 13579680,
+      "unique": 13579680
+    }
+  },
+  "unsatisfiable_sample": {
+    "5": {
+      "rejected_by_singles_and_lp": 25,
+      "sampled": 25
+    },
+    "6": {
+      "rejected_by_singles_and_lp": 25,
+      "sampled": 25
+    },
+    "7": {
+      "rejected_by_singles_and_lp": 25,
+      "sampled": 25
+    },
+    "8": {
+      "rejected_by_singles_and_lp": 25,
+      "sampled": 25
+    }
+  }
+}
