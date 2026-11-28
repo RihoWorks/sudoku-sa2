@@ -178,7 +178,48 @@ def integral_completion(rows, point):
     return tuple(digits[cell] for cell in range(81))
 
 
-def adaptive(rows, solution, *, batch, maximum, seed, selector="fractionality", diagnostic=None):
+def conflict_neighborhoods(rows):
+    neighbors = [set() for _ in rows.candidates]
+    for group in rows.groups:
+        for candidate in group:
+            neighbors[candidate].update(group)
+    for candidate, neighborhood in enumerate(neighbors):
+        neighborhood.discard(candidate)
+    return neighbors
+
+
+def network_links(anchor, neighbors, cache):
+    """Build the compatible-pair weights for one chosen anchor on demand."""
+    if anchor not in cache:
+        neighborhood = neighbors[anchor]
+        weights = np.zeros(len(neighbors))
+        if neighborhood:
+            for other, adjacent in enumerate(neighbors):
+                if other != anchor and other not in neighborhood and adjacent:
+                    weights[other] = len(neighborhood & adjacent) / len(neighborhood | adjacent)
+        cache[anchor] = weights
+    return cache[anchor]
+
+
+def extend_anchor_network(unused, selected, point, priority, neighbors, cache, budget, *, weighted_by_candidate):
+    clipped = np.clip(point, 0, 1)
+    partner_weight = 4 * clipped * (1 - clipped)
+    contribution = np.zeros(len(point))
+    for anchor in sorted(selected):
+        contribution += network_links(anchor, neighbors, cache) * partner_weight[anchor]
+    added = []
+    remaining = list(unused)
+    for _ in range(budget):
+        scores = contribution * np.minimum(clipped, 1 - clipped) if weighted_by_candidate else contribution
+        anchor = max(remaining, key=lambda a: (priority[a][0], scores[a], priority[a][2]))
+        added.append(anchor)
+        remaining.remove(anchor)
+        contribution += network_links(anchor, neighbors, cache) * partner_weight[anchor]
+    return added
+
+
+def adaptive(rows, solution, *, batch, maximum, seed, selector="fractionality", diagnostic=None,
+             record_selection=False):
     keys = [(None, group) for group in range(len(rows.groups))]
     selected = set()
     history = []
@@ -186,10 +227,9 @@ def adaptive(rows, solution, *, batch, maximum, seed, selector="fractionality", 
     rng = Random(seed)
     scout_cost = [rng.randint(-100, 100) for _ in rows.candidates]
     certificate = None
-    conflicts = None
-    if selector == "graph":
-        conflicts = [[b for b, other in enumerate(rows.memberships) if a != b and memberships & other]
-                     for a, memberships in enumerate(rows.memberships)]
+    neighbors = conflict_neighborhoods(rows) if selector in ("network", "network_hybrid") else None
+    conflicts = [sorted(group) for group in conflict_neighborhoods(rows)] if selector == "graph" else None
+    network_cache = {}
     start = perf_counter()
     while True:
         model = rows.assemble(keys)
@@ -230,11 +270,17 @@ def adaptive(rows, solution, *, batch, maximum, seed, selector="fractionality", 
         priority = {}
         for anchor in unused:
             value = fractionality[anchor]
-            score = value if conflicts is None else value * fractionality[conflicts[anchor]].sum()
+            score = value if selector != "graph" else value * fractionality[conflicts[anchor]].sum()
             priority[anchor] = (per_row_violation(rows, anchor, point), score, value)
-        added = sorted(unused, key=priority.get, reverse=True)[:budget]
+        if neighbors is None:
+            added = sorted(unused, key=priority.get, reverse=True)[:budget]
+        else:
+            added = extend_anchor_network(unused, selected, point, priority, neighbors, network_cache, budget,
+                                          weighted_by_candidate=selector == "network_hybrid")
         record["added_anchors"] = [candidate_label(*rows.candidates[a]) for a in added]
         record["added_with_capacity_violation"] = sum(priority[a][0] for a in added)
+        if record_selection:
+            record["added_anchor_weights"] = [float(point[anchor]) for anchor in added]
         for anchor in added:
             keys.extend(rows.anchor_keys(anchor))
         selected.update(added)
@@ -300,7 +346,8 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--anchors", type=int, default=64)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--selector", choices=("fractionality", "graph"), default="fractionality")
+    parser.add_argument("--selector", choices=("fractionality", "graph", "network", "network_hybrid"),
+                        default="fractionality")
     parser.add_argument("--proof", type=Path)
     args = parser.parse_args()
     if args.batch < 1 or args.anchors < 0:
