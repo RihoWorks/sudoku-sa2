@@ -35,10 +35,14 @@ class _Warm:
                                matrix.nnz, matrix.indptr.astype(np.int32), matrix.indices.astype(np.int32),
                                matrix.data.astype(float)))
         self.base_rows, self.base_cols = matrix.shape
+        self.time_limit = float(time_limit)
         self.value = self._run()
         self.basis = self.highs.getBasis()
 
     def _run(self):
+        # HiGHS measures time_limit against the instance's cumulative run time, so the
+        # limit is moved forward before every solve to keep it per solve.
+        _ok(self.highs.setOptionValue("time_limit", self.highs.getRunTime() + self.time_limit))
         _ok(self.highs.run())
         if self.highs.getModelStatus() != HighsModelStatus.kOptimal:
             raise RuntimeError(f"Warm LP not optimal: {self.highs.modelStatusToString(self.highs.getModelStatus())}")
