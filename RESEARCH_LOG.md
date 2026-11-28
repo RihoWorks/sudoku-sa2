@@ -300,3 +300,109 @@ python -m pip install -r requirements.txt
 python lp_experiment_quadratic_9x9.py --pilot
 python lp_experiment_quadratic_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_quadratic_9x9.json
 ```
+
+## 2026-11-28 · 07 · Seos Sherali–Adamsi hierarhiaga
+
+### Hüpotees ja metoodika
+
+Kontrollisime, kas sammu 06 otsene paarimuutujatega LP on samaväärne Sherali–Adamsi astmega, kus suurim monoomiaste on kaks. Võrdlesime `build_quadratic_lift` loodud võrrandeid Sherali–Adamsi lineaarsete piirangutega Sudoku konkreetsel sõnastusel. Pärast kindlate väärtuste asendamist on iga ülejäänud piirang kujul \(\sum_{i\in S}x_i=1\) ja \(0\le x_i\le1\). [Sherali ja Adams, 1990](https://doi.org/10.1137/0403036) · [Laurent, definitsioon ja astmete võrdlus, §3.2](https://pure.uvt.nl/ws/files/1215671/Comparison.pdf)
+
+### Tulemused
+
+**Otsene mudel on selle sõnastuse astme 2 Sherali–Adamsi relaksatsioon.** Astet nimetame monoomide järgi, sest hierarhia nummerdus sõltub allikast. Võrrandi korrutamine \(x_a\)-ga annab \(\sum_{i\in S}y_{ai}=x_a\). Sama võrrandi korrutis \(1-x_a\)-ga saadakse algvõrrandist esimese korrutise lahutamisel. Diagonaalil on \(y_{aa}=x_a\). Kui \(a\) ja \(b\) kuuluvad samasse summavõrrandisse, jääb diagonaali järel üle ainult nullkogukaal. Seega \(y_{ab}=0\), nagu implementatsioonis.
+
+Ka paaride ülejäänud Sherali–Adamsi piirangud järelduvad kasutatud võrranditest. Valime kummagi kandidaadi lahtrivõrrandi, \(a\in S\) ja \(b\in T\). Mittenegatiivse tabeli \(Y_{S,T}\) rea- ja veerusummad on vastavalt \(x_i\) ja \(x_j\) ning kogu summa on 1. Lahter \((a,b)\), selle rea ülejäänud osa, veeru ülejäänud osa ja tabeli ülejäänud ristkülik annavad vastavalt mittenegatiivsed väärtused \(y_{ab}\), \(x_a-y_{ab}\), \(x_b-y_{ab}\) ning \(1-x_a-x_b+y_{ab}\). Need on kõik astme 2 korrutistest tekkivad piirangud. Seega kehtib samaväärsus mõlemas suunas ka enne projektsiooni \(x\)-ruumi.
+
+### Interpretatsioon ja otsused
+
+Sammu 06 väiksemate tingimuslike LP-de kordamine on korrektne viis tõendada üksikuid nullpiire. See kontrollib iga kandidaati eraldi. Täismudel peab lisaks sobitama kõik tingimuslikud tabelid ühte sümmeetrilisse paarimuutujate lahendisse. Seetõttu käsitleme tingimusliku meetodi seisakut ja täismudeli murdarvulist vastunäidet eraldi tulemustena.
+
+### Lahtised küsimused
+
+Millistel laudadel jäävad tingimusliku meetodi eraldi testid hätta, kuigi ühine paarimuutujate mudel määrab kogu lahendi? Millistel jääb ühisesse mudelisse alles täpselt kontrollitav murdarvuline punkt?
+
+### Reprodutseeritavus
+
+Võrrandite kontroll põhineb commit’i `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1` otsesel mudelil. Samaväärsuse tuletus on algebrailine ja ei kasuta juhuslikkust ega sõltuvusi. [Otsese mudeli ja tingimuslike testide teostus](lp_experiment_quadratic_9x9.py)
+
+## 2026-11-28 · 08 · Sõltumatu valim, 16 × 16 ja vastunäite otsing
+
+### Hüpotees
+
+Eelmise katse tulemus püsib vähemalt mõnel sõltumatul raskel 9 × 9 laual ja ühel 16 × 16 laual. Otsisime ka ühe diskreetse lahendiga lauda, mille astme 2 Sherali–Adamsi mudel lubaks täpselt kontrollitavat murdarvulist projektsiooni. Seadsime eraldi eesmärgi leida juhte, kus tingimuslike LP-de iteratsioon enam ühtegi kandidaati ei välista.
+
+### Metoodika
+
+Kasutasime kõiki Norvigi `top95` ja `hardest` laudu ning Tdoku `forum_hardest_1106` faili kolme esimest ülesannet. Kokku oli 109 erinevat 9 × 9 lauda. Kontrollisime kõigi lahendite ühesust ammendava otsinguga. 16 × 16 kontroll oli Scaled Sudoku Instances andmestiku esimene 16 × 16 põhiülesanne 94 etteantud väärtusega. Selle avaldatud lahend kontrolliti etteantud väärtuste ja kõigi üksuste suhtes. [Norvigi kogude kirjeldus](https://www.norvig.com/sudoku.html) · [Tdoku testkogud](https://github.com/t-dillon/tdoku/blob/master/benchmarks/README.md) · [16 × 16 fikseeritud lähtefail](https://github.com/zayenz/scaled-sudoku-instances/blob/a8596ccaa29587c821c1ccf29225a66a7b4d5a13/base/16x16/chunk-0001/puzzle-000001.sdk.txt)
+
+Rakendasime sammu 04 tugevaimat propagatsiooni, lahendasime tavalise LP ning käivitasime sammu 06 tingimuslikud LP-testid. Nulliks sunnitud kandidaadid tõendasime täpsete murdudega. Tingimusliku meetodi seiskumisel fikseerisime iga allesjäänud lahtise lahtri kandidaadi eraldi väärtusele 1 ja valideerisime tavalise LP lahendi täpsete murdudega. See kinnitab testi piiri ka lahendaja tolerantsist sõltumatult. Täismudeliga mõõtsime kas valede kandidaatide maksimaalset kogukaalu või otsisime lubatud punkti, mille valede kandidaatide kogukaal on vähemalt 1. Matemaatiliseks vastunäiteks nõudsime positiivset kaalu ja kõikide paarivõrrandite täpset rahuldamist. Tulemuse puudumise järel kasutasime pikemaid jooksupiire ja juba tõestatud nullidega väiksemaid mudeleid. `top95` peal piirdusime täpsete tingimuslike tõenditega.
+
+Otsese võrdluse iga laud jooksis eraldi Pythoni protsessis. Ajad on ühekordse jooksu seinakellaajad. Mälu on Windowsi protsessi kumulatiivne töökomplekti tipp pärast vastavat sammu, mis sisaldab Pythoni, SciPyt ning reeglite ja lahendaja tööd. Salvestasime eraldi hõreda CSR-maatriksi puhvrite mõõdu. Tavalise LP ja astme 2 mudeli diagnostiline sihifunktsioon kasutab võrdluslahendit. Tingimuslikud välistused tehakse sellest sõltumatult.
+
+### Tulemused
+
+| 9 × 9 kogu | Laudu | Propagatsioon lahendas | Tingimuslikud LP-d viisid lõpuni | Tingimuslikud LP-d peatusid |
+| --- | ---: | ---: | ---: | ---: |
+| Norvig `top95` | 95 | 29 | 66 | 0 |
+| Norvig `hardest` | 11 | 3 | 6 | 2 |
+| Tdoku `forum_hardest_1106`, esimesed kolm | 3 | 0 | 1 | 2 |
+| Kokku | 109 | 32 | 73 | 4 |
+
+| Tingimusliku meetodi täpselt kinnitatud seisak | Enne seisakut välistatud kandidaate | Lahtisi lahtreid | Allesjäänud kandidaate, mille kaal 1 on tavalises LP-s täpselt lubatud |
+| --- | ---: | ---: | ---: |
+| Norvig `hardest` nr 2 | 5 | 56 | 199 |
+| Norvig `hardest` nr 6 | 8 | 57 | 208 |
+| Tdoku 1106 nr 1 | 28 | 58 | 212 |
+| Tdoku 1106 nr 2 | 6 | 58 | 236 |
+
+**Tdoku 1106 nr 1 eristab kahte meetodit täpselt.** Pärast 28 kandidaadi välistamist suudab tingimuslik kontroll veel iga allesjäänud kandidaadi jaoks eraldi leida tavalise LP punkti kaaluga 1. Ühine astme 2 mudel sunnib samas kogu kaalu korrektsele täislahendile. Kontrollisime nulloptimumi täpse duaaltõendiga ja binaarse lahendi täpse lubatavusega. Duaaltõendi korduskontroll loeb salvestatud 1 885 mittenullist ratsionaalset kordajat ning kontrollib kõiki duaali veerupiiranguid ja sihifunktsiooni väärtust. Pärast tõestatud nullide eemaldamist lahendas HiGHS selle mudeli ühes jooksus ligikaudu 0,22 sekundiga. [Tdoku nr 1 koos salvestatud tõendiga](lp_external_forum_line1_reduced.json)
+
+**Täismudeli matemaatilist vastunäidet ei kinnitanud.** Norvigi `hardest` nr 2 vähendatud täismudeli valede kandidaatide suurim arvuline kogukaal oli umbes \(1{,}8\times10^{-9}\). Täpse nullpiiri ega täpse murdarvulise punkti taastamine ei õnnestunud. Norvigi nr 6 ja Tdoku 1106 nr 2 otsesed mudelid jõudsid ajapiirini ka pärast tõendatud nullide eemaldamist. Pikem Norvigi nr 6 algmudeli jooks jõudis samuti 75 sekundi ajapiirini. [Norvig nr 2](lp_external_hardest_line2_reduced.json) · [Norvig nr 6, pikem jooks](lp_external_hardest_line6_extended.json) · [Tdoku nr 2](lp_external_forum_line2_reduced.json)
+
+16 × 16 laual jäi pärast tugevat propagatsiooni lahti 148 lahtrit. Tingimuslikud LP-d välistasid nelja ringiga 132, 211, 203 ja 11 kandidaati, kokku **557**. Kõik 148 lahtrit said kindla väärtuse ning saadud laud kattus avaldatud lahendiga. Astme 2 lubatavuse ja nende täpsete välistuste koosmõju tõendab selle mudeli lahendi ühesust. Otsene suur LP jõudis 20 sekundi piirini.
+
+| Mõõdik | Norvig `hardest` nr 11, 9 × 9 | Scaled Sudoku 16 × 16 nr 1 |
+| --- | ---: | ---: |
+| Tavalise LP muutujad pärast propagatsiooni, koos kindlatega | 223 | 813 |
+| Paarimuutujad otseses mudelis | 18 729 | 242 532 |
+| Mittetühjad lõpliku mudeli võrrandid | 44 804 | 415 132 |
+| Tavalise LP protsessi mälutipp | 77,1 MiB | 79,5 MiB |
+| Tingimuslike testide aeg | 0,75 s | 19,46 s |
+| Otsese mudeli lahendusaeg | 0,19 s | 20,29 s ja ajapiir |
+| Otsese mudeli protsessi mälutipp | 147,3 MiB | 735,9 MiB |
+
+16 × 16 otsese LP CSR-puhvrid võtsid 28,6 MiB. Protsessi töökomplekti tipp oli sellest suurem, sest see hõlmab ka mudeli koostamist, lahendajat ja varasemaid samme. [9 × 9 mõõtmised](lp_external_hardest.json) · [16 × 16 mõõtmised](lp_external_scaled16.json) · [Täpselt kontrollitud tingimuslikud seisakud](lp_external_conditional_stalls.json)
+
+### Interpretatsioon
+
+Sõltumatute laudade tulemused kinnitavad representatsiooni kasu ning näitavad, et täismudeli ja väiksemate tingimuslike LP-de arvutuslikku käitumist tuleb eraldi hinnata. Tingimuslike testide täpne seisak tähendab, et iga kandidaadi jaoks leidub eraldi lubatud tunnistaja tavalises LP-s. Täismudel nõuab nende tunnistajate ühist sümmeetrilist paaritabelit. Ajapiir või väga väike arvuline positiivne kogukaal ei tõenda selle tabeli murdarvulist lahendit. Valim ei ole juhuvalim universaalsest raskete Sudokude populatsioonist ning üks 16 × 16 laud ei näita üldist skaleeruvust.
+
+### Otsused
+
+Säilitame neli täpset tingimusliku meetodi seisakut. Neist Tdoku nr 1 on täpselt tõendatud näide, kus täismudel on rangem. Kolme ülejäänud täismudeli seisu jätame lahtiseks. Märgime ajapiiri ja ümardustundlikud järeldused eraldi. Laiem 16 × 16 võrdlus vajab rohkem kui üht kontroll-lauda.
+
+### Lahtised küsimused
+
+Kuidas leida ühe lahendiga laual ratsionaalne paarimuutujate tunnistaja, millel on positiivne valede kandidaatide kogukaal? Üks võimalus on töötada paarimuutujate alamruumis pärast üleliigsete võrrandite kõrvaldamist ning valideerida saadud punkt algses hõredas mudelis. Teine küsimus on, kas tingimuslike nullide täpne eeltöötlus teistel rasketel laudadel vähendab otsese mudeli kulu sama tugevalt kui Tdoku nr 1 puhul.
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`.
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Salvestatud raportites on platvormi andmed ja iga arvulise jooksu ajapiir. Raportis olevad ajad ja protsessi mälutipud sõltuvad käivituskeskkonnast.
+- **Valik ja seemned** Põhikatse järjekord oli allikate failijärjekord. Tdoku 1106 esimesed kolm kirjet pärinevad commit’i `af426180dc53aef89b82868e7b3fdfcf42165654` failist `data.zip`. Katsekood ei kasuta juhuslikkust.
+- **Artefaktid** [Mõõtekood](lp_benchmark_external.py) · [Tingimuslike seisakute ja salvestatud duaaltõendi kontroll](verify_conditional_stalls.py) · [Norvig top95 tulemused](lp_external_top95.json) · [Norvig hardest tulemused](lp_external_hardest.json) · [Tdoku tulemused](lp_external_forum.json) · [16 × 16 tulemused](lp_external_scaled16.json)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_benchmark_external.py top95 --conditioning-only
+python lp_benchmark_external.py hardest
+python lp_benchmark_external.py forum --witness-feasibility --method highs-ipm --direct-limit 32
+python lp_benchmark_external.py scaled16
+python lp_benchmark_external.py hardest --line 2 --direct-limit 75
+python lp_benchmark_external.py hardest --line 6 --direct-limit 75
+python lp_benchmark_external.py hardest --line 2 --apply-certified-zeros --direct-limit 40
+python lp_benchmark_external.py hardest --line 6 --apply-certified-zeros --direct-limit 40
+python lp_benchmark_external.py forum --line 1 --apply-certified-zeros --direct-limit 40
+python lp_benchmark_external.py forum --line 2 --apply-certified-zeros --direct-limit 40
+python verify_conditional_stalls.py
+```
