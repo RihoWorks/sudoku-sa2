@@ -56,7 +56,7 @@ def solve(model, cost):
     return result
 
 
-def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False):
+def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False):
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
@@ -115,10 +115,17 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 lp_count += 1
                 wronger = (None if solution is None else WarmWrong(rows, model, cost, TIME_LIMIT))
                 lp_count += wronger is not None
+            screened = 0
             for a in pool:
                 if deadline is not None and perf_counter() > deadline:
                     budget_exhausted = True
                     break
+                if screen:
+                    from lp_lookahead_warm import screen_zero
+                    if screen_zero(rows, model[2], result.x[size:], point, a):
+                        score[a] = (0.0, 0.0)
+                        screened += 1
+                        continue
                 if warm:
                     move = mover.trial(a)
                     lp_count += 1
@@ -140,6 +147,8 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 score[a] = (round(gain, 7), round(move, 7))
             if budget_exhausted:
                 break
+            if screen:
+                record["screened_zero"] = screened
             if all(value[0] <= GAIN_TOLERANCE for value in score.values()):
                 flat += 1
                 record["flat"] = True

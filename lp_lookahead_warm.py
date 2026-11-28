@@ -95,3 +95,39 @@ class WarmMove(_Warm):
 
 class WarmWrong(_Warm):
     """min cost . x over the model: the negated maximal wrong mass."""
+
+
+SCREEN_TOLERANCE = 1e-9
+
+
+def screen_zero(rows, pairs, y_star, point, anchor):
+    """Sound zero-gain screen: True if (x, y*) extends to the anchor's rows using new pair columns only.
+
+    Then the current LP point stays feasible after adding the anchor, so its minimal move is zero
+    and the maximal wrong mass does not drop. False means "unknown"; the trial LP decides.
+    """
+    from scipy.optimize import linprog
+    from scipy.sparse import coo_matrix
+
+    keys = list(rows.anchor_keys(anchor))
+    new, ri, ci = {}, [], []
+    rhs = np.full(len(keys), point[anchor])
+    for r, key in enumerate(keys):
+        for column, coefficient in rows.terms(key):
+            if not isinstance(column, tuple):
+                continue
+            if column in pairs:
+                rhs[r] -= y_star[pairs[column] - len(point)]
+            else:
+                ri.append(r)
+                ci.append(new.setdefault(column, len(new)))
+    if np.any(rhs < -SCREEN_TOLERANCE):
+        return False
+    covered = np.zeros(len(keys), dtype=bool)
+    covered[ri] = True
+    if np.any(np.abs(rhs[~covered]) > SCREEN_TOLERANCE):
+        return False
+    if not new:
+        return True
+    matrix = coo_matrix((np.ones(len(ri)), (ri, ci)), shape=(len(keys), len(new))).tocsr()
+    return bool(linprog(np.zeros(len(new)), A_eq=matrix, b_eq=np.maximum(rhs, 0), method="highs").success)
