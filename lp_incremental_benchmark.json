@@ -1,0 +1,1078 @@
+{
+  "highs_version": "1.16.0",
+  "repeats": 5,
+  "size": 9,
+  "solver_time_budget_seconds": 15.0,
+  "scout_trajectory": null,
+  "seed": 0,
+  "modes": {
+    "warm": {
+      "median_seconds": 2.0882689999998547,
+      "median_solver_seconds": 2.074354999989737,
+      "median_iterations": 13146,
+      "runs": [
+        {
+          "seconds": 2.0685422000242397,
+          "solver_seconds": 2.0546678999671713,
+          "iterations": 13146,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.001698400010354817,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1929,
+              "seconds": 0.07820029999129474,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2541,
+              "seconds": 0.2667131999623962,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 6918,
+              "seconds": 1.3659992000320926,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.00000000000055
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1572,
+              "seconds": 0.3420567999710329,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.0914788999943994,
+          "solver_seconds": 2.0786490999744274,
+          "iterations": 13146,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0013018999597989023,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1929,
+              "seconds": 0.07765410002321005,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2541,
+              "seconds": 0.2678565999958664,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 6918,
+              "seconds": 1.383513699984178,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.00000000000055
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1572,
+              "seconds": 0.34832280001137406,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.0882689999998547,
+          "solver_seconds": 2.074354999989737,
+          "iterations": 13146,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0012868000194430351,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1929,
+              "seconds": 0.07689939998090267,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2541,
+              "seconds": 0.2598147999960929,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 6918,
+              "seconds": 1.3748716000118293,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.00000000000055
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1572,
+              "seconds": 0.3614823999814689,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.0669383000349626,
+          "solver_seconds": 2.0536149000399746,
+          "iterations": 13146,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0013497000327333808,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1929,
+              "seconds": 0.08187619998352602,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2541,
+              "seconds": 0.2625409999745898,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 6918,
+              "seconds": 1.3708113000029698,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.00000000000055
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1572,
+              "seconds": 0.3370367000461556,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 2.1066891999798827,
+          "solver_seconds": 2.093957499950193,
+          "iterations": 13146,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0012795000220648944,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1929,
+              "seconds": 0.0767585999565199,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2541,
+              "seconds": 0.2727579999482259,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 6918,
+              "seconds": 1.3997952000354417,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.00000000000055
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1572,
+              "seconds": 0.3433661999879405,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "cold_same_options": {
+      "median_seconds": 2.2369907000102103,
+      "median_solver_seconds": 2.223548899986781,
+      "median_iterations": 23514,
+      "runs": [
+        {
+          "seconds": 2.284699699957855,
+          "solver_seconds": 2.261923999991268,
+          "iterations": 23514,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0016377000138163567,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 2120,
+              "seconds": 0.06500920001417398,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843136
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4871,
+              "seconds": 0.3661261000088416,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7870,
+              "seconds": 0.890075400006026,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 8467,
+              "seconds": 0.93907559994841,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -4.028386337702983e-12
+            }
+          ]
+        },
+        {
+          "seconds": 2.2683488999609835,
+          "solver_seconds": 2.255423399969004,
+          "iterations": 23514,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0013451999984681606,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 2120,
+              "seconds": 0.06117150001227856,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843136
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4871,
+              "seconds": 0.3725321000092663,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7870,
+              "seconds": 0.8986092999693938,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 8467,
+              "seconds": 0.9217652999795973,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -4.028386337702983e-12
+            }
+          ]
+        },
+        {
+          "seconds": 2.2304177999612875,
+          "solver_seconds": 2.2153468001051806,
+          "iterations": 23514,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0016960000502876937,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 2120,
+              "seconds": 0.06408630002988502,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843136
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4871,
+              "seconds": 0.338974500016775,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7870,
+              "seconds": 0.8921863000141457,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 8467,
+              "seconds": 0.9184036999940872,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -4.028386337702983e-12
+            }
+          ]
+        },
+        {
+          "seconds": 2.2252743000281043,
+          "solver_seconds": 2.212500799971167,
+          "iterations": 23514,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0013084000092931092,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 2120,
+              "seconds": 0.06219329999294132,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843136
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4871,
+              "seconds": 0.33936059998814017,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7870,
+              "seconds": 0.8845314999925904,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 8467,
+              "seconds": 0.925106999988202,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -4.028386337702983e-12
+            }
+          ]
+        },
+        {
+          "seconds": 2.2369907000102103,
+          "solver_seconds": 2.223548899986781,
+          "iterations": 23514,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 186,
+              "seconds": 0.0013168000150471926,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1202.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 2120,
+              "seconds": 0.06067600002279505,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843136
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4871,
+              "seconds": 0.3423239999683574,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7870,
+              "seconds": 0.8985185999772511,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 8467,
+              "seconds": 0.9207135000033304,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -4.028386337702983e-12
+            }
+          ]
+        }
+      ]
+    },
+    "cold_with_presolve": {
+      "median_seconds": 1.5628406000323594,
+      "median_solver_seconds": 1.550094000005629,
+      "median_iterations": 21762,
+      "runs": [
+        {
+          "seconds": 1.5628406000323594,
+          "solver_seconds": 1.550094000005629,
+          "iterations": 21762,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.0029728999943472445,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 1808,
+              "seconds": 0.04202680004527792,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843131
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4294,
+              "seconds": 0.23488160001579672,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857142
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7817,
+              "seconds": 0.678570399992168,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7686,
+              "seconds": 0.5916422999580391,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.5652818999951705,
+          "solver_seconds": 1.5515967000974342,
+          "iterations": 21762,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002330200048163533,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 1808,
+              "seconds": 0.04117360000964254,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843131
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4294,
+              "seconds": 0.22984059998998418,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857142
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7817,
+              "seconds": 0.685613600013312,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7686,
+              "seconds": 0.592638700036332,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.58649770001648,
+          "solver_seconds": 1.5710849999450147,
+          "iterations": 21762,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002021400025114417,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 1808,
+              "seconds": 0.040821799950208515,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843131
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4294,
+              "seconds": 0.2311374000273645,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857142
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7817,
+              "seconds": 0.6966684999642894,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7686,
+              "seconds": 0.6004358999780379,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.5470598000101745,
+          "solver_seconds": 1.5334440000005998,
+          "iterations": 21762,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.0020208999630995095,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 1808,
+              "seconds": 0.04078400001162663,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843131
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4294,
+              "seconds": 0.23311269999248907,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857142
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7817,
+              "seconds": 0.6704217999940738,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7686,
+              "seconds": 0.5871046000393108,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.5479656999814324,
+          "solver_seconds": 1.53492219990585,
+          "iterations": 21762,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002150299958884716,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 1808,
+              "seconds": 0.040766899997834116,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843131
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 4294,
+              "seconds": 0.2321387999691069,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857142
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7817,
+              "seconds": 0.6767325000255369,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -112.0
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 7686,
+              "seconds": 0.5831336999544874,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "warm_with_presolve": {
+      "median_seconds": 1.7360902999644168,
+      "median_solver_seconds": 1.7229132000356913,
+      "median_iterations": 11303,
+      "runs": [
+        {
+          "seconds": 1.733858399966266,
+          "solver_seconds": 1.7208019000827335,
+          "iterations": 11303,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.0021376999793574214,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1821,
+              "seconds": 0.07145230000605807,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2554,
+              "seconds": 0.2589997000177391,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 5798,
+              "seconds": 1.1724541000439785,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -111.99999999999993
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 973,
+              "seconds": 0.21575810003560036,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.7779121000203304,
+          "solver_seconds": 1.7647602000506595,
+          "iterations": 11303,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002387500018812716,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1821,
+              "seconds": 0.07176830002572387,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2554,
+              "seconds": 0.26057719998061657,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 5798,
+              "seconds": 1.1903442000038922,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -111.99999999999993
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 973,
+              "seconds": 0.23968300002161413,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.732075099949725,
+          "solver_seconds": 1.7192148999893107,
+          "iterations": 11303,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002066600020043552,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1821,
+              "seconds": 0.07490849995519966,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2554,
+              "seconds": 0.26408180000726134,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 5798,
+              "seconds": 1.1657138000009581,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -111.99999999999993
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 973,
+              "seconds": 0.21244420000584796,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.7360902999644168,
+          "solver_seconds": 1.7229132000356913,
+          "iterations": 11303,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.002058400015812367,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1821,
+              "seconds": 0.07304510002722964,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2554,
+              "seconds": 0.26887249998981133,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 5798,
+              "seconds": 1.1673701000399888,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -111.99999999999993
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 973,
+              "seconds": 0.21156709996284917,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        },
+        {
+          "seconds": 1.7400727000203915,
+          "solver_seconds": 1.7272981999558397,
+          "iterations": 11303,
+          "rounds": [
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": false,
+              "iterations": 157,
+              "seconds": 0.0020543000428006053,
+              "rows": 232,
+              "pairs": 0,
+              "objective": -1201.9999999999995
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 1821,
+              "seconds": 0.07160440000006929,
+              "rows": 2056,
+              "pairs": 1597,
+              "objective": -1188.4019607843138
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 2554,
+              "seconds": 0.26503849995788187,
+              "rows": 3880,
+              "pairs": 3118,
+              "objective": -1129.2857142857144
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 5798,
+              "seconds": 1.1760899999644607,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": -111.99999999999993
+            },
+            {
+              "status": "Optimal",
+              "basis_valid_at_entry": true,
+              "iterations": 973,
+              "seconds": 0.21251099999062717,
+              "rows": 5704,
+              "pairs": 4583,
+              "objective": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

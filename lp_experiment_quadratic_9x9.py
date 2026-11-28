@@ -33,7 +33,7 @@ def exact_conditional_bound(marginals, constraints, index):
     return bound
 
 
-def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candidate_label):
+def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candidate_label, certificate_sink=None):
     """Use implications of the lift without building its pair columns.
 
     If x[a] > 0, y[a, :] / x[a] satisfies the original equalities and has
@@ -48,6 +48,7 @@ def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candi
         rhs = np.ones(matrix.shape[0])
         objective = np.zeros(len(candidates))
         eliminated = {}
+        evidence = []
         calls = 0
         for index, (cell, digit) in enumerate(candidates):
             if len(domains[cell]) == 1:
@@ -60,6 +61,10 @@ def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candi
                 raise RuntimeError(f"Conditional LP failed: {result.message}")
             if -result.fun < 1 - TOLERANCE:
                 eliminated[cell, digit] = exact_conditional_bound(result.eqlin.marginals, constraints, index)
+                if certificate_sink is not None:
+                    evidence.append({"candidate": [cell, digit], "dual": [
+                        [row, str(value)] for row, value in enumerate(rationalize(result.eqlin.marginals)) if value
+                    ]})
         for cell, digit in eliminated:
             domains[cell].remove(digit)
         if any(not domain for domain in domains):
@@ -68,6 +73,8 @@ def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candi
                        "strict_upper_bounds_in_current_linear_relaxation": {
                            label(*candidate): str(bound) for candidate, bound in eliminated.items()
                        }})
+        if certificate_sink is not None and evidence:
+            certificate_sink(evidence)
         if not eliminated:
             break
     return domains, passes

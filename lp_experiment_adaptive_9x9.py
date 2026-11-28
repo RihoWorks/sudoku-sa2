@@ -32,11 +32,11 @@ class Rows:
     fixed: dict
 
     @classmethod
-    def from_domains(cls, domains):
+    def from_domains(cls, domains, *, matrix_builder=build_matrix):
         candidates = [item for item in candidate_list(domains) if len(domains[item[0]]) > 1]
         fixed = [item for item in candidate_list(domains) if len(domains[item[0]]) == 1]
-        base, constraints = build_matrix(candidates)
-        fixed_matrix, _ = build_matrix(fixed)
+        base, constraints = matrix_builder(candidates)
+        fixed_matrix, _ = matrix_builder(fixed)
         active_rows = base.getnnz(axis=1) > 0
         if np.any(np.asarray(fixed_matrix.sum(axis=1)).ravel() + active_rows != 1):
             raise RuntimeError("Candidate rows cannot be separated from fixed cells")
@@ -178,7 +178,7 @@ def integral_completion(rows, point):
     return tuple(digits[cell] for cell in range(81))
 
 
-def adaptive(rows, solution, *, batch, maximum, seed):
+def adaptive(rows, solution, *, batch, maximum, seed, selector="fractionality", diagnostic=None):
     keys = [(None, group) for group in range(len(rows.groups))]
     selected = set()
     history = []
@@ -186,6 +186,10 @@ def adaptive(rows, solution, *, batch, maximum, seed):
     rng = Random(seed)
     scout_cost = [rng.randint(-100, 100) for _ in rows.candidates]
     certificate = None
+    conflicts = None
+    if selector == "graph":
+        conflicts = [[b for b, other in enumerate(rows.memberships) if a != b and memberships & other]
+                     for a, memberships in enumerate(rows.memberships)]
     start = perf_counter()
     while True:
         model = rows.assemble(keys)
@@ -212,14 +216,22 @@ def adaptive(rows, solution, *, batch, maximum, seed):
                 record["exact_zero_certificate"] = certificate is not None
                 if certificate is not None:
                     record["nonzero_dual_rows"] = len(certificate)
+                if diagnostic is not None and certificate is None:
+                    x = (cost[:len(rows.candidates)] == 0).astype(int)
+                    rank_one = np.concatenate((x, [x[a] * x[b] for a, b in pairs]))
+                    record["dual_diagnostic"] = diagnostic(matrix, rhs, cost, result.eqlin.marginals, rank_one)
                 break
         unused = [anchor for anchor in range(len(rows.candidates)) if anchor not in selected]
         budget = min(batch, maximum - len(selected), len(unused))
         if budget <= 0:
             break
         # Selection only reads the current x point and the incidence pattern.
-        priority = {anchor: (per_row_violation(rows, anchor, point), min(point[anchor], 1 - point[anchor]))
-                    for anchor in unused}
+        fractionality = np.minimum(point, 1 - point)
+        priority = {}
+        for anchor in unused:
+            value = fractionality[anchor]
+            score = value if conflicts is None else value * fractionality[conflicts[anchor]].sum()
+            priority[anchor] = (per_row_violation(rows, anchor, point), score, value)
         added = sorted(unused, key=priority.get, reverse=True)[:budget]
         record["added_anchors"] = [candidate_label(*rows.candidates[a]) for a in added]
         record["added_with_capacity_violation"] = sum(priority[a][0] for a in added)
@@ -288,6 +300,7 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--anchors", type=int, default=64)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--selector", choices=("fractionality", "graph"), default="fractionality")
     parser.add_argument("--proof", type=Path)
     args = parser.parse_args()
     if args.batch < 1 or args.anchors < 0:
@@ -308,12 +321,16 @@ def main():
         result = verify(rows, args.proof)
     else:
         solution = decode(source["reference_solution"]) if args.mode == "adaptive" else None
-        result = adaptive(rows, solution, batch=args.batch, maximum=args.anchors, seed=args.seed)
+        result = adaptive(rows, solution, batch=args.batch, maximum=args.anchors, seed=args.seed,
+                          selector=args.selector)
         if result["solution"] is not None and result["solution"] != source["reference_solution"]:
             raise RuntimeError("The discovered completion disagrees with the archived solution")
-    print(json.dumps({"source": REFERENCE.name, "mode": args.mode, "projection_variables": len(rows.candidates),
+    output = {"source": REFERENCE.name, "mode": args.mode, "projection_variables": len(rows.candidates),
                       "full_rows": source["lift"]["equalities"], "full_pair_variables": source["lift"]["pair_variables"],
-                      "result": result}, indent=2))
+                      "result": result}
+    if args.selector != "fractionality":
+        output["selector"] = args.selector
+    print(json.dumps(output, indent=2))
 
 
 if __name__ == "__main__":

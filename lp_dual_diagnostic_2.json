@@ -1,0 +1,85 @@
+{
+  "seed": 2,
+  "last_round": {
+    "phase": "uniqueness",
+    "anchors": 48,
+    "rows": 11176,
+    "pair_variables": 8611,
+    "matrix_bytes": 651284,
+    "status": 0,
+    "wrong_mass": 1.369480314939775e-15,
+    "exact_zero_certificate": false,
+    "dual_diagnostic": {
+      "original_rationalization": [
+        {
+          "denominator_limit": 10000,
+          "dual_objective": "-372348153378469/9701056484605935222358",
+          "violated_columns": 966,
+          "max_column_violation": 3.391507718477009e-06
+        },
+        {
+          "denominator_limit": 100000,
+          "dual_objective": "883387196398479391/1074646797498614289795327300",
+          "violated_columns": 986,
+          "max_column_violation": 4.39355370020597e-08
+        },
+        {
+          "denominator_limit": 1000000,
+          "dual_objective": "-498637845425888124187/71874418752743796659298371904300",
+          "violated_columns": 938,
+          "max_column_violation": 5.533816935862754e-10
+        }
+      ],
+      "l1_recovery": {
+        "status": 0,
+        "support_rows": 4570,
+        "exact_certificate_rows": null,
+        "rationalization": [
+          {
+            "denominator_limit": 10000,
+            "dual_objective": "-6528485/494841911817168",
+            "violated_columns": 498,
+            "max_column_violation": 1.5335584000634257e-05
+          },
+          {
+            "denominator_limit": 100000,
+            "dual_objective": "62633287/529478210120465210",
+            "violated_columns": 489,
+            "max_column_violation": 4.529729922168682e-08
+          },
+          {
+            "denominator_limit": 1000000,
+            "dual_objective": "0",
+            "violated_columns": 17,
+            "max_column_violation": 4.060787291778954e-11
+          }
+        ]
+      },
+      "l1_with_known_tight_columns": {
+        "status": 0,
+        "support_rows": 4570,
+        "exact_certificate_rows": null,
+        "rationalization": [
+          {
+            "denominator_limit": 10000,
+            "dual_objective": "-6528485/494841911817168",
+            "violated_columns": 502,
+            "max_column_violation": 1.5335584000634257e-05
+          },
+          {
+            "denominator_limit": 100000,
+            "dual_objective": "62633287/529478210120465210",
+            "violated_columns": 493,
+            "max_column_violation": 4.529729922168682e-08
+          },
+          {
+            "denominator_limit": 1000000,
+            "dual_objective": "0",
+            "violated_columns": 17,
+            "max_column_violation": 4.060787291778954e-11
+          }
+        ]
+      }
+    }
+  }
+}
