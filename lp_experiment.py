@@ -78,6 +78,11 @@ def unique_masks(grid, all_grids):
 def propagate(clues, *, units=UNITS, peers=PEERS, digits=DIGITS):
     """Apply naked and hidden singles. Return None on a contradiction."""
     domains = [{clues[cell]} if cell in clues else set(digits) for cell in range(len(peers))]
+    return propagate_domains(domains, units=units, peers=peers, digits=digits)
+
+
+def propagate_domains(domains, *, units, peers, digits):
+    """Apply singles in place to domains that may already be restricted."""
     while True:
         before = sum(map(len, domains))
         for cell, domain in enumerate(domains):
