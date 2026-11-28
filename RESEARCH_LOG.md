@@ -199,3 +199,48 @@ python -m pip install -r requirements.txt
 python lp_experiment_rules_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_rules_9x9.json
 python verify_lp_rules_9x9.py
 ```
+
+## 2026-11-28 · 05 · Kontrollvalim järgmisteks representatsioonikatseteks
+
+### Hüpotees
+
+Järgmise katsena kontrollime, kas kandidaatide omavaheliste korrutiste lisamine sunnib vähemalt mõnel senise LP jaoks lahendamata laual mõne kandidaadi nulli. Selle sammu eesmärk oli fikseerida lauad ja algseis, millel uut hüpoteesi kontrollida.
+
+### Metoodika
+
+Valisime sammu 04 põhivalimist kõik 20 lauda, kus tugevaima propagatsiooni järel jäi LP lisavälistuste arvuks null. Eristasime kaheksa juba lahendatud lauda ülejäänud kaheteistkümnest. Lisasime eraldi positiivse LP-kontrollina ülesande 12. Iga kirje sisaldab genereerimiskorda, 81 etteantud lahtrit või tühikut ning 81 kandidaadihulka pärast üksikkandidaate, lukustatud kandidaate ja täielikke paaritamisi. Kandidaadihulgad on reahaaval salvestatud numbristringid. Kontrollisime kõigi 21 laua kohta kandidaatide loendeid ja LP tulemusi uuesti sammu 04 raporti suhtes. Uue meetodi sisendiks piisab etteantud väärtustest ja kandidaadihulkadest. Täislahendite võrdlusandmed on sammu 03 lähteraportis.
+
+### Tulemused
+
+| Rühm | Laudu | Genereerimiskorrad |
+| --- | ---: | --- |
+| Tugev propagatsioon lahendas laua | 8 | 1, 2, 3, 21, 27, 44, 49, 54 |
+| Tugev propagatsioon peatus ja LP ei välistanud midagi | 12 | 10, 13, 18, 23, 28, 30, 31, 32, 40, 42, 47, 51 |
+| Positiivne LP-kontroll | 1 | 12 |
+
+Kaheteistkümne lahendamata kontrollülesande puhul jäi lahti 20–49 lahtrit. Positiivsel kontrollülesandel 12 jäi lahti 49 lahtrit ja LP välistas kõik 94 valekandidaati, määrates kõik 49 lahtrit. Korduseksport andis identse faili. [Fikseeritud kontrollvalim ja kandidaatide algseisud](representation_controls_9x9.json)
+
+### Interpretatsioon
+
+Null lisavälistust juba lahendatud laual tähendab, et kandidaate oli alles üks lahtri kohta. Null lisavälistust kaheteistkümnel lahendamata laual annab järgmisele matemaatilisele katsele selge võrdluspunkti. Ülesanne 12 kontrollib, et uus esitus säilitab tavalise LP juba tõendatud järeldused. Need tulemused ei mõõda kiiruseelist ega anna alust teadusliku uudsuse väitele. Ruutliikmetega mudelit, spektraalmeetodit ja Gröbneri baase selles sammus veel ei katsetatud.
+
+### Otsused
+
+Uurimistöö põhifookus on matemaatilisel representatsioonil. Täpne diskreetne lahendaja jääb lahendi ja ühesuse kontrolliks. Esimesena katsetame ruutliikmetega laiendatud LP-d, sest selle tulemust saab võrrelda samade kandidaatide nullpiiridega. Alustame ülesannetest 12, 42 ja 28. Ülesanne 12 on positiivne LP-kontroll, ülesandel 42 on 20 lahtist lahtrit ja ülesandel 28 on neid 49. Seejärel rakendame sama katset kõigile 12 lahendamata kontrollülesandele.
+
+### Lahtised küsimused
+
+- **Ruutliikmed.** Säilitame algmudeli \(Ax=b\) ja lisame binaarseid korrutisi esindavad sümmeetrilised mittenegatiivsed muutujad \(y_{ab}\). Kasutame seoseid \(\sum_b A_{rb}y_{ab}=b_r x_a\), \(y_{aa}=x_a\) ja \(y_{ab}=0\) kokkusobimatute kandidaatide korral. Esmalt kontrollime, kas eelmises katses salvestatud murdarvulistele punktidele leiduvad sobivad \(y_{ab}\). Eraldi mõõdame uusi nullpiire, kindlaks määratud lahtisi lahtreid ja mudeli mõõtmeid. Murdarvulise punkti välistamine võib anda rangema relaksatsiooni ka siis, kui ükski kandidaadi ülempiir nulli ei lange. Selline korrutamine ja lineariseerimine on tuntud 0–1 optimeerimise võte. [Sherali ja Adams, 1990](https://epubs.siam.org/doi/10.1137/0403036)
+- **Spektraalanalüüs.** Kas aktiivsete kandidaatide piirangumaatriksi singulaarväärtused või nullruumi struktuur aitavad ette ennustada, millised kandidaadid tugevama mudeli korral nulli sunnitakse?
+- **Gröbneri baasid.** Milliseid kandidaate saab avaldada võrrandite \(Ax-b=0\) ja \(x_a^2-x_a=0\) elimineerimisega laudadel, mis jäävad pärast LP-d lahti? Võrdleme esmalt tuletatavaid järeldusi ja seejärel teisenduse maksumust.
+
+### Reprodutseeritavus
+
+- **Kontrollvalimi Git-commit** `52a8facb24381b46ea8cb964cdfdd56fb66e421d`. Lähteraportid pärinevad commit’idest `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5` ja `eb0b806250b2eaa9acb7202ed4e36304f812e905`.
+- **Keskkond ja juhuarvuseeme** Python 3.12, NumPy 2.5.5, SciPy 1.18.1. Seeme `291128` kuulub algsele valimile. Eksport ei kasuta uut juhuslikkust. [Sõltuvused](requirements.txt)
+- **Artefaktid** [Ekspordiskript koos kontrollidega](build_representation_controls_9x9.py) · [Kontrollvalim](representation_controls_9x9.json)
+
+```powershell
+python -m pip install -r requirements.txt
+python build_representation_controls_9x9.py | Set-Content -Encoding utf8NoBOM representation_controls_9x9.json
+```
