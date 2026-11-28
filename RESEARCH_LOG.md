@@ -1482,3 +1482,99 @@ python lp_activation_analysis.py b-summary --input lp_activation_part_b_raw.json
 ```
 
 Praegune kood kirjutab ka `b` režiimis parandatud kokkuvõtte. Algne vale märgiga kokkuvõte on alles commit'i failis.
+
+## 2026-11-28 · 22 · Pimedad kasulikkusmõõdikud ja tõendi jaoks oluline mõju
+
+### Hüpotees
+
+Samm 21 näitas, et senine valikuskoor sõltub ühest juhuslikust skautimissuunast. Selle skoori nullmõjuga ankrutest veerand vähendas samas olekus valede kandidaatide kaalu \(F_w\). Kasutaja ettepanekul kontrollisime fikseeritud mudeliolekutes, kas mõni pime mõõdik ennustab tõendi jaoks olulist mõju \(\Delta F_w\) paremini kui senine skoor. Pime mõõdik ei vaja tegelikku lahendit. Selles sammus midagi ei optimeeritud.
+
+Mõõdikud on ühe idee variandid: relaksatsiooni projektsiooni laius suunas \(c\), \(w_c(S)=\max_S c\cdot x-\min_S c\cdot x\).
+
+- **Üks juhuslik suund** annab senise skoori ehk ühe poole laiusest.
+- **Vastassuunalised sihid** annavad täieliku laiuse.
+- **Mitme suuna keskmine** hindab kumera hulga keskmist laiust. See on monotoonne ja võrdub nulliga parajasti siis, kui projektsioon on üks punkt.
+- **Kandidaatide vahemikud** on laiused koordinaatide suundades.
+- **\(F_w\)** on üks kindel suund, valede kandidaatide summa.
+
+Commit'is `29ebeb34f22e81939f32713e1222c7b03a85b4dd` fikseerisime otsustusreegli. Mõõdik on paljulubav, kui täidetud on kõik kolm tingimust:
+
+- mediaankorrelatsioon \(\Delta F_w\)-ga on vähemalt 0,5;
+- see ületab senise skoori M0 korrelatsiooni;
+- mõõdiku top-8 hulgas on \(\Delta F_w\) järgi parim ankur vähemalt 80% olekutest.
+
+### Metoodika
+
+- **Olekud.** Sammu 20 salvestatud trajektooridelt võtsime iga laua kohta kolm skautimisolekut: veerandi, poole ja kolme veerandi kaugusel trajektoori algusest. Kokku 27 olekut, kus oli 3–18 ankrut. Igas olekus lisati iga valimata ankur eraldi, sooja käivitusega ja ilma LP-põhise ajapiirita.
+- **Mõõdikud.** Kõik mõõdikud on miinimumülesannete optimumide kasvud ja seega mittenegatiivsed.
+
+| Mõõdik | Kirjeldus |
+| --- | --- |
+| \(\Delta F_w\) | valede kandidaatide maksimaalse kaalu langus; vajab lahendit, kasutati ainult hindamiseks |
+| M0 | sammu 20 salvestatud skoor ehk skautimispunkti liikumine ühes suunas |
+| M1 | laiuse vähenemine ühes Gaussi suunas |
+| M2 | keskmise laiuse vähenemine kaheksas Gaussi suunas |
+| M3 | ühepoolne mõju samades kaheksas suunas |
+| M4 | kaheksa positiivse vahemikuga kandidaadi kaaluvahemike summaarne vähenemine |
+| M5 | M2 16 optimaalse punkti keskmise paarikauguse vähenemine |
+
+  Suunad ja kandidaadid valiti iga oleku jaoks seemnega \(291131+\text{oleku indeks}\).
+- **Hindamine.** Arvutasime igas olekus Spearmani korrelatsiooni ja top-8 tabavuse. Olekud, kus ühegi ankru \(\Delta F_w\) ei olnud positiivne, jäeti välja.
+- **Avalikustamine.** Ajakontroll arvutas suurima oleku (indeks 11, 919 s), kuid printis ainult tööaja ja väljade nimed. Väärtused visati ära.
+- **Teostus.** 27 olekut jooksid 14 töötajal. Tulemus kirjutati kohe faili ja vigu ei esinenud.
+
+### Tulemused
+
+Neljas olekus 27-st ei olnud ühelgi ankrul positiivset \(\Delta F_w\)-d. Need olid lauad Tdoku nr 2, foorumi nr 101, nr 11 ja nr 97 veerandi kaugusel trajektoori algusest. Hinnati 23 olekut. Positiivse \(\Delta F_w\)-ga ankruid oli olekus 1–148, suurim \(\Delta F_w\) jäi vahemikku 0,05–1,56.
+
+| Mõõdik | Spearmani mediaan | Kvartiilid | Top-8 tabavus | Paljulubav |
+| --- | ---: | --- | ---: | --- |
+| M0 senine skoor | 0,10 | 0,00–0,19 | 17% | ei |
+| M1 laius ühes suunas | 0,14 | 0,03–0,26 | 35% | ei |
+| **M2 keskmine laius, 8 suunda** | **0,28** | 0,13–0,36 | 26% | ei |
+| M3 ühepoolne, 8 suunda | 0,23 | 0,15–0,37 | 22% | ei |
+| M4 kandidaatide vahemikud | 0,00 | 0,00–0,19 | 9% | ei |
+| M5 punktide hajuvus | 0,16 | 0,08–0,28 | 26% | ei |
+
+[Kokkuvõte](lp_utility_metrics.json) · [Kõik ankrud ja mõõdikud oleku kaupa](lp_utility_metrics.jsonl)
+
+### Interpretatsioon
+
+**Ükski pime mõõdik ei täitnud otsustusreeglit.** Senine skoor korreleerub tõendi jaoks olulise mõjuga väga nõrgalt: mediaan 0,10 ja top-8 tabavus 17%. See kinnitab sammu 21 järeldust otsemõõtmisega. Keskmine laius kaheksas suunas on M0-st selgelt parem: korrelatsioon on 2,8 korda suurem ja kõrgeim kõigi mõõdikute seas. Ka see jääb siiski nõrgaks, sest parim ankur on selle top-8 hulgas vaid neljandikus olekutest.
+
+Mõõdikute järjestus vastab geomeetrilisele ootusele: mida rohkem suundi mõõdik keskmistab, seda paremini järgib see konkreetset suunda \(F_w\). Kaheksa juhuslikku suunda on 230-mõõtmelises kandidaadiruumis aga vähe. \(F_w\) on hõre suund, mis koondub valedele kandidaatidele. Juhuslikud Gaussi suunad ei pruugi seda kunagi tabada.
+
+Koordinaatide vahemikud (M4) ei olnud informatiivsed, sest kaheksa juhuslikku kandidaati on vähe ja nende vahemikud muutuvad harva.
+
+Uurimuse jaoks olulisim järeldus: tõendi jaoks kasulik ankur ei ole tuvastatav relaksatsiooni üldise kitsenemise kaudu suvalises suunas. Selleks oleks vaja teada suunda, mida tõend vajab, kuid see suund sõltub lahendist. See täpsustab kasutaja tähelepanekut lühikese tõendi olemasolu ja selle leidmise erinevusest: leidmine on raske osalt seetõttu, et kasulikkus on suunaspetsiifiline.
+
+Ulatus: 23 hinnatud olekut üheksalt laualt, kaheksa suunda ja kaheksa kandidaati oleku kohta ning üks seeme. Suurema suundade arvuga võib M2 korrelatsioon kasvada. Selle kasvu ulatust ei mõõdetud.
+
+### Otsused
+
+Pimedat geomeetrilist kasulikkusmõõdikut kujul, mis asendaks senise skoori, praegu ei võta kasutusele. M2 on parim kandidaat, kuid selle praegune ennustusvõime ei õigusta kaheksakordset kulu.
+
+Järgmise sammuna kaalume kahte suunda:
+
+- **Mõõta, kuidas korrelatsioon sõltub suundade arvust ja jaotusest.** Hõredad suunad, mis koonduvad praegu murdarvulistele kandidaatidele, sarnanevad \(F_w\)-ga rohkem kui Gaussi suunad.
+- **Kasutada duaalset infot.** Tõend on duaalne objekt. Võimalik, et kasulikke ankruid tuleb otsida nende panuse järgi duaaltõendisse, mitte primaalse relaksatsiooni kitsenemise järgi.
+
+### Lahtised küsimused
+
+- Kas suundade arvu suurendamine 8-lt näiteks 32 või 64-le viib M2 korrelatsiooni otsustusreegli tasemele?
+- Kas murdarvulistele kandidaatidele koondunud hõredad suunad ennustavad \(\Delta F_w\)-d paremini kui Gaussi suunad?
+- Kas jooksva LP duaalmuutujad või hinnanguline duaaltõendi tugi ennustavad tõendi jaoks kasulikke ankruid?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `29ebeb34f22e81939f32713e1222c7b03a85b4dd`: eelregistreering ja teostus;
+  - `53288b29e85a03b2799f1e47c0661ed03ff356ab`: tulemused.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat. Kogu jooks kestis umbes 37 minutit.
+- **Seemned** Suunad ja kandidaadid seemnega \(291131+\text{oleku indeks}\). Olekud pärinevad sammu 20 skautimisseemnega 0 trajektooridelt.
+- **Artefaktid** [Katsekood](lp_utility_metrics.py) · [Lähteandmed](lp_score_record.jsonl)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_utility_metrics.py --output lp_utility_metrics.json
+```
