@@ -406,3 +406,68 @@ python lp_benchmark_external.py forum --line 1 --apply-certified-zeros --direct-
 python lp_benchmark_external.py forum --line 2 --apply-certified-zeros --direct-limit 40
 python verify_conditional_stalls.py
 ```
+
+## 2026-11-28 · 09 · Paarisseoste valik duaaltõendi ja LP-punktide järgi
+
+### Hüpotees
+
+Tdoku 1106 ülesande nr 1 lahendi ühesuse tõendamiseks piisab ainult osast Sherali–Adamsi paarivõrranditest ja paarimuutujatest. Kontrollisime kahte eraldi küsimust. Kui väike mudel jääb alles juba teadaoleva duaaltõendi põhjal? Kas piisava mudeli saab leida ka jooksvalt, ilma et täismudel või ülesande referentslahend oleks valikualgoritmi sisend?
+
+### Metoodika
+
+Kõik variandid alustasid sammu 08 fikseeritud seisust pärast 28 täpset tingimuslikku välistust. Lahti oli 58 lahtrit ning nendes 212 kandidaati. Võrdlesime nelja varianti.
+
+1. **Täismudel.** Koostasime vana otsese mudeli samalt algseisult ja maksimeerisime referentslahendist erinevate kandidaatide kaalu.
+2. **Salvestatud duaaltõendi audit.** Loendasime täismudeli ridade aadressid ilma paariveerge loomata. Koostasime ainult 1 885 võrrandit, mille duaalne kordaja oli mittenulline, ning ainult nende võrrandites esinevad paariveerud. Jätsime alles kõik 212 algset kandidaadimuutujat, sest nende seas on sihifunktsiooni veerud. Kontrollisime ratsionaalset duaalset lubatavust ja nulloptimumi ning kontrollisime täisarvulise lahendi korrutismaatriksi lubatavust. Hilisem LP-jooks oli eraldi arvuline ristkontroll.
+3. **Dünaamiline valik referentsiga.** Alustasime ainult baasvõrranditest. Iga jooksu järel lisasime kuni kaheksa veel valimata kandidaadi korrutisvõrrandid. Järjestamisel eelistasime kandidaati \(a\), kui mõne nõude kokkusobivate partnerite kaalude summa jooksvas punktis jäi alla \(x_a\). See on täismudeli vajalik tingimus, sest \(y_{ab}\le x_b\). Seejärel eelistasime väärtusi 0,5 lähedal. Murdosa järgi tehtud valiku järel lisasime valitud kandidaatide võrrandid ning lõime paariveerud alles nende esimesel kasutusel. Maximeeritav vale kogukaal kasutas selles variandis referentslahendit.
+4. **Dünaamiline valik etteantud vastuseta.** Kasutasime sama valikureeglit fikseeritud seemnega valitud lineaarse sihifunktsiooni peal. Kui projektsioon andis binaarse korrektse laua, kasutasime äsja leitud lahendit järgmises LP-s kõigi teiste lahendite välistamiseks. Referentslahendit lugesime ainult järelkontrolliks. Võrdlesime seemneid 0–4. Mõlema dünaamilise variandi ankrupiir oli 64, ploki suurus 8 ja iga LP ajapiir 15 sekundit.
+
+Duaaltõend annab väiksema mudeli, sest nullkordajaga võrrandite eemaldamine säilitab duaalse sihiväärtuse. Kui paariveerg ei esine üheski allesjäänud võrrandis ja selle sihikaal on null, on ka veeru duaalkitsendus automaatselt täidetud. Iga täismudeli punkt rahuldab valitud võrrandid. Seega tõendab isegi nõrgema mudeli nulloptimum, et täismudeli projektsioonil on ainult üks punkt.
+
+### Tulemused
+
+| Variant | Võrrandeid | Paarimuutujaid | Protsessi mälutipp | Seinakellaaeg |
+| --- | ---: | ---: | ---: | ---: |
+| Täismudel | 48 568 | 21 318 | 153,9 MiB | 0,27 s |
+| Varasema duaaltõendi alammudel | 1 885 | 3 138 | 82,1 MiB | 0,05 s |
+| Dünaamiline, referentsiga | 7 528 | 5 984 | 94,9 MiB | 2,93 s |
+| Dünaamiline, etteantud vastuseta ja seemnega 0 | 5 704 | 4 583 | 90,9 MiB | 1,89 s |
+
+Varasema tõendi alammudelis on alles 36 algset summavõrrandit ja 1 849 korrutisvõrrandit 195 kandidaadi kohta. Täpse duaali ranged veerupiirid sunnivad 1 304 selles mudelis esinevat paarimuutujat nulli. Raport loetleb kasutatud algsete piirangute numbrid, paaride mõlemad kandidaadid ja ranged nullid. Algsete piirangute numbrid on nullist indekseeritud. Esimesed 81 on lahtrid ning ülejäänud järjestuvad rea-, veeru- ja plokirühma ning sümboli järgi. [Varasema tõendi audit ja paaride loend](lp_adaptive_audit.json)
+
+Ilma etteantud vastuseta jooks leidis täieliku laua 24 valitud kandidaadi järel. Täiendav LP andis samade võrranditega täpse ühesustõendi. Võrreldes täismudeliga lõi jooks **78,5% vähem paarimuutujaid**. Salvestatud 1 326 mittenullist duaalkordajast piisas omakorda alammudeli jaoks, milles oli vaid **1 742 paarimuutujat**. Kontrollija valideeris nii dünaamilise mudeli kui ka sellest eraldatud väiksema tõendi täpsete murdudega ilma LP-lahendajat käivitamata. [Ilma etteantud vastuseta jooks ja tõend](lp_adaptive_blind.json) · [Tõendi kontroll](lp_adaptive_verified_blind.json)
+
+Kõigi viie seemnega leiti korrektne täislaud. Täpne alammudeli ühesustõend saadi kolmel seemnel viiest. Seemnete 2 ja 3 korduskatses jäi HiGHS-i arvuline valede kandidaatide kogukaal alla \(2\times10^{-12}\), kuid täpset duaaltõendit ei taastunud. Seemne 0 jooksus ja referentsiga võrdlusjooksus ei leidnud lihtne partnerikaalu test ühtki rikkuvat kandidaati. Neil jooksudel määras valiku seega kandidaadi kaal 0,5 lähedal. [Seemnete võrdlus](lp_adaptive_seed_check.json) · [Referentsiga jooks](lp_adaptive_guided.json) · [Täismudeli mõõtmine](lp_adaptive_full.json)
+
+### Interpretatsioon
+
+**Hüpotees leidis sellel laual kinnitust.** Paarivõrrandite alamhulk oli piisav isegi siis, kui selle valimine algas ilma referentslahendi ja täismudeli andmeteta. Duaaltõend annab konkreetse piisava alamhulga. Iga selles tõendis kasutatud võrrandi või paari vältimatust ja alamhulga minimaalsust katse ei kinnita.
+
+Seemne 0 puhul tähendas väiksem mudel ka väiksemat protsessi mälutippu, kuid dünaamiline variant lahendas mitu LP-d ja võttis sellel laual kauem aega kui täismudel. Tagantjärele auditi aeg algab salvestatud duaaltõendi olemasolust. Tabeli mälutipud on eraldi Windowsi protsesside töökomplekti tipud ja ajad üksikjooksude näidud. Katse algab varem tõendatud 28 välistuse järel ning mõõdud ei sisalda selle algseisu leidmist. Tulemuse ulatus on üks 9 × 9 laud ja viis algset sihifunktsiooni.
+
+### Otsused
+
+Säilitame automaatselt leitud võrrandite järjekorra ja täpse duaaltõendi koos kontrollijaga. Kasutame edaspidi eraldi mõõdikutena avastamiseks kulunud arvutust, avastuse käigus loodud paaride arvu ja lõpliku tõendi suurust. Lihtne partnerikaalu kontroll jääb võrdlusena alles, sest katse põhijooksudes selle eelistus ei rakendunud.
+
+### Lahtised küsimused
+
+- Kas täpsem tingimusliku tabeli lubatavuse test leiab paremaid lisatavaid võrrandeid kui järjestamine 0,5 läheduse järgi?
+- Kas korraga terve kandidaadiploki lisamise asemel saab lisada üksikuid piiranguid või väikeseid eraldavaid plokke ja jätkata eelmisest LP-st?
+- Kas sama lähenemine vähendaks otsese mudeli mälukulu ka varasemal 16 × 16 laual ning leiaks tõendi seal, kus odavamad tingimuslikud testid üksi hätta jäävad?
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `198d534f387cbe608bb5632ba0366eb949875d62`. Fikseeritud kandidaadid ja varasem tõend pärinevad sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. [Lähtejuht](lp_external_forum_line1_reduced.json)
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
+- **Seemned** Käivitasime etteantud vastuseta variandi seemnetega 0–4. Salvestatud ja ilma LP-lahendajata kontrollitav tõend on seemnelt 0. Selle korduskäivitus andis sama kandidaatide järjekorra, lahendi ja duaaltõendi.
+- **Kood ja tõendid** [Katsekood](lp_experiment_adaptive_9x9.py) · [Seemne 0 tõend](lp_adaptive_blind.json) · [Kontrolli väljund](lp_adaptive_verified_blind.json)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_experiment_adaptive_9x9.py full
+python lp_experiment_adaptive_9x9.py audit
+python lp_experiment_adaptive_9x9.py adaptive
+python lp_experiment_adaptive_9x9.py blind --seed 0
+python lp_experiment_adaptive_9x9.py verify --proof lp_adaptive_blind.json
+0..4 | ForEach-Object { python lp_experiment_adaptive_9x9.py blind --seed $_ }
+```
