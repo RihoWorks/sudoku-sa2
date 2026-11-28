@@ -209,28 +209,44 @@ def part_b():
                             "anchors_before": len(task[4]), **future.result()})
             if i % 50 == 0:
                 print(f"{i}/{len(sample)}", file=sys.stderr, flush=True)
+    return {"sample": results, "summary": summarize(results)}
+
+
+def gain(record, kind, key):
+    # F_c grows and F_w shrinks as the model is strengthened, so the gain of F_w is -D.
+    # The first summary written by part_b used +D for F_w (sign error, see step 21 of the log).
+    return record[kind][key] if kind == "c" else -record[kind][key]
+
+
+def summarize(results):
     summary = {}
     for label in ("activation", "control"):
         rows = [r for r in results if r["label"] == label]
-        inter = lambda r, k: r[k]["D_a_S"] <= ZERO < r[k]["D_a_Sb"]  # noqa: E731
+        inter = lambda r, k: gain(r, k, "D_a_S") <= ZERO < gain(r, k, "D_a_Sb")  # noqa: E731
         summary[label] = {"n": len(rows),
                           "interaction_c": sum(inter(r, "c") for r in rows), "interaction_w": sum(inter(r, "w") for r in rows),
                           "interaction_either": sum(inter(r, "c") or inter(r, "w") for r in rows),
-                          "positive_before_c": sum(r["c"]["D_a_S"] > ZERO for r in rows),
-                          "positive_before_w": sum(r["w"]["D_a_S"] > ZERO for r in rows),
-                          "zero_both_c": sum(r["c"]["D_a_S"] <= ZERO and r["c"]["D_a_Sb"] <= ZERO for r in rows),
-                          "zero_both_w": sum(r["w"]["D_a_S"] <= ZERO and r["w"]["D_a_Sb"] <= ZERO for r in rows)}
+                          **{f"{kind}_{a}_to_{b}": sum((gain(r, kind, "D_a_S") > ZERO) == (a == "pos")
+                                                       and (gain(r, kind, "D_a_Sb") > ZERO) == (b == "pos") for r in rows)
+                             for kind in ("c", "w") for a in ("zero", "pos") for b in ("zero", "pos")},
+                          "negative_gains": sum(gain(r, k, key) < -1e-6 for r in rows for k in ("c", "w")
+                                                for key in ("D_a_S", "D_a_Sb"))}
     act_n = summary["activation"]["n"]
     summary["H2_genuine_interaction"] = bool(act_n and summary["activation"]["interaction_either"] / act_n >= 0.5)
-    return {"sample": results, "summary": summary}
+    return summary
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("part", choices=("a", "b"))
+    parser.add_argument("part", choices=("a", "b", "b-summary"))
+    parser.add_argument("--input", type=Path, help="part B sample for b-summary")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = part_a() if args.part == "a" else part_b()
+    if args.part == "b-summary":
+        stored = json.loads(args.input.read_text(encoding="utf-8"))
+        report = {"sample": stored["sample"], "summary": summarize(stored["sample"])}
+    else:
+        report = part_a() if args.part == "a" else part_b()
     args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report if args.part == "a" else report["summary"], indent=1))
 

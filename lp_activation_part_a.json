@@ -1,0 +1,88 @@
+{
+ "round_pairs": 185,
+ "zero_anchors": 32807,
+ "activations": 2951,
+ "features": {
+  "compatible": {
+   "activated_mean": 0.9525584547610979,
+   "all_zero_mean": 0.9561678909988722,
+   "null_mean": 0.9587533039647578,
+   "null_p2.5": 0.9525584547610979,
+   "null_p97.5": 0.9647577092511013,
+   "p_two_sided": 0.054972513743128434,
+   "different": false
+  },
+  "conflict_jaccard": {
+   "activated_mean": 0.02713377340737573,
+   "all_zero_mean": 0.023292025040288017,
+   "null_mean": 0.02229041342545481,
+   "null_p2.5": 0.020923873080479116,
+   "null_p97.5": 0.023710852406793607,
+   "p_two_sided": 0.0009995002498750624,
+   "different": true
+  },
+  "same_cell": {
+   "activated_mean": 0.013893595391392748,
+   "all_zero_mean": 0.013655622275733838,
+   "null_mean": 0.012854456116570654,
+   "null_p2.5": 0.009827177228058285,
+   "null_p97.5": 0.01626567265333785,
+   "p_two_sided": 0.6136931534232883,
+   "different": false
+  },
+  "same_house": {
+   "activated_mean": 0.25042358522534736,
+   "all_zero_mean": 0.24698997165239125,
+   "null_mean": 0.2360674347678753,
+   "null_p2.5": 0.2233141308031176,
+   "null_p97.5": 0.24906811250423586,
+   "p_two_sided": 0.03498250874562719,
+   "different": false
+  },
+  "distance": {
+   "activated_mean": 2.8793629278210777,
+   "all_zero_mean": 2.8931325631724936,
+   "null_mean": 2.9228671636733314,
+   "null_p2.5": 2.898678414096916,
+   "null_p97.5": 2.9447729583192137,
+   "p_two_sided": 0.0009995002498750624,
+   "different": true
+  },
+  "pairs_with_selected": {
+   "activated_mean": 13.4456116570654,
+   "all_zero_mean": 9.281555765537842,
+   "null_mean": 13.5090464249407,
+   "null_p2.5": 13.48287868519146,
+   "null_p97.5": 13.53507285665876,
+   "p_two_sided": 0.0009995002498750624,
+   "different": true
+  }
+ },
+ "coverage": {
+  "compatible": {
+   "recall": 0.9525584547610979,
+   "cost": 0.9561678909988722
+  },
+  "same_cell": {
+   "recall": 0.013893595391392748,
+   "cost": 0.013655622275733838
+  },
+  "same_house": {
+   "recall": 0.25042358522534736,
+   "cost": 0.24698997165239125
+  },
+  "conflict_jaccard>0": {
+   "recall": 0.29278210776008134,
+   "cost": 0.27433169750358155
+  },
+  "distance<=2": {
+   "recall": 0.29278210776008134,
+   "cost": 0.2746060292010851
+  },
+  "pairs_with_selected>=1": {
+   "recall": 1.0,
+   "cost": 0.997195720425519
+  }
+ },
+ "H1_structure_guided_worth_it": false
+}
