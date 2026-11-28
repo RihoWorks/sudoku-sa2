@@ -1,5 +1,7 @@
 # Sudoku uurimislogi
 
+**Tööpealkiri** Adaptive Sparse Sherali–Adams Relaxation for Sudoku
+
 Uurime, kas Sudoku alternatiivne matemaatiline kuju aitab osaliselt täidetud ülesandes kandidaate välistada, lahendit leida või otsingut vähendada. Sissekanded on vanimast uusimani. Iga katse juurde jäävad algne hüpotees, metoodika, tulemused, interpretatsioon, otsused, lahtised küsimused ja kordamiseks vajalikud andmed. Hilisem korduskatse või parandatud järeldus saab oma kuupäevaga sissekande ja viite varasemale katsele.
 
 ## 2026-11-28 · 01 · Uurimisküsimus ja meetodite valik
@@ -470,4 +472,66 @@ python lp_experiment_adaptive_9x9.py adaptive
 python lp_experiment_adaptive_9x9.py blind --seed 0
 python lp_experiment_adaptive_9x9.py verify --proof lp_adaptive_blind.json
 0..4 | ForEach-Object { python lp_experiment_adaptive_9x9.py blind --seed $_ }
+```
+
+## 2026-11-28 · 10 · Baasi taaskasutus, võrrandite eksport ja tõendi taastamine
+
+### Hüpotees
+
+Sama adaptiivse LP-voorude jada puhul võib simplex’i baasi säilitamine vähendada iteratsioonide arvu ja lahendamisaega. Uurisime ka, kas graafipõhine kandidaatide valik leiab väiksema mudeli ning kas kahe ebaõnnestunud täpse tõendi taga on duaalkordajate taastamine. Täiendav eesmärk oli anda maatriksi ja kogu eeltöötluse tõend, mida saab kontrollida algsetest etteantud numbritest alates.
+
+### Metoodika
+
+- **Incremental LP.** Taasesitasime sammu 09 seemne 0 salvestatud viis LP-d täpselt samade ankruplokkide, rea- ja veerujärjekorra ning sihifunktsioonidega. HiGHS jäi kogu jada ajaks samasse Pythoni protsessi ning uusi veerge ja ridu lisati `addCols` ja `addRows` abil. Võrdlesime ühe lõimega duaal-simplex’i nelja kombinatsiooni, säilitatud või kustutatud baas ning sisse või välja lülitatud eeltöötlus. Mõõtsime viie korduse mediaani ja kontrollisime, et kõigi jooksude optimumid klapiksid. [HiGHS-i juhend LP-andmete muutmise ja baasi kohta](https://github.com/ERGO-Code/HiGHS/blob/master/docs/src/guide/further.md)
+- **16 × 16 koormusproov.** Võtsime sama 94 etteantud väärtusega laua nagu sammus 08 pärast tugevat propagatsiooni. Esimese LP põhjal valisime ette fikseeritud kolm kaheksa ankruga plokki ja proovisime samu nelja solveriseadistust. See oli ühe jooksuga algusjada mõõtmine neljasekundilise solveri kogueelarvega.
+- **Graafipõhine valik.** Võrdlesime Tdoku nr 1 laual sama juhuseemnega 0. Uus skoor korrutas kandidaadi murdarvulisuse temaga kokkusobimatute kandidaatide murdarvulisuse summaga. Täpse tõendi alamhulka kontrollisime ilma LP-d uuesti lahendamata.
+- **Duaali taastamine.** Seemnete 2 ja 3 lõppmudelitel kontrollisime nimetajapiire 10 000, 100 000 ja 1 000 000, loendades täpselt rikutud veeruvõrratusi. Seejärel otsisime sama mudeli jaoks uut nullväärtusega duaali, mis minimeerib kordajate absoluutväärtuste summat. Otsing piirdus algse arvulise duaali mittenulliste ridadega (lävi \(10^{-8}\)). Vajaduse korral lisasime võrdustena ka teadaolevad pingul veerud, mis vastavad täisarvulise lahendi positiivsetele koordinaatidele.
+- **Tõendipakett.** Eksportisime algse 324 × 553 maatriksi ja lõpliku 5 704 × 4 795 hõreda täisarvulise maatriksi Matrix Marketi kujul ning JSON-is koostamise indeksid, parema poole, sihivektori ja ratsionaalsed duaalkordajad. Lisasime algsete etteantud numbrite pealt tõendi 290 propagatsioonivälistuse kohta ja eraldi tõendid 28 tingimusliku välistuse kohta. Standardteegi kontrollija taastab Sudoku piirangud eraldi ning kontrollib kõiki tõendeid täpsete murdudega. [Andmevorming ja koostamisreeglid](ADAPTIVE_CERTIFICATE.md)
+
+### Tulemused
+
+| 9 × 9 replay, viis kordust | Simplex’i iteratsioonid | Kogu replay aeg |
+| --- | ---: | ---: |
+| Külm, eeltöötluseta | 23 514 | 2,24 s |
+| Soe, eeltöötluseta | 13 146 | 2,09 s |
+| Külm, eeltöötlusega | 21 762 | 1,56 s |
+| Soe, eeltöötluse seade sees | 11 303 | 1,74 s |
+
+Soojal jooksjal oli pärast esimest vooru igas voorus kehtiv baas. Eeltöötluseta võrdluses hoidis see kokku 44,1% iteratsioonidest ja umbes 7% koguaega. Ajaliselt parim oli siin külm jooks eeltöötlusega. 16 × 16 algusjada teises LP-s, kus oli 5 495 paariveergu, kulus soojal eeltöötluse seadistusel 2,82 s ning külmal eeltöötlusega variandil 0,84 s. Kõik neli varianti jõudsid kolmandas LP-s (10 964 paari) nelja sekundi kogueelarveni. [9 × 9 mõõtmised](lp_incremental_benchmark.json) · [16 × 16 algusjada](lp_incremental_16x16_prefix.json)
+
+Graafiskoor vajas lahendi ja täpse tõendi leidmiseks 32 ankrut ning 5 978 paariveergu. Varasem murdarvulisuse skoor vajas 24 ankrut ja 4 583 paariveergu. Samas oli graafivariandi lõplik täpne tõend väiksem. Sellele piisas 1 079 võrrandist ja 1 384 paariveerust. Võrreldes täismudeliga on see umbes 2,2% võrranditest ja 6,5% paariveergudest. [Graafivariandi käik ja duaaltõend](lp_adaptive_graph_pilot.json)
+
+Seemnete 2 ja 3 algsed duaalkordajad andsid täpseteks murdudeks teisendamisel rikutud veeruvõrratusi. Seemnel 3 leidis eraldi \(\ell_1\)-minimeerimine **täpse 3 058 mittenullise kordajaga tõendi samale mudelile**. Seemnel 2 jäi suurima nimetajapiiriga taaste järel 17 rikutud võrratust. Suurim rikkumine oli umbes \(4{,}1\times10^{-11}\) ja jäi alles ka teadaolevate pingul veergude lisamisel. Seemne 2 alammudeli ühesus jäi täpselt kinnitamata. [Seemne 2 diagnostika](lp_dual_diagnostic_2.json) · [Seemne 3 diagnostika](lp_dual_diagnostic_3.json) · [Seemne 3 taastatud tõend](lp_seed3_recovered_proof.json)
+
+**Kasutaja teatatud sõltumatu kontroll.** Kasutaja enda kood rekonstrueeris sammu 09 jaoks 212 kandidaati, 24 ankrut, 5 704 võrrandit ja kõik paariseosed. See kinnitas 1 326 salvestatud duaalkordajat, duaalse nullobjektiivi, kõik duaalsed võrratused ja 1 742 paariveeruga tõendi alamhulga. Kasutaja teatel kinnitas eraldi MRV-tagurdusotsing 30 074 sõlmega ka algse Sudoku ühesust ja sai sama täislahendi. Kasutaja kontroll ei kasutanud meie kontrollifunktsiooni ega LP-lahendajat. Eraldi läbis uus maatriksipakett meie standardteegi kontrolli, sealhulgas kõik 318 enne paarimudelit tehtud välistust.
+
+### Interpretatsioon
+
+Baasi säilitamine aitas sama eeltöötluseta töövoo puhul. Iteratsioonide hinnad erinesid ja võit kadus, kui võrdlusbaasiks oli külm jooks eeltöötlusega. 16 × 16 üksik osaline jooks ei andnud murdepunkti. Graafiskoor tõi ühel laual kaasa suurema otsinguaegse mudeli ja väiksema lõpliku tõendi. Neid kahte suurust tuleb jätkuvalt mõõta eraldi.
+
+### Otsused
+
+Säilitame tööpealkirja ja sõltumatult kontrollitava maatriksipaketi. Baasi taaskasutuse võrdlusel mõõdame ka eeltöötlusega külma varianti. Duaali taastamise edukust mõõdame eraldi sellest, kas HiGHS nimetas arvulist tulemust optimaalseks.
+
+### Lahtised küsimused
+
+Kas järgmise LP puhul saab jooksvalt valida baasi säilitamise või eeltöötluse vahel? Kas väiksemate lisatavate plokkide korral ilmneb 16 × 16 mõõdul ajaline murdepunkt? Millise mudeli ja tõendi suuruse annab spektraalne skoor? Seemne 2 puhuks jääb lahtiseks tõhusam täpne duaali taastamine.
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `55937083fd12d62155d6d9de47282d6d39b0431a`. Salvestatud viie vooru algne jada pärineb commit’ist `198d534f387cbe608bb5632ba0366eb949875d62`.
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja eraldi HiGHS `highspy` 1.16.0. Kontrollipaketi käivitamiseks piisab Pythoni standardteegist. [Mõõtmise sõltuvused](requirements-incremental.txt)
+- **Seemned ja piirid** 9 × 9 replay kasutab varem salvestatud seemet 0 ja viit kordust. 16 × 16 valik kasutab seemet 0, üht kordust ja nelja sekundi solverieelarvet. Duaali taaste kontrollib varem ebaõnnestunud seemneid 2 ja 3. Graafikatse kasutab seemet 0 ning sama ploki- ja ankrupiiri nagu varasem valik.
+- **Artefaktid** [Maatriksite ja tõendi kirjeldus](ADAPTIVE_CERTIFICATE.md) · [Baasi taaskasutuse kood](lp_benchmark_incremental.py) · [Duaali taastamise kood](diagnose_adaptive_duals.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_benchmark_incremental.py --output lp_incremental_benchmark.json
+python lp_benchmark_incremental.py --size 16 --repeats 1 --limit 4 --output lp_incremental_16x16_prefix.json
+python lp_experiment_adaptive_9x9.py blind --selector graph --seed 0
+python diagnose_adaptive_duals.py 2
+python diagnose_adaptive_duals.py 3 --proof-output lp_seed3_recovered_proof.json
+python lp_experiment_adaptive_9x9.py verify --proof lp_seed3_recovered_proof.json
+python export_adaptive_certificate.py
+python -I -S verify_adaptive_certificate.py
 ```
