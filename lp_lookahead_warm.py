@@ -36,6 +36,7 @@ class _Warm:
                                matrix.data.astype(float)))
         self.base_rows, self.base_cols = matrix.shape
         self.time_limit = float(time_limit)
+        self.iterations = 0
         self.value = self._run()
         self.basis = self.highs.getBasis()
 
@@ -44,6 +45,7 @@ class _Warm:
         # limit is moved forward before every solve to keep it per solve.
         _ok(self.highs.setOptionValue("time_limit", self.highs.getRunTime() + self.time_limit))
         _ok(self.highs.run())
+        self.iterations += self.highs.getInfo().simplex_iteration_count
         if self.highs.getModelStatus() != HighsModelStatus.kOptimal:
             raise RuntimeError(f"Warm LP not optimal: {self.highs.modelStatusToString(self.highs.getModelStatus())}")
         return self.highs.getObjectiveValue()

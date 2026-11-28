@@ -56,13 +56,17 @@ def solve(model, cost):
     return result
 
 
-def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False):
+def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False,
+        batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False):
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
     selected, rounds = [], []
     solution = certificate = support = None
     lp_count = flat = 0
+    iterations = 0
+    diagnostic_seconds = 0.0
+    multi = batch > 1 or adaptive_ratio is not None
     budget_exhausted = False
     started = perf_counter()
     while True:
@@ -73,6 +77,7 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 else exact_feasible(rows, model, solution))
         result = solve(model, cost)
         lp_count += 1
+        iterations += int(getattr(result, "nit", 0) or 0)
         point = result.x[:size]
         record = {"phase": phase, "anchors": len(selected), "pair_variables": len(model[2])}
         rounds.append(record)
@@ -145,6 +150,8 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                     gain = wrong - max(0.0, float(-solve(trial, exact_feasible(rows, trial, solution)).fun))
                     lp_count += 1
                 score[a] = (round(gain, 7), round(move, 7))
+            if warm:
+                iterations += mover.iterations + (wronger.iterations if wronger is not None else 0)
             if budget_exhausted:
                 break
             if screen:
@@ -154,6 +161,30 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 record["flat"] = True
             choice = max(pool, key=lambda a: (score[a], prior[a]))
             record["chosen_gain"] = score[choice][0]
+            if multi:
+                ranked = sorted(pool, key=lambda a: (score[a], prior[a]), reverse=True)
+                room = limit - len(selected)
+                if adaptive_ratio is None:
+                    added = ranked[:min(batch, room)]
+                elif score[ranked[0]][0] <= GAIN_TOLERANCE:
+                    added = ranked[:1]
+                else:
+                    best = score[ranked[0]][0]
+                    added = [a for a in ranked[:min(adaptive_cap, room)] if score[a][0] >= adaptive_ratio * best]
+                record["added_all"] = [candidate_label(*rows.candidates[a]) for a in added]
+                record["individual_gains"] = [score[a][0] for a in added]
+                if measure_joint and len(added) > 1:
+                    t = perf_counter()
+                    joint_model = rows.assemble(keys + [k for a in added for k in rows.anchor_keys(a)])
+                    if solution is None:
+                        joint = move_distance(joint_model, size, point)
+                    else:
+                        joint = wrong - max(0.0, float(-solve(joint_model, exact_feasible(rows, joint_model, solution)).fun))
+                    record["joint_gain"] = round(joint, 7)
+                    diagnostic_seconds += perf_counter() - t
+                record["added"] = record["added_all"][0]
+                selected.extend(added)
+                continue
         record["added"] = candidate_label(*rows.candidates[choice])
         selected.append(choice)
     return {"selector": selector, "seed": seed, "anchors": len(selected), "solution_found": solution is not None,
@@ -162,6 +193,9 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
             "constructed_pairs": rounds[-1]["pair_variables"], "final_wrong_mass": rounds[-1].get("wrong_mass"),
             "lp_solves": lp_count, "flat_rounds": flat, "seconds": perf_counter() - started, "rounds": rounds,
             **({"budget_exhausted": budget_exhausted} if deadline is not None else {}),
+            **({"simplex_iterations": iterations} if warm else {}),
+            **({"diagnostic_seconds": diagnostic_seconds, "final_rows": sum(1 for _ in keys_for(rows, selected))}
+               if multi else {}),
             **({"zero_dual": certificate} if keep_certificate else {})}
 
 
