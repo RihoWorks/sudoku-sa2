@@ -111,13 +111,13 @@ def sample_puzzles():
     raise RuntimeError(f"Sampling limit reached with counts {counts}")
 
 
-def build_matrix(candidates):
-    constraints = [(cell, *(len(CELLS) + unit * SIZE + digit for unit in CELL_UNITS[cell]))
+def build_matrix(candidates, *, size=SIZE, cell_units=CELL_UNITS):
+    constraints = [(cell, *(size**2 + unit * size + digit for unit in cell_units[cell]))
                    for cell, digit in candidates]
     row_indices = np.array(constraints).ravel()
     column_offsets = np.arange(0, len(row_indices) + 1, 4)
     matrix = csc_matrix((np.ones(len(row_indices)), row_indices, column_offsets),
-                        shape=(CONSTRAINT_COUNT, len(candidates)))
+                        shape=(4 * size**2, len(candidates)))
     return matrix, constraints
 
 

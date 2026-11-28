@@ -1,0 +1,35 @@
+{
+  "conditional_stalls": [
+    {
+      "dataset": "hardest",
+      "line": 2,
+      "unresolved_cells": 56,
+      "candidates_with_exact_witness_at_one": 199
+    },
+    {
+      "dataset": "hardest",
+      "line": 6,
+      "unresolved_cells": 57,
+      "candidates_with_exact_witness_at_one": 208
+    },
+    {
+      "dataset": "forum",
+      "line": 1,
+      "unresolved_cells": 58,
+      "candidates_with_exact_witness_at_one": 212
+    },
+    {
+      "dataset": "forum",
+      "line": 2,
+      "unresolved_cells": 58,
+      "candidates_with_exact_witness_at_one": 236
+    }
+  ],
+  "verified_saved_lift_certificates": [
+    {
+      "dataset": "forum",
+      "line": 1,
+      "dual_nonzeros": 1885
+    }
+  ]
+}

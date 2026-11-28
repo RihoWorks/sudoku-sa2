@@ -14,16 +14,22 @@ from lp_experiment_9x9 import (
 
 BASELINE = Path(__file__).with_name("lp_results_9x9.json")
 STAGES = ("locked_candidates", "locked_candidates_and_unit_matching")
-OVERLAPS = []
-for box, line in product(BOXES, ROWS + COLS):
-    common = set(box) & set(line)
-    if common:
-        OVERLAPS.extend(((box, line, common), (line, box, common)))
+
+def overlapping_units(boxes, lines):
+    overlaps = []
+    for box, line in product(boxes, lines):
+        common = set(box) & set(line)
+        if common:
+            overlaps.extend(((box, line, common), (line, box, common)))
+    return overlaps
 
 
-def apply_locked_candidates(domains):
-    for source, target, common in OVERLAPS:
-        for digit in DIGITS:
+OVERLAPS = overlapping_units(BOXES, ROWS + COLS)
+
+
+def apply_locked_candidates(domains, *, overlaps=OVERLAPS, digits=DIGITS):
+    for source, target, common in overlaps:
+        for digit in digits:
             positions = {cell for cell in source if digit in domains[cell]}
             if not positions:
                 raise RuntimeError("A unit lost every position for a digit")
@@ -59,8 +65,8 @@ def matching_support(options):
     return supported
 
 
-def apply_unit_matching(domains):
-    for unit in UNITS:
+def apply_unit_matching(domains, *, units=UNITS):
+    for unit in units:
         order = sorted(unit, key=lambda cell: len(domains[cell]))
         supported = matching_support([domains[cell] for cell in order])
         if supported is None:
@@ -69,14 +75,14 @@ def apply_unit_matching(domains):
             domains[cell].intersection_update(digits)
 
 
-def stronger_domains(initial, *, use_matching):
+def stronger_domains(initial, *, use_matching, units=UNITS, peers=PEERS, digits=DIGITS, overlaps=OVERLAPS):
     domains = [set(domain) for domain in initial]
     while True:
         before = sum(map(len, domains))
-        apply_locked_candidates(domains)
+        apply_locked_candidates(domains, overlaps=overlaps, digits=digits)
         if use_matching:
-            apply_unit_matching(domains)
-        if propagate_domains(domains, units=UNITS, peers=PEERS, digits=DIGITS) is None:
+            apply_unit_matching(domains, units=units)
+        if propagate_domains(domains, units=units, peers=peers, digits=digits) is None:
             raise RuntimeError("Propagation found a contradiction on a known puzzle")
         if sum(map(len, domains)) == before:
             return domains

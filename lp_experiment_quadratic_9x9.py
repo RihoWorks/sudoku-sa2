@@ -33,7 +33,7 @@ def exact_conditional_bound(marginals, constraints, index):
     return bound
 
 
-def project_by_conditioning(initial):
+def project_by_conditioning(initial, *, matrix_builder=build_matrix, label=candidate_label):
     """Use implications of the lift without building its pair columns.
 
     If x[a] > 0, y[a, :] / x[a] satisfies the original equalities and has
@@ -44,7 +44,7 @@ def project_by_conditioning(initial):
     passes = []
     while any(len(domain) > 1 for domain in domains):
         candidates = candidate_list(domains)
-        matrix, constraints = build_matrix(candidates)
+        matrix, constraints = matrix_builder(candidates)
         rhs = np.ones(matrix.shape[0])
         objective = np.zeros(len(candidates))
         eliminated = {}
@@ -66,18 +66,18 @@ def project_by_conditioning(initial):
             raise RuntimeError("Conditional elimination removed all candidates from a cell")
         passes.append({"lp_calls": calls, "unresolved_cells": sum(len(domain) > 1 for domain in domains),
                        "strict_upper_bounds_in_current_linear_relaxation": {
-                           candidate_label(*candidate): str(bound) for candidate, bound in eliminated.items()
+                           label(*candidate): str(bound) for candidate, bound in eliminated.items()
                        }})
         if not eliminated:
             break
     return domains, passes
 
 
-def build_quadratic_lift(domains):
+def build_quadratic_lift(domains, *, matrix_builder=build_matrix):
     active = [(cell, digit) for cell, digit in candidate_list(domains) if len(domains[cell]) > 1]
     fixed = [(cell, digit) for cell, digit in candidate_list(domains) if len(domains[cell]) == 1]
-    fixed_matrix, _ = build_matrix(fixed)
-    active_matrix, _ = build_matrix(active)
+    fixed_matrix, _ = matrix_builder(fixed)
+    active_matrix, _ = matrix_builder(active)
     fixed_rows = np.asarray(fixed_matrix.sum(axis=1)).ravel()
     active_rows = active_matrix.getnnz(axis=1) > 0
     if np.any(fixed_rows + active_rows != 1):

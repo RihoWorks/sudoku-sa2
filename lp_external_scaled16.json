@@ -1,0 +1,51 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "direct_limit_seconds": 20,
+  "method": "highs",
+  "witness_feasibility": false,
+  "results": [
+    {
+      "dataset": "scaled16",
+      "line": 1,
+      "size": 16,
+      "givens": "...5.....E.9...7.6....3A...7E1D....7.9516.....G...GD....5....6..2......FC.E.4.8..E....G...2D.FA....9....41.65.E.B...6....8.......3.G.B15..DCA7........D3.6F...B.89E...74G5.....F.7B..G.....8..9..G......2F..6..3F.5.E..6.D.G784.3.4..D.......A...8...F.G.49A..C.",
+      "reference_solution": "1235G68CDEA9B4F7C698423AFBG7E1D5EBF7D95162438CGAA4GDBEF75C819632256A719FCGEB438D7EC485GB932D1FA6GF893CAD417652EBBD1364E2A85FG97C432GFB15E9DCA76851AC98D376F42GBE89E6CA74G5B23D1FD7BF2G6E1A38C5949GD1A7482FCE6B53FA52E3C6BD1G78493C4E1DB98765FA2G687B5F2G349ADEC1",
+      "reference_check": "published_solution_validated",
+      "open_after_propagation": 148,
+      "open_after_conditioning": 0,
+      "conditioning_eliminations_by_pass": [
+        132,
+        211,
+        203,
+        11
+      ],
+      "conditioning_lp_queries": 1597,
+      "base_lp_wrong_mass": 120.07894737,
+      "base_lp_variables": 813,
+      "base_lp_equalities": 1024,
+      "base_lp_nonzeros": 3252,
+      "reference_seconds": 0.003133299993351102,
+      "propagation_seconds": 0.09002599999075755,
+      "base_lp_seconds": 0.01670340000418946,
+      "conditioning_seconds": 19.45829270000104,
+      "initial_peak_bytes": 78032896,
+      "base_lp_peak_bytes": 83316736,
+      "conditioning_peak_bytes": 85385216,
+      "lift": {
+        "original_variables": 705,
+        "pair_variables": 242532,
+        "equalities": 415132,
+        "nonzeros": 2357616,
+        "csr_bytes": 29951924,
+        "build_seconds": 0.5475097000016831,
+        "solve_seconds": 20.292571700003464,
+        "build_peak_bytes": 328396800,
+        "solve_peak_bytes": 771649536,
+        "status": 1,
+        "wrong_mass_at_returned_point": null,
+        "exact_fractional_witness": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "direct_limit_seconds": 75.0,
+  "method": "highs",
+  "witness_feasibility": false,
+  "results": [
+    {
+      "dataset": "hardest",
+      "line": 6,
+      "size": 9,
+      "givens": "1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..",
+      "reference_solution": "162857493534129678789643521475312986913586742628794135356478219241935867897261354",
+      "reference_check": "exact_enumeration",
+      "open_after_propagation": 57,
+      "open_after_conditioning": 57,
+      "conditioning_eliminations_by_pass": [
+        6,
+        2,
+        0
+      ],
+      "conditioning_lp_queries": 634,
+      "base_lp_wrong_mass": 51.33333333,
+      "base_lp_variables": 240,
+      "base_lp_equalities": 324,
+      "base_lp_nonzeros": 960,
+      "reference_seconds": 0.012089399970136583,
+      "propagation_seconds": 0.0034189000143669546,
+      "base_lp_seconds": 0.006059599982108921,
+      "conditioning_seconds": 2.2506082000327297,
+      "initial_peak_bytes": 78098432,
+      "base_lp_peak_bytes": 80416768,
+      "conditioning_peak_bytes": 81448960,
+      "lift": {
+        "original_variables": 216,
+        "pair_variables": 22048,
+        "equalities": 48612,
+        "nonzeros": 225632,
+        "csr_bytes": 2902036,
+        "build_seconds": 0.08445299998857081,
+        "solve_seconds": 75.44671510002809,
+        "build_peak_bytes": 104652800,
+        "solve_peak_bytes": 280113152,
+        "status": 1,
+        "wrong_mass_at_returned_point": null,
+        "exact_fractional_witness": null
+      }
+    }
+  ]
+}
