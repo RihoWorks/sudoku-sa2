@@ -75,19 +75,19 @@ def unique_masks(grid, all_grids):
     return (mask for mask, is_unique in enumerate(unique) if is_unique)
 
 
-def propagate(clues):
+def propagate(clues, *, units=UNITS, peers=PEERS, digits=DIGITS):
     """Apply naked and hidden singles. Return None on a contradiction."""
-    domains = [{clues[cell]} if cell in clues else set(DIGITS) for cell in CELLS]
+    domains = [{clues[cell]} if cell in clues else set(digits) for cell in range(len(peers))]
     while True:
         before = sum(map(len, domains))
         for cell, domain in enumerate(domains):
             if len(domain) == 1:
-                for peer in PEERS[cell]:
+                for peer in peers[cell]:
                     domains[peer].difference_update(domain)
         if any(not domain for domain in domains):
             return None
-        for unit in UNITS:
-            for digit in DIGITS:
+        for unit in units:
+            for digit in digits:
                 positions = [cell for cell in unit if digit in domains[cell]]
                 if not positions:
                     return None
