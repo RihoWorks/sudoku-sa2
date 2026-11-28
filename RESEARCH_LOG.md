@@ -1276,3 +1276,96 @@ Ulatus: üks skautimisseeme valimites B ja C, ajad mõõdetud 14-kordse koormuse
 python -m pip install -r requirements-incremental.txt
 python lp_batch_benchmark.py --output lp_batch_benchmark.json
 ```
+
+## 2026-11-28 · 20 · Ankruskooride ajaline stabiilsus ja piiratud iteratsioonidega hindamine
+
+### Hüpotees
+
+Kasutaja ettepanek oli, et enne uut implementatsiooni tuleb mõista, kui suur osa praegu arvutatavast infost on ankruvalikuks tegelikult vajalik. Kaks kandidaatstrateegiat olid laisk ümberhindamine ja kaheastmeline hindamine piiratud simplex'i iteratsioonidega. Mõlemat sai hinnata olemasolevate valikute põhjal, kui iga vooru kõik skoorid on salvestatud. Senistes jooksudes salvestati ainult valitud ankru skoor. Seetõttu tegime algoritmi muutmata salvestusjooksu ja analüüsisime selle tulemusi võrguühenduseta.
+
+Enne salvestusjooksu fikseerisime commit'is `42ae82d3f64e34aefa4d49c97928f71693fb34ff` kolm otsustusreeglit.
+
+- **H1.** Laisk ümberhindamine tasub implementeerida, kui järjestikuste voorude Spearmani korrelatsiooni mediaan on vähemalt 0,7 ja järgmise vooru parim ankur on eelmise vooru top-20 hulgas vähemalt 90% voorudest.
+- **H2.** Kaheastmeline hindamine tasub implementeerida, kui järjestamine 50 iteratsiooni alampiiri järgi koos top-10 täieliku lahendamisega valib parima mõjuga ankru vähemalt 90% voorudest ja säästab vähemalt 50% iteratsioonidest.
+- **H3.** Sammu 18 seletus kehtib, kui nullmõjuga trial-LP-de iteratsioonide mediaan on kõige rohkem viiendik positiivse mõjuga trial-LP-de omast.
+
+### Metoodika
+
+- **HiGHS-i eelkontroll.** Kontrollisime, et iteratsioonipiiri järel jätkab `run()` sama baasiga ja jõuab sama lõppväärtuseni. Vaheväärtused olid monotoonselt kasvavad alampiirid, nagu duaal-simplex'ilt minimeerimisülesandes oodata.
+- **Salvestusjooks.** Kasutasime muutmata baseline'i ehk pimedat `lookahead`-i: üks ankur vooru kohta, soe käivitus, seeme 0 ja kuni 48 ankrut. Lauad olid kolm rasket lauda ja sammu 19 kuus C-valimi lauda, viimased 1 200-sekundilise eelarvega. LP-põhist ajapiiri ei kasutatud. Iga vooru iga trial-LP kohta salvestati mõju, liikumine, simplex'i iteratsioonid ja duaal-simplex'i sihiväärtus 10, 50 ja 200 kumulatiivse iteratsiooni järel. Üheksa lauda jooksid üheksas paralleelses protsessis. Valiidsustingimus: raskete laudade ankrujadad peavad kattuma sammuga 14.
+- **Eelkontrollid.** Valideerimisjooks Tdoku 1106 nr 2 peal andis sama valiku ja ühtegi alampiiri rikkumist ei esinenud. Analüüsikoodi kontrollisime Tdoku 1106 nr 1 peal, mis salvestusvalimisse ei kuulu. Selle väljundit nägime enne künniste fikseerimist, kuid künniseid ei muutnud.
+- **Analüüs.** Analüüsisime küsimusi Q1–Q5 ja simulatsioone S1–S2 vastavalt eelregistreeringule. Täielikult nullmõjuga voorud jätsime järjestusstatistikast välja ja loendasime eraldi. Simulatsioonid järgivad salvestatud trajektoori, seega kui strateegia valiks teisiti, ei ole selle järgmised voorud vaadeldavad.
+
+### Tulemused
+
+**Valiidsus.** Kõigi kolme raske laua ankrujadad kattusid sammuga 14. Tdoku nr 2 ja Norvigi nr 6 jõudsid täpse tõendini. Norvigi nr 2 jõudis nagu varemgi nullkaaluni ilma ratsionaliseeritud duaalita. C-valimi lauad jõudsid eelarve lõpuks 23–26 ankrut. Nr 33 leidis seejuures lahendi, ülejäänud jäid skautimisfaasi. Kokku salvestati 128 hinnatud vooru ja 43 217 trial-LP-d. Täielikult nullmõjuga voore oli 67.
+
+| Küsimus | Tulemus |
+| --- | --- |
+| Q1 järjestikuste voorude korrelatsiooni mediaan (114 paari) | **0,61** |
+| Q2 järgmise vooru parim eelmise top-10 / top-20 / top-30 hulgas | 44% / **54%** / 62% |
+| Q3 nullmõjuga ankur jõuab järgmise vooru top-10 hulka | 1,9% nullmõjuga ankrutest |
+| Q4 korrelatsiooni mediaan, varajased / hilised voorud | 0,35 / 0,66 |
+| Q4 top-20 tabavus, varajased / hilised voorud | 44% / 57% |
+| Q5 iteratsioonide mediaan, nullmõju / positiivne mõju | **229 / 1 353** |
+| Q5 positiivse mõjuga trial-LP-de osa iteratsioonidest | 61%; trial-LP-de arv 9 398 vs 33 819 nullmõjuga |
+
+| Simulatsioon | Sama ankur | Sama mõjuga ankur | Säästetud iteratsioonid |
+| --- | ---: | ---: | ---: |
+| S1 laisk top-10 | 37% | 44% | 93% |
+| S1 laisk top-20 | 46% | 54% | 85% |
+| S1 laisk top-30 | 53% | 62% | 78% |
+| S2 kaheastmeline, top-5 | 16% | 18% | 91% |
+| S2 kaheastmeline, top-10 | 20% | **21%** | 88% |
+
+**Lisaanalüüs, mida eelregistreeringus polnud.** 117 vooru seast, kus nii eelmises kui ka jooksvas voorus oli positiivse mõjuga ankruid:
+
+- **30 vooru (26%):** järgmise vooru parim ankur oli eelmises voorus **nullmõjuga**;
+- **70 vooru:** parim pärines eelmise vooru top-30 hulgast;
+- **17 vooru:** parim oli eelmises voorus positiivse mõjuga, kuid väljaspool top-30.
+
+Parima ankru eelmise vooru koha mediaan oli 14, kvartiilid 3 ja 58. Positiivse mõjuga trial-LP-dest oli 50 iteratsiooni järel alampiir nullist suurem vaid **6,7%-l** (9 390 trial-LP-st).
+
+[Salvestatud skoorid](lp_score_record.jsonl) · [Analüüs](lp_score_stability.json)
+
+### Interpretatsioon
+
+**H1 lükati ümber.** Ankrute mõjud ei ole voorust vooru piisavalt stabiilsed. Korrelatsioon tõuseb hilistes voorudes 0,35-lt 0,66-le, kuid järgmise vooru parim on eelmise top-20 hulgas vaid pooltes voorudes. Laisk top-k säästaks palju arvutust, kuid valiks pooltes voorudes teise ankru. Sammu 13 ja 14 tulemuste põhjal on valiku kvaliteet tõendini jõudmise jaoks oluline.
+
+Huvitavaim tähelepanek on lisaanalüüsis. Neljandikus voorudest tuleb järgmine parim ankur eelmise vooru nullmõjuga ankrute seast. Need ankrud muutuvad kasulikuks alles pärast seda, kui teised ankrud on lisatud. See on sünergia ajaline vorm, mida sammu 19 ühekordne ühise mõju mõõtmine ei näinud. Üksikul nullmõjuga ankrul on väike tõenäosus järgmisel ringil top-10 hulka tõusta (1,9%), kuid kuna nullmõjuga ankruid on palju, tuleb sealt sageli järgmine parim.
+
+**H2 lükati selgelt ümber.** Duaal-simplex'i alampiir on 50 iteratsiooni järel peaaegu alati null. Ülesanne on tugevalt degenereerunud ja sihiväärtus hakkab kasvama alles lahendamise lõpus. Kaheastmeline järjestamine oli seetõttu juhusliku valiku lähedal: õige ankur 21% voorudest. Duaal-simplex'i vaheväärtustest ei saa selles ülesandes kasulikku eelinfot ei heuristikana ega kärpimiseks.
+
+**H3 leidis kinnitust.** Nullmõjuga trial-LP-d vajavad mediaanis 5,9 korda vähem iteratsioone, nii et sammu 18 seletus kehtib. Nende suure arvu tõttu moodustavad nad siiski 39% kõigist iteratsioonidest. Sammu 18 eelsõel tabas neist umbes poole, mis on kooskõlas mõõdetud 8% ajavõiduga.
+
+Ulatus: üheksa lauda, üks seeme ja üks valikureegel. Simulatsioonid näitavad ühe sammu kokkulangevust salvestatud trajektooril, mitte strateegia tegelikku lõpptulemust.
+
+### Otsused
+
+Laiska ümberhindamist ega duaalpiiridel põhinevat kaheastmelist hindamist praegusel kujul ei implementeeri. Andmed näitavad, et praeguse valiku jaoks on suur osa arvutatavast infost tõesti vajalik: kasulik ankur võib tulla ka eelmise vooru nullmõjuga ankrute seast.
+
+Edasised suunad:
+
+- **Mõju muutumise ennustamine.** Uurime, mis muudab nullmõjuga ankru järgmisel ringil kasulikuks. Kas see on seotud just lisatud ankruga, näiteks ühiste paaride, ühiste konfliktinaabrite või sama lahtri ja üksuse kaudu? Salvestatud andmed võimaldavad seda kontrollida ilma uute LP-deta.
+- **Insenerisammud valikut muutmata.** Need on endiselt ainsad kindlad kiirendused: voorusisene paralleelsus ning ajapiiride ühtlustamine.
+
+### Lahtised küsimused
+
+- Kas järgmise vooru parima ankru tõusu saab ette ennustada selle põhjal, kuidas ta on seotud just lisatud ankruga?
+- Kas mõni muu odav signaal ennustab mõju paremini kui duaal-simplex'i vaheväärtus? Kandidaadid on primaal-simplex'i ülempiirid või analüütilised piirid.
+- Kas tulemused korduvad teiste seemnete ja batch2 valikuga?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `42ae82d3f64e34aefa4d49c97928f71693fb34ff`: eelregistreering, salvestuse teostus ja analüüs;
+  - `d6431b36d772014c69abe19c5978eb0baf69dcef`: salvestatud skoorid (2,5 MiB) ja analüüsi tulemus.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 9 paralleelset protsessi.
+- **Seemned** Skautimisseeme 0.
+- **Artefaktid** [Salvestus ja analüüs](lp_score_stability.py) · [Soe teostus koos kontrollpunktidega](lp_lookahead_warm.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_score_stability.py record
+python lp_score_stability.py analyze
+```
