@@ -80,3 +80,64 @@ python -m pip install -r requirements.txt
 python lp_experiment.py | Set-Content -Encoding utf8NoBOM lp_results.json
 python verify_unique_counts.py
 ```
+
+## 2026-11-28 · 03 · LP lisavälistused 9 × 9 Sudokul
+
+### Hüpotees
+
+Vähemalt mõnel ühe lahendiga 9 × 9 laual, kus lahtri ainus kandidaat ja sümboli ainus võimalik koht enam edasi ei vii, sunnivad lineaarsed summatingimused mõne allesjäänud kandidaadi nulli. Kontrollisime eraldi, kas LP-relaksatsioon võib ka 9 × 9 laual olla ühepunktiline ning kas see võib ainsa diskreetse lahendi kõrval sisaldada murdarvulisi punkte.
+
+### Metoodika
+
+1. Genereerisime täislauad juhusliku sümbolijärjestusega bitimaskidel tagurdusotsinguga. Otsing valis igal sammul kõige vähemate kandidaatidega lahtri. Igalt täislaualt eemaldasime etteantud väärtusi juhuslikus järjekorras. Jätsime iga eemaldamise alles ainult siis, kui täpne otsing leidis endiselt ühe lahendi. Otsing peatus teise lahendi leidmisel. Korduvad ülesanded jätsime valimist välja.
+2. Kogusime 30 ülesannet, kus samad kaks propagatsioonireeglit nagu 4 × 4 katses peatusid, ning 10 kontrollülesannet, kus need reeglid lahendasid terve laua. Valimikvoodid täitusid 55 täieliku laua genereerimisega. Ülempiir oli 200. Peatunud rühmas oli ülesande kohta 22–27 ja kontrollrühmas 23–26 etteantud väärtust.
+3. Moodustasime pärast propagatsiooni alles jäänud kandidaatide jaoks 324 summavõrrandiga hõreda LP. Muutujad on mittenegatiivsed ja iga lahtri summa 1. Maksimeerisime teadaoleva lahendiga vastuolus olevate kandidaatide kogukaalu, et kontrollida, kas leidub teine lubatud punkt. Seejärel maksimeerisime seni kontrollimata valede kandidaatide kaalu ükshaaval. Ühe lubatud punkti positiivsed koordinaadid tõestavad korraga mitme kandidaadi püsimist.
+4. Nullmaksimumi kinnitasime täpse ratsionaalse duaalse tõendiga. Kandidaadi püsimist kinnitasime täpse ratsionaalse lubatud punktiga. HiGHS-i väljundist taastatud murdude nimetaja ülempiir oli 100 000 ja koordinaadimaksimumi nulliga võrdlemise tolerants \(10^{-8}\). Kõigi salvestatud ülesannete ühesust kontrollisime eraldi täpse katte algoritmiga. Kontrollisime salvestatud murdarvuliste punktide võrrandeid ning kordasime lisavälistuste ja LP ühesuse testi algsel 729 muutujaga mudelil ilma eelpropagatsioonita.
+
+### Tulemused
+
+| Mõõdik | Propagatsioon peatus | Propagatsioon lahendas |
+| --- | ---: | ---: |
+| Ülesandeid | 30 | 10 |
+| Ülesandeid, kus LP välistas lisakandidaate | 29 | 0 |
+| Valed kandidaadid pärast propagatsiooni | 2 862 | 0 |
+| LP lisavälistused | 1 419 | 0 |
+| LP-s endiselt võimalikud valed kandidaadid | 1 443 | 0 |
+| Lisavälistused ülesande kohta, miinimum / mediaan / maksimum | 0 / 32,5 / 148 | 0 / 0 / 0 |
+| Ülesandeid, kus LP määras vähemalt ühe lisalahtri | 20 | 0 |
+| LP määratud lisalahtrid kokku | 451 | 0 |
+| Ühepunktilise LP-ga ülesandeid | 9 | 10 |
+| Murdarvulise punktiga ülesandeid | 21 | 0 |
+| Katse LP-lahendamisi | 668 | 10 |
+
+Ülesandel 44 jättis propagatsioon lahti 54 lahtrit. LP välistas kõik 148 alles jäänud valet kandidaati ja määras kogu laua. Ülesandel 42 jättis propagatsioon lahti 20 lahtrit. LP ei välistanud ühtegi lisakandidaati ning salvestatud murdarvulise punkti kogukaal valedel kandidaatidel oli 21/2. Ülesannete numbrid tähistavad genereerimiskorda. [Raport koos kõigi laudade, lahendite, välistuste ja murdarvuliste punktidega](lp_results_9x9.json)
+
+### Interpretatsioon
+
+**Hüpotees leidis kinnitust.** Selles valimis tuletas LP lisapiiranguid, milleni üksikkandidaatide reeglid ei jõudnud. Üheksal peatunud laual määrasid algsed LP võrrandid koos etteantud väärtustega kogu lahendi. Samal ajal leidus 21 peatunud laual täpne murdarvuline punkt ja ühel laual LP lisavälistusi üldse ei andnud. Ainsa diskreetse lahendi olemasolu seega 9 × 9 puhul LP ühesust ei taga.
+
+Valim on fikseeritud kvootidega ja pärineb ühest generatsioonimeetodist. Suhtarvud kirjeldavad neid ülesandeid. Kiirust ja mälukasutust ei mõõdetud. Katse kasutab teadaolevat lahendit vale kogukaalu ja kandidaadivälistuste diagnostikas. Seetõttu kirjeldab LP-jooksude arv selle katse maksumust. Iseseisev lahendaja peaks kandidaate testima või terviklahendit kontrollima ilma ette teada oleva lahendita.
+
+### Otsused
+
+Säilitame need 40 lauda korduvkasutatava kontrollvalimina ja 42. ning 44. genereerimiskorra lauad vastandlike näidetena. Kandidaadivälistuste edasisel võrdlemisel kasutame tugevamat diskreetset baasmeetodit, sest praegune võrdlus mõõtis LP mõju ainult kahe üksikkandidaadi reegli suhtes.
+
+### Lahtised küsimused
+
+- Kui palju LP lisavälistusi jääb alles pärast tugevamat diskreetset propagatsiooni, näiteks paaride või ühikutevaheliste kandidaatide välistuste rakendamist samadel laudadel?
+- Millistel laudadel tasub LP eeltöötluse kulu ära, kui võrrelda sama täpse otsingu sõlmede arvu ja koguaega LP-ga ning ilma?
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
+- **Juhuarvuseeme** `291128` täislaudade ja kustutamisjärjekorra jaoks.
+- **Artefaktid** [Katsekood](lp_experiment_9x9.py) · [Salvestatud raport](lp_results_9x9.json) · [Sõltumatu ühesuse ja algse LP kontroll](verify_lp_9x9.py)
+
+Korduskäivitus andis sama raporti. Ühine propagatsioonifunktsioon andis ka 4 × 4 katses varasemaga identse JSON-raporti ning sõltumatu 4 × 4 loenduskontroll läbis.
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_experiment_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_9x9.json
+python verify_lp_9x9.py
+```
