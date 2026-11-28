@@ -1369,3 +1369,116 @@ python -m pip install -r requirements-incremental.txt
 python lp_score_stability.py record
 python lp_score_stability.py analyze
 ```
+
+## 2026-11-28 · 21 · Ankrute aktiveerumise struktuur
+
+### Hüpotees
+
+Sammu 20 lisaanalüüs näitas, et neljandikus voorudest oli parim ankur eelmises voorus nullmõjuga. Kasutaja sõnastas selle hulgafunktsiooni \(F\) keeles. Ankru marginaalne mõju on \(\Delta(a\mid S)=F(S\cup\{a\})-F(S)\). Sammu 20 andmed viitasid juhtudele, kus \(\Delta(a\mid S)=0\), kuid \(\Delta(a\mid S\cup\{b\})>0\): ühe seose lisamine avab teise tuletusvõime.
+
+Kontrollisime kahte küsimust.
+
+- **A.** Kas aktiveerumist ennustab ankru \(a\) struktuurne seos äsja lisatud ankruga \(b\)?
+- **B.** Kas aktiveerumine on mudeli tugevnemise omadus või ainult skautimispunkti liikumise kõrvalmõju? Skautimisfaasis mõõdetakse liikumist jooksva punkti suhtes ja see punkt muutub koos mudeliga.
+
+Commit'is `07d429f62d2a47e926e22c8325332d111fb8a214` fikseerisime kaks hüpoteesi. Enne seda vaatasime ainult sündmuste arvu: 185 skautimisvoorude paari, 32 807 nullmõjuga ankrut ja 2 951 aktiveerumist.
+
+- **H1.** Struktuuriga suunatud ümberhindamine tasub implementeerida, kui mõni suhe \(R\) tabab vähemalt 90% aktiveerumistest ja saadab ümberhindamisele kõige rohkem 50% nullmõjuga ankrutest.
+- **H2.** Vähemalt 50% liikumise järgi mõõdetud aktiveerumistest on koosmõjud vähemalt ühe punktist sõltumatu funktsiooni \(F_c\) või \(F_w\) järgi.
+
+### Metoodika
+
+- **Andmed.** Kasutasime sammu 20 salvestatud skoore. Sündmus on ankur \(a\), mille mõju oli skautimisvoorus \(t\) null ja mida hinnati uuesti voorus \(t+1\), pärast ankru \(b\) lisamist. Aktiveerumine tähendab, et mõju voorus \(t+1\) oli positiivne.
+- **A-osa.** Uurisime kuut tunnust, mille kasutaja välja pakkus:
+  - kokkusobivus ehk ühine paarimuutuja \(y_{ab}\);
+  - konfliktinaabrite Jaccardi sarnasus;
+  - sama lahter;
+  - sama rida, veerg või plokk;
+  - kaugus kandidaatide konfliktigraafis;
+  - paaride arv juba valitud ankrutega \(S\cup\{b\}\).
+
+  Nullmudel permuteeris aktiveerumise silte iga vooru sees selle vooru nullmõjuga ankrute vahel. Nii on lisatud ankur \(b\) fikseeritud. Kasutasime 2 000 permutatsiooni, seemnega 291130, ja Bonferroni piiri \(0{,}01/6\). Kaetus: iga suhte \(R\) kohta arvutasime tabavuse ja kulu. Tabavus on aktiveerunud ankrute osakaal, millel suhe \(R\) kehtib. Kulu on nullmõjuga ankrute osakaal, millel suhe \(R\) kehtib.
+- **B-osa.** Kasutasime kahte punktist sõltumatut monotoonset hulgafunktsiooni.
+  - \(F_c(S)\) on fikseeritud skautimissihi \(c\cdot x\) miinimum, seemnega 0. See funktsioon on pime ja kasvab, kui mudel tugevneb.
+  - \(F_w(S)\) on valede kandidaatide maksimaalne kaal. See on diagnostiline ja väheneb, kui mudel tugevneb.
+
+  Valisime seemnega 291130 300 aktiveerumist ja 300 kontrolli. Iga juhu kohta arvutasime mõju olekus \(S\) ja olekus \(S\cup\{b\}\), kokku 8 LP-d juhu kohta. Koosmõju tähendab, et mõju oli olekus \(S\) null ja olekus \(S\cup\{b\}\) positiivne.
+- **B-osa viga.** Esimene kokkuvõte arvutas \(F_w\) mõju vale märgiga, \(F_w(S\cup a)-F_w(S)\). Selle tõttu oli \(F_w\) järgi iga juht nullmõjuga. Salvestatud LP väärtused olid õiged. Kokkuvõte arvutati samast valimist uuesti õige märgiga \(F_w(S)-F_w(S\cup a)\), ilma uute LP-deta. Algne väljund on alles failis `lp_activation_part_b_raw.json`.
+
+### Tulemused
+
+**A-osa.** [Tulemused](lp_activation_part_a.json)
+
+| Tunnus | Aktiveerunud | Nullmudeli keskmine (95% vahemik) | Erinevus |
+| --- | ---: | ---: | --- |
+| Ühine paarimuutuja | 0,953 | 0,959 (0,953–0,965) | ei |
+| Konfliktinaabrite Jaccard | 0,027 | 0,022 (0,021–0,024) | jah |
+| Sama lahter | 0,014 | 0,013 (0,010–0,016) | ei |
+| Sama rida, veerg või plokk | 0,250 | 0,236 (0,223–0,249) | ei, \(p=0{,}035\) |
+| Kaugus konfliktigraafis | 2,88 | 2,92 (2,90–2,94) | jah |
+| Paare valitud ankrutega | 13,45 | 13,51 (13,48–13,54) | jah, veidi väiksem |
+
+| Suhe \(R\) | Tabavus | Kulu |
+| --- | ---: | ---: |
+| Ühine paarimuutuja | 95% | 96% |
+| Jaccard > 0 | 29% | 27% |
+| Kaugus ≤ 2 | 29% | 27% |
+| Sama rida, veerg või plokk | 25% | 25% |
+| Sama lahter | 1,4% | 1,4% |
+| Vähemalt üks paar valitud ankrutega | 100% | 99,7% |
+
+Paaride arvu juures on oluline segaja. Kõigi nullmõjuga ankrute keskmine oli 9,3, aktiveerunute oma 13,4. Põhjus on selles, et hilisemates voorudes on nii rohkem valitud ankruid kui ka rohkem aktiveerumisi. Vooru sees permuteeriv nullmudel kõrvaldab selle mõju ja jätab järele vaid väikese vastupidise erinevuse.
+
+**B-osa.** [Parandatud kokkuvõte](lp_activation_part_b.json) · [Algne väljund](lp_activation_part_b_raw.json)
+
+| Juhud, 300 + 300 | \(F_c\): 0 → + | \(F_w\): 0 → 0 | \(F_w\): 0 → + | \(F_w\): + → + | \(F_w\): + → 0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aktiveerumised | **300** | 174 (58%) | **40 (13%)** | **81 (27%)** | 5 |
+| Kontrollid | 0 | 272 (91%) | 7 (2,3%) | 16 (5%) | 5 |
+
+Kõik 600 juhtu pärinesid kõigilt üheksalt laualt. Negatiivseid mõjusid ei esinenud, mis kinnitab monotoonsust.
+
+### Interpretatsioon
+
+**H1 lükati ümber.** Aktiveerumine ei ole lokaalne. Mõned erinevused on statistiliselt olulised, kuid väga väikesed. Kaetuses on iga suhte tabavus ligikaudu võrdne kuluga, nii et ükski suhe ei suuna ümberhindamist paremini kui juhuslik valik sama suurusega.
+
+**H2 täitus formaalselt, kuid \(F_c\) tulemus on suures osas tautoloogiline.** Juhuslike täisarvuliste kordajatega skautimissihil on optimum peaaegu alati ühene. Siis on liikumine positiivne parajasti siis, kui punkt \(x_S\) muutub lubamatuks ehk siis, kui \(F_c\) kasvab. See tulemus näitab, et liikumisel põhinev aktiveerumine on täpselt \(F_c\) mittesubmodulaarsus. Skautimispunkti liikumine ei ole seega eraldi segaja, vaid \(F_c\) loomulik osa. Samas on \(F_c\) seotud ühe juhusliku sihisuunaga.
+
+**Sõltumatu \(F_w\) muudab pilti.** Valede kandidaatide välistamine on just see, mida tõend lõpuks vajab.
+
+- **13%** aktiveerumistest olid \(F_w\) järgi tõelised koosmõjud, kontrollides 2,3%. Koosmõju on olemas ka tõendi jaoks olulises funktsioonis, kuid see on palju harvem, kui liikumise põhjal paistis.
+- **58%** aktiveerumistest ei mõjutanud \(F_w\)-d kummaski olekus. Need ankrud muutsid ainult juhusliku skautimissuuna optimumi.
+- **27%** aktiveerunud ankrutest vähendasid valede kandidaatide kaalu **juba enne** ankru \(b\) lisamist, kuigi nende liikumismõju oli null. Liikumise põhjal mõõdetud skoor ei näinud seega nende kasulikkust tõendi jaoks.
+
+Siit järeldub, et sammudes 13–20 mõõdetud ankru kasulikkus sõltub suuresti juhuslikust skautimissuunast \(c\). Osa sammus 20 nähtud ebastabiilsusest ja kehvast ennustatavusest võib tulla sellest, et me ei mõõtnud tõendi jaoks olulist suurust. Pime valik ei saa \(F_w\)-d kasutada, sest see vajab lahendit.
+
+Ulatus: üheksa lauda, üks skautimisseeme ning B-osas 600 juhtu.
+
+### Otsused
+
+Struktuuriga suunatud ümberhindamist ei implementeeri. Kasutaja tähelepanekut toetavad nüüd andmed: väikese tõendi olemasolu ja selle tõhus leidmine on kogu uurimuse keskne probleem. Lisaks näitavad andmed, et praegune valikumõõdik on seotud ühe juhusliku sihisuunaga.
+
+Edasi ei kuhja me uusi ennustajaid. Esmalt mõtleme ümber, mida ankru kasulikkusena mõõta. Küsimus on, milline pime suurus vastab paremini \(F_w\)-le, mitte juhusliku suuna \(F_c\)-le.
+
+### Lahtised küsimused
+
+- Kas mitme sõltumatu skautimissuuna keskmine liikumine või relaksatsiooni laius mitmes suunas läheneb \(F_w\)-le paremini kui ühe suuna liikumine?
+- Kui palju ankruid valiks lühema tõendi, kui valikumõõt oleks \(F_w\)? Sammu 13 oraakel kasutas \(F_w\) mõju ja vajas Tdoku nr 1 puhul 6 ankrut, pime valik 8–10.
+- Kas \(F_w\) koosmõjud (13%) koonduvad mõne struktuuri ümber, mida liikumisel põhinev valim ei eristanud?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `07d429f62d2a47e926e22c8325332d111fb8a214`: eelregistreering;
+  - `2531a8069d6e6f1d905827b47a4a521701ab4344`: A-osa, B-osa algne väljund, märgiparandus ja parandatud kokkuvõte.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. B-osas kasutati 14 töötajat.
+- **Seemned** Permutatsioonid ja valim seemnega 291130, skautimissiht seemnega 0.
+- **Artefaktid** [Analüüsikood](lp_activation_analysis.py) · [Lähteandmed](lp_score_record.jsonl)
+
+```powershell
+python lp_activation_analysis.py a --output lp_activation_part_a.json
+python lp_activation_analysis.py b --output lp_activation_part_b_raw.json
+python lp_activation_analysis.py b-summary --input lp_activation_part_b_raw.json --output lp_activation_part_b.json
+```
+
+Praegune kood kirjutab ka `b` režiimis parandatud kokkuvõtte. Algne vale märgiga kokkuvõte on alles commit'i failis.
