@@ -244,3 +244,59 @@ Uurimistöö põhifookus on matemaatilisel representatsioonil. Täpne diskreetne
 python -m pip install -r requirements.txt
 python build_representation_controls_9x9.py | Set-Content -Encoding utf8NoBOM representation_controls_9x9.json
 ```
+
+## 2026-11-28 · 06 · Ruutliikmetega laiendatud LP
+
+### Hüpotees
+
+Kandidaadipaaride muutujatega LP välistab vähemalt ühe tavalises LP-s võimaliku kandidaadi mõnel kaheteistkümnest sammus 05 fikseeritud lahendamata lauast. Eraldi kontrollime, kas uus mudel välistab varem salvestatud murdarvulisi punkte ja kui mitmel laual määrab ta kogu lahendi.
+
+### Metoodika
+
+1. Kasutasime fikseeritud kandidaatide algseise sammust 05. Piloodis olid lauad 12, 42 ja 28. Seejärel lisasime ülejäänud kümme lahendamata kontroll-lauda. Ülesanne 12 jäi positiivseks kontrolliks ning selle tulemusi ei liitnud uute välistuste kogusummasse.
+2. Säilitasime tavalise LP võrrandid \(Ax=b\). Lisasime iga kokkusobiva kandidaatide paari jaoks sümmeetrilise mittenegatiivse muutuja \(y_{ab}\), seadsime \(y_{aa}=x_a\) ning jätsime kokkusobimatute paaride muutujad välja, mis vastab väärtusele null. Lisasime iga kandidaadi \(a\) jaoks võrrandid \(\sum_j A_{rj}y_{aj}=b_r x_a\). Juba kindlad lahtrid asendasime otseses mudelis konstantidega. Kontrollisime, et need asendused jätaksid alles täpselt need summavõrrandid, mis sisaldavad veel lahtiste lahtrite kandidaate. [Meetodi üldine taust, Sherali ja Adams 1990](https://epubs.siam.org/doi/10.1137/0403036)
+3. Tõendasime välistused väiksemate LP-de abil. Kui ruutmudelis \(x_a>0\), siis jagamisel \(y_{aj}/x_a\) saadud vektor rahuldab algseisus tavalise LP võrrandeid ja selle komponent \(a\) on 1. Seega sunnib tavalise LP tõendatud ülempiir \(x_a<1\) ruutmudelis kandidaadi \(a\) nulli. Kui \(x_a=0\), sunnivad mittenegatiivsus, sümmeetria ja summavõrrandid nulli ka kõik sama kandidaati sisaldavad paarimuutujad. Nii saab tõendatud välistused üle kanda järgmisse ringi. Testisime iga lahtise lahtri kandidaati ilma referentslahendita. Kontrollisime iga välistuse jaoks HiGHS-i duaaltõendi täpsete murdudega. Murdude nimetaja ülempiir oli 100 000 ja uue tõendi otsingu arvutuslik lävi \(1-10^{-8}\).
+4. Koostasime kõigile 13 lauale ka otsese hõreda ruutmudeli. Kontrollisime saadud binaarse lahendi ja selle korrutismaatriksi \(xx^\mathsf{T}\) kõiki võrrandeid täpsete täisarvudega ning võrdlesime lahendit varem täpse kattega kinnitatud lahendiga. Otseses LP-s maksimeerisime tuletatud lahendist erinevate kandidaatide kogukaalu. Arvutustolerants oli \(10^{-8}\) ja ühe otsese LP-jooksu ajapiir 20 sekundit. Salvestatud algsed murdarvulised punktid valideerisime tavalise LP suhtes täpsete murdudega ja otsisime vähemalt üht positiivset koordinaati, mille ruutmudel sundis nulli.
+
+### Tulemused
+
+| Mõõdik kaheteistkümnel kontroll-laual | Tavaline LP pärast tugevat propagatsiooni | Ruutliikmetega LP |
+| --- | ---: | ---: |
+| Kandidaatide lisavälistused | 0 | 754 |
+| Täiendavalt määratud lahtrid | 0 | 430 |
+| Täielikult määratud lauad | 0 / 12 | 12 / 12 |
+| Varasemast salvestatud murdarvulisi punkte välistatud | 0 / 12 | 12 / 12 |
+
+Kolmel laual piisas ühest tõendusringist ning üheksal kulus kaks. Näiteks laual 42 oli kandidaadi `r1c7=5` kaal varem salvestatud murdarvulises punktis \(1/2\). Tavalise LP täpne ülempiir jäi samuti \(1/2\) juurde. Lisasuhetest järeldus, et positiivne kaal eeldaks sama kandidaadi kaaluga 1 lubatud punkti. Seetõttu muutus kandidaadi ülempiir ruutmudelis nulliks.
+
+Ülesanne 12 säilitas positiivse kontrolli tulemuse. Ruutmudel määras kõik 49 lahtrit, mis olid määratavad ka tavalise LP-ga. Kõik 13 otsest LP-jooksu andsid arvutustolerantsi piires nulli erinevatesse kandidaatidesse pandud suurimaks kogukaaluks. Kõigil 13 laual kattus tuletatud lahend täpse katte lahendiga. Koos positiivse kontrolliga tehti 1 588 väiksema mudeli LP-päringut. Otsestes mudelites oli 42–154 lahtiste lahtrite kandidaadimuutujat, 781–11 136 paarimuutujat ja 3 272–29 764 mittetühja võrrandit. [Raport koos täpsete piiride ja välistatud koordinaatidega](lp_results_quadratic_9x9.json)
+
+### Interpretatsioon
+
+**Hüpotees leidis kinnitust kõigil 12 laual.** Ruutmudeli projektsioon algsetele kandidaadimuutujatele sisaldas igal laual ainult korrektset lahendit. Täpne järeldus tugineb duaaltõenditele ja binaarse lahendi lubatavusele. Otsese ruutmudeli arvutused annavad eraldi arvulise ristkontrolli. Välistused tulid kandidaatide paarisseostest ilma kombinatoorse tagurdusotsinguta. Tagurdusotsingut ja täpset katet kasutati varasemates sammudes referentslahendite kontrollimiseks.
+
+Valim valiti teadlikult selle järgi, et tavaline LP neil laudadel enam edasi ei jõudnud. Katse ei näita, kui suur osa teistest 9 × 9 ülesannetest samamoodi lahendub. Paarimuutujate arvu kasv ja 1 588 väiksema LP-päringu kulu jäävad eraldi võrdluseks. Katse ei mõõtnud kiiruseelist ega tõendanud meetodi teaduslikku uudsust.
+
+### Otsused
+
+Säilitame otsese ruutmudeli ja väiksemate LP-de kaudu saadud täpsed välistused kahe eraldi kontrollina. Edasiste matemaatiliste meetodite võrdluses on ruutmudel nüüd tugevam võrdlusbaas. Eriti väärtuslik järgmine kontroll on leida värske ühe lahendiga laud, kus ruutmudel jätab alles murdarvulise punkti.
+
+### Lahtised küsimused
+
+- Kui sageli jääb ruutmudel hätta sõltumatult koostatud 9 × 9 valimil ja milline oleks konkreetne vastunäide?
+- Kas kandidaatide maatriksi spekter või nullruum aitab ette ennustada, millised tavalise LP kandidaadid ruutmudelis kaovad?
+- Kui ilmub ruutmudelile vastunäide, kas mõni täiendav polünoomne seos või Gröbneri baasil põhinev elimineerimine annab seal uusi järeldusi?
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1`. Fikseeritud sisend pärineb commit’ist `52a8facb24381b46ea8cb964cdfdd56fb66e421d`.
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Uut juhuslikkust ei kasutatud. Algse kontrollvalimi seeme on `291128`. [Sõltuvused](requirements.txt)
+- **Artefaktid** [Katsekood ja tõendite kontroll](lp_experiment_quadratic_9x9.py) · [Kontrollvalim](representation_controls_9x9.json) · [Katseraport](lp_results_quadratic_9x9.json)
+
+Korduskäivitus andis sama raporti. Valik `--pilot` piirab käivituse laudadega 12, 42 ja 28.
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_experiment_quadratic_9x9.py --pilot
+python lp_experiment_quadratic_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_quadratic_9x9.json
+```
