@@ -669,3 +669,92 @@ Jätame adaptiivse meetodi vaikevalikuks `fractionality`. Mõlemad võrgustikure
 python -m pip install -r requirements.txt
 python lp_anchor_network_experiment.py --output lp_anchor_network_results.json
 ```
+
+## 2026-11-28 · 13 · Ühe ankru tegelik mõju ja seda ennustavad tunnused
+
+### Hüpotees
+
+Sammudes 09–12 valiti ankruid kaudsete tunnuste järgi, kas murdarvulisuse või ankrute vahelise seotuse alusel. Siin mõõtsime iga valimata ankru tegelikku mõju relaksatsioonile. Küsimus on, kui palju välistab ankru lisamine praegu lubatud murdarvulisi punkte. Seejärel uurisime, millised pimedad tunnused seda mõju ennustavad. Sama ideed kasutatakse segatäisarvulises optimeerimises: *strong branching* mõõdab iga harunemise tegelikku mõju ja odavad reeglid õpitakse seda ennustama. [Achterberg, Koch ja Martin 2005](https://doi.org/10.1016/j.orl.2004.04.002) · [Khalil jt 2016](https://doi.org/10.1609/aaai.v30i1.10080)
+
+Enne esimest täiskäivitust fikseerisime commit'is `910d2cbb249a839cc4cc6a7064b0abf2712dc824` kaks hüpoteesi.
+
+- **H1.** Ahne oraakel vajab vähem ankruid kui sammu 09 murdarvulisuse reegel vähemalt neljal laual kuuest.
+- **H2.** Mõni pime tunnus saavutab hoidevalimil keskmise Spearmani \(\rho\ge0{,}5\) ja ületab seal murdarvulisust.
+
+### Metoodika
+
+- **Lauad ja jaotus.** Kasutasime sammu 12 kuut lauda. Treeningvalim oli Tdoku 1106 nr 1, `top95` nr 4 ja nr 5. Hoidevalim oli `top95` nr 7, 8 ja 9. Algseisud olid samad mis sammus 12.
+- **Mõju mõõtmine.** Olekus \(S\) lahendasime LP, mis maksimeerib valede kandidaatide kogukaalu \(W(S)\). Seejärel lisasime iga valimata ankru \(a\) eraldi ja mõõtsime kaks suurust.
+  - **Diagnostiline mõju** on \(W(S)-W(S\cup\{a\})\). See kasutab referentslahendit.
+  - **Pime liikumismõju** on vähim \(\ell_1\)-kaugus, mille võrra praegune LP-punkt \(x_S\) peab liikuma, et jääda lubatavaks laiendatud mudelis. See suurus ei kasuta referentslahendit, kuid \(x_S\) ise pärineb siin referentsi sihifunktsioonist. Seega on see täielikult pime alles pärast seda, kui algoritm on lahendi ise leidnud.
+- **Valikureeglid.** Kõik kolm reeglit lisasid ühe ankru vooru kohta, ülempiiriga 32 ankrut. Peatusime, kui \(W\le10^{-8}\), ja kinnitasime tõendi täpse duaaliga sammu 12 kontrollijaga `verify_and_select`.
+  - **Ahne oraakel** valis suurima diagnostilise mõjuga ankru. Viigi korral otsustas liikumismõju, seejärel sammu 09 prioriteet ja lõpuks väiksem indeks. Oraakel ei ole tõeline alampiir, sest ahne valik ei pruugi olla optimaalne.
+  - **`fractionality`** kasutas sammu 09 prioriteeti. Kontrollisime laual `top95` nr 4, et see annab sama ankrujada ja samad valede kandidaatide kaalud nagu algne `adaptive(batch=1)`.
+  - **Valitud tunnus** oli treeningvalimil kõrgeima keskmise \(\rho\)-ga tunnus.
+- **Tunnused.** Kõik tunnused arvutati ainult punktist \(x_S\), LP taandatud kuludest ja kandidaatide graafist:
+  - murdarvulisus ja \(x_a\);
+  - mahtuvusrikkumine;
+  - lokaalne puudujääk \(\sum_G\max(0,x_a-\sum_{b}\min(x_a,x_b))\);
+  - taandatud kulu ja selle absoluutväärtus;
+  - konfliktiaste ja lahtiste kokkusobivate kandidaatide arv;
+  - uute paariveergude arv;
+  - murdarvulisuse ja naabrite murdarvulisuse summa korrutis;
+  - sammu 12 võrgustikuside.
+- **Hindamine.** Arvutasime igas oraakli läbitud olekus Spearmani \(\rho\) tunnuse ja diagnostilise mõju vahel üle kõigi valimata ankrute. Olekud, kus kõigi ankrute mõju oli null, jätsime välja ja loendasime eraldi. Teise mõõdikuna kontrollisime, kas tunnuse järgi esimese kaheksa ankru hulgas on mõni parima mõjuga ankur.
+
+### Tulemused
+
+| Laud | Valim | Oraakel | `fractionality` | Valitud tunnus | Oraakli tõendi võrrandid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Tdoku 1106 nr 1 | treening | **6** | 31 | 22 | 696 |
+| `top95` nr 4 | treening | **1** | 5 | 2 | 111 |
+| `top95` nr 5 | treening | 1 | 1 | 1 | 140 |
+| `top95` nr 7 | hoide | **1** | 4 | 3 | 159 |
+| `top95` nr 8 | hoide | **1** | 2 | 4 | 168 |
+| `top95` nr 9 | hoide | **1** | 4 | 4 | 161 |
+| **Kokku, treening / hoide** | | **8 / 3** | 37 / 10 | 25 / 11 | |
+
+Kõik 18 jooksu jõudsid korrektse lahendi ja täpselt kontrollitud ühesustõendini. Ühtegi jooksu ei peatanud 32 ankru piir.
+
+- **Ühest ankrust piisab.** Kõigil viiel `top95` laual on olemas üksik ankur, mis viib valede kandidaatide kaalu otse nulli. Selliseid ankruid oli 104–223 valimata ankru seas vastavalt 13, 4, 2, 12 ja 2. Positiivse mõjuga ankruid oli 22–40 ja ülejäänud ankrute mõju oli null.
+- **Tdoku nr 1.** Kahes esimeses olekus oli kõigi 212 ja 211 ankru üksikmõju null. Null oli neis olekutes ka liikumismõju, seega otsustas nende kahe ankru valiku murdarvulisuse viik. Seejärel kasvas positiivse mõjuga ankrute arv järjest: 4, 18, 43 ja 67. Kuuendas olekus viis 58 ankrut 207-st kaalu nulli. Oraakli mudelis oli 1 191 paariveergu ehk 5,6% täismudeli 21 318-st. Lõplik tõend koosnes 696 võrrandist, mis on väiksem kui varasemad 1 326 (samm 09) ja 1 079 (samm 10).
+- **Tunnuste korrelatsioon.** Kasutatavaid olekuid oli treeningvalimis 6 ja hoidevalimis 3. Treeningvalimis oli lisaks kaks olekut, kus kõigi ankrute mõju oli null. Valituks osutus murdarvulisuse ja naabrite murdarvulisuse korrutis. Selle keskmine \(\rho\) oli treeningvalimis 0,423 ja hoidevalimis 0,554. Murdarvulisusel olid vastavad väärtused 0,410 ja 0,540. Taandatud kulu ja konfliktiastme korrelatsioon oli negatiivne või null. Mahtuvusrikkumist ei esinenud üheski olekus. Lokaalse puudujäägi \(\rho\) oli alla 0,08.
+- **Pime liikumismõju järgis diagnostilist mõju tugevalt.** Keskmine \(\rho\) oli treeningvalimis 0,843 ja hoidevalimis 0,936.
+- **Parim ankur esimese kaheksa hulgas.** Murdarvulisuse järgi esimese kaheksa hulgas oli mõni parim ankur treeningvalimis neljas olekus kuuest ja hoidevalimis kõigis kolmes olekus.
+- **Aeg.** Oraakel tegi iga valimata ankru jaoks kaks LP-d. Tdoku nr 1 puhul kulus sellele 43 s ja murdarvulisuse reeglile, mis vajas 31 vooru suuremate mudelitega, 41 s. Teistel laudadel kulus oraaklile 0,7–11,7 s.
+
+Korduskäivitus andis peale ajamõõtmiste identse JSON-i. Täiskäivitus kestis umbes 100 sekundit. [Katseraport koos kõigi olekute, ankrute mõjude ja tunnustega](lp_anchor_lookahead_results.json)
+
+### Interpretatsioon
+
+**H1 leidis kinnitust.** Oraakel vajas vähem ankruid viiel laual kuuest ja kuuendal tuli viik. Kokku vajas oraakel 11 ankrut, murdarvulisuse reegel aga 47. Seega on ankrute valikus palju arenguruumi. Tdoku nr 1 puhul piisas kuuest hästi valitud ankrust, samal ajal kui sammu 09 töövoog kasutas 24 ja üheankruline murdarvulisuse reegel 31. Tulemus selgitab ka sammu 12 mustrit: kaheksaliikmelises plokis oli juba mõni üksinda lahendav ankur, mistõttu `top95` lauad lahenesid kaheksa ankruga.
+
+**H2 täitus formaalselt, kuid mitte sisuliselt.** Valitud tunnuse hoide-\(\rho\) 0,554 ületas künnise 0,5 ja murdarvulisuse 0,540 ainult 0,014 võrra. Hindamises oli vaid kolm hoideolekut. Suletud tsüklis vajas valitud tunnus hoidevalimil 11 ankrut ja murdarvulisuse reegel 10. Ükski kontrollitud staatiline tunnus ei lähenenud oraaklile.
+
+Kõige tugevam ennustaja oli pime liikumismõju. See ei ole odav tunnus, vaid ise samuti ettevaatav LP. Liikumismõju järgis diagnostilist mõju peaaegu sama hästi, kuid see ei rakendunud kahes Tdoku olekus, kus kõigi ankrute üksikmõju oli null. Sealt edasi on vaja kas ankrupaaride mõju mõõtmist või muud signaali.
+
+Ulatus: kuus lauda, millest viis `top95` lauda olid varasemate sammude järgi kergemad, ja ainult üks seeme. Oraakli olekuid oli kokku 11, neist hoidevalimis 3. Korrelatsioonid kirjeldavad oraakli trajektoori olekuid, mitte suvalisi olekuid.
+
+### Otsused
+
+Ankrute valik on endiselt väärt uurimissuund, sest ahne oraakli ja senise reegli vahe oli umbes neljakordne. Staatilised tunnused jäävad aga nõrgaks, seega ei arenda me neid praegu edasi. Järgmisena kontrollime pimedat ettevaatavat valikut. Selles mõõdetakse iga kandidaadi liikumismõju skautimise sihifunktsiooni punktist, kasutamata referentslahendit ka enne lahendi leidmist. Seda võrdleme oraakli ja murdarvulisuse reegliga.
+
+### Lahtised küsimused
+
+- Kas täiesti pime liikumismõjul põhinev valik säilitab oraakli edu ka skautimisfaasis? Kui suur on ettevaatavate LP-de kulu võrreldes säästetud ankrutega?
+- Kuidas murda Tdoku nr 1 kahe nullmõjuga oleku sümmeetria? Võimalikud lahendused on ankrupaaride mõju mõõtmine või teise sihifunktsiooni kasutamine.
+- Kas odavam piiratud ettevaatus aitab? Näiteks võiks ettevaatava LP käivitada ainult murdarvulisuse järgi esimese 16 kandidaadi jaoks, sest esimese kaheksa hulgas oli parim ankur seitsmes olekus üheksast.
+- Kas tulemus kordub raskematel laudadel, kus tingimuslikud LP-d sammus 08 peatusid, ja 16 × 16 laual?
+
+### Reprodutseeritavus
+
+- **Eelregistreeritud katsekood** on commit'is `910d2cbb249a839cc4cc6a7064b0abf2712dc824`. Tulemused on commit'is `e3831ff502a285d723c73831d980c2dabf8b9bf9`. Lähtelauad pärinevad sammudest 08 ja 12.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. [Sõltuvused](requirements.txt)
+- **Seemned ja piirid** Uut juhuslikkust ei kasutatud. Kõik reeglid lisavad ühe ankru vooru kohta, ankrute ülempiir on 32 ja ühe LP ajapiir 15 sekundit. Viigid lahendatakse deterministlikult.
+- **Artefaktid** [Katsekood](lp_anchor_lookahead_experiment.py) · [Katseraport](lp_anchor_lookahead_results.json)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_anchor_lookahead_experiment.py --output lp_anchor_lookahead_results.json
+python lp_anchor_lookahead_experiment.py --only norvig_top95:4 --output smoke.json
+```
