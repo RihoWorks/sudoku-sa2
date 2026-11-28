@@ -604,3 +604,68 @@ python -m pip install -r requirements.txt
 python analyze_adaptive_structure.py --samples 200 --transfer --output lp_structure_results.json
 python probe_quadratic_counterexample.py --time-limit 15 --output lp_structure_counterexample_probe.json
 ```
+
+## 2026-11-28 · 12 · Ankruvõrgustiku laiendamine paarivõrrandite valikul
+
+### Hüpotees
+
+Sammu 11 täpsetes tõendites kasutati sama paarimuutujat sageli mõlema ankru võrrandites ja ankrutel oli palju ühiseid konfliktinaabreid. Kontrollisime, kas sellest kirjeldavast seosest saab valikureegli. Hüpotees oli, et ankrute valimine juba valitud ankrute võrgustiku laiendamise järgi vähendab lahendi ja täpse ühesustõendi jaoks vajalike ankrute arvu võrreldes sammu 09 murdarvulisuse järgi valimisega. Mõõtsime eraldi ka avastamise käigus loodud paariveergude arvu ja lõpliku tõendi suurust, nagu sammu 11 otsus ette nägi.
+
+### Metoodika
+
+- **Lauad.** Tdoku 1106 nr 1 algas sammu 08 fikseeritud seisust pärast 28 tingimuslikku välistust. Ülekandevalimi moodustasid Norvigi `top95` read 4, 5, 7, 8 ja 9. Need on faili esimesed viis lauda, kus pärast sammu 04 tugevat propagatsiooni jäi lahtisi lahtreid. Lahtisi lahtreid oli neil vastavalt 43, 49, 58, 56 ja 58. Nende laudade algseis oli tugeva propagatsiooni järel ilma tingimuslike välistusteta. Sammu 08 tingimuslikud LP-d lahendasid kõik viis lõpuni, seega on need lauad eelmise katse rasketest juhtudest kergemad. [Lähteandmed](lp_external_top95.json)
+- **Võrreldavad valikureeglid.** Kõik variandid kasutasid sammu 09 etteantud vastuseta töövoogu: seeme 0, kaheksast ankrust koosnevad plokid, kuni 32 ankrut ja sama mahtuvusrikkumise eelistus. Referentslahendit kasutati ainult järelkontrolliks.
+  1. **`fractionality`** on sammu 09 reegel. See järjestab kandidaate jooksvas LP-punktis väärtuse \(\min(x_a,1-x_a)\) järgi.
+  2. **`network`** valib ploki ahnelt. Iga juba valitud ankur \(a\) annab igale temaga kokkusobivale kandidaadile \(b\) kaalu \(4x_a(1-x_a)\,J(N_a,N_b)\). Siin on \(N\) kandidaadi konfliktinaabrite hulk ja \(J\) Jaccardi sarnasus. Järgmiseks valitakse suurima kaalusummaga kandidaat ning tema enda lingid lisatakse summasse.
+  3. **`network_hybrid`** korrutab sama kaalusumma kandidaadi enda murdarvulisusega \(\min(x_b,1-x_b)\). See variant lisati pärast põhivõrdluse esimest tulemust ja on seetõttu uuriv. Raportis on see märgitud võtmega `exploratory_after_primary_comparison`.
+- **Kontrollid.** Iga leitud täislaua kontrollis skript sõltumatult kinnitatud referentslahendi vastu. Iga duaaltõendi kontrollis `verify_and_select` täpsete murdudega. Kontroll hõlmas duaalset lubatavust, nullsihiväärtust ja täisarvulise lahendi lubatavust. Lõpliku tõendi paaristruktuuri mõõtsime sammu 11 mõõdikutega. Loendasime ka valitud ankruid, mille LP-kaal oli valikuhetkel tolerantsi \(10^{-8}\) piires 0 või 1.
+
+### Tulemused
+
+| Laud | Ankrud F / N / H | Loodud paariveerud F / N / H | Tõendi võrrandid F / N / H |
+| --- | --- | --- | --- |
+| Tdoku 1106 nr 1 | 24 / 32✗ / 32✗ | 4 583 / 6 021 / 5 982 | 1 326 / – / – |
+| `top95` nr 4 | 8 / 16 / 16 | 774 / 1 461 / 1 465 | 128 / 118 / 109 |
+| `top95` nr 5 | 8 / 32 / 8 | 1 106 / 4 027 / 1 088 | 164 / 379 / 166 |
+| `top95` nr 7 | 8 / 16 / 32✗ | 1 670 / 3 269 / 6 323 | 394 / 328 / – |
+| `top95` nr 8 | 8 / 32✗ / 24 | 1 434 / 5 249 / 4 014 | 350 / – / 482 |
+| `top95` nr 9 | 16 / 24 / 16 | 3 298 / 4 836 / 3 310 | 162 / 551 / 319 |
+| **Kokku** | **72 / 152 / 128** | **12 865 / 24 863 / 22 182** | |
+
+F tähistab `fractionality`, N `network` ja H `network_hybrid`. ✗ tähistab jooksu, mis jõudis 32 ankru piirini ilma täpse ühesustõendita.
+
+- **Edukus.** `fractionality` leidis kõigil kuuel laual õige lahendi ja täpse tõendi. Mõlemad võrgustikureeglid said täpse tõendi neljal laual kuuest. Tdoku nr 1 puhul ei leidnud kumbki võrgustikureegel 32 ankruga isegi täislauda. `top95` nr 8 (`network`) ja nr 7 (`network_hybrid`) puhul leiti õige täislaud, kuid viimases LP-s jäi valede kandidaatide kogukaaluks vastavalt 28 ja 33. Ühtegi valet lahendit ei leitud.
+- **Ankrute arv.** Kummalgi võrgustikureeglil polnud üheski laual vähem ankruid kui `fractionality`-l. `network_hybrid` võrdus sellega laudadel nr 5 ja nr 9.
+- **Lõpliku tõendi suurus.** Väiksema tõendi andis `network` laudadel nr 4 ja nr 7 (118 vs 128 ja 328 vs 394 võrrandit) ning `network_hybrid` laual nr 4 (109 vs 128). Ülejäänud võrreldavatel laudadel oli tõend suurem, kuni 3,4 korda (nr 9 puhul 551 vs 162).
+- **Raisatud ankrud.** `network` valis 152 ankrust 62, mille LP-kaal oli valikuhetkel juba 0 või 1. `network_hybrid` ja `fractionality` ei valinud selliseid kordagi.
+- **Mõlemapoolsed paarid.** `network` suurendas lõplikes tõendites mõlema ankru juures esinevate paaride arvu: nr 5 puhul 3 → 77, nr 9 puhul 0 → 59 ja nr 7 puhul 5 → 18. Samal ajal vajasid need jooksud rohkem ankruid.
+
+Kaks järjestikust käivitust kinnitatud sõltuvustega andsid baidi täpsusega sama JSON-i. Sama JSON-i andis ka eraldi käivitus süsteemse NumPy 2.4.6 ja SciPy 1.18.0-ga. Commit'imata töökaustas oli enne seda varasem raport, milles `network_hybrid` jooksud puudusid. See asendati ega jõudnud Giti. [Katseraport koos voorude, valitud ankrute ja duaaltõenditega](lp_anchor_network_results.json)
+
+### Interpretatsioon
+
+**Hüpotees lükati selles valimis ümber.** Ankruvõrgustiku laiendamine ei vähendanud ühelgi laual vajalike ankrute arvu. Kokku kulus 2,1 korda rohkem ankruid ja 1,9 korda rohkem paariveerge. Puhta võrgustikureegli peamine nõrkus on mõõdetav: kokkusobivus ja naabrite sarnasus ei arvesta, kas kandidaat on LP-s juba otsustatud. Ligikaudu 41% valitud ankrutest olid sellised. Murdarvulisusega kaalutud uuriv variant kõrvaldas selle vea ega ületanud ikkagi lähtereeglit. Murdarvulisus jääb seega selles võrdluses peamiseks signaaliks.
+
+Sammu 11 seos tuleb nüüd ettevaatlikumalt lugeda. Võrgustikureegel suurendas mõlemapoolsete paaride arvu tõendis, kuid tõendid läksid suuremaks. Mõlemapoolsete paaride rohkus paistab olevat pigem väikese tõendi kõrvalnäht või ankrute hulga tagajärg kui selle põhjus. Tulemus käib ühe seemne, kuue laua ja ühe plokisuuruse kohta. Viis `top95` lauda olid sammu 08 tingimuslike LP-dega juba lahenevad. Seetõttu ei hinda katse valikureegleid kõige raskemate juhtude peal ja üksikute laudade erinevusi tuleb käsitleda kirjeldavana. `network_hybrid` lisati pärast põhivõrdlust ja selle tulemus ei ole iseseisev kinnitav test.
+
+### Otsused
+
+Jätame adaptiivse meetodi vaikevalikuks `fractionality`. Mõlemad võrgustikureeglid jäävad koodi alles korratava negatiivse võrdlusena. Sammu 11 struktuuritunnuseid ei kasuta me edaspidi valiku eelistusena, enne kui mõni katse näitab nende põhjuslikku mõju. Edasistes valikukatsetes nõuame, et iga uus skoor arvestaks kandidaadi jooksvat murdarvulisust, ja käivitame enne järelduste tegemist mitu seemet.
+
+### Lahtised küsimused
+
+- Kas tulemus püsib seemnetega 1–4 ja kõigil `top95` laudadel, kus propagatsioon peatus?
+- Miks on `network_hybrid` tõend laual nr 4 väikseim, kuigi ankruid oli kaks korda rohkem? Kas tõendi suurust ja avastamise kulu saab optimeerida eraldi kahe faasina?
+- Sammu 09 ja 10 lahtised küsimused jäävad kehtima: täpsem tingimusliku tabeli lubatavuse test, väiksemad lisatavad plokid ja 16 × 16 skaleerumine.
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `8d7a98b31cf2cbeb1eccdbaa2871f7b71377656c`. Tdoku lähteseis pärineb sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. Struktuurimõõdikud pärinevad sammu 11 commit'ist `38122fdfdedb944566247b6ad9c790e7445f3b52`.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`, mis vastab failile [requirements.txt](requirements.txt). Kontrolliks kasutatud NumPy 2.4.6 ja SciPy 1.18.0 andsid identse raporti. Kogu jooks kestis umbes 14 sekundit.
+- **Seemned** Sihifunktsiooni seeme `0`. Plokk 8 ja ankrupiir 32 on skriptis fikseeritud.
+- **Artefaktid** [Katsekood](lp_anchor_network_experiment.py) · [Valikureeglid adaptiivses meetodis](lp_experiment_adaptive_9x9.py) · [Katseraport](lp_anchor_network_results.json)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_anchor_network_experiment.py --output lp_anchor_network_results.json
+```
