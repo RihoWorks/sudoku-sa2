@@ -535,3 +535,72 @@ python lp_experiment_adaptive_9x9.py verify --proof lp_seed3_recovered_proof.jso
 python export_adaptive_certificate.py
 python -I -S verify_adaptive_certificate.py
 ```
+
+## 2026-11-28 · 11 · Jagatud paarid täpsetes tõendites
+
+### Hüpotees
+
+Täpsed duaaltõendid kasutavad mõne kandidaatide paari muutujat sagedamini mõlema kandidaadi ankru võrrandites, kui eeldaks sama arvu ja sama tüüpi võrrandite juhuvalikul. Kontrollime eraldi, kas eri tõendites korduvad ka paaride konkreetsed identiteedid ja kas senine adaptiivne valik leiab väikeseid tõendeid teistel laudadel. Lisaks proovisime kahel varem lahtiseks jäänud laual otsida otsest murdarvulist vastunäidet.
+
+### Metoodika
+
+- **Tõendid.** Analüüsisime sammu 08 Tdoku 1106 nr 1 täismudeli tõendit ning nelja adaptiivset tõendit sammudest 09 ja 10. Lisavõrdluseks valisime Norvigi `hardest` lauad 3, 7, 8, 10 ja 11. Neil oli pärast tugevat propagatsiooni tavalises LP-s veel valekaalu, kuid samm 08 kinnitas lahendi ühesuse astme 2 mudelis. Nende viie laua täismudelite duaaltõendid arvutasime uuesti ja kontrollisime täpsete murdudega. [Norvigi andmekogu taust](https://www.norvig.com/sudoku.html) · [Varasem sõltumatu katse](lp_external_hardest.json)
+- **Graaf.** Võtsime ainult võrrandid, mille duaalkordaja on mittenulline. Paarimuutuja esineb mõlema ankru juures, kui see esineb vähemalt ühes allesjäänud võrrandis kummagi kandidaadi ankruga. Need paarid moodustavad ankrute vahelise graafi. Mõõtsime nende paaride arvu, osakaalu, suurimat siduskomponenti, laua geomeetrilist lähedust ja ühiste konfliktinaabrite Jaccardi sarnasust.
+- **Nullmudel.** Võtsime iga tõendi enda lähtemudelist 200 juhuvalimit ilma tagasipanekuta. Võrdlesime nii sama arvu paarivõrrandeid kui ka rangemat kontrolli, mis säilitas iga ankru kohta lahtri-, rea-, veeru- ja plokivõrrandite arvu iga paariveergude arvuga rea kohta. Paaridega seotud tunnustes algsed summavõrrandid ei osale. Eri tõendite kattuvust hinnates võtsime sobitatud juhuvalimite paaridest lisaks juhusliku alamvalimi, et eri tõendite paaride koguarvud täpselt ühtiksid.
+- **Ülekanne.** Käivitasime viiel Norvigi laual senise kandidaadi murdarvulisuse järgi valiva adaptiivse meetodi. Kasutasime kõigil sama seemet 0, kaheksast ankrust koosnevaid plokke ja kuni 32 ankrut. Ühtegi uut skoori nende laudade põhjal ei kohandanud. Lahendit ei antud sisendiks. Võrdlesime saadud lahendit varem kontrollitud täislahendiga ja valideerisime salvestatud duaaltõendid täpselt.
+- **Vastunäide.** Kontrollisime Norvigi `hardest` nr 6 ja Tdoku 1106 nr 2 diskreetse lahendi ühesust uuesti. Pärast varem kasutatud tingimuslikke välistusi valisime tavalise LP punktist suurima kaaluga vale kandidaadi. Otsisime astme 2 mudelis lubatud punkti, kus selle kandidaadi kaal oleks vähemalt \(1/16\). HiGHS-i ajapiir oli 15 sekundit laua kohta. [Vastunäite proovi andmed](lp_structure_counterexample_probe.json)
+
+### Tulemused
+
+| Mõõdik tõendi kohta | Võrdlus sobitatud juhuvalimiga |
+| --- | --- |
+| Mõlema ankru võrrandites esinevate paaride arv ja osakaal | Mõlemad üle 95. protsentiili kõigil 10 tõendil |
+| Erinevate paaride koguarv | Alla 5. protsentiili kõigil 10 tõendil |
+| Ühiste konfliktinaabrite keskmine Jaccardi sarnasus | Üle 95. protsentiili 9 tõendil 10-st |
+| Sama Sudoku üksust jagavate lahtrite paaride osakaal | Üle 95. protsentiili 5 tõendil 10-st |
+| Suurim mõlemapoolsete paaride siduskomponent | Kattis kõik kasutatud ankrud kõigil 10 tõendil. Üle nullmudeli 95. protsentiili 8 tõendil 10-st. |
+
+Seemne 0 Tdoku tõendis kasutasid mõlemad ankrud 101 paari, sobitatud juhuvalimis keskmiselt 68,9. Norvigi nr 11 täismudeli tõendis olid vastavad arvud 585 ja 102,9. Tdoku eri tõendite konkreetsed paariloendid kattusid vähe, Jaccardi sarnasused jäid vahemikku 0,036–0,159. Kui kontrollis võrdsustasime ka tõendite paariloendite kogusuuruse, oli tegelik kattuvus üle 95. protsentiili viiel võrdlusel kümnest. Ükski võrdlus ei jäänud alla 5. protsentiili. [Struktuurimõõdikud ja kattuvused](lp_structure_results.json)
+
+| Norvigi `hardest` laud | Täismudeli paare | Adaptiivselt loodud paare | Täpse tõendi paarid | Osakaal täismudelist |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 11 985 | 4 357 | 460 | 3,84% |
+| 7 | 3 858 | 662 | 24 | 0,62% |
+| 8 | 4 585 | 714 | 148 | 3,23% |
+| 10 | 10 251 | 1 094 | 112 | 1,09% |
+| 11 | 18 729 | 2 922 | 636 | 3,40% |
+
+Adaptiivne meetod leidis kõigil viiel laual korrektse lahendi ja täpse ühesustõendi. Vastunäite otsingul jõudsid mõlemad LP-jooksud ajapiirini. Täpset murdarvulist tunnistajat ei leitud.
+
+### Interpretatsioon
+
+**Kõige järjepidevam seos oli sama paarimuutuja kasutamine mõlema ankru juures.** See püsis ka pärast ankrute, Sudoku võrrandipere ja iga rea paaride arvu sobitamist. Absoluutarvu tulemus välistab selgituse, et suurem osakaal tulenes ainult väiksemast nimetajast. Üksuse jagamine ja konkreetsete paaride kordumine olid ebaühtlasemad. Viis Tdoku tõendit käivad sama laua kohta ja tulemused on kirjeldavad. Nullmudel ei näita, kas mõlemapoolsete paaride teadlik lisamine põhjustab väiksema tõendi.
+
+Fikseeritud \(x\) korral saab paarimudeli lubatavust kontrollida selle jagatud muutujate graafi siduskomponentide kaupa. Iga paariveerg võib esineda ainult tema kahe ankru võrrandites. Siin kattis üks komponent iga täpse tõendi kogu ankrute hulga, mistõttu selle graafi lihtne tükeldamine väikesteks eraldatud probleemideks neil näidetel ei rakendu.
+
+Ülekandekatse näitab, et väike tõend ja selle automaatne leidmine kordusid teistel laudadel. Valisime lauad eelneva teadaoleva astme 2 edu põhjal, seega viiest viis ei hinda meetodi edukust üldisel raskete Sudokude hulgal. Ajapiiridega proovid jätavad täismudeli matemaatilise vastunäite küsimuse endiselt lahtiseks.
+
+### Otsused
+
+Säilitame mõlema ankru kasutuse ja ühiste konfliktinaabrite arvu kandidaatsete struktuuritunnustena. Järgmisel katsel võrdleme neid varasema 0,5 läheduse järgi järjestamisega samadel algdomeenidel. Võrdluses tuleb hoida lahus valiku käigus tekkinud mudeli suurus ja lõpuks tõendile piisava alamhulga suurus. Mõõtmise tulemused ja uued täpsed duaaltõendid on salvestatud samas raportis.
+
+### Lahtised küsimused
+
+- Kas jagatud paaride teadlik valimine vähendab vajalike ankrute arvu varem valimata laudadel?
+- Kas kompaktses, kuid sidusas tõendigraafis leidub väikeseid lõikeid, mille abil leida kohalikke vastuolusid?
+- Millisel üheselt lahenduval 9 × 9 laual saab astme 2 mudeli täpset murdarvulist punkti näidata?
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `38122fdfdedb944566247b6ad9c790e7445f3b52`.
+- **Keskkond** Python 3.12.14 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS. [Sõltuvused](requirements.txt)
+- **Seemned** Juhuvalimite seeme `291129`, igas kontrollis 200 valimit. Ülekandekatse sihifunktsiooni seeme `0`.
+- **Artefaktid** [Struktuurikatse kood](analyze_adaptive_structure.py) · [Struktuuritulemused ja täpsed duaaltõendid](lp_structure_results.json) · [Vastunäite proovi kood](probe_quadratic_counterexample.py) · [Vastunäite proovi tulemused](lp_structure_counterexample_probe.json)
+
+Struktuurikatse kordusjooks andis sama JSON-i. Vastunäite proovi kontrollisime salvestatud staatuste põhjal. Ajapiiriga LP-jooksude käitumine võib erinevas arvutuskeskkonnas muutuda.
+
+```powershell
+python -m pip install -r requirements.txt
+python analyze_adaptive_structure.py --samples 200 --transfer --output lp_structure_results.json
+python probe_quadratic_counterexample.py --time-limit 15 --output lp_structure_counterexample_probe.json
+```
