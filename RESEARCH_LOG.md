@@ -758,3 +758,96 @@ python -m pip install -r requirements.txt
 python lp_anchor_lookahead_experiment.py --output lp_anchor_lookahead_results.json
 python lp_anchor_lookahead_experiment.py --only norvig_top95:4 --output smoke.json
 ```
+
+## 2026-11-28 · 14 · Täiesti pime ettevaatav ankruvalik
+
+### Hüpotees
+
+Sammus 13 vajas ahne oraakel kuuel laual kokku 11 ankrut ja murdarvulisuse reegel 47. Oraakel kasutas referentslahendit. Pime liikumismõju järgis oraakli mõju tugevalt, keskmine \(\rho\) oli 0,84–0,94. Kontrollisime, kas sama eelis säilib täiesti pimedas valikus. Selles kasutatakse skautimisfaasis ainult liikumismõju ning pärast lahendi leidmist valede kandidaatide kaalu languse mõõtmist algoritmi enda leitud lahendi suhtes.
+
+Enne esimest täiskäivitust fikseerisime commit'is `61001482972b913759e941f8f8828830045eda9b` kolm hüpoteesi.
+
+- **H1.** Viie seemne summana vajab `lookahead` vähem ankruid kui `fractionality` vähemalt neljal laual kuuest.
+- **H2.** `lookahead` vajab seemnete keskmisena kokku kõige rohkem 22 ankrut, see tähendab kuni kaks korda sammu 13 oraakli kogusummast.
+- **H3.** `lookahead_top16` vajab kokku kõige rohkem 1,25 korda nii palju ankruid kui `lookahead`.
+
+Uurivaks osaks võtsime Norvigi `hardest` nr 2 ja 6 ning Tdoku 1106 nr 2. Nende astme 2 küsimus jäi sammudes 08 ja 11 ajapiiri tõttu lahtiseks.
+
+### Metoodika
+
+- **Valikureeglid.** Kõik reeglid lisasid ühe ankru vooru kohta, ülempiiriga 32 ankrut. Skautimise sihifunktsioon oli sama mis `adaptive()` funktsioonis, seemnetega 0–4.
+  - **`fractionality`** kasutas sammu 09 prioriteeti.
+  - **`lookahead`** hindas igas voorus kõiki valimata ankruid. Skautimisfaasis oli mõju vähim \(\ell_1\)-liikumine, mida jooksev skautimispunkt vajab laiendatud mudelis lubatavaks jäämiseks. Kui LP-punkt muutus täisarvuliseks, mõõdeti valede kandidaatide kaalu langust äsja leitud lahendi suhtes ja viigi korral liikumismõju. Kui kõigi ankrute mõju oli null, otsustas sammu 09 prioriteet.
+  - **`lookahead_top16`** tegi sama ainult sammu 09 prioriteedi järgi esimese 16 ankru seas.
+- **Referentslahend** oli ainult järelkontrolliks. Skript peatub veaga, kui leitud lahend erineb referentsist. Täpse duaali kontrollis `verify_and_select`.
+- **Uuriv osa.** Kolm rasket lauda alustasid sammu 08 seisust pärast tõendatud tingimuslikke välistusi. Kasutasime ainult seemet 0.
+- **Tõendite eksport pärast katset.** Katseskript salvestas tõendi olemasolu, kuid mitte duaalkordajaid. Eraldi skript koostas iga raske laua lõppmudeli logitud ankrute põhjal uuesti ja lahendas ühesus-LP. Seejärel ratsionaliseeris see duaali. Kui see ei õnnestunud, kasutas skript sammu 10 \(\ell_1\)-duaali taastamist. Iga tõendi kontrollisime täpsete murdudega. Eksport ei olnud eelregistreeritud osa.
+
+### Tulemused
+
+| Laud | `fractionality`, seemned 0–4 | `lookahead` | `lookahead_top16` |
+| --- | --- | --- | --- |
+| Tdoku 1106 nr 1 | 32✗, 32✗, 32✗, 32✗, 32✗ | 9, 8, 8, 8, 10 | 13, 8, 17, 15, 11 |
+| `top95` nr 4 | 6, 5, 5, 5, 4 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
+| `top95` nr 5 | 2, 3, 1, 1, 1 | 1, 1, 1, 1, 1 | 1, 2, 1, 1, 1 |
+| `top95` nr 7 | 4, 3, 6, 14, 13 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 3 |
+| `top95` nr 8 | 2, 2, 2, 2, 20 | 1, 1, 1, 1, 1 | 1, 1, 1, 1, 2 |
+| `top95` nr 9 | 27, 4, 7, 8, 18 | 1, 1, 1, 1, 1 | 1, 1, 1, 2, 4 |
+| **Seemnete keskmine kogusumma** | **≥ 65,0** | **13,6** | **19,4** |
+| LP-lahendamisi kokku | 380 | 13 823 | 1 741 |
+| Seinakellaaeg kokku | 98,9 s | 224,7 s | 65,1 s |
+
+✗ tähistab jooksu, mis jõudis 32 ankru piirini lahendit leidmata. `fractionality` summa on seetõttu alampiir.
+
+- **Põhivalim.** `lookahead` ja `lookahead_top16` leidsid lahendi ning täpse tõendi kõigis 30 jooksus. `fractionality` leidis need 25 jooksus 30-st. Tdoku nr 1 puhul ei leidnud ta lahendit ühegi seemnega.
+- **Võrdlus oraakliga.** Kõigil viiel `top95` laual leidis `lookahead` lahendi kõigi viie seemnega ühe ankruga, nagu ka sammu 13 oraakel. Tdoku nr 1 puhul vajas ta 8–10 ankrut, oraakel 6.
+- **Tasased voorud.** Tdoku nr 1 puhul oli `lookahead`-il 43 voorust 18 sellised, kus kõigi ankrute mõju oli null.
+- **Tõendi suurus.** Tdoku nr 1 tõendites oli 581–823 võrrandit ja 1 582–1 971 loodud paariveergu. Täismudelis on paariveerge 21 318.
+- **Üheankrulise murdarvulisuse jada.** `top95` nr 4 seemne 0 jooksus valis `fractionality` järjest sama lahtri kaks kandidaati, `r1c7=5` ja `r1c7=6`, ning seejärel samamoodi `r1c9` ja `r2c1`. Sammu 12 kaheksaliikmelises plokis lahenes Tdoku nr 1 seemnega 0 24 ankruga. Siin ei lahenenud see ühegi seemnega 32 ankruga.
+
+| Uurivad rasked lauad, seeme 0 | `fractionality` | `lookahead` | `lookahead_top16` | `lookahead` paariveerud / täismudel |
+| --- | --- | --- | --- | --- |
+| Norvig `hardest` nr 2 | 32✗ | 16, tõend taastatud eraldi | 32✗ | 2 897 / 18 710 (15,5%) |
+| Norvig `hardest` nr 6 | 32✗ | **15, täpne tõend** | 32✗ | 2 860 / 20 468 (14,0%) |
+| Tdoku 1106 nr 2 | 32✗ | **13, täpne tõend** | 32✗ | 2 848 / 26 352 (10,8%) |
+
+- **Rasked lauad.** Täielik `lookahead` leidis kõigil kolmel laual õige lahendi 13–16 ankruga. Iga jooks kestis 116–195 s ja tegi umbes 3 000 LP-d. `fractionality` ja `lookahead_top16` ei leidnud 32 ankruga lahendit üheski jooksus.
+- **Eksporditud tõendid.** Norvigi nr 6 ja Tdoku nr 2 ratsionaliseeritud HiGHS-i duaalid olid täpsed, vastavalt 1 473 ja 1 239 mittenullise kordajaga. Norvigi nr 2 puhul jäi valede kandidaatide kaal nulliks, kuid kõigi kolme nimetajapiiri korral oli rikutud 94–187 duaalset veerutingimust. Sammu 10 \(\ell_1\)-taastamine leidis 1 572 toerea pealt täpse 1 436 kordajaga tõendi, millel rikutud tingimusi polnud. Eksport kestis kolm sekundit. [Tõendid ja diagnostika](lp_blind_lookahead_proofs.json)
+
+[Põhivalimi raport](lp_blind_lookahead_main.json) · [Uuriva osa raport](lp_blind_lookahead_exploratory.json)
+
+### Interpretatsioon
+
+**H1 ja H2 leidsid kinnitust, H3 lükati ümber.** Täiesti pime ettevaatav valik oli parem kõigil kuuel laual. See vajas keskmiselt 13,6 ankrut, mis on 1,24 korda sammu 13 oraakli 11 ankrut. Piiratud variant vajas 1,43 korda rohkem ankruid kui täielik `lookahead`, mis ületab künnise 1,25. Samas tegi see 7,9 korda vähem LP-sid ja oli põhivalimil kõige kiirem.
+
+**Uuriv osa vastas sammu 08 lahtisele küsimusele.** Kõigil kolmel raskel laual on nüüd täpne tõend, et astme 2 Sherali–Adamsi relaksatsiooni ankrute alammudeli projektsioon on ainult korrektne lahend. Iga täismudeli punkt rahuldab alammudeli võrrandid, nagu sammus 09 kirjeldatud. Seega on ka täismudeli projektsioon nendel algseisudel ühene. Algseis tuli sammu 08 tõendatud tingimuslikest välistustest, mis kehtivad samuti astme 2 mudelis. Selle sammu järel ei ole meie testitud 9 × 9 laudade seas ühtegi teadaolevat juhtu, kus astme 2 mudel jätaks alles murdarvulise punkti. Norvigi nr 2 tõend saadi pärast eelregistreeritud jooksu eraldi duaali taastamisega, seega on see tõend, mitte eelregistreeritud kriteeriumi täitmine.
+
+Rasketel laudadel ei aidanud murdarvulisuse järgi 16 ankru eelvalik. Kasulikud ankrud ei olnud seal skautimispunktis murdarvulised. Odavam ennustaja peab seega leidma ankruid ka väljaspool murdarvulist tuuma.
+
+Ulatus: põhivalimis oli kuus lauda viie seemnega, raskes osas kolm lauda ühe seemnega. Ajad on ühe Windowsi masina üksikjooksud ja LP-de arv sõltub laua suurusest. Põhivalimi ja raske osa käivitusi ei korratud. Rasked tõendid koostati logitud ankrute põhjal deterministlikult uuesti. Kontroll kasutas sama mudeli koostamise koodi, sõltumatut standardteegi kontrollijat neile tõenditele veel pole.
+
+### Otsused
+
+Teeme `lookahead`-ist adaptiivse meetodi peamise valikureegli. `fractionality` ja `lookahead_top16` jäävad võrdlusteks. Kolme raske laua astme 2 küsimus loetakse täpsete tõenditega suletuks. Järgmine kulukitsaskoht on ettevaatavate LP-de arv, Tdoku nr 1 puhul umbes 1 800 jooksu kohta ja rasketel laudadel umbes 3 000. Seda vähendame soojade käivituste või täpsema eelvalikuga, mitte murdarvulisuse eelvalikuga.
+
+### Lahtised küsimused
+
+- Kas sammu 10 sõltumatu kontrollija saab laiendada nii, et see kontrollib ka kolme raske laua tõendeid algsetest etteantud numbritest alates?
+- Kas ettevaatavaid LP-sid saab kiirendada simplex'i baasi taaskasutusega? Iga trial-mudel erineb jooksvast ainult ühe ankru ridade võrra.
+- Milline eelvalik leiab rasketel laudadel kasulikud ankrud, mis ei ole skautimispunktis murdarvulised?
+- Kas pime ettevaatav valik jõuab 16 × 16 laual tõendini mõistliku ajaga?
+- Kas leidub üldse ühene 9 × 9 laud, mille astme 2 relaksatsioon jätab alles murdarvulise punkti?
+
+### Reprodutseeritavus
+
+- **Eelregistreeritud katsekood** on commit'is `61001482972b913759e941f8f8828830045eda9b`. Tulemused, ekspordiskript ja tõendid on commit'is `f115ce56aa0e726067098f9e5fc1907d2a1f0fca`.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. [Sõltuvused](requirements.txt)
+- **Seemned ja piirid** Põhivalimis seemned 0–4, uurivas osas seeme 0. Ühe ankru voorud, ülempiir 32 ankrut, ühe LP ajapiir 15 s ja ekspordi ühesus-LP ajapiir 60 s. Põhivalimi täisjooks kestis umbes 11 minutit ja uuriv osa umbes 26 minutit.
+- **Artefaktid** [Katsekood](lp_blind_lookahead_experiment.py) · [Tõendite eksport](export_blind_lookahead_proofs.py) · [Duaali taastamine](diagnose_adaptive_duals.py)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_blind_lookahead_experiment.py main --output lp_blind_lookahead_main.json
+python lp_blind_lookahead_experiment.py exploratory --output lp_blind_lookahead_exploratory.json
+python export_blind_lookahead_proofs.py --output lp_blind_lookahead_proofs.json
+```
