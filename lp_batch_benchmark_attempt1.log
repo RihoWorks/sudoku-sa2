@@ -1,0 +1,38 @@
+C forum1106 #62 seed 0 adaptive: rounds=11 anchors=29 exact=True it=1952134 600s
+C forum1106 #33 seed 0 adaptive: rounds=18 anchors=28 exact=False it=2018321 677s
+C forum1106 #62 seed 0 batch2: rounds=13 anchors=26 exact=False it=2686116 802s
+C forum1106 #33 seed 0 batch4: rounds=9 anchors=36 exact=True it=1882006 1050s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\stuff\sudoku_solver\lp_batch_benchmark.py", line 67, in job
+    result = run(rows, reference, "lookahead", seed, warm=True, measure_joint=True, limit=LIMIT,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\stuff\sudoku_solver\lp_blind_lookahead_experiment.py", line 135, in run
+    move = mover.trial(a)
+           ^^^^^^^^^^^^^^
+  File "C:\stuff\sudoku_solver\lp_lookahead_warm.py", line 74, in trial
+    value = self._run()
+            ^^^^^^^^^^^
+  File "C:\stuff\sudoku_solver\lp_lookahead_warm.py", line 50, in _run
+    raise RuntimeError(f"Warm LP not optimal: {self.highs.modelStatusToString(self.highs.getModelStatus())}")
+RuntimeError: Warm LP not optimal: Time limit reached
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\stuff\sudoku_solver\lp_batch_benchmark.py", line 106, in <module>
+    main()
+  File "C:\stuff\sudoku_solver\lp_batch_benchmark.py", line 95, in main
+    item = future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Warm LP not optimal: Time limit reached
