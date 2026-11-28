@@ -851,3 +851,71 @@ python lp_blind_lookahead_experiment.py main --output lp_blind_lookahead_main.js
 python lp_blind_lookahead_experiment.py exploratory --output lp_blind_lookahead_exploratory.json
 python export_blind_lookahead_proofs.py --output lp_blind_lookahead_proofs.json
 ```
+
+## 2026-11-28 · 15 · Raskete laudade tõendite sõltumatu kontroll
+
+### Hüpotees
+
+Sammu 14 kolme raske laua tõendid kehtivad ka siis, kui neid kontrollib projekti katsekoodist sõltumatu standardteegi kontrollija. Kontrollija peab Sudoku võrrandid ise uuesti koostama ja kontrollima kogu ahelat alates etteantud numbritest. Lisaks peab kontrollija tagasi lükkama tõendid, mida on ühes kohas muudetud. Muidu ei ütleks positiivne tulemus midagi. See samm täidab sammu 14 esimese lahtise küsimuse.
+
+### Metoodika
+
+- **Eksport.** Üldistasime sammu 10 ekspordikoodi funktsiooniks, mis võtab lähteraporti, ankrute loendi, lahendi ja duaali. Ilma lisavõtmeta loob kood vana Tdoku 1106 nr 1 paketi. Lisavõtmega `--lookahead` loob samas vormingus paketid sammu 14 tõendifailist `lp_blind_lookahead_proofs.json`. Eksport arvutab uuesti tugeva propagatsiooni duaaltõendi ja tingimuslike välistuste tõendid. Seejärel kontrollib ta, et saadud domeenid kattuksid sammu 08 arhiveeritud domeenidega.
+- **Kontroll.** Paketid kontrollis sammu 10 kontrollija `verify_adaptive_certificate.py`. Kontrollijas muudatusi polnud vaja, sest see loeb faili nime argumendist. Kontrollija töötab käsuga `python -I -S` ja kasutab ainult Pythoni standardteeki. See koostab lahtrite, ridade, veergude ja plokkide võrrandid ise. Seejärel kontrollib see täpsete murdudega propagatsiooni duaali, iga tingimusliku välistuse ranget ülempiiri, lõpliku maatriksi iga kordajat, täisarvulise lahendi ja selle paarikorrutiste lubatavust ning duaalseid võrratusi koos nullsihiväärtusega.
+- **Negatiivsed kontrollid.** Skript `check_verifier_tamper.py` kopeerib iga paketi ajutisse kausta ja muudab koopias ühe koha. Muudatusi on seitse:
+  1. ühe duaalkordaja suurendamine 1/1000 võrra;
+  2. ühe duaalrea eemaldamine;
+  3. kahe lahtise lahtri numbrite vahetamine;
+  4. ühe vale kandidaadi sihikordaja nullimine;
+  5. propagatsiooni duaali muutmine;
+  6. ühe tingimusliku tõendi kordaja eemaldamine;
+  7. ühe paariveeru maatriksikordaja märgi muutmine.
+
+  Muutmata koopia peab kontrolli läbima ja iga muudetud koopia peab saama tagasi lükatud.
+
+### Tulemused
+
+| Pakett | Võrrandid × veerud | Propagatsiooni välistused | Tingimuslikud välistused | Kontroll | Muudetud koopiad tagasi lükatud |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Tdoku 1106 nr 1, samm 10 | 5 704 × 4 795 | 290 | 28 | läbis | 7 / 7 |
+| Norvig `hardest` nr 2 | 3 744 × 3 096 | 316 | 5 | läbis | 7 / 7 |
+| Norvig `hardest` nr 6 | 3 588 × 3 068 | 305 | 8 | läbis | 7 / 7 |
+| Tdoku 1106 nr 2 | 3 196 × 3 084 | 288 | 6 | läbis | 7 / 7 |
+
+- **Vana pakett ei muutunud.** Üldistatud eksport lõi Tdoku 1106 nr 1 paketi uuesti baidi täpsusega samana.
+- **Tingimuslike välistuste arvud** 5, 8 ja 6 kattuvad sammu 08 tabeliga.
+- **Tagasilükkamise põhjused** vastasid muudatustele. Muudetud duaali puhul oli põhjus rikutud veeruvõrratus. Muudetud lahendi puhul ei olnud lahend kehtiv: kas number polnud lubatud domeenis või polnud laud korrektne Sudoku. Muudetud sihivektori ja maatriksi puhul ei klappinud need Sudoku võrranditest arvutatuga. Muudetud eeltöötluse puhul oli põhjus propagatsiooni või tingimusliku tõendi rike.
+- **Aeg.** Kõigi kolme raske paketi eksport kestis umbes 6 sekundit. Kõik 32 kontrollijooksu kokku (4 paketti × 8 koopiat) võtsid mõne sekundi.
+
+[Paketi kirjeldus](ADAPTIVE_CERTIFICATE.md) · [Norvig nr 2](lookahead_norvig_hardest_2_certificate.json) · [Norvig nr 6](lookahead_norvig_hardest_6_certificate.json) · [Tdoku nr 2](lookahead_tdoku_1106_2_certificate.json)
+
+### Interpretatsioon
+
+**Hüpotees leidis kinnitust.** Kolme raske laua astme 2 ühesustõendid kehtivad ka sõltumatult koostatud võrrandite suhtes ja kogu eeltöötlusahel on kontrollitud etteantud numbritest alates. Seega ei sõltu sammu 14 järeldus enam katsekoodi mudeli koostamisest ega LP-lahendaja arvulisest täpsusest. Negatiivsed kontrollid näitavad, et kontrollija avastab igas tõendi osas vähemalt ühe muudatuse.
+
+Kontrollija kontrollib tõendite aritmeetikat. Kaks matemaatilist sammu on endiselt tõestatud logis, mitte kontrollikoodis. Esimene on sammu 06 argument: kui kandidaadi ülempiir tavalises LP-s on alla 1, sunnib paarimudel selle kandidaadi nulli. Teine on sammu 09 argument: alammudeli nulloptimum kehtib ka täismudelis. Seitse muudatust on näidisvalim, mitte kõigi võimalike rikete ammendav test.
+
+### Otsused
+
+Sammu 14 kolme raske laua astme 2 tulemus on nüüd sõltumatult kontrollitud. Edaspidi ekspordime iga uue täpse tõendi samas vormingus ja kontrollime selle standardteegi kontrollijaga. Negatiivsed kontrollid jäävad korduvkasutatavaks testiks iga kontrollija muudatuse jaoks.
+
+### Lahtised küsimused
+
+- Kas kontrollija peaks ise kontrollima ka sammu 06 ja 09 matemaatilisi samme? Seda saaks teha näiteks formaalse tõendi abil.
+- Sammu 14 ülejäänud lahtised küsimused jäävad kehtima: ettevaatavate LP-de kiirendamine, parem eelvalik, 16 × 16 laud ja võimalik murdarvuline vastunäide astme 2 mudelile.
+
+### Reprodutseeritavus
+
+- **Commit** `21398d4c9515fa6ef2368d675c18e6b9038e783f`. Tõendid pärinevad sammu 14 commit'ist `f115ce56aa0e726067098f9e5fc1907d2a1f0fca`.
+- **Keskkond** Eksport kasutas Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS-i kaustast `.deps`. Kontrollija ja negatiivsed kontrollid kasutavad ainult Python 3.12 standardteeki käsuga `python -I -S`.
+- **Seemned** Juhuslikkust ei kasutatud.
+- **Artefaktid** [Ekspordikood](export_adaptive_certificate.py) · [Kontrollija](verify_adaptive_certificate.py) · [Negatiivsed kontrollid](check_verifier_tamper.py)
+
+```powershell
+python export_adaptive_certificate.py
+python export_adaptive_certificate.py --lookahead
+python -I -S verify_adaptive_certificate.py lookahead_norvig_hardest_2_certificate.json
+python -I -S verify_adaptive_certificate.py lookahead_norvig_hardest_6_certificate.json
+python -I -S verify_adaptive_certificate.py lookahead_tdoku_1106_2_certificate.json
+python -I -S check_verifier_tamper.py
+```
