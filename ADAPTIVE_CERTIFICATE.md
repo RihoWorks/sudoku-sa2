@@ -24,3 +24,22 @@ Iga `rows` element on `[anchor, group]`. Nullväärtusega `anchor` tähistab alg
 1. `strong_dual` tõendab, et 290 tugeva propagatsiooni eemaldatud kandidaadi kogukaal saab algses LP-s olla ainult null.
 2. `conditional_passes` tõendab 28 ülejäänud välistust. Iga tõend kontrollitakse selle ringi alguse domeenidel. Kui kandidaadi LP ülempiir on rangelt alla 1, sunnib tema paariveeru normaliseerimise argument paarimudelis kandidaadi nulli. Sümmeetria ja mittenegatiivsus sunnivad nulli ka kõik teda sisaldavad paarid, mis õigustab järgmise ringi kitsamaid domeene.
 3. Lõpliku maatriksi \(M\) jaoks kontrollitakse, et Sudoku lahendist moodustatud binaarne punkt ja selle paarikorrutised rahuldavad võrrandit \(Mz=b\). Duaaltõendi puhul kontrollitakse \(M^\mathsf T y\le c\) ja \(b^\mathsf T y=0\). Siht \(c^\mathsf Tz\) on lahendist erinevate kandidaadikaalude summa vastandmärgiga. Kuna selle miinimum on täpselt null, peab nullis olema iga vale kandidaadi kaal ja iga lahtri ainus allesjäänud kaal on 1.
+
+## Sammu 14 rasked lauad
+
+Sama vorminguga paketid on olemas ka kolme raske laua kohta, mille täpsed astme 2 tõendid leidis sammu 14 pime ettevaatav valik. Iga pakett on eraldi failikolmik: `lookahead_<andmestik>_<rida>_certificate.json`, `..._certificate.mtx` ja `..._base_matrix.mtx`.
+
+| Laud | Võrrandid × veerud | Propagatsiooni välistused | Tingimuslikud välistused |
+| --- | ---: | ---: | ---: |
+| Norvig `hardest` nr 2 | 3 744 × 3 096 | 316 | 5 |
+| Norvig `hardest` nr 6 | 3 588 × 3 068 | 305 | 8 |
+| Tdoku 1106 nr 2 | 3 196 × 3 084 | 288 | 6 |
+
+```powershell
+python -I -S verify_adaptive_certificate.py lookahead_norvig_hardest_2_certificate.json
+python -I -S verify_adaptive_certificate.py lookahead_norvig_hardest_6_certificate.json
+python -I -S verify_adaptive_certificate.py lookahead_tdoku_1106_2_certificate.json
+python -I -S check_verifier_tamper.py
+```
+
+[Negatiivsed kontrollid](check_verifier_tamper.py) muudavad paketi koopias ühe koha ja nõuavad, et kontrollija selle tagasi lükkaks. [Ekspordikood](export_adaptive_certificate.py) taasesitab paketid käsuga `python export_adaptive_certificate.py --lookahead`.

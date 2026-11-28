@@ -1,0 +1,99 @@
+"""Negative controls: the standard-library verifier must reject altered certificate packages.
+
+Each package is copied to a temporary folder, changed in one place, and verified again. The
+unaltered copy must pass and every altered copy must raise ValueError. Standard library only.
+"""
+
+from fractions import Fraction
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # works under python -I
+from verify_adaptive_certificate import verify  # noqa: E402
+
+
+def bump_dual(proof):
+    row, value = proof["dual"][0]
+    proof["dual"][0] = [row, str(Fraction(value) + Fraction(1, 1000))]
+
+
+def drop_dual_row(proof):
+    proof["dual"].pop(len(proof["dual"]) // 2)
+
+
+def swap_solution(proof):
+    digits = list(proof["solution"])
+    open_cells = [cell for cell, symbol in enumerate(proof["givens"]) if symbol == "."]
+    first, second = open_cells[0], next(c for c in open_cells[1:] if digits[c] != digits[open_cells[0]])
+    digits[first], digits[second] = digits[second], digits[first]
+    proof["solution"] = "".join(digits)
+
+
+def zero_wrong_objective(proof):
+    proof["objective"][proof["objective"].index(-1)] = 0
+
+
+def bump_strong_dual(proof):
+    row, value = proof["strong_dual"][0]
+    proof["strong_dual"][0] = [row, str(Fraction(value) + 1)]
+
+
+def drop_conditional_dual(proof):
+    proof["conditional_passes"][0][0]["dual"].pop()
+
+
+def flip_matrix_entry(folder, proof):
+    path = folder / proof["matrix"]
+    lines = path.read_text(encoding="ascii").splitlines()
+    for index in range(2, len(lines)):
+        row, col, value = lines[index].split()
+        if value == "1" and int(col) > len(proof["projection_columns"]):
+            lines[index] = f"{row} {col} -1"
+            break
+    path.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+
+
+JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, bump_strong_dual, drop_conditional_dual)
+
+
+def run(package):
+    original = json.loads(package.read_text(encoding="utf-8"))
+    files = [package.name, original["matrix"], original["base_matrix"]]
+    outcomes = {}
+    for name in ("unchanged",) + tuple(t.__name__ for t in JSON_TAMPERS) + ("flip_matrix_entry",):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for item in files:
+                shutil.copy(package.with_name(item), folder / item)
+            proof = json.loads(json.dumps(original))
+            if name == "flip_matrix_entry":
+                flip_matrix_entry(folder, proof)
+            elif name != "unchanged":
+                globals()[name](proof)
+            (folder / package.name).write_text(json.dumps(proof), encoding="utf-8")
+            try:
+                verify(folder / package.name)
+                outcomes[name] = "accepted"
+            except ValueError as error:
+                outcomes[name] = f"rejected: {error}"
+    ok = outcomes["unchanged"] == "accepted" and all(v.startswith("rejected") for k, v in outcomes.items() if k != "unchanged")
+    return ok, outcomes
+
+
+def main():
+    packages = [Path(arg) for arg in sys.argv[1:]] or sorted(Path(__file__).parent.glob("*certificate.json"))
+    failures = 0
+    for package in packages:
+        ok, outcomes = run(package)
+        failures += not ok
+        print(f"{package.name}: {'PASS' if ok else 'FAIL'}")
+        for name, outcome in outcomes.items():
+            print(f"  {name}: {outcome}")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
