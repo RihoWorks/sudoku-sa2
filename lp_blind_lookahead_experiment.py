@@ -48,16 +48,18 @@ TIME_LIMIT = 15
 GAIN_TOLERANCE = 1e-7
 
 
-def solve(model, cost):
+def solve(model, cost, limit=None):
     matrix, rhs, _ = model
-    result = linprog(cost, A_eq=matrix, b_eq=rhs, method="highs", options={"time_limit": TIME_LIMIT})
+    result = linprog(cost, A_eq=matrix, b_eq=rhs, method="highs",
+                     options={"time_limit": TIME_LIMIT if limit is None else limit})
     if not result.success:
         raise RuntimeError(f"LP failed with status {result.status}")
     return result
 
 
 def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False,
-        batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False):
+        batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False, lp_time_limit=None, checkpoints=None):
+    lp_limit = TIME_LIMIT if lp_time_limit is None else lp_time_limit
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
@@ -75,7 +77,7 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
         phase = "scout" if solution is None else "uniqueness"
         cost = (np.array(scout + [0] * len(model[2])) if solution is None
                 else exact_feasible(rows, model, solution))
-        result = solve(model, cost)
+        result = solve(model, cost, lp_limit)
         lp_count += 1
         iterations += int(getattr(result, "nit", 0) or 0)
         point = result.x[:size]
@@ -116,9 +118,10 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
             score = {}
             if warm:
                 from lp_lookahead_warm import WarmMove, WarmWrong
-                mover = WarmMove(rows, model, point, TIME_LIMIT)
+                mover = WarmMove(rows, model, point, lp_limit)
                 lp_count += 1
-                wronger = (None if solution is None else WarmWrong(rows, model, cost, TIME_LIMIT))
+                wronger = (None if solution is None else WarmWrong(rows, model, cost, lp_limit))
+                trials = [] if checkpoints else None
                 lp_count += wronger is not None
             screened = 0
             for a in pool:
@@ -132,13 +135,19 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                         screened += 1
                         continue
                 if warm:
-                    move = mover.trial(a)
+                    move = mover.trial(a, checkpoints)
                     lp_count += 1
+                    entry = [a, None, move, mover.last_iterations, mover.last_trace] if checkpoints else None
                     if solution is None:
                         gain = move
                     else:
-                        gain = wrong - max(0.0, float(-wronger.trial(a)))
+                        gain = wrong - max(0.0, float(-wronger.trial(a, checkpoints)))
                         lp_count += 1
+                        if checkpoints:
+                            entry += [wronger.last_iterations, wronger.last_trace]
+                    if checkpoints:
+                        entry[1] = gain
+                        trials.append(entry)
                     score[a] = (round(gain, 7), round(move, 7))
                     continue
                 trial = rows.assemble(keys + list(rows.anchor_keys(a)))
@@ -150,6 +159,8 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                     gain = wrong - max(0.0, float(-solve(trial, exact_feasible(rows, trial, solution)).fun))
                     lp_count += 1
                 score[a] = (round(gain, 7), round(move, 7))
+            if warm and checkpoints:
+                record["trials"] = trials
             if warm:
                 iterations += mover.iterations + (wronger.iterations if wronger is not None else 0)
             if budget_exhausted:

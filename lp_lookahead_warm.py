@@ -50,7 +50,33 @@ class _Warm:
             raise RuntimeError(f"Warm LP not optimal: {self.highs.modelStatusToString(self.highs.getModelStatus())}")
         return self.highs.getObjectiveValue()
 
-    def trial(self, anchor):
+    def _run_traced(self, checkpoints):
+        trace, used = [], 0
+        for limit in checkpoints:
+            _ok(self.highs.setOptionValue("simplex_iteration_limit", int(limit - used)))
+            _ok(self.highs.setOptionValue("time_limit", self.highs.getRunTime() + self.time_limit))
+            _ok(self.highs.run())
+            step = self.highs.getInfo().simplex_iteration_count
+            used += step
+            self.iterations += step
+            status = self.highs.getModelStatus()
+            if status == HighsModelStatus.kOptimal:
+                break
+            if status != HighsModelStatus.kIterationLimit:
+                raise RuntimeError(f"Warm LP stopped: {self.highs.modelStatusToString(status)}")
+            trace.append([int(used), float(self.highs.getInfo().objective_function_value)])
+        _ok(self.highs.setOptionValue("simplex_iteration_limit", 2**31 - 1))
+        if self.highs.getModelStatus() != HighsModelStatus.kOptimal:
+            before = self.iterations
+            value = self._run()
+            used += self.iterations - before
+        else:
+            value = self.highs.getObjectiveValue()
+        return value, trace, int(used)
+
+    def trial(self, anchor, checkpoints=None):
+        """Optimal value of the model plus this anchor; with checkpoints, also the dual simplex
+        objective (a lower bound for these minimization LPs) after each cumulative iteration count."""
         new_pairs, starts, indices, values = {}, [0], [], []
         keys = list(self.rows.anchor_keys(anchor))
         for key in keys:
@@ -71,7 +97,12 @@ class _Warm:
         zeros = np.zeros(len(keys))
         _ok(self.highs.addRows(len(keys), zeros, zeros, len(values), np.array(starts, dtype=np.int32),
                                np.array(indices, dtype=np.int32), np.array(values, dtype=float)))
-        value = self._run()
+        if checkpoints:
+            value, self.last_trace, self.last_iterations = self._run_traced(checkpoints)
+        else:
+            before = self.iterations
+            value = self._run()
+            self.last_trace, self.last_iterations = None, self.iterations - before
         _ok(self.highs.deleteRows(len(keys), np.arange(self.base_rows, self.base_rows + len(keys), dtype=np.int32)))
         if count:
             _ok(self.highs.deleteCols(count, np.arange(self.base_cols, self.base_cols + count, dtype=np.int32)))
