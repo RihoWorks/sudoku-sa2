@@ -1,0 +1,202 @@
+{
+ "boards": [
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "anchors": 13,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "seconds": 128.37321819999852,
+   "simplex_iterations": 1001661,
+   "scored_rounds": 13
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "anchors": 15,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "seconds": 153.48256319999928,
+   "simplex_iterations": 1457245,
+   "scored_rounds": 15
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "anchors": 16,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "seconds": 285.0831987999991,
+   "simplex_iterations": 1994632,
+   "scored_rounds": 16
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "anchors": 25,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "seconds": 1200.0165586000003,
+   "simplex_iterations": 3350603,
+   "scored_rounds": 26
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "anchors": 23,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "seconds": 1200.2349331000005,
+   "simplex_iterations": 3714578,
+   "scored_rounds": 24
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "anchors": 24,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "seconds": 1200.3966933999982,
+   "simplex_iterations": 3707603,
+   "scored_rounds": 25
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "anchors": 24,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "seconds": 1200.4263825000016,
+   "simplex_iterations": 3674281,
+   "scored_rounds": 25
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "anchors": 23,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "seconds": 1201.295137099998,
+   "simplex_iterations": 3546027,
+   "scored_rounds": 24
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "anchors": 26,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": true,
+   "seconds": 1205.1475996000008,
+   "simplex_iterations": 3651112,
+   "scored_rounds": 27
+  }
+ ],
+ "validity": {
+  "tdoku_1106#2": true,
+  "norvig_hardest#6": true,
+  "norvig_hardest#2": true
+ },
+ "summary": {
+  "flat_rounds_excluded": 67,
+  "Q1_median_rho": 0.6080845041170838,
+  "Q1_count": 114,
+  "Q2_top_k_share": {
+   "10": 0.4358974358974359,
+   "20": 0.5384615384615384,
+   "30": 0.6153846153846154
+  },
+  "Q3_zero_to_top10_share": 0.01940755873340143,
+  "Q4": {
+   "median_rho": {
+    "early": 0.35044261562141527,
+    "late": 0.6603631465799004
+   },
+   "top20_share": {
+    "early": 0.4444444444444444,
+    "late": 0.5666666666666667
+   }
+  },
+  "Q5": {
+   "median_iterations_zero_gain": 229.0,
+   "median_iterations_positive_gain": 1353.0,
+   "zero_trials": 33819,
+   "positive_trials": 9398,
+   "share_of_iterations_in_positive": 0.6063025775286975
+  },
+  "S1": {
+   "10": {
+    "strict": 43,
+    "loose": 51,
+    "rounds": 117,
+    "saved": 19461229,
+    "total": 21026742,
+    "strict_share": 0.36752136752136755,
+    "loose_share": 0.4358974358974359,
+    "saved_share": 0.9255465730259115
+   },
+   "20": {
+    "strict": 54,
+    "loose": 63,
+    "rounds": 117,
+    "saved": 17941447,
+    "total": 21026742,
+    "strict_share": 0.46153846153846156,
+    "loose_share": 0.5384615384615384,
+    "saved_share": 0.8532680431423946
+   },
+   "30": {
+    "strict": 62,
+    "loose": 72,
+    "rounds": 117,
+    "saved": 16477578,
+    "total": 21026742,
+    "strict_share": 0.5299145299145299,
+    "loose_share": 0.6153846153846154,
+    "saved_share": 0.7836486508466219
+   }
+  },
+  "S2": {
+   "5": {
+    "strict": 21,
+    "loose": 23,
+    "rounds": 128,
+    "saved": 19633107,
+    "total": 21624998,
+    "strict_share": 0.1640625,
+    "loose_share": 0.1796875,
+    "saved_share": 0.9078894250071144
+   },
+   "10": {
+    "strict": 25,
+    "loose": 27,
+    "rounds": 128,
+    "saved": 19011253,
+    "total": 21624998,
+    "strict_share": 0.1953125,
+    "loose_share": 0.2109375,
+    "saved_share": 0.8791331680123161
+   }
+  },
+  "H1_lazy_worth_it": false,
+  "H2_two_stage_worth_it": false,
+  "H3_zero_trials_cheap": true
+ }
+}
