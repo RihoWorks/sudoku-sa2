@@ -56,7 +56,7 @@ def solve(model, cost):
     return result
 
 
-def run(rows, reference, selector, seed):
+def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False):
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
@@ -90,7 +90,7 @@ def run(rows, reference, selector, seed):
                 if certificate is not None:
                     support = len(verify_and_select(rows, keys, certificate, solution))
                 break
-        if len(selected) >= ANCHOR_LIMIT:
+        if len(selected) >= limit:
             break
         unused = [a for a in range(size) if a not in selected]
         fractional = np.minimum(np.clip(point, 0, 1), 1 - np.clip(point, 0, 1))
@@ -123,7 +123,8 @@ def run(rows, reference, selector, seed):
             "exact_dual": certificate is not None, "support_rows": support,
             "anchors_at_discovery": next((r["anchors"] for r in rounds if r.get("found_integral_completion")), None),
             "constructed_pairs": rounds[-1]["pair_variables"], "final_wrong_mass": rounds[-1].get("wrong_mass"),
-            "lp_solves": lp_count, "flat_rounds": flat, "seconds": perf_counter() - started, "rounds": rounds}
+            "lp_solves": lp_count, "flat_rounds": flat, "seconds": perf_counter() - started, "rounds": rounds,
+            **({"zero_dual": certificate} if keep_certificate else {})}
 
 
 def main_boards():

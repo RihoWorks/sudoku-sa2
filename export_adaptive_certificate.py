@@ -33,7 +33,7 @@ def write_matrix(path, matrix):
             stream.write(f"{row + 1} {column + 1} {int(value)}\n")
 
 
-def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name):
+def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name, folder=ROOT):
     givens = {cell: digit for cell, digit in enumerate(decode(source["givens"])) if digit >= 0}
     initial = [{givens[cell]} if cell in givens else set(DIGITS) for cell in range(81)]
     singles = propagate(givens, units=UNITS, peers=PEERS, digits=DIGITS)
@@ -61,8 +61,8 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
     model = rows.assemble(keys)
     matrix, rhs, pairs = model
     cost = exact_feasible(rows, model, decode(solution))
-    write_matrix(ROOT / base_name, ordinary)
-    write_matrix(ROOT / matrix_name, matrix)
+    write_matrix(folder / base_name, ordinary)
+    write_matrix(folder / matrix_name, matrix)
     package = {
         "format_version": 1, "matrix": matrix_name, "base_matrix": base_name, "givens": source["givens"],
         "solution": solution, "strong_domains": [sorted(domain) for domain in strong],
@@ -71,7 +71,7 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
         "rows": [[anchor, rows.original_groups[group]] for anchor, group in keys],
         "rhs": rhs.tolist(), "objective": cost.tolist(), "dual": dual,
     }
-    (ROOT / certificate_name).write_text(json.dumps(package, separators=(",", ":")) + "\n",
+    (folder / certificate_name).write_text(json.dumps(package, separators=(",", ":")) + "\n",
                                          encoding="utf-8", newline="\n")
     print(f"{certificate_name}: {matrix.shape[0]} equations, {matrix.shape[1]} columns, "
           f"{sum(map(len, conditioning))} conditional eliminations.")
