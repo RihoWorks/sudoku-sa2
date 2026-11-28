@@ -1,0 +1,318 @@
+{
+ "main": [
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "identical": true,
+   "anchors": 9,
+   "warm_seconds": 19.439020300000266,
+   "archived_cold_seconds": 43.19669520000002
+  },
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "identical": true,
+   "anchors": 8,
+   "warm_seconds": 15.074910599998475,
+   "archived_cold_seconds": 30.989466899999798
+  },
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "identical": true,
+   "anchors": 8,
+   "warm_seconds": 16.18157219999921,
+   "archived_cold_seconds": 37.725813500000186
+  },
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "identical": true,
+   "anchors": 8,
+   "warm_seconds": 17.96195500000067,
+   "archived_cold_seconds": 28.441590600000154
+  },
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "identical": true,
+   "anchors": 10,
+   "warm_seconds": 36.21090799999911,
+   "archived_cold_seconds": 57.13104899999962
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.1926370000001043,
+   "archived_cold_seconds": 0.39121460000023944
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.330266599999959,
+   "archived_cold_seconds": 0.6414553999998134
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.17987859999993816,
+   "archived_cold_seconds": 0.4120633000002272
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.19748839999920165,
+   "archived_cold_seconds": 0.3756026999999449
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.17101279999951657,
+   "archived_cold_seconds": 0.37678989999994883
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.3717873999994481,
+   "archived_cold_seconds": 1.0053907999999865
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.31148490000123275,
+   "archived_cold_seconds": 0.7298605000000862
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.34513520000109565,
+   "archived_cold_seconds": 0.7156549999999697
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.3368979999995645,
+   "archived_cold_seconds": 0.7125029000003451
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.31078440000055707,
+   "archived_cold_seconds": 0.7220230999996602
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.6867388999999093,
+   "archived_cold_seconds": 1.6690919000002395
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.7473389000006136,
+   "archived_cold_seconds": 1.4590842999996312
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.6722945000001346,
+   "archived_cold_seconds": 1.4206152000001566
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.791131600000881,
+   "archived_cold_seconds": 1.4578254999996716
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.8128509999987727,
+   "archived_cold_seconds": 1.4898951000000125
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.579800499999692,
+   "archived_cold_seconds": 1.0517804000000979
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.5612948999987566,
+   "archived_cold_seconds": 1.0556461000001036
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.5993663000008382,
+   "archived_cold_seconds": 1.0916041000000405
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.9612754999998288,
+   "archived_cold_seconds": 1.8376256000001376
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.6333076999999321,
+   "archived_cold_seconds": 1.1094340000004195
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.7810485999998491,
+   "archived_cold_seconds": 1.5152115000000776
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.7053323000000091,
+   "archived_cold_seconds": 1.4831084000002193
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.6573817999997118,
+   "archived_cold_seconds": 1.4461383999996542
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.7902897000003577,
+   "archived_cold_seconds": 1.5686281999996936
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "identical": true,
+   "anchors": 1,
+   "warm_seconds": 0.77545789999931,
+   "archived_cold_seconds": 1.5367263000002822
+  }
+ ],
+ "hard": [
+  {
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "identical_to_archive": true,
+   "cold_identical_to_archive": true,
+   "anchors": 16,
+   "cold_seconds": 290.60249139999905,
+   "warm_seconds": 184.3638663999991,
+   "cold_lp_solves": 3082,
+   "warm_lp_solves": 3098
+  },
+  {
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "identical_to_archive": true,
+   "cold_identical_to_archive": true,
+   "anchors": 15,
+   "cold_seconds": 173.57168479999928,
+   "warm_seconds": 127.01758440000049,
+   "cold_lp_solves": 3032,
+   "warm_lp_solves": 3047
+  },
+  {
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "identical_to_archive": true,
+   "cold_identical_to_archive": true,
+   "anchors": 13,
+   "cold_seconds": 207.32342280000012,
+   "warm_seconds": 83.02796529999978,
+   "cold_lp_solves": 3005,
+   "warm_lp_solves": 3018
+  }
+ ],
+ "summary": {
+  "H1_all_identical": true,
+  "hard_cold_seconds": 671.4975989999984,
+  "hard_warm_seconds": 394.40941609999936,
+  "hard_speedup": 1.702539471901821,
+  "main_warm_seconds": 118.37064949999694,
+  "main_archived_cold_seconds": 224.75958840000044,
+  "H2_speedup_at_least_2": false
+ }
+}
