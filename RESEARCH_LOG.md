@@ -919,3 +919,87 @@ python -I -S verify_adaptive_certificate.py lookahead_norvig_hardest_6_certifica
 python -I -S verify_adaptive_certificate.py lookahead_tdoku_1106_2_certificate.json
 python -I -S check_verifier_tamper.py
 ```
+
+## 2026-11-28 · 16 · Vastunäite otsing 50 raskelt foorumiülesandelt
+
+### Hüpotees
+
+Pärast sammu 14 polnud meie testitud 9 × 9 laudade seas ühtegi juhtu, kus astme 2 Sherali–Adamsi relaksatsioon jätaks alles murdarvulise punkti. Raskeid juhte oli aga vähe. Kontrollisime, kas astme 2 relaksatsioon otsustab ilma otsinguta ka juhuslikult valitud raskeimate tuntud ülesannete puhul. Kui ei, siis tahtsime leida laua, kus pime `lookahead` jääb seisma. Selline laud on vastunäite kandidaat.
+
+Eelregistreeritud hüpotees **H1**: iga valimi laud lõpeb klassis `propagation`, `conditioning` või `lookahead_proof`.
+
+### Metoodika
+
+- **Andmed.** Kasutasime Tdoku repo commit'i `af426180dc53aef89b82868e7b3fdfcf42165654` faili `data.zip`. Selle SHA-256 on `9be0601c721ac4e702e3fe097576f025fcb99b216aabfe9dbea37cac43e6bc4f` ja suurus 73 172 132 baiti. Laadisime faili kasutaja loal alla eraldi kausta väljaspool projekti. Zip-faili lahti ei pakitud: Pythoni `zipfile` luges ainult faili `data/puzzles6_forum_hardest_1106`, mille SHA-256 on `45d0afc5892d6797621d7c00f518df8f1483eceb921416984b8687e16128eb06`. Failis on 375 ülesannet. Kolm esimest kattusid sammu 08 kohaliku failiga ja jäid valimist välja. [Tdoku testkogud](https://github.com/t-dillon/tdoku/blob/master/benchmarks/README.md)
+- **Valim.** `Random(20261128).sample` valis numbrite 4–375 seast 50 ülesannet. Valim on failis `tdoku_forum_1106_sample50.txt` ja see loositi enne ühegi laua käivitamist.
+- **Töövoog laua kohta.**
+  1. Ühesuse kontroll ammendava otsinguga, ainult järelkontrolliks.
+  2. Sammu 04 tugev propagatsioon.
+  3. Sammu 06 tingimuslikud LP-d.
+  4. Kui lahtrid jäid lahtiseks, sammu 14 pime `lookahead` skautimisseemnega 0 ja kuni 48 ankruga.
+  5. Kui täpset duaali ei saadud, sammu 10 \(\ell_1\)-taastamine.
+- **Tulemusklassid.** `propagation`, `conditioning`, `lookahead_proof`, `lookahead_no_dual` ja `unresolved`. Ainult seismajäänud lauad on vastunäite kandidaadid, need saavad eraldi järelkontrolli ja neid ei loeta vastunäideteks.
+- **Kontroll enne käivitust.** Eelregistreeringu commit oli `f8e00b85d4905e0451b58309aef413f05396f8e5`. Proovijooks sammu 14 Tdoku nr 2 peal, mis valimisse ei kuulu, kordas täpselt sama tulemust: 13 ankrut, 2 848 paari ja 1 239 toerida.
+- **Muudatus 1** on commit'is `ca566ede3c72aab9506a36259bc9c29e7565a4d7`. Esimene jooks käis järjestikku ja jäi esimese laua (nr 11) juurde 43 minutiks ilma ühegi salvestatud tulemuseta. Peatasime selle ja panime muudatuse kirja enne ühegi tulemuse nägemist. Muudatused olid järgmised:
+  - 14 ühelõimelist paralleelset töötajat;
+  - edenemise logi iga vooru järel;
+  - 1 200-sekundiline ajaeelarve laua kohta;
+  - uus klass `unresolved_budget`, mis loetakse H1 vastu, kuid mitte vastunäiteks.
+
+  Enne käivitust kontrollisime, et `run()` vaikeväärtused annavad sammu 14 tulemuse muutmata, ja et 20-sekundiline eelarve peatab Tdoku nr 2 õigesti.
+- **Tõendid.** Iga `lookahead_proof` pakiti sammu 15 vormingus ja kontrolliti standardteegi kontrollijaga. Pakettidele tegime ka sammu 15 negatiivsed kontrollid.
+
+### Tulemused
+
+| Klass | Laudu | Märkus |
+| --- | ---: | --- |
+| `propagation` | 0 | Pärast tugevat propagatsiooni jäi lahti 54–60 lahtrit |
+| `conditioning` | 5 | Lauad lahenesid tingimuslike LP-dega 3–8 sekundiga |
+| `lookahead_proof` | **15** | 8–20 ankrut, mediaan 13; aega 75–931 s, mediaan 220 s; 1 775–4 812 LP-d |
+| `lookahead_no_dual` | 0 | |
+| `unresolved` | 0 | Ükski laud ei jõudnud 48 ankru piirini ega lõppenud positiivse valede kandidaatide kaaluga |
+| `unresolved_budget` | 30 | Kõik olid 17–22 ankruga veel skautimisfaasis, lahendit polnud leitud |
+
+- **Tõendid.** Kõigi 15 tõendi HiGHS-i duaal ratsionaliseerus otse ja \(\ell_1\)-taastamist polnud vaja. Tõendites oli 472–1 617 toerida. Kõik 15 paketti läbisid standardteegi kontrolli. 105 muudetud koopiast lükati tagasi 104. Ühel laual (nr 174) polnud tingimuslikke välistusi, nii et selle kohta tingimusliku tõendi muutmise test ei kehtinud. Muutmata koopiad läbisid kontrolli. Sammu 10 ja 15 neli varasemat paketti läbisid samuti uuesti.
+- **Tingimuslikud LP-d** aitasid vähe. 45 lahtiseks jäänud laua seast 15 ei saanud ühtegi tingimuslikku välistust ja välistuste mediaan oli 1.
+- **Laua suurus.** Eelarve otsa saanud laudadel oli lahtisi kandidaate 223–255 ja tõendiga laudadel 200–253. Lahtiste lahtrite arvu poolest need kaks rühma ei erinenud.
+- **Aeg.** Kaks pikimat tõendijooksu kestsid 927 ja 931 sekundit. Eelarve otsa saanud laudadel kestis üks voor lõpuks umbes minuti, sest igas voorus hinnati umbes 230 ankrut järjest suurema mudeliga. Kogu paralleelne jooks kestis umbes 60 minutit.
+
+[Laudade tulemused koos ankrute, domeenide ja duaalidega](lp_forum_sweep.jsonl) · [Edenemise logi](lp_forum_sweep_progress.log) · [Valim](tdoku_forum_1106_sample50.txt)
+
+### Interpretatsioon
+
+**H1 ei leidnud eelregistreeritud kujul kinnitust**, sest 30 laual 50-st sai ajaeelarve otsa. Samas **vastunäidet ei leitud**. Ükski laud ei jõudnud ankrupiirini ega jäänud seisma positiivse valede kandidaatide kaaluga. Kõik 30 eelarvelauda katkestati skautimisfaasis keskel. See näitab arvutuskulu piiri, mitte murdarvulist punkti. Tõendini jõudnud lauad vajasid kuni 931 sekundit, nii et 20-minutiline eelarve oli kokkulepitud ajapiir, mitte meetodi loomulik piir.
+
+Täpselt kontrollitud astme 2 ühesustõendeid on raskete foorumilaudade kohta nüüd 15 uut. Neid toetab sõltumatu kontrollija. Koos sammudega 08–15 ei ole ühelgi meie uuritud ühesel 9 × 9 laual veel leitud astme 2 relaksatsiooni murdarvulist punkti. Selle juhuvalimi põhjal ei saa aga öelda, kas 30 eelarvelauda lahenevad. Ülejäänud 325 foorumiülesande kohta tulemus otse ei käi.
+
+Peamine kitsaskoht on ettevaatava valiku hind. Iga voor lahendab umbes 230 LP-d ja nende suurus kasvab ankrute arvuga.
+
+### Otsused
+
+Valimit ja tulemusi enam ümber ei klassifitseeri. 30 eelarvelauda on järelkontrolli nimekiri. Enne järelkontrolli kiirendame ettevaatavat valikut (samm 17), kasutades soojasid käivitusi ja/või voorusiseseid paralleelseid trial-LP-sid. Järelkontrollis käivitame need 30 lauda uuesti oluliselt suurema eelarvega ja paneme kriteeriumid kirja enne käivitust.
+
+### Lahtised küsimused
+
+- Kas 30 eelarvelauda lahenevad pikema eelarvega? Kas mõni neist jääb seisma ankrupiiril, mis teeks sellest tõelise vastunäite kandidaadi?
+- Kui palju kiirendavad simplex'i soojad käivitused ja voorusisene paralleelsus ühe vooru 230 trial-LP-d?
+- Miks aitavad tingimuslikud LP-d nendel laudadel nii vähe, kui sammu 08 Norvigi `top95` laudadel need tavaliselt lahendasid?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `f8e00b85d4905e0451b58309aef413f05396f8e5`: eelregistreering ja valim;
+  - `ca566ede3c72aab9506a36259bc9c29e7565a4d7`: muudatus 1;
+  - `864be728eb13e973fc779426faba7441a1b4cd4b`: tulemused, edenemise logi ja kontrollija negatiivsete testide parandus.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. Masin oli Intel i7-13700K (16 tuuma), kasutusel 14 töötajat. Kontrollija vajab ainult standardteeki. Ajad sõltuvad masinast ja koormusest, seega eelarvelaudade arv võib teises keskkonnas erineda.
+- **Seemned** Valimi seeme 20261128 ja skautimise seeme 0.
+- **Andmed** `data.zip` ei ole Gitis. Selle URL ja räsid on eespool ning skript kontrollib räsisid enne valimi loosimist. Tõendipaketid (umbes 4,7 MiB) asuvad Giti-välises kaustas `certificates_forum_sample/` ja need luuakse JSONL-failist uuesti käsuga `package`.
+- **Artefaktid** [Katsekood](lp_forum_sweep.py) · [Kontrollija](verify_adaptive_certificate.py) · [Negatiivsed kontrollid](check_verifier_tamper.py)
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_forum_sweep.py sample <tee>\data.zip
+python lp_forum_sweep.py run
+python lp_forum_sweep.py package
+python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_19_certificate.json
+```
