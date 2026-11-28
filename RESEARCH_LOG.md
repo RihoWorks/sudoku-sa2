@@ -1681,3 +1681,130 @@ Korduv koosseis (lahtrikorrutised ülekaalus, plokikorrutised alakaalus) jääb 
 python lp_dual_structure.py a --output lp_dual_structure_a.json
 python lp_dual_structure.py b --output lp_dual_structure_b.json
 ```
+
+## 2026-11-29 · 24 · Vähendatud korrutisread ja täisarvulisuse suunas skautimine
+
+Kasutaja pakkus kaks suunda: 24a vähendab mudelit ja 24b muudab skautimise sihti. Mõlemad on eraldi eelregistreeritud.
+
+### 24a · Kas plokikorrutisi on vaja?
+
+**Hüpotees.** Sammu 23 kõigis 28 tõendis olid plokikorrutised alaesindatud ja lahtrikorrutised üleesindatud. Kontrollisime, kas vähendatud reatüübid säilitavad astme 2 mudeli tuletusvõime. Commit'is `67944371f6f9dbf428ee1bcc18e6fc28668f2527` fikseerisime kaks hüpoteesi.
+
+- **H_a1.** \(R_1\) jõuab täpse nullini igal laual, kus \(R_0\) seda teeb või kus samm 15 ühesuse tõestas.
+- **H_a2.** Sama kehtib \(R_2\) kohta.
+
+**Metoodika.** Kasutasime täismudelit, kus kõik lahtised kandidaadid on ankrud. Võrdlesime kolme esitust:
+
+- \(R_0\) sisaldab kõiki korrutisridu;
+- \(R_1\) on ilma plokikorrutisteta;
+- \(R_2\) sisaldab ainult lahtrikorrutisi.
+
+Baasread jäid alati alles. \(R_1\) ja \(R_2\) on \(R_0\) lõdvendused, seega võib nende valede kandidaatide kaal ainult kasvada. Laudu oli üheksa: Tdoku 1106 nr 1 ja nr 2, Norvig `hardest` nr 2, 3, 6, 7, 8, 10 ja 11. LP ajapiir oli 600 s ja töötajaid 14. Kontrolliks: \(R_0\) ridade arv Tdoku nr 1 puhul oli 48 568, täpselt sama mis sammu 09 täismudelis.
+
+**Tulemused.** [Tulemused](lp_constraint_kinds.json)
+
+| Laud | \(R_0\) read · kaal · aeg | \(R_1\) read · kaal · aeg | \(R_2\) read · kaal |
+| --- | --- | --- | --- |
+| Tdoku 1106 nr 1 | 48 568 · 0, täpne · 0,6 s | 36 484 · 0, duaal puudub · 325 s | 12 316 · 51,5 |
+| Norvig nr 3 | 30 272 · 0, täpne · 0,2 s | 22 752 · 0, täpne · 0,2 s | 7 712 · 37,0 |
+| Norvig nr 7 | 13 988 · 0, täpne · 0,1 s | 10 530 · 0, täpne · 0,1 s | 3 614 · 24,0 |
+| Norvig nr 8 | 13 740 · 0, täpne · 0,1 s | 10 340 · 0, täpne · 0,1 s | 3 540 · 22,5 |
+| Norvig nr 10 | 26 824 · 0, täpne · 0,2 s | 20 164 · 0, täpne · 0,1 s | 6 844 · 30,0 |
+| Norvig nr 11 | 44 804 · 0, täpne · 0,4 s | 33 660 · 0, täpne · 0,3 s | 11 372 · 36,25 |
+| Norvig nr 2 | 44 004 · 0, duaal puudub · 38 s | 33 059 · 0, duaal puudub · 104 s | 11 169 · 48,2 |
+| Norvig nr 6 | 46 820 · ajapiir | 35 172 · 0, duaal puudub · 329 s | 11 876 · 50,8 |
+| Tdoku 1106 nr 2 | 54 040 · ajapiir | 40 588 · ajapiir | 13 684 · 53,0 |
+
+Paariveergude arv oli kõigis kolmes esituses sama, sest iga paar esineb ka teiste reatüüpide ridades.
+
+**Interpretatsioon.**
+
+- **H_a1 täitus arvuliselt kõigil kaheksal lõpuni lahendatud laual ja täpselt viiel neist.** Kolmel laual ei ratsionaliseerunud duaal. Tdoku nr 2 jäi otsustamata. Plokikorrutised ei olnud nendel laudadel tuletuseks vajalikud.
+- **\(R_1\) ei toonud arvutuslikku võitu.** Kuigi ridu oli 25% vähem, lahendus kolmel suuremal laual palju aeglasemalt: Tdoku nr 1 puhul 325 s, \(R_0\) puhul 0,6 s. Üleliigsed plokiread näivad simplex'i koondumist soodustavat. Seda me ei profileerinud.
+- **H_a2 lükati ümber kõigil üheksal laual.** Ainult lahtrikorrutistega mudel annab Tdoku nr 1 puhul sama väärtuse 51,5 kui tavaline LP ilma korrutisteta (samm 13). Lahtrikorrutiste üleesindatus tõendites ei tähenda, et nad üksi midagi tuletaksid: nad töötavad ainult koos rea- ja veerukorrutistega.
+
+### 24b · Täisarvulisuse suunas skautimine
+
+**Hüpotees.** Kasutaja tähelepanek: kuna iga lahtri kandidaatide summa on 1, kehtib relaksatsioonis \(I(x)=\sum_i x_i(1-x_i)=81-\|x\|^2\). See on null parajasti täisarvulistes punktides. Täisarvulisus tähendab seega ruutnormi maksimumi. Selle lineariseerimine eelmise skautimispunkti juures annab järgmise skautimissihi \(\max 2x^{(t)}\cdot x\). Mittekumera probleemi heuristikana võib see takerduda murdarvulisse punkti.
+
+Commit'is `96aedec47840e782c4b677dc79adda83c3d2931e` fikseerisime kolm hüpoteesi. Valimid A, B ja C on kirjeldatud metoodikas.
+
+- **H1.** Seemnete summana vajab `ids` vähem ankruid kui baseline vähemalt neljal A-valimi laual kuuest.
+- **H2.** B-valimis vajab `ids` kokku vähem ankruid.
+- **H3.** C-valimis jõuab `ids` täpse tõendi või nullkaaluni rohkematel laudadel kui baseline.
+
+Enne käivitust tegime ainult ühe koodiraja kontrolli `top95` nr 4 peal.
+
+**Metoodika.**
+
+- **Variandid.**
+  - `baseline` kasutab igas voorus juhuslikku skautimissuunda.
+  - `ids` kasutab 0. voorus juhuslikku suunda ja edaspidi suunda \(-x^{(t-1)}/\|x^{(t-1)}\|\).
+  - `ids_mix` lisab sellele 0,2-kordse juhusliku ühikvektori.
+
+  Kõik variandid kasutasid pimedat `lookahead`-i sooja käivitusega, ühe ankru vooru kohta, ankrupiiri 48 ja ilma LP ajapiirita.
+- **Valimid** olid samad mis sammus 19:
+  - A: kuus põhilauda, seemned 0–4;
+  - B: kolm rasket lauda, seeme 0;
+  - C: kuus eelarvelauda, 1 200 s eelarvega.
+
+  Kokku oli 117 tööd 14 töötajal.
+- **Käivitusviga.** Käivitasin jooksu esmalt tavalise käsu sees `&`-ga, nii et rakendus seda ei jälginud. Kasutaja märkas, et jooksu pole näha. Protsess töötas siiski ja seda ei katkestatud. Lisasin jälgitava ooteülesande, mis lõppes koos lõpliku tulemuste failiga.
+
+**Tulemused.** [Tulemused](lp_ids_benchmark.json) · [Edenemise logi](lp_ids_benchmark_progress.log)
+
+| Valim | baseline ankruid · tõendeid | `ids` ankruid · tõendeid | `ids_mix` ankruid · tõendeid | Tasased voorud b / ids / mix |
+| --- | --- | --- | --- | --- |
+| A, 30 jooksu | 68 · 30 | 63 · 30 | 66 · 30 | 18 / 9 / 11 |
+| B, 3 lauda | 44 · 2 (+1 nullkaal) | 43 · **3** | 28 · 2 (1 viga) | 7 / 7 / 5 |
+| C, 6 lauda | 146 · **0** | 134 · **2** | 129 · **2** | 60 / 33 / 31 |
+
+| C-laud | baseline | `ids` | `ids_mix` |
+| --- | --- | --- | --- |
+| nr 33 | 26 ankrut, eelarve otsas | **20 ankrut, tõend, 630 s** | **21 ankrut, tõend, 507 s** |
+| nr 88 | 23 ankrut, eelarve otsas | **19 ankrut, tõend, 444 s** | **17 ankrut, tõend, 299 s** |
+| nr 11, 62, 97, 101 | eelarve otsas | eelarve otsas | eelarve otsas |
+
+- **A-valim.** Viiel `top95` laual vajasid kõik variandid ühe ankru, mis on põrandaväärtus. Tdoku nr 1 puhul vajasid baseline, `ids` ja `ids_mix` seemnete peale kokku vastavalt 43, 38 ja 41 ankrut.
+- **B-valim.** Norvigi nr 6 puhul oli tulemus 15 / 13 / 13 ankrut. Norvigi nr 2 puhul jõudis `ids` täpse tõendini 17 ankruga, baseline jõudis 16 ankruga ainult nullkaaluni.
+- **Viga.** `ids_mix` tegi Norvigi nr 2 peal vea: HiGHS tagastas soojas trial-LP-s oleku „Unknown“. Tõenäoline põhjus on mittetäisarvulised sihikordajad. Viga salvestati ja ülejäänud tööd jätkusid.
+- **Laud nr 88 ei lahenenud varem ühegi variandiga**, ka sammu 19 mitme ankru variantidega mitte.
+
+**Interpretatsioon.**
+
+- **H1 lükati ümber.** `ids` oli parem ainult ühel laual kuuest. Viiel `top95` laual ei saa üheankrulist tulemust parandada. Seda põrandat eelregistreering ei arvestanud, nii et H1 oli sisuliselt testitav ainult Tdoku nr 1 peal, kus `ids` vajas 12% vähem ankruid.
+- **H2 täitus napilt**: 43 vs 44 ankrut. Lisaks jõudis `ids` täpse tõendini kõigil kolmel raskel laual.
+- **H3 täitus**: kaks tõendit, baseline'il null. Mõlemad lahendatud lauad lahenesid 5–10 minutiga, kuigi baseline ei lahendanud neid 20 minutiga.
+
+Kõige järjepidevam muutus oli **tasaste voorude vähenemine**: A-valimis 18 → 9 ja C-valimis 60 → 33. Täisarvulisuse suund paneb skautimispunkti liikuma nii, et rohkem ankruid annab positiivse mõju. See sobib sammude 21–23 järeldusega, et juhuslik suund on halvasti seotud tõendi eesmärgiga.
+
+Täisarvulisuse suund on esimene muudatus pärast sammu 14, mis lahendas varem lahendamata eelarvelaudu ilma valikureeglit muutmata. Neli C-lauda jäi siiski lahendamata, valim on väike ja kasutasime ühte seemet. B- ja C-valimi tulemusi tuleb käsitleda kirjeldavana.
+
+### Otsused
+
+- `scout_mode="ids"` on edaspidi peamine skautimisrežiim ja juhuslik suund jääb võrdluseks.
+- \(R_1\) jääb kehtivaks representatsiooniks, kuid täismudelis arvutuslikku eelist ei andnud. Selle mõju adaptiivses mudelis tuleb eraldi mõõta.
+- Insenerivõlg:
+  - soe trial-LP vajab varuvarianti, näiteks külma lahenduse, kui HiGHS tagastab oleku „Unknown“;
+  - pikad jooksud tuleb alati käivitada jälgitava taustaülesandena.
+
+### Lahtised küsimused
+
+- Kas `ids` koos sammu 19 batch2-ga lahendab rohkem eelarvelaudu? Kas see lahendab sammu 16 30 eelarvelaua järelkontrolli?
+- Kas \(R_1\)-ga adaptiivne mudel on soojade trial-LP-dega kiirem või aeglasem kui \(R_0\)? Kas \(R_1\) duaalid saab \(\ell_1\)-meetodiga täpseks taastada?
+- Kas täisarvulisuse suund takerdub korduvalt samasse murdarvulisse punkti ja kas `ids_mix` juhuslik komponent aitab sellest välja?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - 24a: `67944371f6f9dbf428ee1bcc18e6fc28668f2527` (eelregistreering) ja `f895e82eb947ce60de56a9672bd147adc7f2a8ef` (tulemused);
+  - 24b: `96aedec47840e782c4b677dc79adda83c3d2931e` (eelregistreering ja `scout_mode`) ja `100c86f79ec70644bcbdd3cdccd5d26f3610de4e` (tulemused).
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat.
+- **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0. `ids_mix` juhuslik komponent on sama seemnega skautimissuund.
+- **Artefaktid** [24a kood](lp_constraint_kinds.py) · [24b kood](lp_ids_benchmark.py) · [Skautimisrežiimid](lp_blind_lookahead_experiment.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_constraint_kinds.py --output lp_constraint_kinds.json
+python lp_ids_benchmark.py --output lp_ids_benchmark.json
+```
