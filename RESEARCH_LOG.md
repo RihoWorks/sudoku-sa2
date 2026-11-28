@@ -1003,3 +1003,73 @@ python lp_forum_sweep.py run
 python lp_forum_sweep.py package
 python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_19_certificate.json
 ```
+
+## 2026-11-28 · 17 · Soojalt käivitatud ettevaatavad LP-d
+
+### Hüpotees
+
+Sammus 16 sai 30 laual 50-st ajaeelarve otsa. Peamine kulu on pimeda ettevaatava valiku trial-LP-d: igas voorus umbes 230 LP-d, mis kõik lahendati nullist. Iga trial-mudel erineb jooksvast mudelist ainult ühe ankru ridade ja uute paariveergude võrra. Kontrollisime, kas simplex'i optimaalse baasi taaskasutamine trial-LP-de vahel kiirendab valikut nii, et ankrute valik ei muutu.
+
+Enne täiskäivitust fikseerisime commit'is `dda37f072cc8221c82a48393b05accf517b7cc4e` kaks hüpoteesi.
+
+- **H1.** Soe valik annab sama ankrujada ja tulemuse kui sammu 14 arhiveeritud jooksud. Kontrolliks on 30 põhivalimi jooksu ja kolm rasket lauda.
+- **H2.** Kolmel raskel laual on külma valiku summaarne seinakellaaeg vähemalt kaks korda suurem kui soojal. Mõlemad käivitatakse uuesti samas protsessis, laud laua järel vaheldumisi.
+
+### Metoodika
+
+- **Teostus.** [`lp_lookahead_warm.py`](lp_lookahead_warm.py) laadib iga vooru alguses kaks mudelit HiGHS-i, kumbki üks kord.
+  - Liikumismudel lahendab \(\min\sum(p+q)\) tingimustel \(x-p+q=x_S\).
+  - Pärast lahendi leidmist lisandub valede kandidaatide kaalu mudel.
+
+  Iga trial lisab ühe ankru read ja uued paariveerud, lahendab dual simplex'iga salvestatud optimaalsest baasist, kustutab lisatud read ja veerud ning taastab baasi. Seaded olid `presolve=off`, ühe lõimega simplex ja HiGHS `highspy` 1.16.0. [HiGHS-i juhend mudeli muutmise ja baasi kohta](https://github.com/ERGO-Code/HiGHS/blob/master/docs/src/guide/further.md)
+- **Liides.** `run(..., warm=True)` kasutab sooja versiooni. Vaikeväärtusega `warm=False` andis `run()` sammu 14 tulemuse muutmata. Kontroll tehti `top95` nr 4 seemne 0 peal enne eelregistreerimist.
+- **Eelkontroll.** Tdoku 1106 nr 2 olekus, kus oli neli ankrut, võrdlesime iga seitsmenda kandidaadi sooja ja külma väärtust. Suurim erinevus oli \(7\times10^{-15}\) ja soe versioon oli umbes neli korda kiirem.
+- **Esimene katse ja parandus.** Esimene täiskäivitus läbis põhivalimi, kuid peatus esimesel raskel laual veaga `Time limit reached`. HiGHS mõõdab `time_limit` väärtust ühe `Highs` objekti kumulatiivse tööaja suhtes. Kui ühe vooru trial-LP-d olid kokku kulutanud 15 sekundit, peatus iga järgmine trial. Parandus commit'is `ac10c1ade313e75450b169584b6131f84d041ce8` nihutab ajapiiri enne iga lahendust edasi, nii et see kehtib taas iga lahenduse kohta eraldi. Seejärel käivitasime kogu katse uuesti. [Esimese katse logi](lp_warm_benchmark_attempt1.log)
+
+### Tulemused
+
+| Laud | Jooksud | Sama ankrujada | Soe aeg | Võrdlusaeg | Kiirendus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tdoku 1106 nr 1 | 5 | 5 / 5 | 104,9 s | 197,5 s, arhiivist | 1,88× |
+| `top95` nr 4, 5, 7, 8, 9 | 25 | 25 / 25 | 13,5 s | 27,2 s, arhiivist | 2,0× |
+| Norvig `hardest` nr 2 | 1 | jah | 184,4 s | 290,6 s, uuesti | 1,58× |
+| Norvig `hardest` nr 6 | 1 | jah | 127,0 s | 173,6 s, uuesti | 1,37× |
+| Tdoku 1106 nr 2 | 1 | jah | 83,0 s | 207,3 s, uuesti | 2,50× |
+| **Rasked lauad kokku** | 3 | 3 / 3 | **394,4 s** | **671,5 s** | **1,70×** |
+
+- **H1.** Kõik 33 sooja jooksu andsid sama ankrujada, sama tõendi olemasolu ja sama lahendi leidmise hetke nagu sammu 14 arhiiv. Ka kolm uuesti tehtud külma jooksu kattusid arhiiviga.
+- **LP-de arv.** Soe versioon lahendas iga vooru alguses ühe või kaks lisa-LP-d baasmudelite laadimiseks. Näiteks Norvigi nr 2 puhul oli neid kokku 3 098, külmal versioonil 3 082.
+- **Aegade võrreldavus.** Uuesti tehtud külmad jooksud olid sammu 14 omadest aeglasemad, Norvigi nr 2 puhul 291 s vs 195 s. Põhivalimi kiirendus on arvutatud sammu 14 arhiivi aegade suhtes ja on seetõttu vähem kindel kui raskete laudade samas protsessis mõõdetud suhe.
+
+[Katseraport](lp_warm_benchmark.json) · [Edenemise logi](lp_warm_benchmark_progress.log)
+
+### Interpretatsioon
+
+**H1 leidis kinnitust.** Soe käivitus ei muuda valikut ja on seega korrektne asendus külmale versioonile. **H2 lükati ümber.** Raskete laudade summaarne kiirendus oli 1,70×, mis jääb eelregistreeritud künnisest 2× alla. Kiirendus kõikus laua kaupa 1,37–2,50×. Varajastes olekutes oli see suurem, umbes 4× eelkontrollis. Hilistes voorudes lisab üks ankur sadu ridu, mille järel vajab dual simplex palju iteratsioone. Lisaks võtavad lisamine, kustutamine ja baasi taastamine osa võidust. Profileerimata jääb, milline neist osadest domineerib.
+
+Praktiline mõju: 1,7-kordne kiirendus ei piisa üksi sellele, et sammu 16 eelarvelauad 20 minutiga lahenduksid. Nende skautimine katkes 17–22 ankru juures ja tõendini jõudnud lauad vajasid kuni 20 ankrut.
+
+### Otsused
+
+Kasutame edaspidi `warm=True` vaikimisi, sest valik on identne ja jooks kiirem. Sammu 16 järelkontrolliks on vaja suuremat eelarvet või muud kiirendust. Järgmine kandidaat on voorusisene paralleelsus, mis lühendab ühe laua aega. Kogu läbilaskevõime 30 laua puhul jääb tuumade arvu tõttu samaks. Teine kandidaat on odav eelsõel, mis jätab vahele trial-LP-d, mille liikumismõju on kindlasti null.
+
+### Lahtised küsimused
+
+- Milline osa sooja trial-LP ajast kulub simplex'i iteratsioonidele ja milline mudeli muutmisele?
+- Kas osa ankruid saab ilma LP-ta välistada? Varajastes olekutes oli üle poole ankrute mõju null.
+- Kui suur eelarve on vaja, et sammu 16 30 lauda jõuaksid tõendini või ankrupiirini?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `dda37f072cc8221c82a48393b05accf517b7cc4e`: eelregistreering ja soe teostus;
+  - `ac10c1ade313e75450b169584b6131f84d041ce8`: ajapiiri parandus;
+  - `3e647cd452f4ea2522e2c3e0e91d64dab50137cf`: tulemused ja mõlema katse logid.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. [Sõltuvused](requirements-incremental.txt) Masin oli Intel i7-13700K ja katse töötas üksi ühes protsessis. Ajad sõltuvad masinast ja koormusest.
+- **Seemned** Põhivalimis skautimisseemned 0–4, rasketel laudadel seeme 0.
+- **Artefaktid** [Soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_warm_benchmark.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_warm_benchmark.py --output lp_warm_benchmark.json
+```
