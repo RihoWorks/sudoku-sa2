@@ -1151,3 +1151,128 @@ python -m pip install -r requirements-incremental.txt
 python profile_lookahead_trials.py --output lp_lookahead_profile.json
 python lp_screen_benchmark.py --output lp_screen_benchmark.json
 ```
+
+## 2026-11-28 · 19 · Mitu ettevaatavat ankrut ühes voorus
+
+### Hüpotees
+
+Sammud 17 ja 18 näitasid, et ühe raske laua kulu tuleb positiivse mõjuga trial-LP-dest. Selliseid on igas voorus kümneid ja neid on vaja iga vooru jaoks. Kontrollisime, kas mitme parima ankru lisamine ühes voorus vähendab voorude arvu ja arvutustööd.
+
+Kasutaja tõi välja olulise nüansi: üksikmõjud ei pruugi kirjeldada ühist mõju. Kaks kasulikku ankrut võivad sisaldada sama infot, kaks nõrka aga võivad koos olla tugevad. Seepärast mõõtsime iga mitme ankruga vooru järel valitud ankrute ühise mõju.
+
+Enne täiskäivitust fikseerisime commit'is `9e28ceefc350c1701b063be9fc47fdb1ab9567f2` neli hüpoteesi. Valimid A ja B on kirjeldatud metoodikas.
+
+- **H1.** A+B peale kokku vajab batch2 kõige rohkem 60% ja batch4 kõige rohkem 40% baseline'i voorudest.
+- **H2.** Valimis B vajab batch4 vähem simplex'i iteratsioone kui baseline.
+- **H3.** batch2 ja batch4 jõuavad täpse tõendini kõigis 33 A+B jooksus.
+- **H4.** A+B peale kokku vajab adaptive vähem voore kui baseline ja vähem ankruid kui batch4.
+
+Enne eelregistreerimist tegime ühe koodikontrolli: Tdoku 1106 nr 1, seeme 0.
+
+### Metoodika
+
+- **Variandid.** Kõik kasutasid sooja käivitusega pimedat `lookahead`-i ja ankrupiiri 48.
+  - `baseline` lisab vooru kohta ühe parima ankru, nagu sammus 14.
+  - `batch2` ja `batch4` lisavad vastavalt kaks ja neli parimat.
+  - `adaptive` lisab kuni neli parimat ankrut, mille mõju on vähemalt pool parimast. Kui kõigi mõju on null, lisab see ühe.
+- **Ühine mõju.** Iga mitme ankruga vooru järel lahendasime ühe diagnostilise LP. See mõõtis kõigi valitud ankrute koosmõju sama punkti suhtes: skautimisfaasis liikumise ja ühesusfaasis valede kandidaatide kaalu languse. Liigitus:
+  - **üleliigne:** ühine mõju ei ületa parimat üksikmõju;
+  - **osaline:** ühine mõju on parimast üksikmõjust suurem, kuid alla üksikmõjude summa;
+  - **sünergiline:** ühine mõju ületab üksikmõjude summa.
+
+  Diagnostika aeg arvati ajamõõtmistest maha.
+- **Valimid.**
+  - **A:** kuus põhilauda, seemned 0–4.
+  - **B:** kolm rasket lauda, seeme 0.
+  - **C (uuriv):** sammu 16 kuus väikseima numbriga eelarvelauda (11, 33, 62, 88, 97 ja 101), seeme 0, eelarve 1 200 s.
+
+  Kõik 156 tööd jooksid 14 ühelõimelises protsessis. Peamine kulumõõt on simplex'i iteratsioonide arv. Seinakellaajad on mõõdetud koormuse all ja seetõttu müraga.
+- **Esimene katse katkes.** Ühe sooja trial-LP lahendamine ületas 14-kordse koormuse all sammust 14 päritud 15-sekundilise ajapiiri. Kood käsitles seda kriitilise veana ja peatas kogu benchmark'i. Kuna tulemused kirjutati faili alles lõpus, läks kaotsi umbes 40 minutit arvutust. Alles jäid vaid neli C-valimi kokkuvõtterida. A- ja B-valimi tulemusi selleks hetkeks ei nähtud. [Esimese katse logi](lp_batch_benchmark_attempt1.log)
+- **Muudatus 1** on commit'ides `3863127f3d37f5cdd5f2075fc6f8ba3bc72e6026` ja `65545236b196d44c42b1deaf84fa258e8f4b891d`:
+  - LP ajapiir on 120 s;
+  - ühe töö viga salvestatakse tulemusena ja ülejäänud tööd jätkuvad;
+  - iga tulemus kirjutatakse kohe JSONL-faili ja jooks saab sealt jätkata.
+
+  Esimene muudatuse commit sisaldas süntaksiviga: reavahetuse escape-jada muutus failis päris reavahetuseks ja käskude ahel jätkus ebaõnnestunud impordikontrollist hoolimata. Teine commit parandas selle. Hüpoteesid, variandid ja valimid jäid samaks.
+- **Muudatuse kahe silma vahele jäänud piir.** Ühise mõju diagnostiline LP kasutas teise mooduli 15-sekundilist piiri, mida muudatus ei hõlmanud. C-valimi laual nr 88 katkes seetõttu batch4 töö. See salvestati veana ega peatanud jooksu.
+
+### Tulemused
+
+| A+B, 33 jooksu | Voorud | Ankrud | Simplex'i iteratsioonid | Paariveerud | Täpne tõend | Aeg koormuse all |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 112 | 112 | 6,82 mln | 21 353 | 32 / 33 | 762 s |
+| batch2 | 82 (73%) | 164 | **5,67 mln** | 30 605 | **33 / 33** | 795 s |
+| batch4 | 67 (60%) | 268 | 5,74 mln | 49 113 | 32 / 33 | 1 161 s |
+| adaptive | 92 (82%) | 248 | 6,56 mln | 44 881 | 32 / 33 | 1 021 s |
+
+| B, 3 rasket lauda | Voorud | Ankrud | Iteratsioonid | Täpne tõend |
+| --- | ---: | ---: | ---: | ---: |
+| baseline | 44 | 44 | 4,38 mln | 2 / 3 |
+| batch2 | 25 | 50 | **3,10 mln** | 3 / 3 |
+| batch4 | 20 | 80 | 3,47 mln | 3 / 3 |
+| adaptive | 28 | 80 | 3,75 mln | 2 / 3 |
+
+- **Tõendita jooksud.** Kõik viis tõendita lõppenud A+B jooksu jõudsid lahendini ja nende valede kandidaatide kaal läks arvuliselt nulli. Puudu jäi ainult ratsionaliseeritud duaal. Need jooksud olid:
+  - Norvig `hardest` nr 2 baseline'i ja adaptive'iga. Sammus 14 taastati sama laua baseline'i tõend \(\ell_1\)-meetodiga;
+  - Tdoku 1106 nr 1 batch4-ga, seemnega 1.
+- **Põhivalimi `top95` lauad** lahenesid kõigi variantidega ühe vooruga. Need 25 vooru ei saa väheneda.
+- **Ühine mõju mitme ankruga voorudes.** Arvestatud on ainult voorud, kus vähemalt ühe ankru mõju oli positiivne.
+
+| Variant | Üleliigne | Osaline | Sünergiline | Kõigi mõju null |
+| --- | ---: | ---: | ---: | ---: |
+| batch2 | 66 (49%) | 57 (42%) | 12 (9%) | 33 |
+| batch4 | 39 (42%) | 47 (51%) | 6 (7%) | 19 |
+| adaptive | 51 (53%) | 45 (46%) | 1 (1%) | 0 |
+
+  Adaptive'i ridadesse kuulub lisaks üks täpselt aditiivne voor.
+
+| C (uuriv), 6 eelarvelauda | Täpne tõend | Null kaal, duaal puudub | Eelarve sai otsa | Viga |
+| --- | ---: | ---: | ---: | ---: |
+| baseline | 0 | 0 | 6 | 0 |
+| batch2 | 0 | 1 (nr 62) | 5 | 0 |
+| batch4 | 1 (nr 33) | 0 | 4 | 1 (nr 88, diagnostika) |
+| adaptive | 1 (nr 62) | 1 (nr 33) | 4 | 0 |
+
+[Katseraport](lp_batch_benchmark.json) · [Tulemused töö kaupa](lp_batch_benchmark.jsonl) · [Edenemise logi](lp_batch_benchmark_progress.log)
+
+### Interpretatsioon
+
+- **H1 lükati ümber.** Voorud vähenesid batch2 puhul 73%-ni ja batch4 puhul 60%-ni, mitte 60% ja 40% piirini. Osaliselt on see struktuurne, sest 25 `top95` vooru ei saa väheneda. Ka ilma nendeta oli osakaal 66% ja 48%.
+- **H2 leidis kinnitust.** Valimis B tegi batch4 21% vähem iteratsioone kui baseline. batch2 tegi isegi 29% vähem.
+- **H3 täitus batch2 puhul ja lükati ümber batch4 puhul**, kus üks jooks jäi täpse duaalita. Sama juhtus ka baseline'il.
+- **H4 täitus formaalselt.** adaptive vajas vähem voore kui baseline ja vähem ankruid kui batch4, kuid iteratsioonide poolest ei olnud see baseline'ist parem.
+
+**Kasutaja nüanss leidis andmetes selge kinnituse.** Peaaegu pooltes mitme ankruga voorudes oli ühine mõju mitte suurem kui parim üksikmõju: teised ankrud ei lisanud mõõdetavat infot. Sünergiat esines harva (1–9%). Pelgalt nelja parima valimine lisab seega palju üleliigseid seoseid. See suurendab mudelit (batch4 puhul +130% paariveerge), nii et ühe iteratsiooni hind kasvab. Selle tõttu ei olnud batch4 koormuse all mõõdetuna kiirem, kuigi iteratsioone oli vähem.
+
+Parim tasakaal oli batch2-l: 17% vähem iteratsioone (rasketel laudadel 29%) ja täpne tõend kõigil A+B jooksudel. Hinnaks oli umbes 43% suurem mudel. Uurivas osas jõudsid mitme ankru variandid kahel eelarvelaual (nr 33 ja 62) lahendi ja nullkaaluni, millest kaks lõppesid täpse tõendiga. Need kaks lauda pole vastunäited. Baseline ei jõudnud 20 minutiga ühelgi C-laual lahendini.
+
+Ulatus: üks skautimisseeme valimites B ja C, ajad mõõdetud 14-kordse koormuse all ning C-valimis ainult kuus lauda.
+
+### Otsused
+
+- Edasistes katsetes kasutame võrdlusalusena nii baseline'i kui ka batch2.
+- batch4 ja adaptive praegusel kujul edasi ei arenda.
+- Järgmine samm tuleb kasutaja ettepaneku järgi. Esmalt salvestusjooks, mis talletab iga vooru kõigi ankrute skoorid ja trial-LP-de iteratsioonid. Seejärel analüüs võrguühenduseta: skooride ajaline stabiilsus, laisa ja mitmeastmelise valiku simulatsioon ning odavad tõestatud ülempiirid. Alles siis teeme uue implementatsiooni.
+- Üksteist täiendavate ankrute valik on uus hüpotees. Kandidaatideks on sammu 11 võrgustikutunnused, mida saaks kasutada ankrugrupi koostamisel.
+- Insenerivõlg. Kõik LP-põhised ajapiirid tuleb ühtlustada või siduda ainult laua eelarvega. Kaks järjestikust katkestust tulid päritud 15-sekundilistest piiridest.
+
+### Lahtised küsimused
+
+- Kas viie nullkaaluga ja duaalita jooksu tõendid on sammu 10 \(\ell_1\)-taastamisega täpsed? Kas C-valimi nr 33 ja 62 lisanduvad seeläbi kinnitatud tõendite hulka?
+- Kas üleliigsust saab ette ennustada, näiteks ankrute ühiste konfliktinaabrite või mõju struktuuri järgi?
+- Kas üleliigsuse vältimisega valitud kaks ankrut annavad batch2-st parema tulemuse?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `9e28ceefc350c1701b063be9fc47fdb1ab9567f2`: eelregistreering ja teostus;
+  - `3863127f3d37f5cdd5f2075fc6f8ba3bc72e6026` ja `65545236b196d44c42b1deaf84fa258e8f4b891d`: muudatus 1 ja süntaksiparandus;
+  - `718d7e1c2c023b5c8dc996226a02773656881369`: tulemused.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K, kasutusel 14 töötajat.
+- **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0.
+- **Artefaktid** [Katsekood](lp_batch_benchmark.py) · [Valikureeglid](lp_blind_lookahead_experiment.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python lp_batch_benchmark.py --output lp_batch_benchmark.json
+```
