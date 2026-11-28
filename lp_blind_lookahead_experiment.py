@@ -56,7 +56,7 @@ def solve(model, cost):
     return result
 
 
-def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None):
+def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False):
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
@@ -109,10 +109,26 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
             if selector == "lookahead_top16":
                 pool = pool[:16]
             score = {}
+            if warm:
+                from lp_lookahead_warm import WarmMove, WarmWrong
+                mover = WarmMove(rows, model, point, TIME_LIMIT)
+                lp_count += 1
+                wronger = (None if solution is None else WarmWrong(rows, model, cost, TIME_LIMIT))
+                lp_count += wronger is not None
             for a in pool:
                 if deadline is not None and perf_counter() > deadline:
                     budget_exhausted = True
                     break
+                if warm:
+                    move = mover.trial(a)
+                    lp_count += 1
+                    if solution is None:
+                        gain = move
+                    else:
+                        gain = wrong - max(0.0, float(-wronger.trial(a)))
+                        lp_count += 1
+                    score[a] = (round(gain, 7), round(move, 7))
+                    continue
                 trial = rows.assemble(keys + list(rows.anchor_keys(a)))
                 move = move_distance(trial, size, point)
                 lp_count += 1
