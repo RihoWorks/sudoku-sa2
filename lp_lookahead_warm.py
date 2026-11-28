@@ -74,7 +74,7 @@ class _Warm:
             value = self.highs.getObjectiveValue()
         return value, trace, int(used)
 
-    def trial(self, anchor, checkpoints=None):
+    def trial(self, anchor, checkpoints=None, want_x=False):
         """Optimal value of the model plus this anchor; with checkpoints, also the dual simplex
         objective (a lower bound for these minimization LPs) after each cumulative iteration count."""
         new_pairs, starts, indices, values = {}, [0], [], []
@@ -103,6 +103,8 @@ class _Warm:
             before = self.iterations
             value = self._run()
             self.last_trace, self.last_iterations = None, self.iterations - before
+        if want_x:
+            self.last_x = np.array(self.highs.getSolution().col_value[:len(self.rows.candidates)])
         _ok(self.highs.deleteRows(len(keys), np.arange(self.base_rows, self.base_rows + len(keys), dtype=np.int32)))
         if count:
             _ok(self.highs.deleteCols(count, np.arange(self.base_cols, self.base_cols + count, dtype=np.int32)))
