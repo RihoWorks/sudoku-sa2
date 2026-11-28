@@ -58,7 +58,8 @@ def solve(model, cost, limit=None):
 
 
 def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False,
-        batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False, lp_time_limit=None, checkpoints=None):
+        batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False, lp_time_limit=None, checkpoints=None,
+        scout_mode="random", mix_weight=0.2):
     lp_limit = TIME_LIMIT if lp_time_limit is None else lp_time_limit
     size = len(rows.candidates)
     rng = Random(seed)
@@ -67,6 +68,8 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
     solution = certificate = support = None
     lp_count = flat = 0
     iterations = 0
+    previous_point = None
+    scout_unit = np.array(scout, dtype=float) / np.linalg.norm(scout)
     diagnostic_seconds = 0.0
     multi = batch > 1 or adaptive_ratio is not None
     budget_exhausted = False
@@ -75,12 +78,26 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
         keys = keys_for(rows, selected)
         model = rows.assemble(keys)
         phase = "scout" if solution is None else "uniqueness"
-        cost = (np.array(scout + [0] * len(model[2])) if solution is None
-                else exact_feasible(rows, model, solution))
+        if solution is not None:
+            cost = exact_feasible(rows, model, solution)
+        elif scout_mode == "random" or previous_point is None:
+            cost = np.array(scout + [0] * len(model[2]))
+        else:
+            # Linearisation of the integrality measure sum x(1-x) = 81 - |x|^2 (step 24b):
+            # maximise 2 x_prev . x, i.e. minimise -x_prev . x, optionally mixed with the scout direction.
+            norm = np.linalg.norm(previous_point)
+            direction = -previous_point / norm if norm > 0 else np.zeros(size)
+            if scout_mode == "ids_mix":
+                direction = direction + mix_weight * scout_unit
+            elif scout_mode != "ids":
+                raise ValueError(f"Unknown scout mode {scout_mode}")
+            cost = np.concatenate((direction, np.zeros(len(model[2]))))
         result = solve(model, cost, lp_limit)
         lp_count += 1
         iterations += int(getattr(result, "nit", 0) or 0)
         point = result.x[:size]
+        if solution is None:
+            previous_point = point.copy()
         record = {"phase": phase, "anchors": len(selected), "pair_variables": len(model[2])}
         rounds.append(record)
         if progress is not None:
