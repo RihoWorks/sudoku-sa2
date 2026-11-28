@@ -1,0 +1,9476 @@
+{
+ "variants": {
+  "baseline": {},
+  "batch2": {
+   "batch": 2
+  },
+  "batch4": {
+   "batch": 4
+  },
+  "adaptive": {
+   "adaptive_ratio": 0.5
+  }
+ },
+ "limit": 48,
+ "budget": 1200,
+ "lp_time_limit": 120,
+ "results": [
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8414,
+   "lp_solves": 108,
+   "pair_variables": 98,
+   "final_rows": null,
+   "seconds": 0.24291590000211727,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 111,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8414,
+   "lp_solves": 108,
+   "pair_variables": 196,
+   "final_rows": 508,
+   "seconds": 0.2551050000001851,
+   "diagnostic_seconds": 0.008165900002495619,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      34.0,
+      34.0
+     ],
+     "joint": 34.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8414,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.27417500000228756,
+   "diagnostic_seconds": 0.011789299998781644,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      34.0,
+      34.0,
+      34.0,
+      34.0
+     ],
+     "joint": 34.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8414,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.2605342999995628,
+   "diagnostic_seconds": 0.008959900002082577,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      34.0,
+      34.0,
+      34.0,
+      34.0
+     ],
+     "joint": 34.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15702,
+   "lp_solves": 213,
+   "pair_variables": 98,
+   "final_rows": null,
+   "seconds": 0.42291019999902346,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 111,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15702,
+   "lp_solves": 213,
+   "pair_variables": 196,
+   "final_rows": 508,
+   "seconds": 0.4335334999996121,
+   "diagnostic_seconds": 0.0076852000020153355,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      31.5,
+      31.5
+     ],
+     "joint": 31.5
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15702,
+   "lp_solves": 213,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.4520693000013125,
+   "diagnostic_seconds": 0.009894300001178635,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      31.5,
+      31.5,
+      31.5,
+      31.5
+     ],
+     "joint": 31.5
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15702,
+   "lp_solves": 213,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.4227166999990004,
+   "diagnostic_seconds": 0.00921809999999823,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      31.5,
+      31.5,
+      31.5,
+      31.5
+     ],
+     "joint": 31.5
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8993,
+   "lp_solves": 108,
+   "pair_variables": 98,
+   "final_rows": null,
+   "seconds": 0.2382249000002048,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 111,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8993,
+   "lp_solves": 108,
+   "pair_variables": 196,
+   "final_rows": 508,
+   "seconds": 0.25577180000254884,
+   "diagnostic_seconds": 0.009152399998129113,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8993,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.26515280000239727,
+   "diagnostic_seconds": 0.010344900001655333,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 8993,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.2650997999990068,
+   "diagnostic_seconds": 0.011446100001194282,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 9171,
+   "lp_solves": 108,
+   "pair_variables": 98,
+   "final_rows": null,
+   "seconds": 0.23994999999922584,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 111,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 9171,
+   "lp_solves": 108,
+   "pair_variables": 196,
+   "final_rows": 508,
+   "seconds": 0.26052119999803836,
+   "diagnostic_seconds": 0.008595000002969755,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 9171,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.27035760000217124,
+   "diagnostic_seconds": 0.011142800001834985,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 9171,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.2565195999995922,
+   "diagnostic_seconds": 0.007378899998002453,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 7994,
+   "lp_solves": 108,
+   "pair_variables": 98,
+   "final_rows": null,
+   "seconds": 0.22839569999996456,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 111,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 7994,
+   "lp_solves": 108,
+   "pair_variables": 196,
+   "final_rows": 508,
+   "seconds": 0.24425680000058492,
+   "diagnostic_seconds": 0.008124199997837422,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      36.0,
+      36.0
+     ],
+     "joint": 36.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 7994,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.2341801000002306,
+   "diagnostic_seconds": 0.012207499999931315,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      36.0,
+      36.0,
+      36.0,
+      36.0
+     ],
+     "joint": 36.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 7994,
+   "lp_solves": 108,
+   "pair_variables": 391,
+   "final_rows": 844,
+   "seconds": 0.2523892000026535,
+   "diagnostic_seconds": 0.011147000001074048,
+   "support_rows": 111,
+   "joint_rounds": [
+    {
+     "individual": [
+      36.0,
+      36.0,
+      36.0,
+      36.0
+     ],
+     "joint": 36.0
+    }
+   ],
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5",
+     "r4c4=9",
+     "r6c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15101,
+   "lp_solves": 154,
+   "pair_variables": 140,
+   "final_rows": null,
+   "seconds": 0.5014904999989085,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 140,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15101,
+   "lp_solves": 154,
+   "pair_variables": 283,
+   "final_rows": 580,
+   "seconds": 0.4780501000022923,
+   "diagnostic_seconds": 0.009367300001031253,
+   "support_rows": 140,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.8,
+      60.8
+     ],
+     "joint": 60.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15101,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.49979440000242903,
+   "diagnostic_seconds": 0.01563209999949322,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.8,
+      60.8,
+      60.8,
+      60.8
+     ],
+     "joint": 60.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 15101,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.5139440000020841,
+   "diagnostic_seconds": 0.01611640000191983,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.8,
+      60.8,
+      60.8,
+      60.8
+     ],
+     "joint": 60.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 14126,
+   "lp_solves": 154,
+   "pair_variables": 140,
+   "final_rows": null,
+   "seconds": 0.45040480000170646,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 140,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 14126,
+   "lp_solves": 154,
+   "pair_variables": 283,
+   "final_rows": 580,
+   "seconds": 0.4739339999978256,
+   "diagnostic_seconds": 0.012239199997566175,
+   "support_rows": 140,
+   "joint_rounds": [
+    {
+     "individual": [
+      56.0,
+      56.0
+     ],
+     "joint": 56.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 14126,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.4781851000007009,
+   "diagnostic_seconds": 0.013172899998608045,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      56.0,
+      56.0,
+      56.0,
+      56.0
+     ],
+     "joint": 56.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 14126,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.4926305000008142,
+   "diagnostic_seconds": 0.013780000001133885,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      56.0,
+      56.0,
+      56.0,
+      56.0
+     ],
+     "joint": 56.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 13562,
+   "lp_solves": 154,
+   "pair_variables": 140,
+   "final_rows": null,
+   "seconds": 0.4611734999998589,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 140,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 13562,
+   "lp_solves": 154,
+   "pair_variables": 283,
+   "final_rows": 580,
+   "seconds": 0.45784220000132336,
+   "diagnostic_seconds": 0.009741699999722186,
+   "support_rows": 140,
+   "joint_rounds": [
+    {
+     "individual": [
+      45.3333333,
+      45.3333333
+     ],
+     "joint": 45.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 13562,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.4891291000021738,
+   "diagnostic_seconds": 0.013865799999621231,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      45.3333333,
+      45.3333333,
+      45.3333333,
+      45.3333333
+     ],
+     "joint": 45.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 13562,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.4867701000002853,
+   "diagnostic_seconds": 0.01399219999802881,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      45.3333333,
+      45.3333333,
+      45.3333333,
+      45.3333333
+     ],
+     "joint": 45.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 11751,
+   "lp_solves": 154,
+   "pair_variables": 140,
+   "final_rows": null,
+   "seconds": 0.41905880000194884,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 140,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 11751,
+   "lp_solves": 154,
+   "pair_variables": 283,
+   "final_rows": 580,
+   "seconds": 0.4369191999976465,
+   "diagnostic_seconds": 0.011522099997819168,
+   "support_rows": 140,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.0,
+      70.0
+     ],
+     "joint": 70.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 11751,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.46234670000194455,
+   "diagnostic_seconds": 0.01565400000254158,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.0,
+      70.0,
+      70.0,
+      70.0
+     ],
+     "joint": 70.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 11751,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.45359689999895636,
+   "diagnostic_seconds": 0.014133600001514424,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.0,
+      70.0,
+      70.0,
+      70.0
+     ],
+     "joint": 70.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 10828,
+   "lp_solves": 154,
+   "pair_variables": 140,
+   "final_rows": null,
+   "seconds": 0.3905806000002485,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 140,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 10828,
+   "lp_solves": 154,
+   "pair_variables": 283,
+   "final_rows": 580,
+   "seconds": 0.41393890000108513,
+   "diagnostic_seconds": 0.01050319999922067,
+   "support_rows": 140,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 10828,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.42797979999886593,
+   "diagnostic_seconds": 0.014268200000515208,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0,
+      73.0,
+      73.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 10828,
+   "lp_solves": 154,
+   "pair_variables": 564,
+   "final_rows": 964,
+   "seconds": 0.43071860000054585,
+   "diagnostic_seconds": 0.015404199999466073,
+   "support_rows": 142,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0,
+      73.0,
+      73.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9",
+     "r2c9=5",
+     "r9c9=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20899,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.8708504999995057,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 159,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21202,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9031992999989598,
+   "diagnostic_seconds": 0.018038800000795163,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      51.0,
+      51.0
+     ],
+     "joint": 51.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21798,
+   "lp_solves": 227,
+   "pair_variables": 847,
+   "final_rows": 1144,
+   "seconds": 0.9660836999973981,
+   "diagnostic_seconds": 0.036922200000844896,
+   "support_rows": 184,
+   "joint_rounds": [
+    {
+     "individual": [
+      51.0,
+      51.0,
+      16.3333333,
+      12.0
+     ],
+     "joint": 51.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r8c2=7",
+     "r1c8=1"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21202,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.8944489000023168,
+   "diagnostic_seconds": 0.019380999998247717,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      51.0,
+      51.0
+     ],
+     "joint": 51.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22218,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.9249842999997782,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 159,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22578,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9329894999973476,
+   "diagnostic_seconds": 0.02206809999916004,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 23325,
+   "lp_solves": 227,
+   "pair_variables": 853,
+   "final_rows": 1144,
+   "seconds": 0.9773061999985657,
+   "diagnostic_seconds": 0.03262399999948684,
+   "support_rows": 161,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      20.0,
+      16.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r1c9=3",
+     "r1c8=1"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22578,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.94702789999792,
+   "diagnostic_seconds": 0.02248680000047898,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21761,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.9079941999989387,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 159,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22114,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9302991000004113,
+   "diagnostic_seconds": 0.026008400000137044,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      59.0,
+      59.0
+     ],
+     "joint": 59.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22802,
+   "lp_solves": 227,
+   "pair_variables": 850,
+   "final_rows": 1144,
+   "seconds": 0.9579879000011715,
+   "diagnostic_seconds": 0.03971810000075493,
+   "support_rows": 179,
+   "joint_rounds": [
+    {
+     "individual": [
+      59.0,
+      59.0,
+      13.0,
+      11.0
+     ],
+     "joint": 59.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r7c2=8",
+     "r5c6=6"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22114,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9274227999994764,
+   "diagnostic_seconds": 0.022727899999154033,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      59.0,
+      59.0
+     ],
+     "joint": 59.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24088,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.9138563999986218,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 159,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24406,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9770246000007319,
+   "diagnostic_seconds": 0.022901000000274507,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24952,
+   "lp_solves": 227,
+   "pair_variables": 849,
+   "final_rows": 1144,
+   "seconds": 1.001036000001477,
+   "diagnostic_seconds": 0.02899740000066231,
+   "support_rows": 179,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0,
+      18.3333333,
+      15.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r4c4=7",
+     "r5c6=6"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24406,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9847421000013128,
+   "diagnostic_seconds": 0.026816000001417706,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.0,
+      60.0
+     ],
+     "joint": 60.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27523,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 1.0311296999971091,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 159,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27874,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0623340000020107,
+   "diagnostic_seconds": 0.022838500000943895,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.8,
+      70.8
+     ],
+     "joint": 70.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 28520,
+   "lp_solves": 227,
+   "pair_variables": 853,
+   "final_rows": 1144,
+   "seconds": 1.092066099998192,
+   "diagnostic_seconds": 0.03743190000022878,
+   "support_rows": 179,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.8,
+      70.8,
+      16.8,
+      16.6
+     ],
+     "joint": 70.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r1c9=3",
+     "r4c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27874,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0551951999987068,
+   "diagnostic_seconds": 0.020961899997928413,
+   "support_rows": 157,
+   "joint_rounds": [
+    {
+     "individual": [
+      70.8,
+      70.8
+     ],
+     "joint": 70.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20509,
+   "lp_solves": 194,
+   "pair_variables": 184,
+   "final_rows": null,
+   "seconds": 0.7286161000010907,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 168,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20832,
+   "lp_solves": 194,
+   "pair_variables": 365,
+   "final_rows": 664,
+   "seconds": 0.7669566999975359,
+   "diagnostic_seconds": 0.019202600000426173,
+   "support_rows": 200,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.0,
+      71.0
+     ],
+     "joint": 71.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 19967,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7663208999983908,
+   "diagnostic_seconds": 0.016230699999141507,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.0,
+      71.0,
+      71.0,
+      71.0
+     ],
+     "joint": 71.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 19967,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7908288999969955,
+   "diagnostic_seconds": 0.018454000000929227,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.0,
+      71.0,
+      71.0,
+      71.0
+     ],
+     "joint": 71.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20252,
+   "lp_solves": 194,
+   "pair_variables": 184,
+   "final_rows": null,
+   "seconds": 0.7204807000016444,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 168,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20579,
+   "lp_solves": 194,
+   "pair_variables": 365,
+   "final_rows": 664,
+   "seconds": 0.7748981000004278,
+   "diagnostic_seconds": 0.020364200001495192,
+   "support_rows": 200,
+   "joint_rounds": [
+    {
+     "individual": [
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 19717,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7443033000017749,
+   "diagnostic_seconds": 0.01538819999768748,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      62.0,
+      62.0,
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 19717,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7617291999995359,
+   "diagnostic_seconds": 0.015180899998085806,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      62.0,
+      62.0,
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21992,
+   "lp_solves": 194,
+   "pair_variables": 184,
+   "final_rows": null,
+   "seconds": 0.7398567000018375,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 168,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22317,
+   "lp_solves": 194,
+   "pair_variables": 365,
+   "final_rows": 664,
+   "seconds": 0.7861207999994804,
+   "diagnostic_seconds": 0.01770570000007865,
+   "support_rows": 200,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21442,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7824523999988742,
+   "diagnostic_seconds": 0.015175299999100389,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21442,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.7838246000028448,
+   "diagnostic_seconds": 0.017592300002434058,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 35609,
+   "lp_solves": 385,
+   "pair_variables": 184,
+   "final_rows": null,
+   "seconds": 1.2744888000015635,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 168,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 35777,
+   "lp_solves": 385,
+   "pair_variables": 365,
+   "final_rows": 664,
+   "seconds": 1.3020383000002766,
+   "diagnostic_seconds": 0.015810500000952743,
+   "support_rows": 200,
+   "joint_rounds": [
+    {
+     "individual": [
+      43.5,
+      43.5
+     ],
+     "joint": 43.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 35324,
+   "lp_solves": 385,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 1.3032181000016863,
+   "diagnostic_seconds": 0.0163187000034668,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      43.5,
+      43.5,
+      43.5,
+      43.5
+     ],
+     "joint": 43.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 35324,
+   "lp_solves": 385,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 1.2967438000014226,
+   "diagnostic_seconds": 0.012382699998852331,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      43.5,
+      43.5,
+      43.5,
+      43.5
+     ],
+     "joint": 43.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24076,
+   "lp_solves": 194,
+   "pair_variables": 184,
+   "final_rows": null,
+   "seconds": 0.8100926000006439,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 168,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 24386,
+   "lp_solves": 194,
+   "pair_variables": 365,
+   "final_rows": 664,
+   "seconds": 0.8514759999998205,
+   "diagnostic_seconds": 0.020094400002562907,
+   "support_rows": 200,
+   "joint_rounds": [
+    {
+     "individual": [
+      52.5,
+      52.5
+     ],
+     "joint": 52.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 23537,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.8246780999979819,
+   "diagnostic_seconds": 0.01564470000084839,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      52.5,
+      52.5,
+      52.5,
+      52.5
+     ],
+     "joint": 52.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 23537,
+   "lp_solves": 194,
+   "pair_variables": 722,
+   "final_rows": 1104,
+   "seconds": 0.8258538000009139,
+   "diagnostic_seconds": 0.014333700000861427,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      52.5,
+      52.5,
+      52.5,
+      52.5
+     ],
+     "joint": 52.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7",
+     "r2c2=6",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 25277,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.9621165999997174,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 161,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 25643,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0053482999974221,
+   "diagnostic_seconds": 0.017263700003240956,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.6666667,
+      60.6666667
+     ],
+     "joint": 60.6666667
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 26275,
+   "lp_solves": 227,
+   "pair_variables": 848,
+   "final_rows": 1144,
+   "seconds": 1.0507491000025766,
+   "diagnostic_seconds": 0.03716609999901266,
+   "support_rows": 172,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.6666667,
+      60.6666667,
+      17.6666667,
+      17.6666667
+     ],
+     "joint": 60.6666667
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r4c4=7",
+     "r7c2=8"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 25643,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0324548999997205,
+   "diagnostic_seconds": 0.02713729999959469,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      60.6666667,
+      60.6666667
+     ],
+     "joint": 60.6666667
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22263,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.9029123999971489,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 161,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22655,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9528640999997151,
+   "diagnostic_seconds": 0.021747399998275796,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 23238,
+   "lp_solves": 227,
+   "pair_variables": 848,
+   "final_rows": 1144,
+   "seconds": 0.9804691999997885,
+   "diagnostic_seconds": 0.03166679999776534,
+   "support_rows": 175,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0,
+      18.0,
+      15.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r7c2=8",
+     "r4c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 22655,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9555031000018062,
+   "diagnostic_seconds": 0.026400399998237845,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      73.0,
+      73.0
+     ],
+     "joint": 73.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 20937,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 0.8656890999991447,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 161,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21344,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.8869709999999031,
+   "diagnostic_seconds": 0.026934599998639897,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21389,
+   "lp_solves": 227,
+   "pair_variables": 847,
+   "final_rows": 1144,
+   "seconds": 0.9352537999984634,
+   "diagnostic_seconds": 0.028045899998687673,
+   "support_rows": 187,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0,
+      15.0,
+      12.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r5c6=6",
+     "r6c2=6"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 21344,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 0.9217978999986371,
+   "diagnostic_seconds": 0.027495800000906456,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      63.0,
+      63.0
+     ],
+     "joint": 63.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 26956,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 1.000120299999253,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 161,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27341,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0500781000009738,
+   "diagnostic_seconds": 0.022400199999538017,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      61.0,
+      61.0
+     ],
+     "joint": 61.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27898,
+   "lp_solves": 227,
+   "pair_variables": 848,
+   "final_rows": 1144,
+   "seconds": 1.0822206999982882,
+   "diagnostic_seconds": 0.031471000002056826,
+   "support_rows": 175,
+   "joint_rounds": [
+    {
+     "individual": [
+      61.0,
+      61.0,
+      18.0,
+      16.6666667
+     ],
+     "joint": 61.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r7c2=8",
+     "r4c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27341,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0470401999991736,
+   "diagnostic_seconds": 0.025405500000488246,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      61.0,
+      61.0
+     ],
+     "joint": 61.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 1,
+   "anchors": 1,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 26628,
+   "lp_solves": 227,
+   "pair_variables": 214,
+   "final_rows": null,
+   "seconds": 1.0085689000006823,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 161,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27041,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0112520000002405,
+   "diagnostic_seconds": 0.01847039999847766,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.5,
+      71.5
+     ],
+     "joint": 71.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 1,
+   "anchors": 4,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27597,
+   "lp_solves": 227,
+   "pair_variables": 848,
+   "final_rows": 1144,
+   "seconds": 1.0885338000007323,
+   "diagnostic_seconds": 0.041197899998223875,
+   "support_rows": 175,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.5,
+      71.5,
+      12.5,
+      12.5
+     ],
+     "joint": 71.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7",
+     "r7c2=8",
+     "r4c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 1,
+   "anchors": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 27041,
+   "lp_solves": 227,
+   "pair_variables": 426,
+   "final_rows": 688,
+   "seconds": 1.0222090000024764,
+   "diagnostic_seconds": 0.021204700002272148,
+   "support_rows": 162,
+   "joint_rounds": [
+    {
+     "individual": [
+      71.5,
+      71.5
+     ],
+     "joint": 71.5
+    }
+   ],
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 9,
+   "anchors": 9,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 418433,
+   "lp_solves": 1892,
+   "pair_variables": 1772,
+   "final_rows": null,
+   "seconds": 32.26995960000204,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 581,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c7=7"
+    ],
+    [
+     "r1c2=5"
+    ],
+    [
+     "r1c5=5"
+    ],
+    [
+     "r7c5=4"
+    ],
+    [
+     "r8c4=9"
+    ],
+    [
+     "r8c5=3"
+    ],
+    [
+     "r6c7=3"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r1c2=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 5,
+   "anchors": 10,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 193495,
+   "lp_solves": 1052,
+   "pair_variables": 1969,
+   "final_rows": 2512,
+   "seconds": 19.04682899999898,
+   "diagnostic_seconds": 0.4124415000042063,
+   "support_rows": 743,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.8,
+      0.8
+     ],
+     "joint": 0.8
+    },
+    {
+     "individual": [
+      15.5,
+      5.6666667
+     ],
+     "joint": 16.0
+    },
+    {
+     "individual": [
+      76.4285714,
+      18.9285714
+     ],
+     "joint": 76.4285714
+    }
+   ],
+   "sequence": [
+    [
+     "r1c7=7",
+     "r1c7=9"
+    ],
+    [
+     "r1c2=5",
+     "r1c5=5"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r8c4=9",
+     "r6c3=4"
+    ],
+    [
+     "r1c5=3",
+     "r6c7=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 3,
+   "anchors": 12,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 146343,
+   "lp_solves": 632,
+   "pair_variables": 2359,
+   "final_rows": 2968,
+   "seconds": 17.335249199997634,
+   "diagnostic_seconds": 0.33284000000276137,
+   "support_rows": 659,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      7.8,
+      7.8,
+      6.25,
+      5.4473684
+     ],
+     "joint": 9.8307692
+    },
+    {
+     "individual": [
+      26.1146132,
+      26.1146132,
+      26.1146132,
+      14.3557593
+     ],
+     "joint": 79.8280802
+    }
+   ],
+   "sequence": [
+    [
+     "r1c7=7",
+     "r1c7=9",
+     "r1c8=3",
+     "r3c4=3"
+    ],
+    [
+     "r6c7=3",
+     "r4c7=3",
+     "r7c1=6",
+     "r6c1=9"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4",
+     "r7c6=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 8,
+   "anchors": 19,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 495260,
+   "lp_solves": 1669,
+   "pair_variables": 3662,
+   "final_rows": 4564,
+   "seconds": 50.01554920000126,
+   "diagnostic_seconds": 1.0217851000015798,
+   "support_rows": 908,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "joint": 0.8
+    },
+    {
+     "individual": [
+      6.0,
+      5.75,
+      5.75,
+      4.0
+     ],
+     "joint": 21.5
+    },
+    {
+     "individual": [
+      38.5862069,
+      38.5862069,
+      38.5862069,
+      38.5862069
+     ],
+     "joint": 38.5862069
+    },
+    {
+     "individual": [
+      39.0,
+      39.0,
+      39.0,
+      39.0
+     ],
+     "joint": 39.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c7=7"
+    ],
+    [
+     "r1c2=5"
+    ],
+    [
+     "r1c5=5"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4"
+    ],
+    [
+     "r8c4=9"
+    ],
+    [
+     "r8c5=3",
+     "r7c6=6",
+     "r6c3=4",
+     "r6c7=3"
+    ],
+    [
+     "r1c5=3",
+     "r6c1=3",
+     "r7c6=3",
+     "r8c1=3"
+    ],
+    [
+     "r1c3=6",
+     "r1c4=6",
+     "r2c1=6",
+     "r2c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "variant": "baseline",
+   "rounds": 8,
+   "anchors": 8,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 371153,
+   "lp_solves": 1686,
+   "pair_variables": 1584,
+   "final_rows": null,
+   "seconds": 24.14085040000282,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 723,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r9c6=6"
+    ],
+    [
+     "r9c7=6"
+    ],
+    [
+     "r7c6=6"
+    ],
+    [
+     "r7c5=4"
+    ],
+    [
+     "r4c7=8"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r1c2=5"
+    ],
+    [
+     "r4c1=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "variant": "batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 548303,
+   "lp_solves": 1458,
+   "pair_variables": 2737,
+   "final_rows": 3424,
+   "seconds": 58.5905806999981,
+   "diagnostic_seconds": 0.9588809000088077,
+   "support_rows": 1264,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      7.7142857,
+      7.7142857
+     ],
+     "joint": 7.7142857
+    },
+    {
+     "individual": [
+      14.0,
+      13.0
+     ],
+     "joint": 20.3333333
+    },
+    {
+     "individual": [
+      28.0666667,
+      13.8
+     ],
+     "joint": 28.0666667
+    },
+    {
+     "individual": [
+      38.0,
+      38.0
+     ],
+     "joint": 38.0
+    },
+    {
+     "individual": [
+      41.3333333,
+      41.3333333
+     ],
+     "joint": 41.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=6",
+     "r9c7=6"
+    ],
+    [
+     "r7c6=6",
+     "r1c1=1"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r4c7=8",
+     "r3c6=3"
+    ],
+    [
+     "r1c5=3",
+     "r6c5=8"
+    ],
+    [
+     "r1c2=5",
+     "r1c6=4"
+    ],
+    [
+     "r5c9=9",
+     "r6c3=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "variant": "batch4",
+   "rounds": 6,
+   "anchors": 24,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 669739,
+   "lp_solves": 1226,
+   "pair_variables": 4587,
+   "final_rows": 5704,
+   "seconds": 122.8005198000028,
+   "diagnostic_seconds": 2.328815700002451,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      7.7142857,
+      7.7142857,
+      7.7142857,
+      2.2244898
+     ],
+     "joint": 13.5238095
+    },
+    {
+     "individual": [
+      23.6470588,
+      23.6470588,
+      23.2647059,
+      10.0882353
+     ],
+     "joint": 27.3676471
+    },
+    {
+     "individual": [
+      35.0,
+      34.0,
+      34.0,
+      34.0
+     ],
+     "joint": 35.0
+    },
+    {
+     "individual": [
+      62.0,
+      62.0,
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=6",
+     "r9c7=6",
+     "r4c8=8",
+     "r1c1=1"
+    ],
+    [
+     "r7c6=6",
+     "r2c2=5",
+     "r2c2=8",
+     "r2c6=8"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4",
+     "r9c8=8"
+    ],
+    [
+     "r7c2=3",
+     "r7c6=7",
+     "r4c7=8",
+     "r3c6=3"
+    ],
+    [
+     "r1c5=3",
+     "r3c4=8",
+     "r6c5=8",
+     "r9c6=8"
+    ],
+    [
+     "r1c2=5",
+     "r1c6=4",
+     "r1c8=3",
+     "r3c4=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "variant": "adaptive",
+   "rounds": 7,
+   "anchors": 18,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 404491,
+   "lp_solves": 1464,
+   "pair_variables": 3489,
+   "final_rows": 4336,
+   "seconds": 36.44931770000039,
+   "diagnostic_seconds": 0.807322300002852,
+   "support_rows": 1086,
+   "joint_rounds": [
+    {
+     "individual": [
+      7.7142857,
+      7.7142857,
+      7.7142857
+     ],
+     "joint": 7.7142857
+    },
+    {
+     "individual": [
+      14.0,
+      13.0,
+      8.6666667,
+      7.3333333
+     ],
+     "joint": 23.6666667
+    },
+    {
+     "individual": [
+      44.5,
+      44.5,
+      44.5,
+      44.5
+     ],
+     "joint": 44.5
+    },
+    {
+     "individual": [
+      41.3333333,
+      41.3333333,
+      41.3333333,
+      41.3333333
+     ],
+     "joint": 41.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=6"
+    ],
+    [
+     "r9c7=6"
+    ],
+    [
+     "r7c6=6"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4"
+    ],
+    [
+     "r4c7=8",
+     "r3c6=3",
+     "r8c5=3",
+     "r6c1=3"
+    ],
+    [
+     "r1c5=3",
+     "r1c8=3",
+     "r3c4=3",
+     "r6c7=3"
+    ],
+    [
+     "r1c2=7",
+     "r7c4=2",
+     "r9c2=2",
+     "r9c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "variant": "baseline",
+   "rounds": 8,
+   "anchors": 8,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 362398,
+   "lp_solves": 1686,
+   "pair_variables": 1589,
+   "final_rows": null,
+   "seconds": 26.573042100000748,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 823,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=1"
+    ],
+    [
+     "r1c1=2"
+    ],
+    [
+     "r1c2=2"
+    ],
+    [
+     "r6c1=8"
+    ],
+    [
+     "r7c5=4"
+    ],
+    [
+     "r6c1=3"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r1c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "variant": "batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 530741,
+   "lp_solves": 1458,
+   "pair_variables": 2743,
+   "final_rows": 3424,
+   "seconds": 69.33225749999838,
+   "diagnostic_seconds": 1.0546003000054043,
+   "support_rows": 991,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.0,
+      0.1212121
+     ],
+     "joint": 2.254902
+    },
+    {
+     "individual": [
+      5.3066667,
+      5.3066667
+     ],
+     "joint": 5.3066667
+    },
+    {
+     "individual": [
+      17.8461538,
+      12.6239316
+     ],
+     "joint": 20.9301994
+    },
+    {
+     "individual": [
+      35.0769231,
+      30.1538462
+     ],
+     "joint": 35.0769231
+    },
+    {
+     "individual": [
+      42.8,
+      42.8
+     ],
+     "joint": 42.8
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=1",
+     "r1c1=2"
+    ],
+    [
+     "r1c2=2",
+     "r1c4=9"
+    ],
+    [
+     "r6c1=8",
+     "r2c1=6"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r6c1=3",
+     "r7c2=3"
+    ],
+    [
+     "r6c7=3",
+     "r1c5=3"
+    ],
+    [
+     "r7c5=1",
+     "r9c6=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "variant": "batch4",
+   "rounds": 5,
+   "anchors": 20,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 566413,
+   "lp_solves": 1229,
+   "pair_variables": 3849,
+   "final_rows": 4792,
+   "seconds": 106.3393431000004,
+   "diagnostic_seconds": 1.3296618000022136,
+   "support_rows": 747,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.0,
+      0.1212121,
+      0.0882353,
+      0.0
+     ],
+     "joint": 3.6666667
+    },
+    {
+     "individual": [
+      5.2601307,
+      5.2601307,
+      5.2601307,
+      4.2666667
+     ],
+     "joint": 6.647619
+    },
+    {
+     "individual": [
+      18.8,
+      18.3258065,
+      18.0193548,
+      13.3
+     ],
+     "joint": 59.5612903
+    },
+    {
+     "individual": [
+      29.6666667,
+      29.6666667,
+      29.6666667,
+      29.6666667
+     ],
+     "joint": 29.6666667
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=1",
+     "r1c1=2",
+     "r1c2=2",
+     "r4c4=4"
+    ],
+    [
+     "r6c1=8",
+     "r2c1=6",
+     "r8c3=6",
+     "r1c4=9"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4",
+     "r9c6=8"
+    ],
+    [
+     "r6c7=3",
+     "r6c1=3",
+     "r3c4=8",
+     "r8c4=7"
+    ],
+    [
+     "r1c2=5",
+     "r3c9=5",
+     "r7c5=1",
+     "r5c2=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "variant": "adaptive",
+   "rounds": 8,
+   "anchors": 19,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 539544,
+   "lp_solves": 1670,
+   "pair_variables": 3688,
+   "final_rows": 4564,
+   "seconds": 64.85899779999818,
+   "diagnostic_seconds": 0.8280211000019335,
+   "support_rows": 1310,
+   "joint_rounds": [
+    {
+     "individual": [
+      3.5384615,
+      3.5384615,
+      3.5384615,
+      2.92
+     ],
+     "joint": 5.0
+    },
+    {
+     "individual": [
+      16.6097561,
+      11.3170732,
+      9.0243902
+     ],
+     "joint": 21.7560976
+    },
+    {
+     "individual": [
+      32.0,
+      32.0,
+      32.0,
+      32.0
+     ],
+     "joint": 32.0
+    },
+    {
+     "individual": [
+      62.0,
+      62.0,
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=1"
+    ],
+    [
+     "r1c1=2"
+    ],
+    [
+     "r1c2=2"
+    ],
+    [
+     "r6c1=8"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4",
+     "r6c5=4"
+    ],
+    [
+     "r6c1=3",
+     "r7c2=3",
+     "r3c6=3"
+    ],
+    [
+     "r3c7=3",
+     "r6c5=8",
+     "r6c7=3",
+     "r1c5=3"
+    ],
+    [
+     "r1c3=2",
+     "r4c1=2",
+     "r4c3=1",
+     "r1c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "variant": "baseline",
+   "rounds": 8,
+   "anchors": 8,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 372103,
+   "lp_solves": 1686,
+   "pair_variables": 1582,
+   "final_rows": null,
+   "seconds": 23.86941850000221,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 720,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c3=2"
+    ],
+    [
+     "r4c1=2"
+    ],
+    [
+     "r3c1=7"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r3c4=8"
+    ],
+    [
+     "r7c5=4"
+    ],
+    [
+     "r1c2=5"
+    ],
+    [
+     "r1c1=1"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "variant": "batch2",
+   "rounds": 6,
+   "anchors": 12,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 373985,
+   "lp_solves": 1256,
+   "pair_variables": 2352,
+   "final_rows": 2968,
+   "seconds": 32.36628819999896,
+   "diagnostic_seconds": 0.5649535999946238,
+   "support_rows": 1102,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      3.6923077,
+      3.6923077
+     ],
+     "joint": 3.6923077
+    },
+    {
+     "individual": [
+      16.8,
+      14.8
+     ],
+     "joint": 22.0
+    },
+    {
+     "individual": [
+      25.0,
+      25.0
+     ],
+     "joint": 25.0
+    },
+    {
+     "individual": [
+      62.0,
+      62.0
+     ],
+     "joint": 62.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c3=2",
+     "r4c1=2"
+    ],
+    [
+     "r3c1=7",
+     "r2c4=1"
+    ],
+    [
+     "r1c5=3",
+     "r6c7=3"
+    ],
+    [
+     "r3c4=8",
+     "r8c4=8"
+    ],
+    [
+     "r6c7=8",
+     "r7c5=4"
+    ],
+    [
+     "r1c7=9",
+     "r2c8=1"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "variant": "batch4",
+   "rounds": 4,
+   "anchors": 16,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 216605,
+   "lp_solves": 834,
+   "pair_variables": 3129,
+   "final_rows": 3880,
+   "seconds": 26.076652899999317,
+   "diagnostic_seconds": 0.6752515999978641,
+   "support_rows": 1073,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      12.3076923,
+      11.0769231,
+      11.0769231,
+      10.7692308
+     ],
+     "joint": 22.5384615
+    },
+    {
+     "individual": [
+      58.0,
+      58.0,
+      58.0,
+      22.7142857
+     ],
+     "joint": 58.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c3=2",
+     "r4c1=2",
+     "r4c3=2",
+     "r1c2=5"
+    ],
+    [
+     "r1c5=3",
+     "r4c4=3",
+     "r4c4=8",
+     "r4c8=8"
+    ],
+    [
+     "r7c2=7",
+     "r1c2=4",
+     "r3c6=4",
+     "r3c4=8"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1",
+     "r8c9=4",
+     "r7c2=2"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "variant": "adaptive",
+   "rounds": 6,
+   "anchors": 13,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 337596,
+   "lp_solves": 1266,
+   "pair_variables": 2548,
+   "final_rows": 3196,
+   "seconds": 24.30370320000293,
+   "diagnostic_seconds": 0.4162315999965358,
+   "support_rows": 993,
+   "joint_rounds": [
+    {
+     "individual": [
+      3.6923077,
+      3.6923077
+     ],
+     "joint": 3.6923077
+    },
+    {
+     "individual": [
+      16.8,
+      14.8,
+      14.0,
+      13.6
+     ],
+     "joint": 29.4666667
+    },
+    {
+     "individual": [
+      53.4117647,
+      53.4117647,
+      35.3529412,
+      35.3529412
+     ],
+     "joint": 53.4117647
+    }
+   ],
+   "sequence": [
+    [
+     "r1c3=2"
+    ],
+    [
+     "r4c1=2"
+    ],
+    [
+     "r3c1=7"
+    ],
+    [
+     "r1c5=3",
+     "r6c7=3"
+    ],
+    [
+     "r3c4=8",
+     "r8c4=8",
+     "r8c6=3",
+     "r1c2=4"
+    ],
+    [
+     "r5c9=5",
+     "r6c3=1",
+     "r1c8=3",
+     "r3c4=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "variant": "baseline",
+   "rounds": 10,
+   "anchors": 10,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 443935,
+   "lp_solves": 2097,
+   "pair_variables": 1971,
+   "final_rows": null,
+   "seconds": 42.17050599999857,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 605,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c4=9"
+    ],
+    [
+     "r1c7=7"
+    ],
+    [
+     "r1c7=9"
+    ],
+    [
+     "r2c8=9"
+    ],
+    [
+     "r3c4=7"
+    ],
+    [
+     "r7c4=7"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r8c6=3"
+    ],
+    [
+     "r7c5=4"
+    ],
+    [
+     "r1c8=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "variant": "batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 438908,
+   "lp_solves": 1458,
+   "pair_variables": 2731,
+   "final_rows": 3424,
+   "seconds": 56.15262010000151,
+   "diagnostic_seconds": 0.9202167999974336,
+   "support_rows": 574,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.2637363,
+      0.0
+     ],
+     "joint": 0.2637363
+    },
+    {
+     "individual": [
+      5.6,
+      5.6
+     ],
+     "joint": 9.4
+    },
+    {
+     "individual": [
+      17.0196078,
+      16.745098
+     ],
+     "joint": 24.7058824
+    },
+    {
+     "individual": [
+      80.0,
+      80.0
+     ],
+     "joint": 80.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c4=9",
+     "r1c7=7"
+    ],
+    [
+     "r1c7=9",
+     "r2c8=9"
+    ],
+    [
+     "r3c4=7",
+     "r5c8=8"
+    ],
+    [
+     "r7c4=7",
+     "r6c5=8"
+    ],
+    [
+     "r3c6=5",
+     "r6c3=4"
+    ],
+    [
+     "r1c5=3",
+     "r6c7=3"
+    ],
+    [
+     "r1c8=3",
+     "r3c4=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "variant": "batch4",
+   "rounds": 4,
+   "anchors": 16,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 188127,
+   "lp_solves": 834,
+   "pair_variables": 3113,
+   "final_rows": 3880,
+   "seconds": 27.856493800001772,
+   "diagnostic_seconds": 0.7939858000027016,
+   "support_rows": 865,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      6.6923077,
+      4.6153846,
+      4.0384615,
+      4.0384615
+     ],
+     "joint": 12.6923077
+    },
+    {
+     "individual": [
+      78.0,
+      51.0,
+      38.0,
+      34.0
+     ],
+     "joint": 78.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c4=9",
+     "r1c7=7",
+     "r1c7=9",
+     "r2c8=9"
+    ],
+    [
+     "r3c4=7",
+     "r5c8=8",
+     "r6c5=8",
+     "r6c7=8"
+    ],
+    [
+     "r8c4=3",
+     "r6c3=4",
+     "r1c2=4",
+     "r3c6=4"
+    ],
+    [
+     "r3c4=3",
+     "r6c7=3",
+     "r1c5=3",
+     "r7c5=4"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "variant": "adaptive",
+   "rounds": 10,
+   "anchors": 19,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 551496,
+   "lp_solves": 2088,
+   "pair_variables": 3663,
+   "final_rows": 4564,
+   "seconds": 60.98116659999869,
+   "diagnostic_seconds": 0.8937601000034192,
+   "support_rows": 526,
+   "joint_rounds": [
+    {
+     "individual": [
+      9.6,
+      6.8,
+      6.8,
+      6.8
+     ],
+     "joint": 18.0
+    },
+    {
+     "individual": [
+      54.0,
+      54.0,
+      50.0,
+      50.0
+     ],
+     "joint": 54.0
+    },
+    {
+     "individual": [
+      46.0,
+      46.0,
+      46.0,
+      46.0
+     ],
+     "joint": 46.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c4=9"
+    ],
+    [
+     "r1c7=7"
+    ],
+    [
+     "r1c7=9"
+    ],
+    [
+     "r2c8=9"
+    ],
+    [
+     "r3c4=7"
+    ],
+    [
+     "r7c4=7"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r8c6=3",
+     "r7c2=7",
+     "r1c2=4",
+     "r3c6=4"
+    ],
+    [
+     "r6c5=4",
+     "r8c4=4",
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r1c2=7",
+     "r4c9=1",
+     "r5c9=5",
+     "r6c3=1"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 16,
+   "anchors": 16,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1951080,
+   "lp_solves": 3098,
+   "pair_variables": 2897,
+   "final_rows": null,
+   "seconds": 299.73585580000145,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c5=9"
+    ],
+    [
+     "r6c7=9"
+    ],
+    [
+     "r1c9=4"
+    ],
+    [
+     "r4c2=2"
+    ],
+    [
+     "r7c3=1"
+    ],
+    [
+     "r8c1=9"
+    ],
+    [
+     "r3c9=8"
+    ],
+    [
+     "r9c4=4"
+    ],
+    [
+     "r3c6=4"
+    ],
+    [
+     "r4c9=7"
+    ],
+    [
+     "r4c8=1"
+    ],
+    [
+     "r5c3=2"
+    ],
+    [
+     "r1c1=9"
+    ],
+    [
+     "r5c8=4"
+    ],
+    [
+     "r9c9=2"
+    ],
+    [
+     "r1c9=7"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 11,
+   "anchors": 22,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1883947,
+   "lp_solves": 2103,
+   "pair_variables": 3906,
+   "final_rows": 5064,
+   "seconds": 401.3767509999998,
+   "diagnostic_seconds": 3.0115429000070435,
+   "support_rows": 2160,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.037037,
+      0.7619048
+     ],
+     "joint": 1.3333333
+    },
+    {
+     "individual": [
+      6.7360577,
+      3.6
+     ],
+     "joint": 6.8421053
+    },
+    {
+     "individual": [
+      7.1973684,
+      7.1973684
+     ],
+     "joint": 7.1973684
+    },
+    {
+     "individual": [
+      3.8068182,
+      2.625
+     ],
+     "joint": 4.7782868
+    },
+    {
+     "individual": [
+      3.3333333,
+      3.3333333
+     ],
+     "joint": 3.3333333
+    },
+    {
+     "individual": [
+      6.3678392,
+      6.0603015
+     ],
+     "joint": 6.7613065
+    },
+    {
+     "individual": [
+      4.4262295,
+      3.9344262
+     ],
+     "joint": 5.4918033
+    },
+    {
+     "individual": [
+      9.2636364,
+      8.9855219
+     ],
+     "joint": 11.3643098
+    },
+    {
+     "individual": [
+      19.4140625,
+      9.3367188
+     ],
+     "joint": 19.546875
+    },
+    {
+     "individual": [
+      52.5084746,
+      30.0338983
+     ],
+     "joint": 52.5084746
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=9",
+     "r1c6=6"
+    ],
+    [
+     "r6c7=9",
+     "r3c8=9"
+    ],
+    [
+     "r1c9=4",
+     "r1c5=8"
+    ],
+    [
+     "r4c2=2",
+     "r5c7=2"
+    ],
+    [
+     "r7c3=1",
+     "r7c5=2"
+    ],
+    [
+     "r1c6=8",
+     "r3c9=8"
+    ],
+    [
+     "r9c4=4",
+     "r8c2=2"
+    ],
+    [
+     "r8c2=8",
+     "r2c2=9"
+    ],
+    [
+     "r4c5=6",
+     "r2c3=6"
+    ],
+    [
+     "r4c8=9",
+     "r2c7=9"
+    ],
+    [
+     "r2c7=6",
+     "r1c7=9"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 7,
+   "anchors": 28,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1522266,
+   "lp_solves": 1325,
+   "pair_variables": 4899,
+   "final_rows": 6384,
+   "seconds": 450.3722252999978,
+   "diagnostic_seconds": 3.8464994999994815,
+   "support_rows": 2458,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.037037,
+      0.8,
+      0.7619048,
+      0.3809524
+     ],
+     "joint": 3.7826797
+    },
+    {
+     "individual": [
+      4.6695344,
+      4.1028617,
+      2.432036,
+      2.1263158
+     ],
+     "joint": 8.6254536
+    },
+    {
+     "individual": [
+      7.0033613,
+      7.0033613,
+      3.9238106,
+      3.2956232
+     ],
+     "joint": 8.2499169
+    },
+    {
+     "individual": [
+      7.5189059,
+      5.8181818,
+      5.5333333,
+      5.3670034
+     ],
+     "joint": 14.2
+    },
+    {
+     "individual": [
+      10.4725191,
+      7.4525782,
+      6.9331371,
+      5.8629003
+     ],
+     "joint": 16.3656966
+    },
+    {
+     "individual": [
+      74.0793103,
+      74.0793103,
+      74.0793103,
+      74.0793103
+     ],
+     "joint": 74.0793103
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=9",
+     "r1c6=6",
+     "r1c6=8",
+     "r2c4=9"
+    ],
+    [
+     "r6c7=9",
+     "r3c4=9",
+     "r3c8=9",
+     "r3c3=9"
+    ],
+    [
+     "r1c9=4",
+     "r1c5=8",
+     "r7c3=1",
+     "r2c3=6"
+    ],
+    [
+     "r4c2=2",
+     "r5c7=2",
+     "r1c2=9",
+     "r1c8=6"
+    ],
+    [
+     "r2c2=9",
+     "r8c2=2",
+     "r9c4=4",
+     "r5c1=9"
+    ],
+    [
+     "r9c3=8",
+     "r4c9=7",
+     "r3c1=2",
+     "r4c9=1"
+    ],
+    [
+     "r4c8=9",
+     "r5c4=9",
+     "r5c1=5",
+     "r5c8=4"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 9,
+   "anchors": 28,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1431741,
+   "lp_solves": 1719,
+   "pair_variables": 4898,
+   "final_rows": 6384,
+   "seconds": 297.12808069999664,
+   "diagnostic_seconds": 2.9338872999978776,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      1.037037,
+      0.7619048
+     ],
+     "joint": 1.3333333
+    },
+    {
+     "individual": [
+      6.7360577,
+      3.6
+     ],
+     "joint": 6.8421053
+    },
+    {
+     "individual": [
+      7.1973684,
+      7.1973684,
+      5.3508772,
+      3.6295547
+     ],
+     "joint": 7.1973684
+    },
+    {
+     "individual": [
+      4.483871,
+      4.0768197,
+      2.625,
+      2.2916667
+     ],
+     "joint": 8.0657895
+    },
+    {
+     "individual": [
+      10.6347607,
+      7.1360202,
+      6.5872616,
+      6.038623
+     ],
+     "joint": 10.6347607
+    },
+    {
+     "individual": [
+      16.1666667,
+      16.1666667,
+      9.4047619
+     ],
+     "joint": 18.2277433
+    },
+    {
+     "individual": [
+      34.6666667,
+      34.6666667,
+      34.6666667,
+      34.6666667
+     ],
+     "joint": 34.6666667
+    },
+    {
+     "individual": [
+      32.0,
+      32.0,
+      32.0,
+      32.0
+     ],
+     "joint": 32.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=9"
+    ],
+    [
+     "r6c7=9",
+     "r3c8=9"
+    ],
+    [
+     "r1c9=4",
+     "r1c5=8"
+    ],
+    [
+     "r4c2=2",
+     "r5c7=2",
+     "r1c2=9",
+     "r4c8=1"
+    ],
+    [
+     "r2c3=6",
+     "r7c3=1",
+     "r7c5=2",
+     "r1c6=8"
+    ],
+    [
+     "r2c2=9",
+     "r8c9=1",
+     "r8c2=2",
+     "r9c4=4"
+    ],
+    [
+     "r4c2=8",
+     "r5c4=8",
+     "r4c5=6"
+    ],
+    [
+     "r5c1=5",
+     "r6c2=9",
+     "r6c9=5",
+     "r8c2=5"
+    ],
+    [
+     "r1c1=6",
+     "r1c2=2",
+     "r1c5=6",
+     "r1c6=4"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 15,
+   "anchors": 15,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1438613,
+   "lp_solves": 3047,
+   "pair_variables": 2860,
+   "final_rows": null,
+   "seconds": 163.22705869999845,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 1473,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c5=3"
+    ],
+    [
+     "r2c1=4"
+    ],
+    [
+     "r3c8=4"
+    ],
+    [
+     "r1c7=6"
+    ],
+    [
+     "r3c1=4"
+    ],
+    [
+     "r8c7=2"
+    ],
+    [
+     "r1c4=4"
+    ],
+    [
+     "r6c7=7"
+    ],
+    [
+     "r7c7=2"
+    ],
+    [
+     "r6c5=1"
+    ],
+    [
+     "r7c6=2"
+    ],
+    [
+     "r2c4=4"
+    ],
+    [
+     "r4c9=1"
+    ],
+    [
+     "r1c2=5"
+    ],
+    [
+     "r4c5=6"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 8,
+   "anchors": 16,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 783743,
+   "lp_solves": 1626,
+   "pair_variables": 3054,
+   "final_rows": 3812,
+   "seconds": 100.82451379999839,
+   "diagnostic_seconds": 1.5213373999904434,
+   "support_rows": 1467,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.6,
+      0.5460317
+     ],
+     "joint": 7.030303
+    },
+    {
+     "individual": [
+      11.0,
+      6.6296296
+     ],
+     "joint": 17.0
+    },
+    {
+     "individual": [
+      8.2,
+      8.2
+     ],
+     "joint": 8.2
+    },
+    {
+     "individual": [
+      8.7843137,
+      7.047619
+     ],
+     "joint": 8.7843137
+    },
+    {
+     "individual": [
+      22.8461538,
+      7.5213675
+     ],
+     "joint": 22.8461538
+    },
+    {
+     "individual": [
+      17.5333333,
+      8.4533333
+     ],
+     "joint": 52.5333333
+    },
+    {
+     "individual": [
+      33.0,
+      33.0
+     ],
+     "joint": 33.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=3",
+     "r1c9=3"
+    ],
+    [
+     "r2c1=4",
+     "r1c7=2"
+    ],
+    [
+     "r1c7=6",
+     "r3c1=4"
+    ],
+    [
+     "r5c8=5",
+     "r6c5=5"
+    ],
+    [
+     "r6c7=7",
+     "r6c7=8"
+    ],
+    [
+     "r7c6=2",
+     "r8c7=2"
+    ],
+    [
+     "r2c4=4",
+     "r6c9=1"
+    ],
+    [
+     "r4c5=6",
+     "r4c6=1"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 7,
+   "anchors": 28,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1193810,
+   "lp_solves": 1388,
+   "pair_variables": 5189,
+   "final_rows": 6500,
+   "seconds": 239.1443705999991,
+   "diagnostic_seconds": 4.0600435999949696,
+   "support_rows": 2262,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      4.0,
+      0.7166667,
+      0.6921348,
+      0.0
+     ],
+     "joint": 7.030303
+    },
+    {
+     "individual": [
+      15.9189765,
+      8.7413258,
+      6.5808628,
+      6.5808628
+     ],
+     "joint": 19.0149254
+    },
+    {
+     "individual": [
+      24.9393939,
+      10.7755682,
+      8.7552448,
+      8.4488636
+     ],
+     "joint": 24.9393939
+    },
+    {
+     "individual": [
+      7.7714198,
+      6.2486583,
+      4.3488372,
+      4.3488372
+     ],
+     "joint": 21.0348837
+    },
+    {
+     "individual": [
+      32.6666667,
+      32.6666667,
+      32.6666667,
+      32.6666667
+     ],
+     "joint": 32.6666667
+    },
+    {
+     "individual": [
+      33.0,
+      33.0,
+      33.0,
+      33.0
+     ],
+     "joint": 33.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=3",
+     "r1c9=3",
+     "r1c9=6",
+     "r3c5=3"
+    ],
+    [
+     "r2c1=4",
+     "r1c7=2",
+     "r3c8=2",
+     "r3c9=4"
+    ],
+    [
+     "r1c7=6",
+     "r3c1=4",
+     "r5c3=4",
+     "r5c8=3"
+    ],
+    [
+     "r6c5=1",
+     "r8c4=8",
+     "r6c7=7",
+     "r4c8=8"
+    ],
+    [
+     "r7c6=2",
+     "r2c4=4",
+     "r6c9=3",
+     "r3c8=3"
+    ],
+    [
+     "r4c9=1",
+     "r6c4=1",
+     "r5c8=5",
+     "r6c5=5"
+    ],
+    [
+     "r4c5=6",
+     "r4c6=1",
+     "r4c9=4",
+     "r5c1=4"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 9,
+   "anchors": 28,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1377719,
+   "lp_solves": 1796,
+   "pair_variables": 5169,
+   "final_rows": 6500,
+   "seconds": 276.34284379999735,
+   "diagnostic_seconds": 4.925111800002924,
+   "support_rows": 2807,
+   "joint_rounds": [
+    {
+     "individual": [
+      12.6666667,
+      10.1333333,
+      10.0,
+      9.2380952
+     ],
+     "joint": 19.7111111
+    },
+    {
+     "individual": [
+      16.0909091,
+      12.0625,
+      12.0625,
+      12.0625
+     ],
+     "joint": 16.0909091
+    },
+    {
+     "individual": [
+      7.9803922,
+      6.7040998,
+      4.7181373,
+      4.2843137
+     ],
+     "joint": 11.8221971
+    },
+    {
+     "individual": [
+      15.4957386,
+      12.5568182,
+      12.5568182
+     ],
+     "joint": 15.7594697
+    },
+    {
+     "individual": [
+      16.3389831,
+      15.2881356,
+      13.2542373,
+      11.5932203
+     ],
+     "joint": 22.9491525
+    },
+    {
+     "individual": [
+      23.5,
+      23.5,
+      23.5,
+      23.5
+     ],
+     "joint": 23.5
+    },
+    {
+     "individual": [
+      40.0,
+      40.0,
+      20.4
+     ],
+     "joint": 40.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c5=3"
+    ],
+    [
+     "r2c1=4"
+    ],
+    [
+     "r3c8=4",
+     "r8c4=8",
+     "r1c7=6",
+     "r5c7=6"
+    ],
+    [
+     "r3c1=4",
+     "r5c3=4",
+     "r5c8=3",
+     "r6c3=3"
+    ],
+    [
+     "r1c4=4",
+     "r2c4=4",
+     "r7c3=2",
+     "r6c8=5"
+    ],
+    [
+     "r6c5=1",
+     "r3c8=3",
+     "r6c9=3"
+    ],
+    [
+     "r7c6=2",
+     "r4c8=6",
+     "r9c8=8",
+     "r5c1=7"
+    ],
+    [
+     "r5c8=5",
+     "r6c5=5",
+     "r6c9=1",
+     "r9c4=1"
+    ],
+    [
+     "r4c5=6",
+     "r5c8=6",
+     "r7c9=4"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 13,
+   "anchors": 13,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 990276,
+   "lp_solves": 3018,
+   "pair_variables": 2848,
+   "final_rows": null,
+   "seconds": 133.2241576999986,
+   "diagnostic_seconds": 0.0,
+   "support_rows": 1239,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c2=3"
+    ],
+    [
+     "r1c2=9"
+    ],
+    [
+     "r1c5=5"
+    ],
+    [
+     "r1c7=5"
+    ],
+    [
+     "r1c5=9"
+    ],
+    [
+     "r5c3=2"
+    ],
+    [
+     "r9c3=5"
+    ],
+    [
+     "r5c7=4"
+    ],
+    [
+     "r4c8=2"
+    ],
+    [
+     "r1c5=4"
+    ],
+    [
+     "r5c7=5"
+    ],
+    [
+     "r6c6=8"
+    ],
+    [
+     "r1c1=9"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 6,
+   "anchors": 12,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 431052,
+   "lp_solves": 1400,
+   "pair_variables": 2633,
+   "final_rows": 2968,
+   "seconds": 49.22164669999984,
+   "diagnostic_seconds": 0.8365736999985529,
+   "support_rows": 913,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      6.0,
+      6.0
+     ],
+     "joint": 6.0
+    },
+    {
+     "individual": [
+      2.7313433,
+      2.0
+     ],
+     "joint": 6.9146341
+    },
+    {
+     "individual": [
+      4.8567588,
+      4.5714286
+     ],
+     "joint": 24.9904762
+    },
+    {
+     "individual": [
+      73.8461538,
+      73.8461538
+     ],
+     "joint": 73.8461538
+    }
+   ],
+   "sequence": [
+    [
+     "r1c2=3",
+     "r1c2=9"
+    ],
+    [
+     "r1c5=5",
+     "r1c5=9"
+    ],
+    [
+     "r5c3=2",
+     "r4c3=2"
+    ],
+    [
+     "r9c3=5",
+     "r5c7=2"
+    ],
+    [
+     "r5c7=5",
+     "r1c5=4"
+    ],
+    [
+     "r1c5=6",
+     "r4c2=7"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 6,
+   "anchors": 24,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 757520,
+   "lp_solves": 1370,
+   "pair_variables": 5112,
+   "final_rows": 5704,
+   "seconds": 169.94347349999953,
+   "diagnostic_seconds": 3.424178299992491,
+   "support_rows": 1825,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      6.0,
+      6.0,
+      4.0,
+      3.3333333
+     ],
+     "joint": 9.0
+    },
+    {
+     "individual": [
+      5.3150057,
+      4.4444444,
+      4.2222222,
+      4.0
+     ],
+     "joint": 9.6666667
+    },
+    {
+     "individual": [
+      6.0857143,
+      6.0857143,
+      4.6358271,
+      3.415873
+     ],
+     "joint": 8.3961598
+    },
+    {
+     "individual": [
+      17.4774775,
+      17.4774775,
+      10.4924925,
+      4.4444444
+     ],
+     "joint": 19.3513514
+    },
+    {
+     "individual": [
+      72.6666667,
+      72.6666667,
+      72.6666667,
+      72.6666667
+     ],
+     "joint": 72.6666667
+    }
+   ],
+   "sequence": [
+    [
+     "r1c2=3",
+     "r1c2=9",
+     "r1c5=5",
+     "r1c5=9"
+    ],
+    [
+     "r5c3=2",
+     "r4c3=2",
+     "r5c7=2",
+     "r6c6=2"
+    ],
+    [
+     "r5c7=5",
+     "r6c2=2",
+     "r4c8=2",
+     "r1c6=6"
+    ],
+    [
+     "r1c5=4",
+     "r2c1=4",
+     "r4c3=4",
+     "r4c2=5"
+    ],
+    [
+     "r9c3=5",
+     "r6c2=5",
+     "r9c5=4",
+     "r8c9=9"
+    ],
+    [
+     "r6c6=6",
+     "r1c5=6",
+     "r4c2=7",
+     "r6c9=6"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 10,
+   "anchors": 24,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 940154,
+   "lp_solves": 2308,
+   "pair_variables": 5119,
+   "final_rows": 5704,
+   "seconds": 207.81386490000295,
+   "diagnostic_seconds": 3.1384943000048224,
+   "support_rows": 1522,
+   "joint_rounds": [
+    {
+     "individual": [
+      6.0,
+      6.0,
+      4.0,
+      3.3333333
+     ],
+     "joint": 9.0
+    },
+    {
+     "individual": [
+      5.3150057,
+      4.4444444,
+      4.2222222,
+      4.0
+     ],
+     "joint": 9.6666667
+    },
+    {
+     "individual": [
+      6.2079877,
+      6.2079877,
+      4.6358271,
+      3.415873
+     ],
+     "joint": 8.3961598
+    },
+    {
+     "individual": [
+      17.4774775,
+      17.4774775,
+      10.6126126
+     ],
+     "joint": 17.4774775
+    },
+    {
+     "individual": [
+      72.4,
+      72.4,
+      72.4,
+      72.4
+     ],
+     "joint": 72.4
+    }
+   ],
+   "sequence": [
+    [
+     "r1c2=3"
+    ],
+    [
+     "r1c2=9"
+    ],
+    [
+     "r1c5=5"
+    ],
+    [
+     "r1c7=5"
+    ],
+    [
+     "r1c5=9"
+    ],
+    [
+     "r5c3=2",
+     "r4c3=2",
+     "r5c7=2",
+     "r6c6=2"
+    ],
+    [
+     "r5c7=5",
+     "r6c2=2",
+     "r4c8=2",
+     "r1c6=6"
+    ],
+    [
+     "r1c5=4",
+     "r2c1=4",
+     "r4c3=4",
+     "r4c2=5"
+    ],
+    [
+     "r9c3=5",
+     "r6c2=5",
+     "r9c5=4"
+    ],
+    [
+     "r4c2=8",
+     "r1c5=6",
+     "r6c6=6",
+     "r4c2=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 24,
+   "anchors": 24,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 3381877,
+   "lp_solves": 5580,
+   "pair_variables": 5141,
+   "final_rows": null,
+   "seconds": 1200.5576871000012,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r2c4=6"
+    ],
+    [
+     "r8c2=5"
+    ],
+    [
+     "r1c2=1"
+    ],
+    [
+     "r1c2=3"
+    ],
+    [
+     "r7c9=8"
+    ],
+    [
+     "r1c3=1"
+    ],
+    [
+     "r9c8=3"
+    ],
+    [
+     "r9c7=3"
+    ],
+    [
+     "r1c4=4"
+    ],
+    [
+     "r1c5=3"
+    ],
+    [
+     "r1c7=4"
+    ],
+    [
+     "r1c5=5"
+    ],
+    [
+     "r1c6=5"
+    ],
+    [
+     "r9c2=3"
+    ],
+    [
+     "r3c3=1"
+    ],
+    [
+     "r7c1=5"
+    ],
+    [
+     "r4c8=3"
+    ],
+    [
+     "r9c7=5"
+    ],
+    [
+     "r2c2=3"
+    ],
+    [
+     "r8c1=5"
+    ],
+    [
+     "r1c8=2"
+    ],
+    [
+     "r7c7=7"
+    ],
+    [
+     "r8c8=5"
+    ],
+    [
+     "r9c6=6"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 14,
+   "anchors": 28,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2863865,
+   "lp_solves": 3349,
+   "pair_variables": 5949,
+   "final_rows": 6732,
+   "seconds": 1200.4883923999987,
+   "diagnostic_seconds": 13.83406460000333,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.328125,
+      0.328125
+     ],
+     "joint": 0.328125
+    },
+    {
+     "individual": [
+      2.488529,
+      2.4453441
+     ],
+     "joint": 2.5101215
+    },
+    {
+     "individual": [
+      2.6666667,
+      2.5
+     ],
+     "joint": 3.0
+    },
+    {
+     "individual": [
+      2.5128205,
+      1.7142857
+     ],
+     "joint": 2.5128205
+    },
+    {
+     "individual": [
+      1.7222222,
+      1.7171717
+     ],
+     "joint": 2.6829646
+    },
+    {
+     "individual": [
+      2.0444384,
+      1.9909707
+     ],
+     "joint": 2.1754484
+    },
+    {
+     "individual": [
+      1.5476813,
+      1.4524104
+     ],
+     "joint": 1.9823594
+    },
+    {
+     "individual": [
+      2.5333858,
+      1.9857665
+     ],
+     "joint": 3.7071332
+    },
+    {
+     "individual": [
+      2.7513588,
+      2.4362763
+     ],
+     "joint": 3.5242859
+    },
+    {
+     "individual": [
+      1.9225199,
+      1.8400175
+     ],
+     "joint": 2.1613281
+    },
+    {
+     "individual": [
+      1.8896263,
+      1.5991875
+     ],
+     "joint": 2.3519211
+    },
+    {
+     "individual": [
+      1.6945395,
+      1.6909719
+     ],
+     "joint": 2.7240081
+    }
+   ],
+   "sequence": [
+    [
+     "r2c4=6",
+     "r8c2=5"
+    ],
+    [
+     "r1c2=1",
+     "r1c2=3"
+    ],
+    [
+     "r7c9=8",
+     "r9c5=8"
+    ],
+    [
+     "r1c3=1",
+     "r3c3=1"
+    ],
+    [
+     "r9c8=3",
+     "r6c8=6"
+    ],
+    [
+     "r9c2=1",
+     "r9c8=2"
+    ],
+    [
+     "r3c1=2",
+     "r9c6=5"
+    ],
+    [
+     "r2c8=2",
+     "r3c9=2"
+    ],
+    [
+     "r8c1=2",
+     "r9c4=6"
+    ],
+    [
+     "r2c2=3",
+     "r4c8=3"
+    ],
+    [
+     "r4c2=5",
+     "r5c9=8"
+    ],
+    [
+     "r9c2=3",
+     "r1c2=8"
+    ],
+    [
+     "r9c8=5",
+     "r9c8=6"
+    ],
+    [
+     "r7c5=4",
+     "r1c3=2"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 9,
+   "anchors": 36,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2245067,
+   "lp_solves": 2014,
+   "pair_variables": 7513,
+   "final_rows": 8588,
+   "seconds": 1204.643127899999,
+   "diagnostic_seconds": 19.400452800004132,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.328125,
+      0.328125,
+      0.0,
+      0.0
+     ],
+     "joint": 0.328125
+    },
+    {
+     "individual": [
+      2.488529,
+      2.4453441,
+      2.4453441,
+      1.4817814
+     ],
+     "joint": 2.8761134
+    },
+    {
+     "individual": [
+      3.0227273,
+      2.6666667,
+      2.2909091,
+      2.0
+     ],
+     "joint": 4.2709719
+    },
+    {
+     "individual": [
+      3.588529,
+      1.9134434,
+      1.6872982,
+      1.6304059
+     ],
+     "joint": 4.3528586
+    },
+    {
+     "individual": [
+      1.3552008,
+      1.2691586,
+      1.2257437,
+      1.1082925
+     ],
+     "joint": 3.411056
+    },
+    {
+     "individual": [
+      2.199669,
+      2.1630262,
+      2.0393495,
+      2.0101947
+     ],
+     "joint": 4.2744412
+    },
+    {
+     "individual": [
+      2.5302065,
+      2.5035149,
+      2.4879606,
+      2.4374134
+     ],
+     "joint": 2.8992999
+    },
+    {
+     "individual": [
+      2.2471253,
+      2.2407382,
+      2.0425361,
+      1.9669006
+     ],
+     "joint": 3.991723
+    }
+   ],
+   "sequence": [
+    [
+     "r2c4=6",
+     "r8c2=5",
+     "r1c2=1",
+     "r1c2=3"
+    ],
+    [
+     "r7c9=8",
+     "r9c5=8",
+     "r1c4=4",
+     "r1c4=9"
+    ],
+    [
+     "r1c3=1",
+     "r3c3=1",
+     "r3c9=1",
+     "r9c2=1"
+    ],
+    [
+     "r6c8=6",
+     "r9c8=3",
+     "r2c8=2",
+     "r1c8=1"
+    ],
+    [
+     "r9c6=5",
+     "r9c7=5",
+     "r7c7=5",
+     "r3c4=2"
+    ],
+    [
+     "r7c9=3",
+     "r9c8=5",
+     "r8c8=2",
+     "r1c8=5"
+    ],
+    [
+     "r7c1=2",
+     "r8c8=6",
+     "r2c2=3",
+     "r9c7=3"
+    ],
+    [
+     "r8c9=2",
+     "r7c9=2",
+     "r7c9=5",
+     "r8c9=5"
+    ],
+    [
+     "r7c1=5",
+     "r7c1=1",
+     "r4c2=5",
+     "r4c1=1"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 13,
+   "anchors": 33,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2465766,
+   "lp_solves": 3047,
+   "pair_variables": 6925,
+   "final_rows": 7892,
+   "seconds": 1201.1224890999983,
+   "diagnostic_seconds": 10.934870000000956,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.328125,
+      0.328125
+     ],
+     "joint": 0.328125
+    },
+    {
+     "individual": [
+      2.488529,
+      2.4453441,
+      2.4453441,
+      1.4817814
+     ],
+     "joint": 2.8761134
+    },
+    {
+     "individual": [
+      3.0227273,
+      2.6666667,
+      2.2909091,
+      2.0
+     ],
+     "joint": 4.2709719
+    },
+    {
+     "individual": [
+      3.588529,
+      1.9134434
+     ],
+     "joint": 4.3040525
+    },
+    {
+     "individual": [
+      1.1845397,
+      0.9872878,
+      0.8213506,
+      0.7761297
+     ],
+     "joint": 2.4250844
+    },
+    {
+     "individual": [
+      2.2799002,
+      1.4886117,
+      1.4037165,
+      1.3004852
+     ],
+     "joint": 4.6209019
+    },
+    {
+     "individual": [
+      1.8743129,
+      1.475876,
+      1.4320457,
+      1.2849723
+     ],
+     "joint": 3.9238104
+    },
+    {
+     "individual": [
+      2.370478,
+      1.7795042,
+      1.7317008,
+      1.6011666
+     ],
+     "joint": 3.0595622
+    }
+   ],
+   "sequence": [
+    [
+     "r2c4=6"
+    ],
+    [
+     "r8c2=5"
+    ],
+    [
+     "r1c2=1"
+    ],
+    [
+     "r1c2=3"
+    ],
+    [
+     "r7c9=8",
+     "r9c5=8"
+    ],
+    [
+     "r1c3=1",
+     "r3c3=1",
+     "r3c9=1",
+     "r9c2=1"
+    ],
+    [
+     "r6c8=6",
+     "r9c8=3",
+     "r2c8=2",
+     "r1c8=1"
+    ],
+    [
+     "r9c6=5",
+     "r9c7=5"
+    ],
+    [
+     "r9c8=5",
+     "r9c8=2",
+     "r8c8=2",
+     "r9c8=6"
+    ],
+    [
+     "r7c1=2",
+     "r3c9=5",
+     "r9c4=6",
+     "r2c2=3"
+    ],
+    [
+     "r8c9=2",
+     "r4c7=5",
+     "r7c3=2",
+     "r7c9=2"
+    ],
+    [
+     "r5c1=6",
+     "r5c1=9",
+     "r3c3=4",
+     "r1c3=2"
+    ],
+    [
+     "r8c6=9"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 26,
+   "anchors": 26,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": true,
+   "simplex_iterations": 3288122,
+   "lp_solves": 6085,
+   "pair_variables": 5690,
+   "final_rows": null,
+   "seconds": 1203.1758950000003,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c1=8"
+    ],
+    [
+     "r1c7=6"
+    ],
+    [
+     "r1c4=2"
+    ],
+    [
+     "r1c9=2"
+    ],
+    [
+     "r1c9=3"
+    ],
+    [
+     "r2c1=8"
+    ],
+    [
+     "r2c7=6"
+    ],
+    [
+     "r2c7=8"
+    ],
+    [
+     "r7c9=5"
+    ],
+    [
+     "r2c9=5"
+    ],
+    [
+     "r7c6=5"
+    ],
+    [
+     "r6c9=4"
+    ],
+    [
+     "r9c4=2"
+    ],
+    [
+     "r9c2=4"
+    ],
+    [
+     "r8c2=2"
+    ],
+    [
+     "r5c1=1"
+    ],
+    [
+     "r7c9=4"
+    ],
+    [
+     "r8c9=4"
+    ],
+    [
+     "r8c2=1"
+    ],
+    [
+     "r5c1=7"
+    ],
+    [
+     "r8c6=3"
+    ],
+    [
+     "r9c1=4"
+    ],
+    [
+     "r6c5=4"
+    ],
+    [
+     "r4c9=3"
+    ],
+    [
+     "r8c7=3"
+    ],
+    [
+     "r9c4=4"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 15,
+   "anchors": 30,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": true,
+   "simplex_iterations": 2443921,
+   "lp_solves": 3481,
+   "pair_variables": 6506,
+   "final_rows": 7072,
+   "seconds": 1205.9788913000011,
+   "diagnostic_seconds": 24.461668200008717,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      2.0,
+      0.0
+     ],
+     "joint": 2.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.6857143,
+      0.0
+     ],
+     "joint": 0.6857143
+    },
+    {
+     "individual": [
+      1.2075472,
+      1.1446541
+     ],
+     "joint": 1.2893082
+    },
+    {
+     "individual": [
+      1.8442659,
+      1.7293759
+     ],
+     "joint": 2.2924414
+    },
+    {
+     "individual": [
+      3.4769528,
+      2.7412269
+     ],
+     "joint": 6.1434202
+    },
+    {
+     "individual": [
+      3.75,
+      3.600625
+     ],
+     "joint": 6.0704861
+    },
+    {
+     "individual": [
+      3.8206963,
+      3.7680155
+     ],
+     "joint": 3.8206963
+    },
+    {
+     "individual": [
+      2.7160969,
+      2.6329421
+     ],
+     "joint": 4.8354286
+    },
+    {
+     "individual": [
+      58.3741974,
+      58.3741974
+     ],
+     "joint": 58.3741974
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=8",
+     "r1c4=2"
+    ],
+    [
+     "r1c7=6",
+     "r1c9=2"
+    ],
+    [
+     "r2c1=8",
+     "r3c1=6"
+    ],
+    [
+     "r1c9=3",
+     "r2c7=6"
+    ],
+    [
+     "r2c9=5",
+     "r7c9=5"
+    ],
+    [
+     "r7c6=5",
+     "r2c7=8"
+    ],
+    [
+     "r6c9=4",
+     "r8c7=1"
+    ],
+    [
+     "r9c4=2",
+     "r1c3=7"
+    ],
+    [
+     "r9c2=4",
+     "r6c9=1"
+    ],
+    [
+     "r8c2=2",
+     "r5c1=7"
+    ],
+    [
+     "r9c1=2",
+     "r9c4=4"
+    ],
+    [
+     "r8c2=1",
+     "r9c4=3"
+    ],
+    [
+     "r7c4=3",
+     "r5c6=3"
+    ],
+    [
+     "r6c9=2",
+     "r9c1=4"
+    ],
+    [
+     "r2c2=4",
+     "r8c6=3"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 9,
+   "anchors": 36,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1882006,
+   "lp_solves": 2063,
+   "pair_variables": 7721,
+   "final_rows": 8440,
+   "seconds": 1049.4872292,
+   "diagnostic_seconds": 25.675728100002743,
+   "support_rows": 2124,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      2.0,
+      2.0,
+      2.0,
+      0.0
+     ],
+     "joint": 2.0
+    },
+    {
+     "individual": [
+      1.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 1.6
+    },
+    {
+     "individual": [
+      1.0769231,
+      0.7692308,
+      0.7692308,
+      0.4615385
+     ],
+     "joint": 1.8461538
+    },
+    {
+     "individual": [
+      1.6893204,
+      1.4033321,
+      1.3915742,
+      1.1705964
+     ],
+     "joint": 3.6684466
+    },
+    {
+     "individual": [
+      4.0968239,
+      4.0227348,
+      3.2848715,
+      2.9445814
+     ],
+     "joint": 8.4684355
+    },
+    {
+     "individual": [
+      4.6503528,
+      4.1481899,
+      3.1123171,
+      2.2369047
+     ],
+     "joint": 71.1799916
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=8",
+     "r1c4=2",
+     "r1c7=6",
+     "r1c9=2"
+    ],
+    [
+     "r2c1=8",
+     "r3c1=6",
+     "r1c9=3",
+     "r2c7=6"
+    ],
+    [
+     "r2c9=5",
+     "r7c9=5",
+     "r8c6=5",
+     "r8c6=7"
+    ],
+    [
+     "r1c5=5",
+     "r1c7=8",
+     "r7c6=5",
+     "r2c7=8"
+    ],
+    [
+     "r2c4=9",
+     "r6c9=4",
+     "r8c7=1",
+     "r4c7=9"
+    ],
+    [
+     "r9c4=2",
+     "r3c5=6",
+     "r3c6=6",
+     "r3c5=8"
+    ],
+    [
+     "r1c7=5",
+     "r7c4=2",
+     "r9c4=4",
+     "r9c2=4"
+    ],
+    [
+     "r8c2=1",
+     "r5c1=7",
+     "r8c2=2",
+     "r4c9=3"
+    ],
+    [
+     "r8c7=3",
+     "r9c1=2",
+     "r9c4=3",
+     "r6c9=2"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 18,
+   "anchors": 28,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 2018321,
+   "lp_solves": 4460,
+   "pair_variables": 6115,
+   "final_rows": 6616,
+   "seconds": 674.591950500002,
+   "diagnostic_seconds": 8.612211600000592,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      1.2075472,
+      0.6037736
+     ],
+     "joint": 1.2075472
+    },
+    {
+     "individual": [
+      1.8607641,
+      1.6852425,
+      1.3044741,
+      1.2405578
+     ],
+     "joint": 2.2687456
+    },
+    {
+     "individual": [
+      3.2170658,
+      3.0423359,
+      3.0102556,
+      2.8354999
+     ],
+     "joint": 5.6484133
+    },
+    {
+     "individual": [
+      26.0,
+      26.0,
+      26.0,
+      17.5
+     ],
+     "joint": 26.0
+    }
+   ],
+   "sequence": [
+    [
+     "r1c1=8"
+    ],
+    [
+     "r1c7=6"
+    ],
+    [
+     "r1c4=2"
+    ],
+    [
+     "r1c9=2"
+    ],
+    [
+     "r1c9=3"
+    ],
+    [
+     "r2c1=8"
+    ],
+    [
+     "r2c7=6"
+    ],
+    [
+     "r2c7=8"
+    ],
+    [
+     "r7c9=5"
+    ],
+    [
+     "r2c9=5"
+    ],
+    [
+     "r7c6=5"
+    ],
+    [
+     "r6c9=4"
+    ],
+    [
+     "r9c4=2"
+    ],
+    [
+     "r9c2=4",
+     "r8c7=4"
+    ],
+    [
+     "r8c2=2",
+     "r5c1=7",
+     "r6c9=2",
+     "r5c1=2"
+    ],
+    [
+     "r5c6=3",
+     "r9c1=4",
+     "r7c4=2",
+     "r9c4=3"
+    ],
+    [
+     "r8c6=3"
+    ],
+    [
+     "r4c2=6",
+     "r4c5=7",
+     "r8c5=7",
+     "r2c4=9"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 25,
+   "anchors": 25,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 3277754,
+   "lp_solves": 5882,
+   "pair_variables": 5524,
+   "final_rows": null,
+   "seconds": 1200.0795413000014,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r6c4=9"
+    ],
+    [
+     "r6c8=9"
+    ],
+    [
+     "r3c9=9"
+    ],
+    [
+     "r9c7=9"
+    ],
+    [
+     "r5c8=9"
+    ],
+    [
+     "r2c9=9"
+    ],
+    [
+     "r9c6=9"
+    ],
+    [
+     "r4c1=9"
+    ],
+    [
+     "r8c9=9"
+    ],
+    [
+     "r7c4=8"
+    ],
+    [
+     "r2c6=4"
+    ],
+    [
+     "r6c3=9"
+    ],
+    [
+     "r5c9=9"
+    ],
+    [
+     "r3c8=8"
+    ],
+    [
+     "r9c1=6"
+    ],
+    [
+     "r7c9=8"
+    ],
+    [
+     "r8c7=9"
+    ],
+    [
+     "r7c7=8"
+    ],
+    [
+     "r2c6=8"
+    ],
+    [
+     "r6c8=8"
+    ],
+    [
+     "r6c5=8"
+    ],
+    [
+     "r5c6=3"
+    ],
+    [
+     "r6c8=1"
+    ],
+    [
+     "r9c7=1"
+    ],
+    [
+     "r5c3=6"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 13,
+   "anchors": 26,
+   "exact_dual": false,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 2686116,
+   "lp_solves": 3057,
+   "pair_variables": 5732,
+   "final_rows": 6376,
+   "seconds": 802.1528679000003,
+   "diagnostic_seconds": 10.673730400005297,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.2407407,
+      0.0
+     ],
+     "joint": 0.2407407
+    },
+    {
+     "individual": [
+      4.7811321,
+      4.3584906
+     ],
+     "joint": 4.7811321
+    },
+    {
+     "individual": [
+      3.7575758,
+      2.0
+     ],
+     "joint": 4.1363636
+    },
+    {
+     "individual": [
+      4.6153846,
+      3.3846154
+     ],
+     "joint": 4.7100592
+    },
+    {
+     "individual": [
+      5.3999118,
+      2.3940887
+     ],
+     "joint": 5.3999118
+    },
+    {
+     "individual": [
+      3.1768398,
+      3.12443
+     ],
+     "joint": 3.2572373
+    },
+    {
+     "individual": [
+      6.5555556,
+      5.964952
+     ],
+     "joint": 11.3333333
+    },
+    {
+     "individual": [
+      5.5151271,
+      5.0197178
+     ],
+     "joint": 7.7513444
+    },
+    {
+     "individual": [
+      8.4388136,
+      8.2446189
+     ],
+     "joint": 11.3089441
+    },
+    {
+     "individual": [
+      8.4628819,
+      3.1616655
+     ],
+     "joint": 17.4943768
+    },
+    {
+     "individual": [
+      16.0728484,
+      8.8290788
+     ],
+     "joint": 17.8046615
+    },
+    {
+     "individual": [
+      74.0,
+      74.0
+     ],
+     "joint": 74.0
+    }
+   ],
+   "sequence": [
+    [
+     "r6c4=9",
+     "r6c8=9"
+    ],
+    [
+     "r3c9=9",
+     "r6c5=8"
+    ],
+    [
+     "r9c7=9",
+     "r2c9=9"
+    ],
+    [
+     "r5c8=9",
+     "r5c8=1"
+    ],
+    [
+     "r9c6=9",
+     "r8c9=9"
+    ],
+    [
+     "r4c1=9",
+     "r2c3=9"
+    ],
+    [
+     "r5c4=9",
+     "r7c6=5"
+    ],
+    [
+     "r7c9=6",
+     "r2c7=6"
+    ],
+    [
+     "r4c7=6",
+     "r3c8=6"
+    ],
+    [
+     "r3c8=8",
+     "r4c7=8"
+    ],
+    [
+     "r7c9=8",
+     "r8c9=4"
+    ],
+    [
+     "r3c6=8",
+     "r1c4=1"
+    ],
+    [
+     "r3c5=8",
+     "r3c9=6"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 9,
+   "anchors": 36,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2130883,
+   "lp_solves": 2130,
+   "pair_variables": 7791,
+   "final_rows": 8736,
+   "seconds": 1205.4757596000018,
+   "diagnostic_seconds": 21.31666430000405,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.2407407,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.4533333
+    },
+    {
+     "individual": [
+      4.5830513,
+      4.5113833,
+      2.621611,
+      1.1498132
+     ],
+     "joint": 4.9176008
+    },
+    {
+     "individual": [
+      4.223594,
+      1.8638234,
+      1.7695473,
+      1.5843621
+     ],
+     "joint": 7.9320988
+    },
+    {
+     "individual": [
+      3.4142369,
+      3.4142369,
+      2.1759268,
+      2.1744548
+     ],
+     "joint": 3.5361634
+    },
+    {
+     "individual": [
+      1.2519562,
+      0.8409481,
+      0.7786411,
+      0.7511737
+     ],
+     "joint": 3.0299296
+    },
+    {
+     "individual": [
+      1.4670946,
+      1.4400399,
+      1.419096,
+      1.3636291
+     ],
+     "joint": 2.124812
+    },
+    {
+     "individual": [
+      1.9431616,
+      1.9088312,
+      1.4430184,
+      1.4239353
+     ],
+     "joint": 3.9513736
+    },
+    {
+     "individual": [
+      1.9607711,
+      1.803736,
+      1.3785898,
+      1.3691338
+     ],
+     "joint": 4.1430929
+    }
+   ],
+   "sequence": [
+    [
+     "r6c4=9",
+     "r6c8=9",
+     "r6c5=8",
+     "r9c5=8"
+    ],
+    [
+     "r3c9=9",
+     "r4c2=6",
+     "r4c6=9",
+     "r7c3=3"
+    ],
+    [
+     "r2c9=9",
+     "r9c7=9",
+     "r1c2=4",
+     "r5c6=3"
+    ],
+    [
+     "r5c8=9",
+     "r6c8=8",
+     "r5c4=9",
+     "r4c1=9"
+    ],
+    [
+     "r2c3=9",
+     "r6c1=9",
+     "r3c1=6",
+     "r4c9=9"
+    ],
+    [
+     "r2c1=9",
+     "r2c5=5",
+     "r2c7=8",
+     "r2c7=9"
+    ],
+    [
+     "r2c3=6",
+     "r4c7=8",
+     "r1c7=1",
+     "r1c7=8"
+    ],
+    [
+     "r7c9=8",
+     "r3c5=8",
+     "r4c6=8",
+     "r4c5=8"
+    ],
+    [
+     "r7c4=8",
+     "r9c6=8",
+     "r8c9=9",
+     "r8c9=3"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 11,
+   "anchors": 29,
+   "exact_dual": true,
+   "solution_found": true,
+   "budget_exhausted": false,
+   "simplex_iterations": 1952134,
+   "lp_solves": 2611,
+   "pair_variables": 6355,
+   "final_rows": 7084,
+   "seconds": 599.1140336999997,
+   "diagnostic_seconds": 10.113644799992471,
+   "support_rows": 2265,
+   "joint_rounds": [
+    {
+     "individual": [
+      4.7811321,
+      4.3584906,
+      2.5566038
+     ],
+     "joint": 4.7811321
+    },
+    {
+     "individual": [
+      3.7575758,
+      2.0
+     ],
+     "joint": 4.1363636
+    },
+    {
+     "individual": [
+      4.6153846,
+      3.3846154,
+      2.7692308,
+      2.7692308
+     ],
+     "joint": 4.7100592
+    },
+    {
+     "individual": [
+      2.4553907,
+      2.4287834,
+      2.0130035,
+      1.9391691
+     ],
+     "joint": 5.8054409
+    },
+    {
+     "individual": [
+      4.1196287,
+      4.049162,
+      2.4841713,
+      2.276855
+     ],
+     "joint": 6.277095
+    },
+    {
+     "individual": [
+      5.7328899,
+      5.3575186,
+      4.5051042,
+      2.9226875
+     ],
+     "joint": 35.7207761
+    },
+    {
+     "individual": [
+      67.3333333,
+      67.3333333,
+      67.3333333,
+      67.3333333
+     ],
+     "joint": 67.3333333
+    }
+   ],
+   "sequence": [
+    [
+     "r6c4=9"
+    ],
+    [
+     "r6c8=9"
+    ],
+    [
+     "r3c9=9"
+    ],
+    [
+     "r9c7=9",
+     "r2c9=9",
+     "r1c2=4"
+    ],
+    [
+     "r5c8=9",
+     "r5c8=1"
+    ],
+    [
+     "r9c6=9",
+     "r8c9=9",
+     "r2c7=9",
+     "r3c1=9"
+    ],
+    [
+     "r4c1=9"
+    ],
+    [
+     "r2c7=6",
+     "r3c5=8",
+     "r5c4=9",
+     "r4c7=8"
+    ],
+    [
+     "r7c9=6",
+     "r8c9=4",
+     "r9c7=1",
+     "r9c1=6"
+    ],
+    [
+     "r7c9=8",
+     "r3c8=6",
+     "r4c7=6",
+     "r1c7=6"
+    ],
+    [
+     "r6c8=1",
+     "r1c7=8",
+     "r3c6=8",
+     "r1c4=1"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 23,
+   "anchors": 23,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 3391919,
+   "lp_solves": 5835,
+   "pair_variables": 5337,
+   "final_rows": null,
+   "seconds": 1200.6120589999991,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r1c4=2"
+    ],
+    [
+     "r1c2=8"
+    ],
+    [
+     "r2c2=9"
+    ],
+    [
+     "r1c4=5"
+    ],
+    [
+     "r1c5=7"
+    ],
+    [
+     "r3c3=9"
+    ],
+    [
+     "r4c1=5"
+    ],
+    [
+     "r2c2=7"
+    ],
+    [
+     "r1c5=9"
+    ],
+    [
+     "r4c2=5"
+    ],
+    [
+     "r2c7=9"
+    ],
+    [
+     "r8c9=9"
+    ],
+    [
+     "r1c7=9"
+    ],
+    [
+     "r2c5=9"
+    ],
+    [
+     "r8c7=9"
+    ],
+    [
+     "r5c7=8"
+    ],
+    [
+     "r2c2=5"
+    ],
+    [
+     "r3c1=7"
+    ],
+    [
+     "r6c1=2"
+    ],
+    [
+     "r9c9=7"
+    ],
+    [
+     "r1c6=8"
+    ],
+    [
+     "r9c5=7"
+    ],
+    [
+     "r8c7=8"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 14,
+   "anchors": 28,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2423764,
+   "lp_solves": 3534,
+   "pair_variables": 6445,
+   "final_rows": 6848,
+   "seconds": 1203.2531791000001,
+   "diagnostic_seconds": 16.865013600003294,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.7346939,
+      0.5714286
+     ],
+     "joint": 2.5714286
+    },
+    {
+     "individual": [
+      4.8666667,
+      3.2
+     ],
+     "joint": 6.4
+    },
+    {
+     "individual": [
+      1.625,
+      1.6
+     ],
+     "joint": 1.625
+    },
+    {
+     "individual": [
+      1.3928571,
+      1.2738854
+     ],
+     "joint": 3.2870748
+    },
+    {
+     "individual": [
+      2.1203156,
+      2.1002959
+     ],
+     "joint": 2.3019231
+    },
+    {
+     "individual": [
+      2.3645613,
+      1.9071331
+     ],
+     "joint": 3.2133115
+    },
+    {
+     "individual": [
+      3.2478871,
+      2.1284497
+     ],
+     "joint": 4.2860792
+    },
+    {
+     "individual": [
+      9.7223595,
+      3.4448843
+     ],
+     "joint": 9.7223595
+    }
+   ],
+   "sequence": [
+    [
+     "r1c4=2",
+     "r1c4=5"
+    ],
+    [
+     "r1c2=8",
+     "r1c5=7"
+    ],
+    [
+     "r1c5=9",
+     "r1c7=7"
+    ],
+    [
+     "r1c6=2",
+     "r1c7=8"
+    ],
+    [
+     "r3c9=4",
+     "r2c2=7"
+    ],
+    [
+     "r4c9=8",
+     "r2c2=9"
+    ],
+    [
+     "r8c7=8",
+     "r3c8=8"
+    ],
+    [
+     "r3c1=8",
+     "r4c7=2"
+    ],
+    [
+     "r8c9=8",
+     "r9c2=8"
+    ],
+    [
+     "r8c7=7",
+     "r3c6=9"
+    ],
+    [
+     "r2c5=8",
+     "r4c5=8"
+    ],
+    [
+     "r3c4=7",
+     "r2c7=7"
+    ],
+    [
+     "r6c9=7",
+     "r9c9=7"
+    ],
+    [
+     "r3c8=7",
+     "r8c9=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "seed": 0,
+   "variant": "batch4",
+   "error": "RuntimeError: Move LP failed with status 1",
+   "seconds": 923.8056781000014
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 17,
+   "anchors": 32,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2585195,
+   "lp_solves": 4328,
+   "pair_variables": 7295,
+   "final_rows": 7792,
+   "seconds": 1200.9767270000011,
+   "diagnostic_seconds": 16.416748899995582,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      1.7142857,
+      1.3714286,
+      1.2220651,
+      1.1428571
+     ],
+     "joint": 4.0
+    },
+    {
+     "individual": [
+      2.9213918,
+      2.2963918,
+      2.1111111,
+      1.802651
+     ],
+     "joint": 4.2077602
+    },
+    {
+     "individual": [
+      2.5373674,
+      2.3847478,
+      2.0732517,
+      2.0682228
+     ],
+     "joint": 4.0077603
+    },
+    {
+     "individual": [
+      2.7651157,
+      2.7308796,
+      2.5803498,
+      2.1858742
+     ],
+     "joint": 7.2222171
+    },
+    {
+     "individual": [
+      4.6044409,
+      4.4017401,
+      3.6719769,
+      3.5264897
+     ],
+     "joint": 11.2166908
+    }
+   ],
+   "sequence": [
+    [
+     "r1c4=2"
+    ],
+    [
+     "r1c2=8"
+    ],
+    [
+     "r2c2=9"
+    ],
+    [
+     "r1c4=5"
+    ],
+    [
+     "r1c5=7"
+    ],
+    [
+     "r3c3=9"
+    ],
+    [
+     "r4c1=5"
+    ],
+    [
+     "r2c2=7"
+    ],
+    [
+     "r1c5=9"
+    ],
+    [
+     "r4c2=5"
+    ],
+    [
+     "r2c7=9"
+    ],
+    [
+     "r8c9=9"
+    ],
+    [
+     "r1c7=9",
+     "r5c7=7",
+     "r2c5=9",
+     "r8c7=9"
+    ],
+    [
+     "r3c6=8",
+     "r5c8=8",
+     "r4c5=8",
+     "r5c4=3"
+    ],
+    [
+     "r3c1=7",
+     "r5c8=9",
+     "r5c1=7",
+     "r1c2=7"
+    ],
+    [
+     "r8c7=7",
+     "r6c2=6",
+     "r9c8=7",
+     "r9c9=7"
+    ],
+    [
+     "r1c9=9",
+     "r3c9=7",
+     "r1c6=9",
+     "r3c1=8"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 23,
+   "anchors": 23,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 3127190,
+   "lp_solves": 5334,
+   "pair_variables": 4831,
+   "final_rows": null,
+   "seconds": 1200.8200613000008,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r3c8=3"
+    ],
+    [
+     "r7c7=9"
+    ],
+    [
+     "r6c7=9"
+    ],
+    [
+     "r8c5=8"
+    ],
+    [
+     "r8c4=7"
+    ],
+    [
+     "r7c5=2"
+    ],
+    [
+     "r2c5=9"
+    ],
+    [
+     "r7c9=8"
+    ],
+    [
+     "r9c5=1"
+    ],
+    [
+     "r8c9=8"
+    ],
+    [
+     "r7c4=9"
+    ],
+    [
+     "r9c7=3"
+    ],
+    [
+     "r5c1=2"
+    ],
+    [
+     "r4c9=5"
+    ],
+    [
+     "r1c9=7"
+    ],
+    [
+     "r8c4=9"
+    ],
+    [
+     "r3c6=3"
+    ],
+    [
+     "r1c4=9"
+    ],
+    [
+     "r9c3=7"
+    ],
+    [
+     "r8c8=9"
+    ],
+    [
+     "r7c7=7"
+    ],
+    [
+     "r5c7=9"
+    ],
+    [
+     "r5c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 15,
+   "anchors": 30,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2757749,
+   "lp_solves": 3359,
+   "pair_variables": 6207,
+   "final_rows": 7072,
+   "seconds": 1200.9591164999983,
+   "diagnostic_seconds": 17.01181440000073,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.3333333,
+      0.0
+     ],
+     "joint": 1.3333333
+    },
+    {
+     "individual": [
+      1.2972973,
+      0.8648649
+     ],
+     "joint": 2.5945946
+    },
+    {
+     "individual": [
+      1.1868457,
+      0.5391621
+     ],
+     "joint": 1.2942192
+    },
+    {
+     "individual": [
+      0.6279085,
+      0.5795918
+     ],
+     "joint": 1.1557823
+    },
+    {
+     "individual": [
+      0.3135593,
+      0.2723214
+     ],
+     "joint": 0.3955056
+    },
+    {
+     "individual": [
+      1.7681983,
+      1.7668372
+     ],
+     "joint": 1.7722821
+    },
+    {
+     "individual": [
+      0.8880316,
+      0.7858238
+     ],
+     "joint": 1.4404163
+    },
+    {
+     "individual": [
+      3.6527204,
+      2.4773167
+     ],
+     "joint": 3.6527204
+    },
+    {
+     "individual": [
+      1.3370657,
+      1.3281592
+     ],
+     "joint": 1.3390108
+    },
+    {
+     "individual": [
+      1.0086817,
+      0.8898253
+     ],
+     "joint": 1.6680451
+    },
+    {
+     "individual": [
+      1.421584,
+      1.2818535
+     ],
+     "joint": 2.8496887
+    },
+    {
+     "individual": [
+      2.9087097,
+      2.1608939
+     ],
+     "joint": 2.9087097
+    },
+    {
+     "individual": [
+      1.1218253,
+      1.0560166
+     ],
+     "joint": 1.5827434
+    },
+    {
+     "individual": [
+      1.4469796,
+      1.2161574
+     ],
+     "joint": 1.9683321
+    }
+   ],
+   "sequence": [
+    [
+     "r3c8=3",
+     "r4c9=5"
+    ],
+    [
+     "r1c9=7",
+     "r7c4=9"
+    ],
+    [
+     "r8c4=9",
+     "r3c6=3"
+    ],
+    [
+     "r1c4=9",
+     "r1c7=5"
+    ],
+    [
+     "r5c7=7",
+     "r1c2=5"
+    ],
+    [
+     "r5c7=9",
+     "r5c8=9"
+    ],
+    [
+     "r6c6=9",
+     "r6c5=9"
+    ],
+    [
+     "r4c7=5",
+     "r9c6=1"
+    ],
+    [
+     "r6c5=5",
+     "r5c4=6"
+    ],
+    [
+     "r3c2=5",
+     "r2c5=5"
+    ],
+    [
+     "r6c3=1",
+     "r8c4=8"
+    ],
+    [
+     "r7c8=2",
+     "r9c6=2"
+    ],
+    [
+     "r5c8=7",
+     "r4c4=7"
+    ],
+    [
+     "r2c2=9",
+     "r8c4=3"
+    ],
+    [
+     "r8c1=2",
+     "r8c6=1"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 8,
+   "anchors": 32,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2472751,
+   "lp_solves": 1945,
+   "pair_variables": 6593,
+   "final_rows": 7528,
+   "seconds": 1200.1892914000018,
+   "diagnostic_seconds": 15.279988599999342,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.3333333,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 1.3333333
+    },
+    {
+     "individual": [
+      1.2972973,
+      0.8648649,
+      0.4324324,
+      0.4324324
+     ],
+     "joint": 2.7799228
+    },
+    {
+     "individual": [
+      1.239559,
+      0.8970646,
+      0.7561644,
+      0.7188519
+     ],
+     "joint": 3.1606968
+    },
+    {
+     "individual": [
+      1.7894184,
+      0.9897737,
+      0.926476,
+      0.9140701
+     ],
+     "joint": 3.5571404
+    },
+    {
+     "individual": [
+      2.5267939,
+      2.0206892,
+      1.7275986,
+      1.5468805
+     ],
+     "joint": 4.8649482
+    },
+    {
+     "individual": [
+      1.9587941,
+      1.9587941,
+      1.6366514,
+      1.4624107
+     ],
+     "joint": 4.4388826
+    },
+    {
+     "individual": [
+      1.3842221,
+      1.3747453,
+      1.2570201,
+      1.2224281
+     ],
+     "joint": 4.2872734
+    }
+   ],
+   "sequence": [
+    [
+     "r3c8=3",
+     "r4c9=5",
+     "r6c7=9",
+     "r7c4=9"
+    ],
+    [
+     "r1c9=7",
+     "r7c7=9",
+     "r9c7=3",
+     "r2c5=9"
+    ],
+    [
+     "r8c4=9",
+     "r3c6=3",
+     "r6c3=1",
+     "r8c6=7"
+    ],
+    [
+     "r1c4=9",
+     "r8c8=2",
+     "r5c8=7",
+     "r5c4=6"
+    ],
+    [
+     "r5c8=9",
+     "r8c4=4",
+     "r8c6=3",
+     "r1c7=7"
+    ],
+    [
+     "r3c4=9",
+     "r8c8=4",
+     "r8c4=7",
+     "r7c9=7"
+    ],
+    [
+     "r1c1=7",
+     "r2c8=7",
+     "r4c4=5",
+     "r9c7=4"
+    ],
+    [
+     "r1c4=5",
+     "r8c6=1",
+     "r2c3=8",
+     "r9c3=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 19,
+   "anchors": 29,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2836097,
+   "lp_solves": 4442,
+   "pair_variables": 6020,
+   "final_rows": 6844,
+   "seconds": 1203.962500900001,
+   "diagnostic_seconds": 12.452683599993179,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      1.2972973,
+      0.9480249,
+      0.6938146
+     ],
+     "joint": 2.8176367
+    },
+    {
+     "individual": [
+      1.3309372,
+      0.9373896,
+      0.7237636
+     ],
+     "joint": 2.4128157
+    },
+    {
+     "individual": [
+      1.7987546,
+      1.323332,
+      1.323332,
+      1.2957937
+     ],
+     "joint": 4.0643275
+    },
+    {
+     "individual": [
+      2.0121904,
+      1.8847922,
+      1.8219646,
+      1.6892379
+     ],
+     "joint": 3.8881665
+    }
+   ],
+   "sequence": [
+    [
+     "r3c8=3"
+    ],
+    [
+     "r7c7=9"
+    ],
+    [
+     "r6c7=9"
+    ],
+    [
+     "r8c5=8"
+    ],
+    [
+     "r8c4=7"
+    ],
+    [
+     "r7c5=2"
+    ],
+    [
+     "r2c5=9"
+    ],
+    [
+     "r7c9=8"
+    ],
+    [
+     "r9c5=1"
+    ],
+    [
+     "r8c9=8"
+    ],
+    [
+     "r7c4=9"
+    ],
+    [
+     "r9c7=3"
+    ],
+    [
+     "r5c1=2"
+    ],
+    [
+     "r4c9=5"
+    ],
+    [
+     "r1c9=7"
+    ],
+    [
+     "r8c4=9",
+     "r3c6=3",
+     "r8c8=1"
+    ],
+    [
+     "r1c4=9",
+     "r9c3=7",
+     "r5c8=7"
+    ],
+    [
+     "r4c4=5",
+     "r1c1=7",
+     "r2c8=7",
+     "r7c7=7"
+    ],
+    [
+     "r1c7=7",
+     "r2c8=9",
+     "r3c7=3",
+     "r8c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "seed": 0,
+   "variant": "baseline",
+   "rounds": 25,
+   "anchors": 25,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 3067761,
+   "lp_solves": 6011,
+   "pair_variables": 5538,
+   "final_rows": null,
+   "seconds": 1200.0524364000012,
+   "diagnostic_seconds": 0.0,
+   "support_rows": null,
+   "joint_rounds": [],
+   "sequence": [
+    [
+     "r9c6=7"
+    ],
+    [
+     "r2c5=8"
+    ],
+    [
+     "r8c5=3"
+    ],
+    [
+     "r2c5=9"
+    ],
+    [
+     "r2c6=1"
+    ],
+    [
+     "r4c1=7"
+    ],
+    [
+     "r2c2=5"
+    ],
+    [
+     "r2c8=3"
+    ],
+    [
+     "r8c9=3"
+    ],
+    [
+     "r7c5=2"
+    ],
+    [
+     "r7c5=6"
+    ],
+    [
+     "r2c9=3"
+    ],
+    [
+     "r2c9=5"
+    ],
+    [
+     "r2c9=6"
+    ],
+    [
+     "r7c8=8"
+    ],
+    [
+     "r1c3=4"
+    ],
+    [
+     "r3c7=8"
+    ],
+    [
+     "r5c3=6"
+    ],
+    [
+     "r2c8=5"
+    ],
+    [
+     "r5c6=6"
+    ],
+    [
+     "r7c6=7"
+    ],
+    [
+     "r3c7=5"
+    ],
+    [
+     "r7c3=6"
+    ],
+    [
+     "r4c2=1"
+    ],
+    [
+     "r4c1=5"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "seed": 0,
+   "variant": "batch2",
+   "rounds": 15,
+   "anchors": 30,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2682378,
+   "lp_solves": 3647,
+   "pair_variables": 6577,
+   "final_rows": 7196,
+   "seconds": 1200.6304882000004,
+   "diagnostic_seconds": 16.396181900006923,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.2,
+      0.0
+     ],
+     "joint": 0.2
+    },
+    {
+     "individual": [
+      2.3333333,
+      0.4857143
+     ],
+     "joint": 2.3333333
+    },
+    {
+     "individual": [
+      1.2857143,
+      1.1020408
+     ],
+     "joint": 2.3257897
+    },
+    {
+     "individual": [
+      1.8097298,
+      1.2238806
+     ],
+     "joint": 2.1427861
+    },
+    {
+     "individual": [
+      2.0913242,
+      1.9674658
+     ],
+     "joint": 2.2735002
+    },
+    {
+     "individual": [
+      2.0887791,
+      1.7582731
+     ],
+     "joint": 3.8877689
+    },
+    {
+     "individual": [
+      1.6865444,
+      1.648983
+     ],
+     "joint": 3.0256709
+    },
+    {
+     "individual": [
+      1.8999562,
+      1.6072156
+     ],
+     "joint": 2.6083629
+    },
+    {
+     "individual": [
+      1.7569101,
+      1.351304
+     ],
+     "joint": 2.5835072
+    },
+    {
+     "individual": [
+      2.2525388,
+      1.9184194
+     ],
+     "joint": 2.6343015
+    },
+    {
+     "individual": [
+      1.4963947,
+      1.4845773
+     ],
+     "joint": 3.0510571
+    },
+    {
+     "individual": [
+      1.2780452,
+      1.1109963
+     ],
+     "joint": 1.9635786
+    },
+    {
+     "individual": [
+      2.2843868,
+      2.2811597
+     ],
+     "joint": 2.2843868
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=7",
+     "r1c4=4"
+    ],
+    [
+     "r4c6=2",
+     "r4c6=7"
+    ],
+    [
+     "r1c4=2",
+     "r2c2=5"
+    ],
+    [
+     "r5c6=4",
+     "r8c5=4"
+    ],
+    [
+     "r5c9=2",
+     "r1c3=4"
+    ],
+    [
+     "r7c3=6",
+     "r6c2=2"
+    ],
+    [
+     "r7c6=6",
+     "r7c3=8"
+    ],
+    [
+     "r6c8=2",
+     "r2c9=5"
+    ],
+    [
+     "r9c9=3",
+     "r7c8=2"
+    ],
+    [
+     "r6c2=1",
+     "r4c1=5"
+    ],
+    [
+     "r7c6=4",
+     "r4c2=7"
+    ],
+    [
+     "r4c5=2",
+     "r5c6=2"
+    ],
+    [
+     "r2c9=6",
+     "r7c5=2"
+    ],
+    [
+     "r4c1=7",
+     "r7c6=2"
+    ],
+    [
+     "r4c2=1",
+     "r9c3=1"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "seed": 0,
+   "variant": "batch4",
+   "rounds": 9,
+   "anchors": 36,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2266489,
+   "lp_solves": 2102,
+   "pair_variables": 7782,
+   "final_rows": 8588,
+   "seconds": 1201.1453030000011,
+   "diagnostic_seconds": 21.991989400004968,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 0.0
+    },
+    {
+     "individual": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint": 1.4
+    },
+    {
+     "individual": [
+      1.6235203,
+      1.6227273,
+      1.6219512,
+      1.6130081
+     ],
+     "joint": 3.3689048
+    },
+    {
+     "individual": [
+      2.0470588,
+      1.8470588,
+      1.6791176,
+      1.6635294
+     ],
+     "joint": 4.1341236
+    },
+    {
+     "individual": [
+      2.3361342,
+      2.248288,
+      1.6607395,
+      1.5748506
+     ],
+     "joint": 4.700117
+    },
+    {
+     "individual": [
+      2.6393024,
+      2.6050658,
+      2.5134386,
+      2.2947775
+     ],
+     "joint": 6.9376742
+    },
+    {
+     "individual": [
+      2.3726423,
+      2.2666906,
+      2.2319347,
+      2.1243088
+     ],
+     "joint": 4.1546091
+    },
+    {
+     "individual": [
+      2.0075842,
+      1.9088735,
+      1.8440911,
+      1.8202848
+     ],
+     "joint": 4.0932287
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=7",
+     "r1c4=4",
+     "r1c4=7",
+     "r1c6=4"
+    ],
+    [
+     "r6c8=2",
+     "r7c5=2",
+     "r7c5=6",
+     "r7c8=2"
+    ],
+    [
+     "r7c6=2",
+     "r2c6=1",
+     "r5c3=8",
+     "r6c3=6"
+    ],
+    [
+     "r4c2=1",
+     "r4c5=6",
+     "r7c2=7",
+     "r4c1=7"
+    ],
+    [
+     "r5c3=6",
+     "r4c3=5",
+     "r7c7=7",
+     "r7c6=7"
+    ],
+    [
+     "r1c3=4",
+     "r7c5=7",
+     "r1c6=6",
+     "r9c6=6"
+    ],
+    [
+     "r4c6=7",
+     "r6c8=6",
+     "r4c8=6",
+     "r8c9=3"
+    ],
+    [
+     "r2c8=6",
+     "r8c5=4",
+     "r1c4=6",
+     "r8c4=3"
+    ],
+    [
+     "r7c6=6",
+     "r3c4=2",
+     "r3c5=2",
+     "r3c4=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "seed": 0,
+   "variant": "adaptive",
+   "rounds": 19,
+   "anchors": 33,
+   "exact_dual": false,
+   "solution_found": false,
+   "budget_exhausted": true,
+   "simplex_iterations": 2766913,
+   "lp_solves": 4574,
+   "pair_variables": 7184,
+   "final_rows": 7892,
+   "seconds": 1200.4123940999998,
+   "diagnostic_seconds": 14.861595299993496,
+   "support_rows": null,
+   "joint_rounds": [
+    {
+     "individual": [
+      3.2,
+      1.6
+     ],
+     "joint": 3.7185185
+    },
+    {
+     "individual": [
+      1.7222222,
+      1.7142857,
+      1.0,
+      0.9122807
+     ],
+     "joint": 2.7702523
+    },
+    {
+     "individual": [
+      4.729798,
+      3.168008,
+      3.0,
+      2.75
+     ],
+     "joint": 5.9484472
+    },
+    {
+     "individual": [
+      2.9404202,
+      2.3591544
+     ],
+     "joint": 3.1004724
+    },
+    {
+     "individual": [
+      2.2132392,
+      1.6158895,
+      1.428333,
+      1.3037425
+     ],
+     "joint": 4.0968045
+    },
+    {
+     "individual": [
+      1.7299313,
+      1.4859066,
+      1.3980297,
+      1.3095105
+     ],
+     "joint": 3.4828312
+    }
+   ],
+   "sequence": [
+    [
+     "r9c6=7"
+    ],
+    [
+     "r2c5=8"
+    ],
+    [
+     "r8c5=3"
+    ],
+    [
+     "r2c5=9"
+    ],
+    [
+     "r2c6=1"
+    ],
+    [
+     "r4c1=7"
+    ],
+    [
+     "r2c2=5"
+    ],
+    [
+     "r2c8=3"
+    ],
+    [
+     "r8c9=3"
+    ],
+    [
+     "r7c5=2"
+    ],
+    [
+     "r7c5=6"
+    ],
+    [
+     "r2c9=3"
+    ],
+    [
+     "r2c9=5"
+    ],
+    [
+     "r2c9=6",
+     "r9c9=3"
+    ],
+    [
+     "r1c3=4",
+     "r2c1=4",
+     "r1c6=4",
+     "r4c3=5"
+    ],
+    [
+     "r4c2=1",
+     "r6c2=3",
+     "r6c2=1",
+     "r6c2=2"
+    ],
+    [
+     "r4c9=5",
+     "r6c2=7"
+    ],
+    [
+     "r5c3=6",
+     "r3c5=7",
+     "r5c3=4",
+     "r6c4=7"
+    ],
+    [
+     "r3c7=8",
+     "r8c6=1",
+     "r3c4=2",
+     "r7c6=7"
+    ]
+   ]
+  }
+ ]
+}
