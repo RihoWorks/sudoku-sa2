@@ -69,6 +69,9 @@ def run(package):
             for item in files:
                 shutil.copy(package.with_name(item), folder / item)
             proof = json.loads(json.dumps(original))
+            if name == "drop_conditional_dual" and not proof["conditional_passes"]:
+                outcomes[name] = "not applicable: no conditional eliminations"
+                continue
             if name == "flip_matrix_entry":
                 flip_matrix_entry(folder, proof)
             elif name != "unchanged":
@@ -79,7 +82,8 @@ def run(package):
                 outcomes[name] = "accepted"
             except ValueError as error:
                 outcomes[name] = f"rejected: {error}"
-    ok = outcomes["unchanged"] == "accepted" and all(v.startswith("rejected") for k, v in outcomes.items() if k != "unchanged")
+    ok = outcomes["unchanged"] == "accepted" and all(v.startswith(("rejected", "not applicable"))
+                                                     for k, v in outcomes.items() if k != "unchanged")
     return ok, outcomes
 
 
