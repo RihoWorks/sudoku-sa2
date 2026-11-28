@@ -1,0 +1,19 @@
+{
+  "source": "lp_external_forum_line1_reduced.json",
+  "mode": "full",
+  "projection_variables": 212,
+  "full_rows": 48568,
+  "full_pair_variables": 21318,
+  "result": {
+    "rows": 48568,
+    "pair_variables": 21318,
+    "nonzeros": 219728,
+    "matrix_bytes": 2831012,
+    "build_seconds": 0.05533070000819862,
+    "solve_seconds": 0.21065439999802038,
+    "seconds": 0.26770239998586476,
+    "process_peak_bytes": 161378304,
+    "status": 0,
+    "wrong_mass": 0.0
+  }
+}

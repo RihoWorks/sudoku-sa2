@@ -1,0 +1,14 @@
+{
+  "source": "lp_external_forum_line1_reduced.json",
+  "mode": "verify",
+  "projection_variables": 212,
+  "full_rows": 48568,
+  "full_pair_variables": 21318,
+  "result": {
+    "verified_without_solving_lp": true,
+    "rows": 5704,
+    "pair_variables": 4583,
+    "nonzero_dual_rows": 1326,
+    "pair_variables_on_dual_support": 1742
+  }
+}
