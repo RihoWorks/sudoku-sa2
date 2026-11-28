@@ -15,10 +15,23 @@ Pre-registered before the first board was run (step 16 of RESEARCH_LOG.md):
   a separate follow-up and are not counted as counterexamples here.
 * H1: every sampled board ends in ``propagation``, ``conditioning`` or ``lookahead_proof``.
 * Every lookahead proof is packaged and checked with the standard-library verifier of step 10.
+
+Amendment 1, committed after stopping the first serial run and before any board had finished
+(no result was recorded or seen): boards run in parallel in 14 single-threaded worker processes,
+each round logs its progress, and each board gets a wall-clock budget of 1200 seconds counted
+from the start of its pipeline. A board whose lookahead stops on that budget is classified as
+``unresolved_budget``; like ``unresolved`` it is a candidate for a follow-up, not a counterexample.
+H1 is unchanged, so an ``unresolved_budget`` board counts against it.
 """
 
-from argparse import ArgumentParser
-import hashlib
+import os
+
+for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_variable, "1")
+
+from argparse import ArgumentParser  # noqa: E402
+from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
+import hashlib  # noqa: E402
 import json
 from pathlib import Path
 from random import Random
@@ -49,6 +62,8 @@ SAMPLE_SEED = 20261128
 SAMPLE_SIZE = 50
 EXCLUDED = (1, 2, 3)
 ANCHOR_LIMIT = 48
+BOARD_BUDGET = 1200
+WORKERS = 14
 SAMPLE_FILE = ROOT / "tdoku_forum_1106_sample50.txt"
 PACKAGE_DIR = ROOT / "certificates_forum_sample"
 
@@ -109,11 +124,18 @@ def run_board(number, givens_text):
         record.update(outcome="conditioning", seconds=perf_counter() - started)
         return record
     rows = Rows.from_domains(domains)
-    run = lookahead(rows, reference, "lookahead", 0, limit=ANCHOR_LIMIT, keep_certificate=True)
+
+    def progress(phase, anchors, wrong, seconds):
+        shown = "-" if wrong is None else f"{wrong:.4f}"
+        print(f"  #{number} {phase} anchors={anchors} wrong={shown} t={perf_counter() - started:.0f}s",
+              file=sys.stderr, flush=True)
+
+    run = lookahead(rows, reference, "lookahead", 0, limit=ANCHOR_LIMIT, keep_certificate=True,
+                    deadline=started + BOARD_BUDGET, progress=progress)
     anchors_labels = [step["added"] for step in run["rounds"] if "added" in step]
     record["lookahead"] = {key: run[key] for key in ("anchors", "anchors_at_discovery", "constructed_pairs",
                                                      "final_wrong_mass", "lp_solves", "flat_rounds", "seconds",
-                                                     "support_rows")}
+                                                     "support_rows", "budget_exhausted")}
     record["anchors"] = anchors_labels
     record["open_candidates"] = len(rows.candidates)
     certificate, method = run["zero_dual"], "rationalized_highs_dual"
@@ -125,6 +147,8 @@ def run_board(number, givens_text):
         record.update(outcome="lookahead_proof", dual_method=method, zero_dual=certificate)
     elif run["final_wrong_mass"] is not None and run["final_wrong_mass"] <= TOLERANCE:
         record["outcome"] = "lookahead_no_dual"
+    elif run["budget_exhausted"]:
+        record["outcome"] = "unresolved_budget"
     else:
         record["outcome"] = "unresolved"
     record["seconds"] = perf_counter() - started
@@ -135,16 +159,17 @@ def run_all(output):
     done = set()
     if output.exists():
         done = {json.loads(line)["number"] for line in output.read_text(encoding="utf-8").splitlines() if line}
-    for line in SAMPLE_FILE.read_text(encoding="ascii").splitlines():
-        number, givens = line.split()
-        if int(number) in done:
-            continue
-        record = run_board(int(number), givens)
-        with output.open("a", encoding="utf-8", newline="\n") as stream:
-            stream.write(json.dumps(record) + "\n")
-        extra = record.get("lookahead", {})
-        print(f"#{number}: {record['outcome']} anchors={extra.get('anchors')} {record['seconds']:.1f}s",
-              file=sys.stderr, flush=True)
+    todo = [(int(number), givens) for number, givens in
+            (line.split() for line in SAMPLE_FILE.read_text(encoding="ascii").splitlines()) if int(number) not in done]
+    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
+        futures = {pool.submit(run_board, number, givens): number for number, givens in todo}
+        for future in as_completed(futures):
+            record = future.result()
+            with output.open("a", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(record) + "\n")
+            extra = record.get("lookahead", {})
+            print(f"#{record['number']} DONE: {record['outcome']} anchors={extra.get('anchors')} "
+                  f"{record['seconds']:.1f}s", file=sys.stderr, flush=True)
 
 
 def package_all(output):

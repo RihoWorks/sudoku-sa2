@@ -56,13 +56,14 @@ def solve(model, cost):
     return result
 
 
-def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False):
+def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None):
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
     selected, rounds = [], []
     solution = certificate = support = None
     lp_count = flat = 0
+    budget_exhausted = False
     started = perf_counter()
     while True:
         keys = keys_for(rows, selected)
@@ -75,6 +76,9 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
         point = result.x[:size]
         record = {"phase": phase, "anchors": len(selected), "pair_variables": len(model[2])}
         rounds.append(record)
+        if progress is not None:
+            progress(phase, len(selected), None if solution is None else max(0.0, float(-result.fun)),
+                     perf_counter() - started)
         if solution is None:
             solution = integral_completion(rows, point)
             if solution is not None:
@@ -92,6 +96,9 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 break
         if len(selected) >= limit:
             break
+        if deadline is not None and perf_counter() > deadline:
+            budget_exhausted = True
+            break
         unused = [a for a in range(size) if a not in selected]
         fractional = np.minimum(np.clip(point, 0, 1), 1 - np.clip(point, 0, 1))
         prior = {a: (per_row_violation(rows, a, point), float(fractional[a]), -a) for a in unused}
@@ -103,6 +110,9 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                 pool = pool[:16]
             score = {}
             for a in pool:
+                if deadline is not None and perf_counter() > deadline:
+                    budget_exhausted = True
+                    break
                 trial = rows.assemble(keys + list(rows.anchor_keys(a)))
                 move = move_distance(trial, size, point)
                 lp_count += 1
@@ -112,6 +122,8 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
                     gain = wrong - max(0.0, float(-solve(trial, exact_feasible(rows, trial, solution)).fun))
                     lp_count += 1
                 score[a] = (round(gain, 7), round(move, 7))
+            if budget_exhausted:
+                break
             if all(value[0] <= GAIN_TOLERANCE for value in score.values()):
                 flat += 1
                 record["flat"] = True
@@ -124,6 +136,7 @@ def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate
             "anchors_at_discovery": next((r["anchors"] for r in rounds if r.get("found_integral_completion")), None),
             "constructed_pairs": rounds[-1]["pair_variables"], "final_wrong_mass": rounds[-1].get("wrong_mass"),
             "lp_solves": lp_count, "flat_rounds": flat, "seconds": perf_counter() - started, "rounds": rounds,
+            **({"budget_exhausted": budget_exhausted} if deadline is not None else {}),
             **({"zero_dual": certificate} if keep_certificate else {})}
 
 
