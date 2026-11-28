@@ -1578,3 +1578,106 @@ Järgmise sammuna kaalume kahte suunda:
 python -m pip install -r requirements-incremental.txt
 python lp_utility_metrics.py --output lp_utility_metrics.json
 ```
+
+## 2026-11-28 · 23 · Duaaltõendite struktuur
+
+### Hüpotees
+
+Sammud 20–22 uurisid primaalset lahendusruumi: kuidas ankur muudab lubatud punkte ja relaksatsiooni laiust. Ükski pime primaalne mõõdik ei ennustanud piisavalt hästi tõendi jaoks olulist mõju. Kasutaja ettepanekul vaatasime probleemi duaalse poole pealt: milliseid järeldusi piirangute kombinatsioonid võimaldavad. Kasutasime ainult olemasolevaid täpseid duaaltõendeid, mis on salvestatud sammudes 08–16. Lõplikku tõendit kasutasime ainult analüüsi märgendina, mitte pimeda valiku sisendina.
+
+Duaaltõendid ei ole ühesed. Iga väide kehtib salvestatud tõendi või HiGHS-i tagastatud duaali kohta.
+
+Commit'is `2ff1210e8f30e890b9cf9c8c88c6de767d3f8746` fikseerisime kaks hüpoteesi. A-osa on kirjeldav.
+
+- **H2.** Vähemalt ühe duaalse tunnuse vooru-sisese AUC mediaan hilisemate tõendiankrute ennustamisel on vähemalt 0,7.
+- **H3.** Vähemalt ühe duaalse tunnuse Spearmani korrelatsiooni mediaan \(\Delta F_w\)-ga on vähemalt 0,5 ja top-8 tabavus vähemalt 80%, nagu sammu 22 reeglis.
+
+### Metoodika
+
+- **Tõendid.** Kasutasime 28 täpset tõendit:
+  - viis Tdoku 1106 nr 1 tõendit: täismudel sammust 08 ning sammude 09–10 pime seemnega 0, referentsiga juhitud, graafivalikuga ja taastatud seemnega 3 tõend;
+  - viis Norvig `hardest` täismudeli tõendit sammust 11 (nr 3, 7, 8, 10, 11);
+  - kolm sammu 14 lookahead-tõendit;
+  - 15 sammu 16 foorumitõendit.
+
+  Kontrollisime enne statistikat, et kõigi tõendite reaindeksid sobivad ümber ehitatud mudelitega. Algne loendus 27 oli vale, sest üks Tdoku tõend oli jäänud märkamata. Parandasime selle eelregistreeringus enne commit'i.
+- **A-osa** oli kirjeldav. Tugiankur on ankur, millel on vähemalt üks nullist erinev duaalkordaja. Võrdlesime tugiridade koosseisu sama mudeli kõigi ridade koosseisuga. Reatüübid olid baasread ja korrutisread rühma \(G\) liigi järgi: lahter, rida, veerg või plokk. Mõõtsime ka kordajate märke ja nimetajaid, ankrukaalu \(\sum|y|\) koondumist ning Tdoku nr 1 viie tõendi tugiankrute kattuvust.
+- **B-osa.**
+  - **B3:** kaheksateistkümnel lookahead-trajektooril lahendasime iga skautimisoleku skautimis-LP uuesti, seemnega 0. Iga valimata ankru kohta arvutasime neli tunnust:
+    - \(x_a\) taandatud kulu absoluutväärtus;
+    - \(a\)-d sisaldavate baasridade duaalide absoluutväärtuste summa;
+    - nende valitud ankrute korrutisridade duaalide summa, kus \(a\) esineb partnerina;
+    - murdarvulisus.
+
+    Märgend oli, kas \(a\) on laua lõpliku tõendi tugiankur.
+  - **B4:** samad tunnused sammu 22 olekutes \(\Delta F_w\) suhtes.
+
+### Tulemused
+
+**A-osa.** [Tulemused](lp_dual_structure_a.json)
+
+| Tugiridade osakaal / mudeli ridade osakaal | Mediaan | Vahemik | Tõendeid, kus suhe on üle 1 |
+| --- | ---: | --- | ---: |
+| Baasread | **2,11** | 1,32–40,4 | 28 / 28 |
+| Lahtri korrutisread | **1,09** | 0,88–1,40 | 26 / 28 |
+| Rea korrutisread | 0,94 | 0,49–1,07 | 3 / 28 |
+| Veeru korrutisread | 0,92 | 0,32–1,03 | 3 / 28 |
+| Ploki korrutisread | **0,80** | 0,35–0,90 | **0 / 28** |
+
+- **Ankrute kasutus.** Adaptiivsetes ja lookahead-tõendites kasutati tõendis 380 valitud ankrut 401-st (95%). Kõige rohkem kasutamata ankruid oli graafivaliku tõendis (6/32) ja foorumi nr 325 tõendis (6/12). Täismudeli tõendite tugi hõlmas enamikku ankrutest, näiteks 195/212 ja 175/199. Erandiks oli Norvigi nr 7 (22/91).
+- **Kaalu koondumine.** Täismudeli tõendites kandis 20% tugiankrutest mediaanis 89% kogukaalust, adaptiivsetes ja lookahead-tõendites 71%.
+- **Kordajate märgid.** Negatiivseid kordajaid oli kõigis tõendites 51–58%.
+- **Tdoku nr 1 viie tõendi tugiankrute kattuvus** jäi Jaccardi sarnasuse järgi vahemikku **0,06–0,25**.
+
+**B-osa.** [Tulemused](lp_dual_structure_b.json)
+
+| Tunnus | B3 AUC tõendiankrute ennustamisel (257 olekut) | B4 Spearman \(\Delta F_w\)-ga (23 olekut) | B4 top-8 tabavus |
+| --- | ---: | ---: | ---: |
+| taandatud kulu | 0,41 | −0,01 | 0% |
+| baasridade duaal | 0,49 | 0,01 | 13% |
+| partnerridade duaal | 0,50 | 0,00 | 4% |
+| murdarvulisus (võrdlus) | 0,61 | 0,03 | 4% |
+
+AUC hilisema valiku ennustamisel ilma kasutuse tingimuseta oli peaaegu sama, sest 95% valitud ankrutest kuulus tõendisse.
+
+### Interpretatsioon
+
+**H2 ja H3 lükati ümber.** Skautimis-LP duaalid ei sisalda infot hilisemate tõendiankrute ega tõendi jaoks olulise mõju kohta. Taandatud kulu on isegi vastupidise märgiga (AUC 0,41): ankrud, mille taandatud kulu on null, satuvad tõendisse sagedamini. See on sama nähtus mis sammudes 21–22. Skautimis-LP primaalne lahend ja duaal kirjeldavad ühe juhusliku sihisuuna optimaalsust, tõendile on aga oluline teine suund: valede kandidaatide välistamine.
+
+**A-osa annab esimese korduva algebralise struktuuri.** Kõigis 28 tõendis, kõigil üheksal eri laual ja nelja eri meetodiga leitud tõendites:
+
+- baasread on tugevalt üleesindatud;
+- lahtrikorrutised on veidi üleesindatud;
+- plokikorrutised on alati alaesindatud.
+
+Lahtrikorrutise rida \(\sum_{b\in G} y_{ab}=x_a\) väljendab järeldust „kui \(a\) kehtib, peab lahter \(G\) võtma mõne \(a\)-ga sobiva väärtuse“. Sudoku inimtehnikate keeles meenutab see lahtrite kaudu kulgevaid sundahelaid. Plokikorrutised on aga tõenäoliselt suures osas kaetud rea- ja veerusuhetega. Võrdlusalus on mudeli enda ridade koosseis, mitte kehtivate tõendite nullmudel. Seega on tulemus kirjeldav ja põhjuslik seletus jääb kontrollimata.
+
+Tdoku nr 1 tõendite väike kattuvus näitab, et sama laua kohta on palju sisuliselt erinevaid väikesi tõendeid. See on kooskõlas kasutaja tähelepanekuga, et ühe tõendi tugi ei kirjelda kõiki kasulikke ankrukombinatsioone. Samuti selgitab see, miks ükski kohalik tunnus ei suuda kindlat tõendit ette ennustada.
+
+Ulatus: 28 tõendit üheksal laual, skautimisseeme 0 ja üks duaal HiGHS-ist iga skautimisoleku kohta.
+
+### Otsused
+
+Skautimis-LP duaale valikusignaalina ei kasuta. Sammude 20–23 ühine järeldus on, et kõik seni pimesi arvutatud primaalsed ja duaalsed signaalid on seotud juhusliku skautimissuunaga. Tõend vajab aga välistamissuunda, mis on teada alles pärast lahendi leidmist. Pärast lahendi leidmist muutub \(F_w\) pimedaks ja tõend järgneb sammude 12–16 põhjal kohe. Seega on lahtine probleem kitsam, kui seni paistis: on vaja pimedat edenemismõõtu **enne** lahendi leidmist, mis kirjeldaks lähenemist täisarvulisele punktile, mitte juhusliku suuna optimumi.
+
+Korduv koosseis (lahtrikorrutised ülekaalus, plokikorrutised alakaalus) jääb uueks hüpoteesiks. Seda saaks kontrollida mudeli ehitamise reeglina: kas ainult lahtri- ja rea- või veerukorrutistega ankrud annavad sama tõendusjõu väiksema mudeliga?
+
+### Lahtised küsimused
+
+- Milline pime mõõt kirjeldab skautimisfaasis lähenemist täisarvulisele punktile? Kandidaadid on murdarvulisuse summa mitme suuna optimumides ja lahtrite entroopia.
+- Kas plokikorrutisridade väljajätmine säilitab tõendusjõu ja vähendab mudelit? Kas see tulemus kehtib ka kehtivate tõendite nullmudeli suhtes?
+- Kas sama laua eri tõendid jagavad mingit ühist tuuma, näiteks paaride tasemel, mida sammu 11 analüüs juba osaliselt näitas?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `2ff1210e8f30e890b9cf9c8c88c6de767d3f8746`: eelregistreering;
+  - `33c7a2d53a397950f750eefbd39f7888e48b5e53`: tulemused.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. B-osa kestis 41 s.
+- **Seemned** Skautimissiht seemnega 0. Muud juhuslikkust ei kasutatud.
+- **Artefaktid** [Analüüsikood](lp_dual_structure.py)
+
+```powershell
+python lp_dual_structure.py a --output lp_dual_structure_a.json
+python lp_dual_structure.py b --output lp_dual_structure_b.json
+```
