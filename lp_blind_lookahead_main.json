@@ -1,0 +1,5717 @@
+{
+ "preregistered": {
+  "set": "main",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "selectors": [
+   "fractionality",
+   "lookahead",
+   "lookahead_top16"
+  ],
+  "anchor_limit": 32,
+  "lp_time_limit": 15
+ },
+ "cases": [
+  {
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "open_candidates": 212,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 32,
+     "solution_found": false,
+     "exact_dual": false,
+     "support_rows": null,
+     "anchors_at_discovery": null,
+     "constructed_pairs": 5984,
+     "final_wrong_mass": null,
+     "lp_solves": 33,
+     "flat_rounds": 0,
+     "seconds": 13.591155900000103,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 201,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 401,
+       "added": "r1c5=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 600,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 800,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 999,
+       "added": "r2c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1196,
+       "added": "r3c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1387,
+       "added": "r3c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1584,
+       "added": "r3c9=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1781,
+       "added": "r3c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1973,
+       "added": "r4c2=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2163,
+       "added": "r3c6=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2354,
+       "added": "r3c9=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2542,
+       "added": "r4c3=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2731,
+       "added": "r3c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2922,
+       "added": "r4c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3110,
+       "added": "r4c9=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3298,
+       "added": "r5c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3484,
+       "added": "r4c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3667,
+       "added": "r4c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 3854,
+       "added": "r4c9=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4041,
+       "added": "r4c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4221,
+       "added": "r8c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4399,
+       "added": "r3c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4580,
+       "added": "r7c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 4757,
+       "added": "r8c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 4935,
+       "added": "r7c9=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 27,
+       "pair_variables": 5112,
+       "added": "r9c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 28,
+       "pair_variables": 5283,
+       "added": "r6c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 29,
+       "pair_variables": 5457,
+       "added": "r9c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 30,
+       "pair_variables": 5631,
+       "added": "r9c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 31,
+       "pair_variables": 5806,
+       "added": "r3c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 32,
+       "pair_variables": 5984
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 9,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 581,
+     "anchors_at_discovery": 9,
+     "constructed_pairs": 1772,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 1883,
+     "flat_rounds": 3,
+     "seconds": 43.19669520000002,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 201,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 401,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c5=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 600,
+       "chosen_gain": 0.8,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 800,
+       "chosen_gain": 15.5,
+       "added": "r8c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 992,
+       "chosen_gain": 6.0,
+       "added": "r8c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1189,
+       "chosen_gain": 19.5555556,
+       "added": "r6c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1385,
+       "chosen_gain": 42.0,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1581,
+       "chosen_gain": 39.0,
+       "added": "r1c2=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1772,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 9,
+       "pair_variables": 1772,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 13,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 1069,
+     "anchors_at_discovery": 13,
+     "constructed_pairs": 2542,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 223,
+     "flat_rounds": 7,
+     "seconds": 12.34659089999991,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 201,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 401,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c5=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 600,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 800,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 999,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1196,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1387,
+       "chosen_gain": 7.0,
+       "added": "r6c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1582,
+       "chosen_gain": 6.3571429,
+       "added": "r3c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1775,
+       "chosen_gain": 5.5348529,
+       "added": "r7c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1969,
+       "chosen_gain": 14.0,
+       "added": "r7c5=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2161,
+       "chosen_gain": 51.5,
+       "added": "r3c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2352,
+       "chosen_gain": 46.6666667,
+       "added": "r2c5=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2542,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 13,
+       "pair_variables": 2542,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 32,
+     "solution_found": false,
+     "exact_dual": false,
+     "support_rows": null,
+     "anchors_at_discovery": null,
+     "constructed_pairs": 5957,
+     "final_wrong_mass": null,
+     "lp_solves": 33,
+     "flat_rounds": 0,
+     "seconds": 19.294938600000023,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r9c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 202,
+       "added": "r9c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 404,
+       "added": "r7c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 604,
+       "added": "r2c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 801,
+       "added": "r6c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 997,
+       "added": "r2c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1192,
+       "added": "r2c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1388,
+       "added": "r9c6=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1584,
+       "added": "r7c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1778,
+       "added": "r2c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1970,
+       "added": "r8c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2157,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2344,
+       "added": "r1c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2530,
+       "added": "r1c3=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2716,
+       "added": "r2c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2905,
+       "added": "r8c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3094,
+       "added": "r2c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3283,
+       "added": "r3c9=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3470,
+       "added": "r6c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3654,
+       "added": "r2c8=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 3837,
+       "added": "r4c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4017,
+       "added": "r3c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4195,
+       "added": "r4c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4374,
+       "added": "r2c6=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4556,
+       "added": "r3c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 4736,
+       "added": "r3c1=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 4915,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 27,
+       "pair_variables": 5091,
+       "added": "r8c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 28,
+       "pair_variables": 5267,
+       "added": "r9c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 29,
+       "pair_variables": 5440,
+       "added": "r8c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 30,
+       "pair_variables": 5612,
+       "added": "r3c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 31,
+       "pair_variables": 5786,
+       "added": "r4c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 32,
+       "pair_variables": 5957
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 8,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 723,
+     "anchors_at_discovery": 8,
+     "constructed_pairs": 1584,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 1678,
+     "flat_rounds": 3,
+     "seconds": 30.989466899999798,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r9c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 202,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r9c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 404,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r7c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 604,
+       "chosen_gain": 7.7142857,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 804,
+       "chosen_gain": 14.0,
+       "added": "r4c7=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1001,
+       "chosen_gain": 34.5,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1197,
+       "chosen_gain": 38.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1392,
+       "chosen_gain": 41.3333333,
+       "added": "r4c1=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1584,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 8,
+       "pair_variables": 1584,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 8,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 743,
+     "anchors_at_discovery": 8,
+     "constructed_pairs": 1583,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 138,
+     "flat_rounds": 3,
+     "seconds": 3.587235499999906,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r9c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 202,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r9c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 404,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r7c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 604,
+       "chosen_gain": 7.7142857,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 804,
+       "chosen_gain": 1.3333333,
+       "added": "r3c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1001,
+       "chosen_gain": 38.0,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1197,
+       "chosen_gain": 38.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1392,
+       "chosen_gain": 41.3333333,
+       "added": "r1c2=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1583,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 8,
+       "pair_variables": 1583,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 32,
+     "solution_found": false,
+     "exact_dual": false,
+     "support_rows": null,
+     "anchors_at_discovery": null,
+     "constructed_pairs": 5973,
+     "final_wrong_mass": null,
+     "lp_solves": 33,
+     "flat_rounds": 0,
+     "seconds": 18.39730150000014,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 198,
+       "added": "r1c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 402,
+       "added": "r1c2=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 605,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 802,
+       "added": "r2c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1001,
+       "added": "r2c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1201,
+       "added": "r4c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1397,
+       "added": "r7c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1595,
+       "added": "r4c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1792,
+       "added": "r3c6=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1984,
+       "added": "r7c1=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2177,
+       "added": "r5c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2366,
+       "added": "r4c9=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2560,
+       "added": "r5c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2749,
+       "added": "r6c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2938,
+       "added": "r4c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3125,
+       "added": "r5c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3310,
+       "added": "r2c8=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3494,
+       "added": "r1c2=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3674,
+       "added": "r5c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 3858,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4038,
+       "added": "r1c6=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4220,
+       "added": "r4c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4399,
+       "added": "r2c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4581,
+       "added": "r1c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 4758,
+       "added": "r7c9=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 4932,
+       "added": "r2c6=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 27,
+       "pair_variables": 5109,
+       "added": "r6c5=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 28,
+       "pair_variables": 5285,
+       "added": "r9c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 29,
+       "pair_variables": 5456,
+       "added": "r4c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 30,
+       "pair_variables": 5630,
+       "added": "r8c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 31,
+       "pair_variables": 5802,
+       "added": "r8c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 32,
+       "pair_variables": 5973
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 8,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 823,
+     "anchors_at_discovery": 8,
+     "constructed_pairs": 1589,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 1678,
+     "flat_rounds": 3,
+     "seconds": 37.725813500000186,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 198,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 402,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c2=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 605,
+       "chosen_gain": 1.0,
+       "added": "r6c1=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 803,
+       "chosen_gain": 3.5384615,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1002,
+       "chosen_gain": 15.6363636,
+       "added": "r6c1=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1199,
+       "chosen_gain": 22.2857143,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1394,
+       "chosen_gain": 67.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1589,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 8,
+       "pair_variables": 1589,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 17,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 1561,
+     "anchors_at_discovery": 17,
+     "constructed_pairs": 3315,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 291,
+     "flat_rounds": 11,
+     "seconds": 25.740362100000084,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 198,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 402,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c2=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 605,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 802,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1001,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1201,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r4c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1397,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r7c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1595,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r4c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1792,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c6=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1984,
+       "chosen_gain": 7.0,
+       "added": "r6c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2177,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c6=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2368,
+       "chosen_gain": 6.8,
+       "added": "r8c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2558,
+       "chosen_gain": 3.4285714,
+       "added": "r8c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2748,
+       "chosen_gain": 29.4285714,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2936,
+       "chosen_gain": 24.6666667,
+       "added": "r1c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3124,
+       "chosen_gain": 58.0,
+       "added": "r1c3=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3315,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 17,
+       "pair_variables": 3315,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 32,
+     "solution_found": false,
+     "exact_dual": false,
+     "support_rows": null,
+     "anchors_at_discovery": null,
+     "constructed_pairs": 5966,
+     "final_wrong_mass": null,
+     "lp_solves": 33,
+     "flat_rounds": 0,
+     "seconds": 16.026362800000015,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c3=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 205,
+       "added": "r4c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 408,
+       "added": "r3c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 603,
+       "added": "r1c6=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 803,
+       "added": "r9c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1000,
+       "added": "r9c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1195,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1390,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1584,
+       "added": "r1c4=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1776,
+       "added": "r8c9=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1967,
+       "added": "r2c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2158,
+       "added": "r4c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2347,
+       "added": "r4c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2536,
+       "added": "r9c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2725,
+       "added": "r8c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2914,
+       "added": "r4c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3101,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3286,
+       "added": "r8c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3467,
+       "added": "r4c2=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3651,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 3833,
+       "added": "r1c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4016,
+       "added": "r9c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4197,
+       "added": "r9c4=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4377,
+       "added": "r3c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4557,
+       "added": "r5c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 4734,
+       "added": "r6c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 4911,
+       "added": "r6c1=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 27,
+       "pair_variables": 5086,
+       "added": "r4c3=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 28,
+       "pair_variables": 5268,
+       "added": "r9c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 29,
+       "pair_variables": 5444,
+       "added": "r3c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 30,
+       "pair_variables": 5620,
+       "added": "r9c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 31,
+       "pair_variables": 5795,
+       "added": "r7c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 32,
+       "pair_variables": 5966
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 8,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 720,
+     "anchors_at_discovery": 8,
+     "constructed_pairs": 1582,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 1678,
+     "flat_rounds": 3,
+     "seconds": 28.441590600000154,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c3=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 205,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r4c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 408,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 603,
+       "chosen_gain": 3.6923077,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 801,
+       "chosen_gain": 14.8,
+       "added": "r3c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 998,
+       "chosen_gain": 24.75,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1196,
+       "chosen_gain": 36.0,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1391,
+       "chosen_gain": 36.0,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1582,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 8,
+       "pair_variables": 1582,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 15,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 1031,
+     "anchors_at_discovery": 15,
+     "constructed_pairs": 2919,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 257,
+     "flat_rounds": 4,
+     "seconds": 9.593381800000088,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c3=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 205,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r4c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 408,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 603,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c6=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 803,
+       "chosen_gain": 3.6923077,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1000,
+       "chosen_gain": 10.8,
+       "added": "r3c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1195,
+       "chosen_gain": 24.75,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1393,
+       "chosen_gain": 4.8,
+       "added": "r1c3=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1585,
+       "chosen_gain": 2.6666667,
+       "added": "r1c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1778,
+       "chosen_gain": 5.3333333,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1973,
+       "chosen_gain": 4.0,
+       "added": "r1c1=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2162,
+       "chosen_gain": 2.6666667,
+       "added": "r8c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2353,
+       "chosen_gain": 4.0,
+       "added": "r1c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2541,
+       "chosen_gain": 1.5,
+       "added": "r2c6=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2730,
+       "chosen_gain": 57.1428571,
+       "added": "r6c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2919,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 15,
+       "pair_variables": 2919,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 32,
+     "solution_found": false,
+     "exact_dual": false,
+     "support_rows": null,
+     "anchors_at_discovery": null,
+     "constructed_pairs": 5976,
+     "final_wrong_mass": null,
+     "lp_solves": 33,
+     "flat_rounds": 0,
+     "seconds": 15.902560099999846,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 200,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 400,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 602,
+       "added": "r2c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 804,
+       "added": "r3c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 997,
+       "added": "r5c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1193,
+       "added": "r6c5=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1389,
+       "added": "r6c7=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1586,
+       "added": "r8c7=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1782,
+       "added": "r8c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1975,
+       "added": "r9c5=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2168,
+       "added": "r9c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2364,
+       "added": "r1c3=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2550,
+       "added": "r3c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2739,
+       "added": "r3c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2924,
+       "added": "r9c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3110,
+       "added": "r4c2=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3294,
+       "added": "r4c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3478,
+       "added": "r1c5=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3660,
+       "added": "r6c9=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 3843,
+       "added": "r6c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4026,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4208,
+       "added": "r4c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4391,
+       "added": "r6c9=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4571,
+       "added": "r7c2=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 4753,
+       "added": "r8c9=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 4930,
+       "added": "r2c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 27,
+       "pair_variables": 5103,
+       "added": "r2c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 28,
+       "pair_variables": 5279,
+       "added": "r9c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 29,
+       "pair_variables": 5454,
+       "added": "r3c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 30,
+       "pair_variables": 5631,
+       "added": "r4c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 31,
+       "pair_variables": 5803,
+       "added": "r4c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 32,
+       "pair_variables": 5976
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 10,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 605,
+     "anchors_at_discovery": 10,
+     "constructed_pairs": 1971,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 2087,
+     "flat_rounds": 6,
+     "seconds": 57.13104899999962,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 200,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 400,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 602,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 804,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 997,
+       "chosen_gain": 0.2637363,
+       "added": "r7c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1191,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1386,
+       "chosen_gain": 9.6,
+       "added": "r8c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1581,
+       "chosen_gain": 37.0,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1776,
+       "chosen_gain": 67.2,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1971,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 10,
+       "pair_variables": 1971,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 11,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 860,
+     "anchors_at_discovery": 11,
+     "constructed_pairs": 2163,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 189,
+     "flat_rounds": 7,
+     "seconds": 8.485082200000306,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 200,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 400,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 602,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r2c8=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 804,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r3c4=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 997,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r5c8=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1193,
+       "flat": true,
+       "chosen_gain": 0.0,
+       "added": "r6c5=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1389,
+       "chosen_gain": 0.6153846,
+       "added": "r7c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1585,
+       "chosen_gain": 27.5,
+       "added": "r3c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1779,
+       "chosen_gain": 22.4,
+       "added": "r1c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1972,
+       "chosen_gain": 59.6,
+       "added": "r1c2=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2163,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 11,
+       "pair_variables": 2163,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 4,
+   "open_candidates": 104,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 6,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 6,
+     "constructed_pairs": 588,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 8,
+     "flat_rounds": 0,
+     "seconds": 0.1324786000000131,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c7=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 100,
+       "added": "r1c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 200,
+       "added": "r1c9=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 299,
+       "added": "r1c9=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 398,
+       "added": "r2c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 494,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 588,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 6,
+       "pair_variables": 588,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 107,
+     "flat_rounds": 0,
+     "seconds": 0.39121460000023944,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 34.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.07754739999973026,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 34.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 5,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 144,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 489,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 7,
+     "flat_rounds": 0,
+     "seconds": 0.09359170000016093,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 31.5,
+       "added": "r1c5=1"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 99,
+       "wrong_mass": 31.5,
+       "added": "r1c5=2"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 199,
+       "wrong_mass": 20.0,
+       "added": "r1c7=5"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 3,
+       "pair_variables": 297,
+       "wrong_mass": 14.5,
+       "added": "r2c1=5"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 4,
+       "pair_variables": 394,
+       "wrong_mass": 14.5,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 5,
+       "pair_variables": 489,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 211,
+     "flat_rounds": 0,
+     "seconds": 0.6414553999998134,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 31.5,
+       "chosen_gain": 31.5,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 35,
+     "flat_rounds": 0,
+     "seconds": 0.11166289999982837,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 31.5,
+       "chosen_gain": 31.5,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 5,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 144,
+     "anchors_at_discovery": 5,
+     "constructed_pairs": 489,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 7,
+     "flat_rounds": 0,
+     "seconds": 0.10774099999980535,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c5=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 99,
+       "added": "r1c5=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 199,
+       "added": "r1c7=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 297,
+       "added": "r2c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 394,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 489,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 5,
+       "pair_variables": 489,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 107,
+     "flat_rounds": 0,
+     "seconds": 0.4120633000002272,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.07484359999989465,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 5,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 144,
+     "anchors_at_discovery": 5,
+     "constructed_pairs": 489,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 7,
+     "flat_rounds": 0,
+     "seconds": 0.09315459999970699,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c5=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 99,
+       "added": "r1c5=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 199,
+       "added": "r1c7=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 297,
+       "added": "r2c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 394,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 489,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 5,
+       "pair_variables": 489,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 107,
+     "flat_rounds": 0,
+     "seconds": 0.3756026999999449,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.08099910000009913,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 4,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 125,
+     "anchors_at_discovery": 4,
+     "constructed_pairs": 393,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 6,
+     "flat_rounds": 0,
+     "seconds": 0.0744061000000329,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c5=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 99,
+       "added": "r1c5=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 199,
+       "added": "r2c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 297,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 393,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 4,
+       "pair_variables": 393,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 107,
+     "flat_rounds": 0,
+     "seconds": 0.37678989999994883,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 36.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 111,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 98,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.07412210000029518,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 36.0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 98,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 98,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 5,
+   "open_candidates": 150,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 146,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 280,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 4,
+     "flat_rounds": 0,
+     "seconds": 0.06300699999974313,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r6c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 141,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 280,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 280,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 153,
+     "flat_rounds": 0,
+     "seconds": 1.0053907999999865,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.8,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.10766599999988102,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.8,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 3,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 150,
+     "anchors_at_discovery": 3,
+     "constructed_pairs": 416,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 5,
+     "flat_rounds": 0,
+     "seconds": 0.09398110000029192,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r2c1=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "added": "r2c3=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 278,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 416,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 3,
+       "pair_variables": 416,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 153,
+     "flat_rounds": 0,
+     "seconds": 0.7298605000000862,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 56.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 141,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 278,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 36,
+     "flat_rounds": 0,
+     "seconds": 0.23587399999996705,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 4.0,
+       "added": "r2c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 139,
+       "chosen_gain": 45.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 278,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 278,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 3,
+     "flat_rounds": 0,
+     "seconds": 0.03394639999987703,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 153,
+     "flat_rounds": 0,
+     "seconds": 0.7156549999999697,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 45.3333333,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.10828029999993305,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 45.3333333,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 3,
+     "flat_rounds": 0,
+     "seconds": 0.03474809999988793,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 153,
+     "flat_rounds": 0,
+     "seconds": 0.7125029000003451,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 70.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.10601899999983289,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 70.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 3,
+     "flat_rounds": 0,
+     "seconds": 0.03455190000022412,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 153,
+     "flat_rounds": 0,
+     "seconds": 0.7220230999996602,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 73.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 140,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 140,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.11232159999963187,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 73.0,
+       "added": "r1c1=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 140,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 140,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 7,
+   "open_candidates": 223,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 4,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 190,
+     "anchors_at_discovery": 4,
+     "constructed_pairs": 843,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 6,
+     "flat_rounds": 0,
+     "seconds": 0.2665718999996898,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 210,
+       "added": "r1c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 421,
+       "added": "r1c6=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 631,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 843,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 4,
+       "pair_variables": 843,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.6690919000002395,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 51.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.18755099999998492,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 51.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 3,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 264,
+     "anchors_at_discovery": 3,
+     "constructed_pairs": 628,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 5,
+     "flat_rounds": 0,
+     "seconds": 0.19006119999994553,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 212,
+       "added": "r1c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 416,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 628,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 3,
+       "pair_variables": 628,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4590842999996312,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.1795745999997962,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 6,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 348,
+     "anchors_at_discovery": 6,
+     "constructed_pairs": 1260,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 8,
+     "flat_rounds": 0,
+     "seconds": 0.40802510000003167,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 212,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 421,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 629,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 842,
+       "added": "r1c6=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1050,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1260,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 6,
+       "pair_variables": 1260,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4206152000001566,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 59.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.177346899999975,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 59.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 14,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 682,
+     "anchors_at_discovery": 14,
+     "constructed_pairs": 2839,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 16,
+     "flat_rounds": 0,
+     "seconds": 1.5600343999999495,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r3c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 204,
+       "added": "r2c1=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 412,
+       "added": "r1c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 615,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 825,
+       "added": "r8c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1026,
+       "added": "r8c6=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1231,
+       "added": "r6c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1430,
+       "added": "r5c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1630,
+       "added": "r1c7=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1829,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 2032,
+       "added": "r2c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2233,
+       "added": "r1c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2434,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2638,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2839,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 14,
+       "pair_variables": 2839,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4578254999996716,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.1818078000001151,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 13,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 657,
+     "anchors_at_discovery": 12,
+     "constructed_pairs": 2668,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 15,
+     "flat_rounds": 0,
+     "seconds": 1.2865848000001279,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 206,
+       "added": "r7c7=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 420,
+       "added": "r8c7=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 634,
+       "added": "r3c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 843,
+       "added": "r3c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1043,
+       "added": "r4c8=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1252,
+       "added": "r4c8=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1459,
+       "added": "r6c3=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1664,
+       "added": "r3c2=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1866,
+       "added": "r3c8=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 2068,
+       "added": "r2c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2270,
+       "added": "r3c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2466,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 12,
+       "pair_variables": 2466,
+       "wrong_mass": 34.66666666666666,
+       "added": "r1c8=1"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 13,
+       "pair_variables": 2668,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4898951000000125,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 70.8,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 3,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 240,
+     "anchors_at_discovery": 3,
+     "constructed_pairs": 642,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 53,
+     "flat_rounds": 0,
+     "seconds": 0.6603064999999333,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 16.8,
+       "added": "r1c9=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 219,
+       "chosen_gain": 12.0,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 432,
+       "chosen_gain": 51.3333333,
+       "added": "r1c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 642,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 3,
+       "pair_variables": 642,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 8,
+   "open_candidates": 190,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 365,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 4,
+     "flat_rounds": 0,
+     "seconds": 0.09569920000012644,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 181,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 365,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 365,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 193,
+     "flat_rounds": 0,
+     "seconds": 1.0517804000000979,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 71.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.14113559999987046,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 71.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 365,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 4,
+     "flat_rounds": 0,
+     "seconds": 0.09542620000001989,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 181,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 365,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 365,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 193,
+     "flat_rounds": 0,
+     "seconds": 1.0556461000001036,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 62.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.14522570000008272,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 62.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 365,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 4,
+     "flat_rounds": 0,
+     "seconds": 0.09484250000014072,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c1=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 181,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 365,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 365,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 193,
+     "flat_rounds": 0,
+     "seconds": 1.0916041000000405,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.14277780000020357,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 365,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 4,
+     "flat_rounds": 0,
+     "seconds": 0.09393120000004274,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 43.5,
+       "added": "r1c1=6"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 181,
+       "wrong_mass": 43.5,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 365,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 383,
+     "flat_rounds": 0,
+     "seconds": 1.8376256000001376,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 43.5,
+       "chosen_gain": 43.5,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 0,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 35,
+     "flat_rounds": 0,
+     "seconds": 0.19864929999994274,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 0,
+       "pair_variables": 0,
+       "wrong_mass": 43.5,
+       "chosen_gain": 43.5,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 20,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 541,
+     "anchors_at_discovery": 19,
+     "constructed_pairs": 3421,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 22,
+     "flat_rounds": 0,
+     "seconds": 1.4373083000000406,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c8=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "added": "r1c8=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 365,
+       "added": "r2c3=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 541,
+       "added": "r2c8=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 719,
+       "added": "r2c8=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 891,
+       "added": "r2c9=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1068,
+       "added": "r4c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1238,
+       "added": "r2c1=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1413,
+       "added": "r2c6=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1589,
+       "added": "r2c6=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 1763,
+       "added": "r2c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 1933,
+       "added": "r3c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2103,
+       "added": "r3c6=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2275,
+       "added": "r3c7=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2443,
+       "added": "r3c9=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 2607,
+       "added": "r2c9=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 2769,
+       "added": "r3c1=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 2932,
+       "added": "r3c7=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3095,
+       "added": "r5c3=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3259,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 19,
+       "pair_variables": 3259,
+       "wrong_mass": 37.5,
+       "added": "r1c1=6"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 20,
+       "pair_variables": 3421,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 168,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 184,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 193,
+     "flat_rounds": 0,
+     "seconds": 1.1094340000004195,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 52.5,
+       "added": "r1c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 184,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 184,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 229,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 361,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 36,
+     "flat_rounds": 0,
+     "seconds": 0.3042045999995935,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 8.5,
+       "added": "r4c3=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 180,
+       "chosen_gain": 52.6666667,
+       "added": "r1c7=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 361,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 361,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "norvig_top95",
+   "line": 9,
+   "open_candidates": 223,
+   "runs": [
+    {
+     "selector": "fractionality",
+     "seed": 0,
+     "anchors": 27,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 1362,
+     "anchors_at_discovery": 26,
+     "constructed_pairs": 5386,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 29,
+     "flat_rounds": 0,
+     "seconds": 6.052967699999954,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r6c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 218,
+       "added": "r1c9=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 433,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 641,
+       "added": "r5c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 851,
+       "added": "r3c8=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1057,
+       "added": "r4c3=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1257,
+       "added": "r5c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1467,
+       "added": "r2c1=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1666,
+       "added": "r3c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1864,
+       "added": "r3c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 2064,
+       "added": "r5c3=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2265,
+       "added": "r5c3=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2466,
+       "added": "r5c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2667,
+       "added": "r6c2=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2871,
+       "added": "r6c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 3068,
+       "added": "r8c1=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3271,
+       "added": "r8c2=2"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3474,
+       "added": "r8c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3673,
+       "added": "r8c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 19,
+       "pair_variables": 3867,
+       "added": "r8c5=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 20,
+       "pair_variables": 4068,
+       "added": "r9c3=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 21,
+       "pair_variables": 4260,
+       "added": "r6c8=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 22,
+       "pair_variables": 4450,
+       "added": "r9c6=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 23,
+       "pair_variables": 4636,
+       "added": "r5c4=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 24,
+       "pair_variables": 4828,
+       "added": "r5c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 25,
+       "pair_variables": 5010,
+       "added": "r4c4=5"
+      },
+      {
+       "phase": "scout",
+       "anchors": 26,
+       "pair_variables": 5196,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 26,
+       "pair_variables": 5196,
+       "wrong_mass": 43.0,
+       "added": "r1c4=3"
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 27,
+       "pair_variables": 5386,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.5152115000000776,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.6666667,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 0,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.18341670000017984,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 60.6666667,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 1,
+     "anchors": 4,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 190,
+     "anchors_at_discovery": 4,
+     "constructed_pairs": 837,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 6,
+     "flat_rounds": 0,
+     "seconds": 0.25641959999984465,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 213,
+       "added": "r1c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 417,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 626,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 837,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 4,
+       "pair_variables": 837,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4831084000002193,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 73.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 1,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.18795409999984258,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 73.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 2,
+     "anchors": 7,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 159,
+     "anchors_at_discovery": 7,
+     "constructed_pairs": 1474,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 9,
+     "flat_rounds": 0,
+     "seconds": 0.4822011000001112,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 213,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 422,
+       "added": "r1c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 634,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 847,
+       "added": "r1c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1058,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1265,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1474,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 7,
+       "pair_variables": 1474,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.4461383999996542,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 2,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 19,
+     "flat_rounds": 0,
+     "seconds": 0.17734930000005988,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 63.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 3,
+     "anchors": 8,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 473,
+     "anchors_at_discovery": 8,
+     "constructed_pairs": 1668,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 10,
+     "flat_rounds": 0,
+     "seconds": 0.5569930000001477,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r2c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 208,
+       "added": "r7c3=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 417,
+       "added": "r7c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 627,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 838,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1044,
+       "added": "r1c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1253,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1463,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1668,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 8,
+       "pair_variables": 1668,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 3,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.5686281999996936,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 61.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 3,
+     "anchors": 2,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 195,
+     "anchors_at_discovery": 2,
+     "constructed_pairs": 425,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 36,
+     "flat_rounds": 0,
+     "seconds": 0.4156981999999516,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 9.6666667,
+       "added": "r2c7=6"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 212,
+       "chosen_gain": 56.0,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 425,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 2,
+       "pair_variables": 425,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "fractionality",
+     "seed": 4,
+     "anchors": 18,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 569,
+     "anchors_at_discovery": 18,
+     "constructed_pairs": 3651,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 20,
+     "flat_rounds": 0,
+     "seconds": 2.0073710000001483,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "added": "r1c2=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 213,
+       "added": "r1c4=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 417,
+       "added": "r8c2=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 629,
+       "added": "r1c2=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 836,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 5,
+       "pair_variables": 1048,
+       "added": "r1c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 6,
+       "pair_variables": 1255,
+       "added": "r1c2=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 7,
+       "pair_variables": 1456,
+       "added": "r5c5=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 8,
+       "pair_variables": 1662,
+       "added": "r1c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 9,
+       "pair_variables": 1871,
+       "added": "r3c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 10,
+       "pair_variables": 2069,
+       "added": "r1c6=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 11,
+       "pair_variables": 2274,
+       "added": "r3c7=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 12,
+       "pair_variables": 2472,
+       "added": "r5c5=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 13,
+       "pair_variables": 2670,
+       "added": "r4c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 14,
+       "pair_variables": 2870,
+       "added": "r1c7=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 15,
+       "pair_variables": 3070,
+       "added": "r6c4=1"
+      },
+      {
+       "phase": "scout",
+       "anchors": 16,
+       "pair_variables": 3269,
+       "added": "r6c3=9"
+      },
+      {
+       "phase": "scout",
+       "anchors": 17,
+       "pair_variables": 3458,
+       "added": "r8c3=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 18,
+       "pair_variables": 3651,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 18,
+       "pair_variables": 3651,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead",
+     "seed": 4,
+     "anchors": 1,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 161,
+     "anchors_at_discovery": 1,
+     "constructed_pairs": 214,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 226,
+     "flat_rounds": 0,
+     "seconds": 1.5367263000002822,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 71.5,
+       "added": "r1c6=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 214,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 1,
+       "pair_variables": 214,
+       "wrong_mass": 0.0
+      }
+     ]
+    },
+    {
+     "selector": "lookahead_top16",
+     "seed": 4,
+     "anchors": 4,
+     "solution_found": true,
+     "exact_dual": true,
+     "support_rows": 367,
+     "anchors_at_discovery": 4,
+     "constructed_pairs": 849,
+     "final_wrong_mass": 0.0,
+     "lp_solves": 70,
+     "flat_rounds": 0,
+     "seconds": 0.9474238999996487,
+     "rounds": [
+      {
+       "phase": "scout",
+       "anchors": 0,
+       "pair_variables": 0,
+       "chosen_gain": 8.0,
+       "added": "r1c9=4"
+      },
+      {
+       "phase": "scout",
+       "anchors": 1,
+       "pair_variables": 216,
+       "chosen_gain": 13.6,
+       "added": "r1c4=8"
+      },
+      {
+       "phase": "scout",
+       "anchors": 2,
+       "pair_variables": 429,
+       "chosen_gain": 7.6,
+       "added": "r2c1=7"
+      },
+      {
+       "phase": "scout",
+       "anchors": 3,
+       "pair_variables": 637,
+       "chosen_gain": 72.0,
+       "added": "r1c4=3"
+      },
+      {
+       "phase": "scout",
+       "anchors": 4,
+       "pair_variables": 849,
+       "found_integral_completion": true
+      },
+      {
+       "phase": "uniqueness",
+       "anchors": 4,
+       "pair_variables": 849,
+       "wrong_mass": 0.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
