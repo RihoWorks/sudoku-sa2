@@ -1073,3 +1073,81 @@ Kasutame edaspidi `warm=True` vaikimisi, sest valik on identne ja jooks kiirem. 
 python -m pip install -r requirements-incremental.txt
 python lp_warm_benchmark.py --output lp_warm_benchmark.json
 ```
+
+## 2026-11-28 · 18 · Trial-LP-de profiil ja nullmõju eelsõel
+
+### Hüpotees
+
+Sammus 17 kiirendas soe käivitus rasketel laudadel valikut vaid 1,70 korda. Uurisime kahte asja. Esiteks, kuhu sooja trial-LP aeg kulub. Teiseks, kas trial-LP-d, mille mõju on kindlalt null, saab odava ja korrektse eelsõelaga vahele jätta nii, et valik ei muutu.
+
+Pärast uurivat profiili fikseerisime enne täiskäivitust commit'is `b8c0ae22340f6b6ee9f264cd64c43aad111d3503` kaks hüpoteesi.
+
+- **H1.** Valik `warm=True, screen=True` annab sama ankrujada ja tulemuse kui sammu 14 arhiveeritud jooksud. Kontrolliks on 30 põhivalimi jooksu ja kolm rasket lauda.
+- **H2.** Kolmel raskel laual on sooja valiku summaarne aeg ilma eelsõelata vähemalt 1,5 korda suurem kui eelsõelaga. Mõlemad käivitatakse uuesti samas protsessis vaheldumisi.
+
+### Metoodika
+
+- **Profiil (uuriv).** Kolme raske laua salvestatud ankrujadadest võtsime iga laua kohta neli skautimisfaasi olekut: 0, umbes kolmandik, umbes kaks kolmandikku ja viimane ankur enne lõppu. Igas olekus mõõtsime iga valimata ankru sooja trial-LP aega nelja osana: rea koostamine, HiGHS-i lisamine, simplex ning kustutamine koos baasi taastamisega. Lisaks loendasime simplex'i iteratsioonid. [Profiili kood](profile_lookahead_trials.py)
+- **Eelsõel.** Hoiame fikseerituna jooksva LP-punkti \(x_S\) ja selle paarimuutujate väärtused \(y^\*\). Seejärel küsime, kas ankru \(a\) korrutisvõrrandid on rahuldatavad ainult tema uute paariveergude abil. Tegu on väikese lubatavus-LP-ga, milles on umbes 300 rida. Kui vastus on jah, jääb punkt \((x_S,y^\*)\) laiendatud mudelis lubatavaks. Siis on vähim liikumine null ja ka valede kandidaatide maksimaalne kaal ei vähene. Selline ankur saab skoori \((0,0)\) ilma trial-LP-ta. Kui vastus on ei, otsustab trial-LP nagu varem. Lubatavuse tolerants oli \(10^{-9}\).
+- **Liides.** Uus valik on `run(..., warm=True, screen=True)`. Vaikeväärtustega andis `run()` sammu 14 tulemuse muutmata.
+
+### Tulemused
+
+**Profiil.** Aega mõõdeti nelja oleku kohta laua kohta.
+
+| Laud | Ankruid | Simplex | Muud osad | Iteratsioone trial-LP kohta | Nullmõjuga trial-LP-d | Eelsõel tabas |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Norvig `hardest` nr 2 | 0 / 5 / 10 / 15 | 0,3 / 5,9 / 22,7 / 33,4 s | 0,1–0,2 s | 98 / 406 / 850 / 1 386 | 199 / 103 / 44 / 127 | 199 / 77 / 19 / 116 |
+| Norvig `hardest` nr 6 | 0 / 5 / 10 / 14 | 0,5 / 3,2 / 11,8 / 18,2 s | 0,2 s | 107 / 269 / 641 / 768 | 208 / 159 / 138 / 161 | 208 / 98 / 49 / 127 |
+| Tdoku 1106 nr 2 | 0 / 4 / 8 / 12 | 0,4 / 2,0 / 6,7 / 32,8 s | 0,2–0,3 s | 80 / 109 / 214 / 1 202 | 236 / 232 / 198 / 149 | 236 / 62 / 39 / 117 |
+
+- **Simplex võtab peaaegu kogu aja.** Rea koostamine, lisamine ja baasi taastamine võtsid kokku umbes 0,2–0,3 s oleku kohta.
+- **Eelsõel oli korrektne.** See ei märkinud üheski olekus nulliks ühtegi ankrut, mille trial-LP mõju oli ümardatult positiivne. Samas leidis see 8–100% tegelikest nullmõjudest ja kulutas oleku kohta 0,5–1,2 s.
+
+**Täiskatse.** [Katseraport](lp_screen_benchmark.json) · [Edenemise logi](lp_screen_benchmark_progress.log)
+
+| Laud | Soe | Soe + eelsõel | Kiirendus | Vahele jäetud trial-LP-d | LP-sid, soe → eelsõelaga |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Norvig `hardest` nr 2 | 237,5 s | 199,5 s | 1,19× | 1 117 | 3 098 → 1 981 |
+| Norvig `hardest` nr 6 | 124,2 s | 123,1 s | 1,01× | 1 529 | 3 047 → 1 518 |
+| Tdoku 1106 nr 2 | 105,2 s | 107,7 s | 0,98× | 1 097 | 3 018 → 1 921 |
+| **Kokku** | **466,8 s** | **430,3 s** | **1,08×** | 3 743 | 9 163 → 5 420 |
+
+- **H1.** Kõik 33 eelsõelaga jooksu andsid sama ankrujada ja tulemuse kui sammu 14 arhiiv.
+- **H2.** Eelsõel jättis vahele 36–50% trial-LP-dest, kuid summaarne kiirendus oli ainult 1,08×.
+- **Põhivalim.** Põhivalimi `top95` laudadel läks eelsõelaga variant sammu 17 sooja jooksuga võrreldes umbes kaks korda aeglasemaks, 1–2 s → 2–7 s. Tdoku nr 1 puhul oli aeg 97,9 s, sammus 17 104,9 s. Need võrdlused põhinevad eri jooksudel.
+
+### Interpretatsioon
+
+**H1 leidis kinnitust ja H2 lükati ümber.** Eelsõel on korrektne ja ei muuda valikut, kuid praktilist kiirendust ei andnud. Kõige tõenäolisem seletus: vahele jäetud nullmõjuga trial-LP-d olid juba odavad. Kui jooksev punkt jääb lubatavaks, vajab dual simplex vähe pöördeid. Seda toetab profiili olek 0, kus kõik 199–236 trial-LP-d olid nullmõjuga ja võtsid kokku vaid 0,3–0,5 s. Kogu kulu on positiivse mõjuga trial-LP-des, mis vajavad tuhandeid iteratsioone. Iteratsioone trial-LP kaupa me eraldi ei salvestanud, seega jääb see seletus kinnitamata. Väikestel laudadel on eelsõela Pythoni ja `linprog`-i püsikulu suurem kui säästetud LP-de hind.
+
+Samme 17 ja 18 kokku võttes ei vähenda aega märkimisväärselt ei soe käivitus ega nullmõju eelsõel. Ühe raske laua kulu määravad positiivse mõjuga trial-LP-d, mida on hilistes voorudes 40–150, ja nende pikad simplex'i jooksud.
+
+### Otsused
+
+`screen=True` jääb valikuliseks ja seda vaikimisi ei kasuta. `warm=True` jääb kasutusele. Edasine kiirendus peab vähendama kas positiivse mõjuga trial-LP-de arvu või nende hinda. Võimalikud suunad on:
+
+- valida ühest ettevaatusvoorust mitu parimat ankrut, mis vähendab voorude arvu, kuid võib suurendada ankrute arvu;
+- lahendada trial-LP-d vooru sees paralleelselt;
+- kasutada ülempiire, millega saab katkestada trial-LP-d, mis ei saa enam parimat ületada.
+
+### Lahtised küsimused
+
+- Kui palju iteratsioone kulub positiivse ja nullmõjuga trial-LP-dele eraldi? Selle saab mõõta profiili laiendusega.
+- Kas iga vooru kaks või neli parimat ankrut säilitavad tõendini jõudmise ja kui palju vähendavad nad voorude arvu?
+- Sammu 16 30 eelarvelaua järelkontroll ootab endiselt kiiremat või pikema eelarvega jooksu.
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `b8c0ae22340f6b6ee9f264cd64c43aad111d3503`: profiil, eelsõel ja eelregistreering;
+  - `693a948ecd538e349ff97f6177184916566a6299`: tulemused.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja katse töötas ühes protsessis. Ajad sõltuvad masinast ja koormusest. Sammus 17 kestis Norvigi nr 2 soe jooks 184 s, siin 237 s.
+- **Seemned** Põhivalimis skautimisseemned 0–4, rasketel laudadel seeme 0.
+- **Artefaktid** [Profiili kood](profile_lookahead_trials.py) · [Profiil](lp_lookahead_profile.json) · [Eelsõel ja soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_screen_benchmark.py)
+
+```powershell
+python -m pip install -r requirements-incremental.txt
+python profile_lookahead_trials.py --output lp_lookahead_profile.json
+python lp_screen_benchmark.py --output lp_screen_benchmark.json
+```
