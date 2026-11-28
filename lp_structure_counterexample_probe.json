@@ -1,0 +1,33 @@
+{
+  "time_limit_seconds_per_probe": 15,
+  "results": [
+    {
+      "dataset": "hardest",
+      "line": 6,
+      "unique_solution_rechecked": true,
+      "conditional_passes": 3,
+      "target": "r1c7=2",
+      "target_base_lp_weight": 1.0,
+      "target_lower_bound": "1/16",
+      "lift_rows": 46820,
+      "lift_pairs": 20468,
+      "status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "exact_fractional_witness": null
+    },
+    {
+      "dataset": "forum",
+      "line": 2,
+      "unique_solution_rechecked": true,
+      "conditional_passes": 2,
+      "target": "r1c3=4",
+      "target_base_lp_weight": 1.0,
+      "target_lower_bound": "1/16",
+      "lift_rows": 54040,
+      "lift_pairs": 26352,
+      "status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "exact_fractional_witness": null
+    }
+  ]
+}
