@@ -141,3 +141,61 @@ python -m pip install -r requirements.txt
 python lp_experiment_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_9x9.json
 python verify_lp_9x9.py
 ```
+
+## 2026-11-28 · 04 · LP lisavälistused pärast tugevamat propagatsiooni
+
+### Hüpotees
+
+Pärast lukustatud kandidaatide välistamist ja rea-, veeru- ning plokisisest täielike paaritamiste kontrolli suudab LP vähemalt mõnel sammul 03 kasutatud laual veel kandidaate välistada. Mõõtsime ka, kui sageli annavad allesjäänud välistused vähemalt ühe kindla lahtri või kogu lahendi.
+
+### Metoodika
+
+1. Kasutasime sammu 03 kõiki 40 lauda samade etteantud väärtuste ja kontrollitud täislahenditega. Põhivõrdlus käib 30 laua kohta, kus üksikkandidaatide reeglid peatusid. Ülejäänud kümme lauda olid kontrollrühm.
+2. Esimesel tasemel rakendasime lukustatud kandidaate mõlemas suunas rea või veeru ning ploki vahel. Kui kõik sümboli võimalikud kohad ühes üksuses jäävad ühisossa, välistasime selle sümboli teise üksuse ülejäänud lahtritest. Kordasime lukustatud kandidaatide ja üksikkandidaatide reegleid kuni uute välistuste lakkamiseni.
+3. Teisel tasemel lisasime igale reale, veerule ja plokile täieliku paaritamise kontrolli. Lahter ja sümbol jäävad paariks, kui nad esinevad koos vähemalt ühes täielikus paaritamises. See hõlmab ka üksusesiseseid kandidaatide paare ja suuremaid alamhulki. Paaritamise tugi arvutati dünaamilise programmeerimisega kasutatud sümbolite bitimaski järgi. Rakendasime kõiki kolme reeglit kuni uute välistuste lakkamiseni.
+4. Mõlema taseme järel kordasime sammu 03 hõredat LP-katset, kasutades sama tolerantsi \(10^{-8}\) ja täpseid ratsionaalseid tõendeid. Iga laua puhul kontrollisime, et reeglite ja LP järel välistatud kandidaatide hulgad oleksid lõikumatud ning nende ühend kattuks täpselt algse LP välistustega. Eraldi kontrollisime lukustatud kandidaatide mõlemat suunda sünteetilistel näidetel. Paaritamise tuge võrdlesime alternatiivse SciPy suurima paaritamise algoritmiga kõigis 810 üksuses pärast lukustatud kandidaatide rakendamist 30 põhivalimi laual.
+
+### Tulemused
+
+| Mõõdik 30 laual | Üksikkandidaadid | Lisaks lukustatud kandidaadid | Lisaks täielikud paaritamised |
+| --- | ---: | ---: | ---: |
+| Reeglite lisavälistused võrreldes üksikkandidaatidega | 0 | 567 | 1 238 |
+| Reeglitega täielikult lahendatud laudu | 0 | 2 | 8 |
+| LP lisavälistused pärast reegleid | 1 419 | 852 | 181 |
+| Laudu, kus LP tegi vähemalt ühe lisavälistuse | 29 | 23 | 10 |
+| LP lisavälistused laua kohta, miinimum / mediaan / maksimum | 0 / 32,5 / 148 | 0 / 10,5 / 110 | 0 / 0 / 94 |
+| LP määratud lisalahtrid kokku | 451 | 334 | 55 |
+| Laudu, kus LP määras vähemalt ühe lisalahtri | 20 | 14 | 3 |
+| Laudu, kus LP viis reeglite järel lõpuni | 9 | 7 | 1 |
+
+Tugevaima propagatsiooni järel jäi alles 181 ehk 12,8% varasematest 1 419 LP lisavälistusest. Ülesandel 12 välistas LP veel 94 kandidaati ja määras viimased 49 lahtrit. Ülesannetel 24 ja 46 määras LP vastavalt 5 ja 1 lisalahtrit. Ülesanne 44, mille eelmises katses viis lõpuni LP, lahenes seekord täielikult diskreetsete reeglitega. Ülesandel 42 ei andnud kumbki uus reeglitase ega LP lisavälistusi. Kümnel kontrollülesandel määrasid kõik lahtrid juba üksikkandidaatide reeglid. [Raport koos kandidaatide loenditega laua ja reeglitaseme kaupa](lp_results_rules_9x9.json)
+
+### Interpretatsioon
+
+**Hüpotees leidis kinnitust.** LP-st jäänud 181 välistust näitavad, et kõigi lineaarsete piirangute koosmõju jõudis kaugemale kui selles katses kasutatud diskreetsed reeglid. Samas katsid tugevamad reeglid 87,2% varasematest LP lisavälistustest. Kahekümnel põhivalimi laual LP enam kandidaate ei välistanud ning 27 laual ei määranud LP pärast tugevaimat propagatsiooni ühtegi lisalahtrit.
+
+Kattuvus on mudelist oodatav. Lukustatud kandidaadi välistus järeldub kahe üksuse sama sümboli summatingimusest. Iga üksuse murdarvuline lahter–sümbol tabel on topeltstohhastiline maatriks ja selle saab esitada permutatsioonimaatriksite kumera kombinatsioonina. Seega toetab iga LP-s positiivse kaaluga kandidaati vähemalt üks täielik paaritamine selles üksuses. LP lisavälistus näitab siin tugevamat järeldust kui nende reeglite kordamine. Võrdluses puudusid teised mitme üksuse diskreetsed võtted. Suhtarvud kirjeldavad fikseeritud valimit ja katse ei mõõtnud lahendamiskiirust.
+
+### Otsused
+
+Järgmises jõudluskatses kasutame võrdlusbaasina tugevaimat siin kontrollitud diskreetset propagatsiooni. Ülesanne 12 sobib LP suure lisamõjuga kontrolliks ja ülesanne 42 kontrolliks, kus LP lisavälistusi ei andnud. Mõõdame ka kogu valimit, et üksikud näited võrdlust ei määraks.
+
+### Lahtised küsimused
+
+- Kas tugev propagatsioon koos LP-ga vähendab sama täpse otsingu harude arvu ja koguaega? Käiguvalik ja ülejäänud otsingu algoritm peaksid mõlemas variandis samad olema.
+- Millised mustrid ühendavad neid laudu, kus LP pärast täielikke paaritamisi veel kandidaate välistab? Kas täiendavad diskreetsed reeglid suudavad osa neist 181 välistusest taastada?
+
+### Reprodutseeritavus
+
+- **Katse Git-commit** `eb0b806250b2eaa9acb7202ed4e36304f812e905`. Lähtevalim on commit’is `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
+- **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
+- **Juhuarvuseeme** `291128` pärineb sammu 03 valimist. Siin uusi laudu ei genereeritud ning reeglid ja kontrollid töötasid deterministlikult.
+- **Artefaktid** [Katsekood](lp_experiment_rules_9x9.py) · [Sisse loetud lähteraport](lp_results_9x9.json) · [Katseraport](lp_results_rules_9x9.json) · [Reeglite kontroll](verify_lp_rules_9x9.py)
+
+Kordusjooks andis sama raporti. Ühise propagatsioonifunktsiooni muudatuse järel kattusid nii varasem 4 × 4 kui ka varasem 9 × 9 raport salvestatud raportitega.
+
+```powershell
+python -m pip install -r requirements.txt
+python lp_experiment_rules_9x9.py | Set-Content -Encoding utf8NoBOM lp_results_rules_9x9.json
+python verify_lp_rules_9x9.py
+```
