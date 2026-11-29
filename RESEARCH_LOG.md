@@ -2311,7 +2311,7 @@ Selle asemel ehitasime täpse tõendi ise. Kui tõstetud lahend \(x^*\) on täis
 - **Tõendi nimetajad** olid kõigil laudadel 10-kohalised.
 - **Laua kogukestus** oli 11 töötaja koormuse all 2 065–3 199 s, kordusjooksus 3 töötajaga 2 487–3 825 s.
 
-**Sõltumatud kontrollid.** Kõik 22 paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`) ja sammu 15 negatiivsed kontrollid. Kõik 22 olid PASS ning muudetud koopiad lükati tagasi kokku 145 korral. Mudelid olid 47 492–59 396 võrrandit ja 23 000–29 000 veergu. [Kontrollija logi](lp_full_sa2_exact_standalone.log) · [Negatiivsed kontrollid](lp_full_sa2_exact_tamper.log)
+**Sõltumatud kontrollid.** Kõik 22 paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`) ja sammu 15 negatiivsed kontrollid. Kõik 22 olid PASS ning muudetud koopiad lükati tagasi kokku 145 korral. Mudelid olid 47 492–59 396 võrrandit ja 23 655–31 008 veergu. [Kontrollija logi](lp_full_sa2_exact_standalone.log) · [Negatiivsed kontrollid](lp_full_sa2_exact_tamper.log)
 
 **Interpretatsioon.**
 
