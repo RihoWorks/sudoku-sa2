@@ -1,0 +1,91 @@
+{
+ "note": "Printed output of the exploratory step 27a probes on board #196, transcribed from the console.",
+ "reduce_nonzero_dual_anchors": {
+  "line": 196,
+  "active_full_rows": 19032,
+  "anchors": 228,
+  "rows": 52216,
+  "pair_variables": 24621,
+  "status": 0,
+  "wrong_mass": 7.072891547484196e-09,
+  "exact_dual": false,
+  "seconds": 792.9
+ },
+ "rank_by_dual_mass": {
+  "top_anchor_mass": [
+   413086.671,
+   288202.031,
+   269145.899,
+   247649.581,
+   239110.711
+  ],
+  "nonzero_anchors": 228,
+  "runs": [
+   {
+    "k": 16,
+    "shape": [
+     3880,
+     3587
+    ],
+    "wrong": 52.52550646814742
+   },
+   {
+    "k": 24,
+    "shape": [
+     5704,
+     5170
+    ],
+    "wrong": 52.335870490031496
+   },
+   {
+    "k": 32,
+    "shape": [
+     7528,
+     6703
+    ],
+    "wrong": 51.75683044596192
+   },
+   {
+    "k": 48,
+    "shape": [
+     11176,
+     9576
+    ],
+    "wrong": 49.95478325310975
+   },
+   {
+    "k": 64,
+    "shape": [
+     14824,
+     12188
+    ],
+    "wrong": 48.07477605166141
+   },
+   {
+    "k": 96,
+    "shape": [
+     22120,
+     16695
+    ],
+    "wrong": 43.494150153433836
+   }
+  ]
+ },
+ "l1_dual": {
+  "slack": 1e-09,
+  "status": 0,
+  "seconds": 638.4,
+  "support_rows": 18169,
+  "anchors": 228,
+  "b_dot_y": -9.958256441677804e-10,
+  "max_abs_y": 84.14485141909921,
+  "submodel": {
+   "shape": [
+    52216,
+    24849
+   ],
+   "wrong": 7.072891547484196e-09,
+   "exact": false
+  }
+ }
+}
