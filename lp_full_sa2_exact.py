@@ -16,6 +16,9 @@ H1: all 22 boards get an exact certificate that the standard-library verifier ac
 A board whose strict-slack LP gives delta <= 1e-9 is reported as "no strict dual": by strict
 complementarity this means the lifted solution is not the unique optimum of the full lift, i.e. a
 counterexample candidate, which would then need an exact primal point.
+[Correction after the Codex review, 2026-11-29: that inference is wrong for a box-limited y. The
+script now escalates the box (1e4, 1e6, 1e8, lp_strict_dual.strict_slack_dual_robust) and reports a
+remaining zero as inconclusive_at_bound; a counterexample needs an exact primal point.]
 
 Amendment 1 (after 11 of 22 boards: 8 exact proofs, 3 time limits with equality residual ~5e4):
 "no strict dual" is reported only for a converged LP (status Optimal); a time-limit iterate is
@@ -40,10 +43,11 @@ from analyze_adaptive_structure import verify_and_select  # noqa: E402
 from export_adaptive_certificate import export  # noqa: E402
 from lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_experiment_9x9 import candidate_label  # noqa: E402
+from lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
 from lp_experiment_adaptive_9x9 import Rows, exact_feasible  # noqa: E402
 from lp_experiment_rules_9x9 import decode  # noqa: E402
 from lp_full_sa2_check import PACKAGE_DIR, boards, records  # noqa: E402
-from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_ipm  # noqa: E402
+from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_robust  # noqa: E402
 from verify_adaptive_certificate import verify  # noqa: E402
 
 TIME_LIMIT = 3600
@@ -65,11 +69,12 @@ def job(number, time_limit=TIME_LIMIT):
             raise RuntimeError("Lifted solution is not feasible")
         out.update(rows=matrix.shape[0], columns=matrix.shape[1], tight_columns=int(support.sum()))
         t = perf_counter()
-        y, info = strict_slack_dual_ipm(matrix, cost, support, time_limit=time_limit)
+        y, info = strict_slack_dual_robust(matrix, cost, support, time_limit=time_limit)
         out.update(slack_lp=info, slack_lp_seconds=perf_counter() - t)
         if y is None or info["delta"] <= 1e-9:
             # Only a converged LP says anything about uniqueness; a time-limit iterate is inconclusive.
-            return {**out, "exact_dual": False, "no_strict_dual": y is not None and info["status"] == "Optimal",
+            # A box-limited strict-slack LP never proves non-uniqueness: report it as inconclusive.
+            return {**out, "exact_dual": False, "inconclusive_at_bound": info.get("bound"),
                     "seconds": perf_counter() - started}
         t = perf_counter()
         certificate, diagnostics = exact_certificate(matrix, cost, support, y)
@@ -100,8 +105,8 @@ def main():
     args = parser.parse_args()
     todo = args.boards or boards()
     partial = args.output.with_suffix(".jsonl")
-    done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
-    finished = {r["line"] for r in done}
+    key, complete = lambda r: r["line"], lambda r: "error" not in r and (r.get("exact_dual") or r.get("slack_lp", {}).get("status") == "Optimal")
+    done, finished = resume_load(partial, key, complete)  # unfinished jobs are run again
     results = list(done)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for future in as_completed([pool.submit(job, n, args.time_limit) for n in todo if n not in finished]):
@@ -112,6 +117,7 @@ def main():
             summary = item.get("error") or (item.get("exact_dual"), item.get("slack_lp", {}).get("delta"),
                                             round(item["seconds"]))
             print(f"#{item['line']}: {summary}", file=sys.stderr, flush=True)
+    results = resume_latest(results, key)
     results.sort(key=lambda r: r["line"])
     args.output.write_text(json.dumps({"results": results}, indent=1) + "\n", encoding="utf-8", newline="\n")
 

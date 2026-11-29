@@ -45,10 +45,14 @@ from scipy.optimize import linprog  # noqa: E402
 from analyze_adaptive_structure import verify_and_select  # noqa: E402
 from lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_benchmark_external import exact_zero_dual  # noqa: E402
+from lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
 from lp_experiment_adaptive_9x9 import Rows, exact_feasible, integral_completion, per_row_violation  # noqa: E402
 from lp_experiment_rules_9x9 import decode  # noqa: E402
-from lp_full_sa2_check import records  # noqa: E402
-from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_ipm  # noqa: E402
+from export_adaptive_certificate import export  # noqa: E402
+from lp_experiment_9x9 import candidate_label  # noqa: E402
+from lp_full_sa2_check import PACKAGE_DIR, records  # noqa: E402
+from verify_adaptive_certificate import verify  # noqa: E402
+from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_robust  # noqa: E402
 
 BOARDS = (219, 274, 343, 196, 218)
 ORDERINGS = ("random", "priority", "variance", "spectral")
@@ -125,13 +129,24 @@ def job(task):
                     certificate, method = exact_zero_dual(result.eqlin.marginals, model[0], model[1], cost), "rationalized"
                     if certificate is None:
                         support = solution_support(cost, model[2], size)
-                        y, info = strict_slack_dual_ipm(model[0], cost, support, time_limit=TIME_LIMIT)
+                        y, info = strict_slack_dual_robust(model[0], cost, support, time_limit=TIME_LIMIT)
                         stage["strict_slack"] = info
                         if y is not None and info["delta"] > 1e-9:
                             certificate, _ = exact_certificate(model[0], cost, support, y)
                             method = "strict_slack"
                     if certificate is not None:
                         verify_and_select(rows, keys, certificate, solution)
+                        # Keep the proof itself, not only its status (Codex review, 2026-11-29): the dual,
+                        # the anchors in model order, and a package for the standard-library verifier.
+                        labels = [candidate_label(*rows.candidates[a]) for a in order[:k]]
+                        stem = f"forum1106_{board}_doubling_{kind}_{k}"
+                        source = {"givens": record["givens"],
+                                  "lift": {"domains_after_certified_zeros": record["domains_after_certified_zeros"]}}
+                        export(source, labels, record["solution"], certificate, folder=PACKAGE_DIR,
+                               certificate_name=f"{stem}_certificate.json", matrix_name=f"{stem}_certificate.mtx",
+                               base_name=f"{stem}_base_matrix.mtx")
+                        verify(PACKAGE_DIR / f"{stem}_certificate.json")
+                        stage.update(anchor_labels=labels, zero_dual=certificate, package=f"{stem}_certificate.json")
                     stage.update(certificate_seconds=perf_counter() - t, exact=certificate is not None, method=method)
                     out["stages"].append(stage)
                     if certificate is not None:
@@ -151,8 +166,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
-    done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
-    finished = {(r["line"], r["ordering"]) for r in done}
+    key, complete = lambda r: (r["line"], r["ordering"]), lambda r: "error" not in r
+    done, finished = resume_load(partial, key, complete)  # unfinished jobs are run again
     tasks = [(b, k) for b in BOARDS for k in ORDERINGS if (b, k) not in finished]
     results = list(done)
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
@@ -163,6 +178,7 @@ def main():
                 stream.write(json.dumps(item) + "\n")
             print(f"#{item['line']} {item['ordering']}: "
                   f"{item.get('error') or (item.get('proved_at'), round(item['seconds']))}", file=sys.stderr, flush=True)
+    results = resume_latest(results, key)
     results.sort(key=lambda r: (r["line"], r["ordering"]))
     args.output.write_text(json.dumps({"results": results}, indent=1) + "\n", encoding="utf-8", newline="\n")
 

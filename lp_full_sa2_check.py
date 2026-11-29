@@ -41,6 +41,7 @@ from export_adaptive_certificate import export  # noqa: E402
 from lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_benchmark_external import exact_zero_dual  # noqa: E402
 from lp_experiment_9x9 import candidate_label  # noqa: E402
+from lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
 from lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible  # noqa: E402
 from lp_experiment_rules_9x9 import decode  # noqa: E402
 from verify_adaptive_certificate import verify  # noqa: E402
@@ -128,8 +129,8 @@ def main():
     args = parser.parse_args()
     PACKAGE_DIR.mkdir(exist_ok=True)
     partial = args.output.with_suffix(".jsonl")
-    done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
-    finished = {r["line"] for r in done}
+    key, complete = lambda r: r["line"], lambda r: "error" not in r and r.get("status") == 0
+    done, finished = resume_load(partial, key, complete)  # unfinished jobs are run again
     results = list(done)
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         for future in as_completed([pool.submit(job, n) for n in boards() if n not in finished]):
@@ -139,6 +140,7 @@ def main():
                 stream.write(json.dumps(item) + "\n")
             summary = item.get("error") or (item.get("wrong_mass"), item.get("exact_dual"), round(item["seconds"]))
             print(f"#{item['line']}: {summary}", file=sys.stderr, flush=True)
+    results = resume_latest(results, key)
     results.sort(key=lambda r: r["line"])
     args.output.write_text(json.dumps({"results": results}, indent=1) + "\n", encoding="utf-8", newline="\n")
 

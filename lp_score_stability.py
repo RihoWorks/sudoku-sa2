@@ -101,7 +101,9 @@ def scored_rounds(board):
     """Rounds that evaluated trials, as (gains dict, iterations dict, lb50 dict, chosen anchor)."""
     out = []
     for step in board["rounds"]:
-        if not step["trials"]:
+        if not step["trials"] or step["added_index"] is None:
+            # A budget board's last round can stop during its trials and then has no chosen anchor;
+            # such interrupted rounds were wrongly analysed until the Codex review (2026-11-29).
             continue
         gains, iters, lb50 = {}, {}, {}
         for entry in step["trials"]:

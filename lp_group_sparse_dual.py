@@ -51,7 +51,7 @@ from lp_experiment_9x9 import candidate_label  # noqa: E402
 from lp_experiment_adaptive_9x9 import Rows, exact_feasible  # noqa: E402
 from lp_experiment_rules_9x9 import decode  # noqa: E402
 from lp_full_sa2_check import records  # noqa: E402
-from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_ipm  # noqa: E402
+from lp_strict_dual import exact_certificate, solution_support, strict_slack_dual_robust  # noqa: E402
 
 THRESHOLD = 1e-6
 ROUNDS = 3
@@ -104,7 +104,7 @@ def check_subset(rows, solution, anchors):
     certificate, method = exact_zero_dual(result.eqlin.marginals, matrix, rhs, cost), "rationalized_highs_dual"
     if certificate is None:
         support = solution_support(cost, pairs, len(rows.candidates))
-        y, info = strict_slack_dual_ipm(matrix, cost, support, time_limit=3600)
+        y, info = strict_slack_dual_robust(matrix, cost, support, time_limit=3600)
         out["strict_slack"] = info
         if y is not None and info["delta"] > 1e-9:
             certificate, diagnostics = exact_certificate(matrix, cost, support, y)

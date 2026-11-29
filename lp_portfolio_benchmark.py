@@ -34,6 +34,7 @@ import sys  # noqa: E402
 from time import perf_counter  # noqa: E402
 
 from lp_blind_lookahead_experiment import run  # noqa: E402
+from lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
 from lp_experiment_adaptive_9x9 import ROOT, Rows  # noqa: E402
 from lp_experiment_rules_9x9 import decode  # noqa: E402
 
@@ -84,8 +85,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
-    done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
-    finished = {(r["line"], r["variant"]) for r in done}
+    key, complete = lambda r: (r["line"], r["variant"]), lambda r: "error" not in r
+    done, finished = resume_load(partial, key, complete)  # unfinished jobs are run again
     tasks = [(n, d, ref, v) for n, d, ref in boards() for v in VARIANTS if (n, v) not in finished]
     results = list(done)
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
@@ -97,6 +98,7 @@ def main():
             print(f"#{item['line']} {item['variant']}: "
                   f"{item.get('error') or (item['anchors'], item['exact_dual'], round(item['seconds']))}",
                   file=sys.stderr, flush=True)
+    results = resume_latest(results, key)
     results.sort(key=lambda r: (r["line"], r["variant"]))
     args.output.write_text(json.dumps({"variants": VARIANTS, "limit": LIMIT, "budget": BUDGET, "results": results},
                                       indent=1, default=str) + "\n", encoding="utf-8", newline="\n")

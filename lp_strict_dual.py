@@ -49,7 +49,10 @@ def strict_slack_dual(matrix, cost, support, bound=1e4, time_limit=3600):
 
 
 def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
-    """Same LP as strict_slack_dual, solved by HiGHS IPM without crossover (an interior point is enough)."""
+    """Same LP as strict_slack_dual, solved by HiGHS IPM without crossover (an interior point is enough).
+
+    bound=None leaves y free; delta <= 1 keeps the LP bounded either way.
+    """
     import highspy
     transposed = matrix.T.tocsr()
     tight, loose = np.flatnonzero(support), np.flatnonzero(support == 0)
@@ -65,8 +68,9 @@ def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
     h.setOptionValue("time_limit", float(time_limit))
     objective = np.zeros(rows + 1)
     objective[-1] = -1.0
-    col_lower = np.concatenate((np.full(rows, -bound), [0.0]))
-    col_upper = np.concatenate((np.full(rows, bound), [1.0]))
+    box = highspy.kHighsInf if bound is None else bound
+    col_lower = np.concatenate((np.full(rows, -box), [0.0]))
+    col_upper = np.concatenate((np.full(rows, box), [1.0]))
     csc = constraints.tocsc()
     h.passModel(highspy.HighsLp())  # reset
     h.addVars(rows + 1, col_lower, col_upper)
@@ -82,6 +86,23 @@ def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
     return y, {"status": status, "delta": float(values[-1]),
                "min_slack": float((cost[loose] - transposed[loose] @ y).min()),
                "equality_residual": float(np.abs(transposed[tight] @ y - cost[tight]).max())}
+
+
+def strict_slack_dual_robust(matrix, cost, support, time_limit=3600, bounds=(1e4, 1e6, 1e8)):
+    """Strict-slack dual with an escalating box |y| <= bound.
+
+    Codex review (2026-11-29): a zero delta inside a box only says that no strictly complementary
+    dual fits in that box; on the 13-anchor #219 proof model the box 1e2 is infeasible, 1e4 gives
+    delta 0.0025 and 1e6 gives delta 1. Leaving y free is not an option with IPM without crossover
+    (it reported that model as infeasible). So the box grows until delta > 1e-9; if even the largest
+    box gives no strictly positive delta the result is inconclusive, never a counterexample.
+    """
+    for bound in bounds:
+        y, info = strict_slack_dual_ipm(matrix, cost, support, bound=bound, time_limit=time_limit)
+        info["bound"] = bound
+        if y is not None and info["status"] == "Optimal" and info["delta"] > 1e-9:
+            return y, info
+    return y, info
 
 
 def vstack_rows(top, bottom):
@@ -152,6 +173,10 @@ def exact_solve(square, rhs):
 def exact_certificate(matrix, cost, support, y, denominator=2 ** 32):
     tight, loose = np.flatnonzero(support), np.flatnonzero(support == 0)
     transposed = matrix.T.tocsr()
+    # Keep A'Y within int64: |Y| * (largest column count) must stay below 2^62 (larger boxes, Codex review).
+    column_count = int(np.diff(matrix.tocsc().indptr).max())
+    while float(np.abs(y).max()) * denominator * column_count >= 2.0 ** 62:
+        denominator //= 2
     scaled = np.rint(y * denominator).astype(np.int64)
     residual_scaled = cost[tight].astype(np.int64) * denominator - transposed[tight] @ scaled  # exact in int64
     chosen = choose_rows(matrix, tight)
