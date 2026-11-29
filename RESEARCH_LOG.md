@@ -2017,3 +2017,33 @@ Alustada käsitsi koostatud tunnustest, koosinussarnasusest ja klasterdamisest. 
 1. Salvestada lookahead'i trial-LP-de \(x_{\text{pärast}}\) vektorid ühel olemasoleval laudade komplektil ja mõõta, kas koosinussarnasus ennustab ühisvõimendit paremini kui sobitatud juhuslik kontroll.
 2. Pärast sammu 27b võrrelda edukate ja ebaõnnestunud trajektooride olekuvektoreid.
 3. Kui 1. või 2. näitab signaali, katsetada sümmeetriainvariantseid tõendivektoreid.
+
+## 2026-11-29 · Kavandatud uurimissuund · Täpsustus: vektorotsing ankrute eelsõelana
+
+See on kavandatud suund, mitte tehtud katse. Täpsustab eelmist sissekannet „Vektoresitused ja sarnasusotsing“.
+
+### Eesmärk
+
+Kasutaja täpsustas eesmärki. Vektoreid ei kasutata Sudoku lahendamiseks. Nendega vähendatakse ankrute hulka, mille jaoks tehakse kallis trial-LP. Ülesehitus on kaheastmeline: kõigepealt odav sarnasusotsing, seejärel täpne kontroll.
+
+1. Iga umbes 230 vaba ankru jaoks koostatakse odav tunnusvektor. See kirjeldab ankru ümbrust ja mudeli hetkeseisu ega tohi sõltuda numbrite tähistusest.
+2. Leitakse lähimad naabrid varasemate jooksude kasulike ankrute seas, koosinussarnasuse alusel.
+3. Täpne lookahead-trial tehakse ainult 10–20 parimale.
+
+Halb eelsõel vähendab ainult edukust ja kiirust. Väljastatud tõendite korrektsust see ei mõjuta, sest iga tõend kontrollitakse endiselt täpselt.
+
+### Mida varasemad sammud ütlevad
+
+- **Ühe tunnuse eelsõel on juba ebaõnnestunud.** Sammus 14 valis `lookahead_top16` trial-LP-d sammu 09 prioriteedi järgi 16 esimese ankru seast. Kergetel laudadel töötas see hästi ja oli 3,5 korda kiirem: 65 s 225 s asemel. Kolmel raskel laual ei leidnud see aga 32 ankruga lahendit, kuigi täielik `lookahead` leidis 13–16 ankruga. Kasulikud ankrud jäid rasketel laudadel prioriteedi järgi esimese 16 hulgast välja. Vektoreelsõel peab seega olema just rasketel laudadel parem kui see prioriteet.
+- **Üksikud tunnused ennustasid nõrgalt (sammud 20–22).** Need olid murdarvulisus, graafikaugus, duaalkordajad, eelmise vooru mõjuskoor ja relaksatsiooni laiuse vähenemine. Seni pole kontrollitud, kas nende **ühine** muster sisaldab rohkem infot.
+- **Andmed on olemas.** Sammu 20 kirjes (`lp_score_record.jsonl`) on 9 laua 128 vooru ja kokku 43 217 trial-LP-d, iga vooru kõigi kandidaatide mõjuga. Neist saab tagantjärele arvutada tunnused, mis ei sõltu numbrite tähistusest: lahtri domeeni suurus, ühikute kandidaatide arv, murdarvulisus, rearikkumine ning graafikaugus juba valitud ankruteni.
+- **Täismudeli tulemus seab piiri (samm 27a).** Laual nr 196 kasutas ka ℓ1-minimaalne duaal 228 ankrut 232-st. Kui lahendamata lauad vajavad peaaegu kogu tõstet, kiirendab eelsõel lahenduvaid laude, kuid lahendamata laude see tõenäoliselt ei lahenda.
+
+### Kavandatud esimene test (ilma uute LP-deta)
+
+- **Andmed:** sammu 20 kirje.
+- **Valideerimine:** jäta üks laud välja (*leave-one-board-out*). Vektorid normaliseeritakse ja ennustatakse lähimate naabrite järgi. Masinõpet ei kasutata.
+- **Mõõdik:** *recall@k* (k = 10, 20), ehk kas parimate k hulgas on vähemalt üks ankur, mille võimendus on vähemalt pool vooru parimast. Rasked lauad ja nullmõjuga voorud raporteeritakse eraldi.
+- **Kontrollid:** juhuslik k-valik ja sammu 09 prioriteedi top-k, mis on sama, mida kasutas `lookahead_top16`.
+- **Edasi minna ainult siis**, kui vektorotsing ületab rasketel laudadel selgelt prioriteedi top-k-d. Alles siis tasub kontrollida eelsõela päris lookahead-jooksus.
+- **Ettevaatust:** vooru parim võimendus ei tähenda tingimata tõendi jaoks kasulikku ankrut (sammud 22 ja 26). Hiljem tuleks sihtmärgina kasutada ka tõendis tegelikult kasutatud ankruid.
