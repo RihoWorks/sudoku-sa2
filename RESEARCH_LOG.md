@@ -2558,3 +2558,96 @@ Enne Cholesky järjestuse ehitamist tuleb kontrollida, kas liiasus üldse seleta
 2. 128 ankru mudel neljas variandis: \(C_{ii}\) kõrge, \(C_{ii}\) madal, mitme seemnega juhuslik ja kihistatud juhuslik. Mõõdetakse skautimispunkti täisarvulisust ja väärkaalu. See kontrollib seletusi c ja d.
 
 Cholesky järjestust ehitatakse ainult siis, kui seletus a leiab kinnitust ning seletused c ja d mitte.
+
+## 2026-11-29 · 31 · Mudeli kahekordistamine ja ümberkaalumise jätk laual nr 196
+
+Mõlemad katsed eelregistreeriti commit'is `e7bdaa2f09262fd822861e184eeb7dee83412868` ja need **jooksid samal ajal**: 10 kahekordistamise töötajat ja üks ümberkaalumise protsess. Seetõttu on ajad mõlemas katses koormuse tõttu umbes 2–3 korda pikemad. Kasutaja märkis seda ja edaspidi raskeid katseid samal ajal ei käivitata. Allpool võrreldakse aegu ainult sama jooksu sees ning lisaks kasutatakse koormusest sõltumatuid suurusi: ankrute arvu, mudeli suurust ja LP-de arvu.
+
+### 31a · Kahekordistamine odava järjestusega
+
+**Hüpotees.** Kasutaja sõnastas eesmärgi pärast sammu 30 ümber: oluline on arvutuslik kulu, mitte väike ankruhulk. Kontrollisime, kas ühekordne odav järjestus ja mudeli geomeetriline kasvatamine (32 → 64 → 128 → kõik) asendavad tuhandeid trial-LP-sid.
+
+- **Järjestused**, kõik arvutatud ilma ankruteta baasmudelil: juhuslik (`Random(0)`), sammu 09 prioriteet seemne 0 skautimispunktis, dispersioon \(C_{ii}\) ja spektraalne skoor \(s_i\). Viimase kahe jaoks lahendati 128 juhusliku sihiga LP-d.
+- **Iga suuruse juures:** üks skautimis-LP. Kui punkt oli täisarvuline, järgnes ühesus-LP. Kui väärkaal oli null, ehitati täpne tõend.
+- **Lauad:** lühikese tõendiga nr 219, 274 ja 343; pika tõendiga nr 196 ja 218.
+- **H1.** Vähemalt kahel lühikese tõendiga laual jõuab \(C_{ii}\) täpse tõendini kuni 128 ankruga ja kiiremini kui juhuslik järjestus ja prioriteet.
+- **H2.** Vähemalt ühel pika tõendiga laual jõuab mõni järjestus täpse tõendini kuni 128 ankruga.
+
+[Kood](lp_doubling.py) · [Tulemused](lp_doubling.json) · [Edenemine](lp_doubling_progress.log)
+
+**Kaks disainiviga, mis avastati jooksu ajal ja mida eelregistreeringust ei parandatud:**
+
+1. **Nulli lävi oli liiga range.** Väärkaalu loeti nulliks ainult siis, kui see oli \(\le 10^{-9}\). Crossover'iga sisepunktimeetod annab müra suurusjärgus \(10^{-9}\)–\(10^{-8}\). Sammudes 27 ja 29 oli lävi \(10^{-6}\) ning kõik sellised juhud osutusid täpselt nulliks. Selle vea tõttu jäi 128 ankru juures tõend tegemata neljas jooksus: nr 218 ja 274 juhuslik järjestus (\(1{,}1\cdot10^{-9}\) ja \(3{,}3\cdot10^{-9}\)) ning nr 219 prioriteet (\(3\cdot10^{-9}\)). Need jooksud liikusid edasi täismudelile. Kahes jooksus on väärkaal ka täismudelis sama läve tõttu tõendamata.
+2. **Täismudeli skautimis-LP ajapiir 3 600 s oli koormuse all liiga väike.** Kaheksa \(C_{ii}\) ja \(s_i\) jooksu jõudsid täismudeli skautimis-LP-s sellesse ajapiiri. Need on salvestatud vigadena ja jooksu ei katkestanud.
+
+**Tulemused 128 ankru juures.** Need on mõlemast veast sõltumatud: kas punkt on täisarvuline ja kui suur on väärkaal.
+
+| Laud | juhuslik | prioriteet | \(C_{ii}\) | \(s_i\) |
+| --- | --- | --- | --- | --- |
+| nr 219 | 0, **tõend** | \(3\cdot10^{-9}\) (≈ 0) | murdarvuline | murdarvuline |
+| nr 274 | \(3\cdot10^{-9}\) (≈ 0) | 0, **tõend** | murdarvuline | murdarvuline |
+| nr 343 | **37,2** | 0, **tõend** | murdarvuline | murdarvuline |
+| nr 196 | 0, **tõend** | 0, **tõend** | murdarvuline | murdarvuline |
+| nr 218 | \(1\cdot10^{-9}\) (≈ 0) | 0, **tõend** | **44,0** | **39,1** |
+
+32 ja 64 ankru juures ei olnud punkt üheski jooksus täisarvuline.
+
+| Järjestus | Arvuliselt piisav 128 ankruga (lävi \(10^{-6}\)) | Täpne tõend 128 ankruga | Ajad, kui tõend tuli 128 ankru juures |
+| --- | ---: | ---: | --- |
+| prioriteet | **5 / 5** | 4 | 387–853 s |
+| juhuslik | 4 / 5 | 2 | 626–884 s |
+| \(C_{ii}\) | 0 / 5 | 0 | – |
+| \(s_i\) | 0 / 5 | 0 | – |
+
+- **H1 lükati ümber.** \(C_{ii}\) ei leidnud 128 ankru juures ühelgi laual lahendit, nr 218 välja arvatud, kus väärkaal oli 44.
+- **H2 leidis kinnitust.** Laual nr 196 tegid tõendi 128 ankruga juhuslik järjestus (626 s) ja prioriteet (853 s). Laual nr 218 tegi seda prioriteet (692 s).
+- Täpne tõend 128 ankruga mudelil (29 000–30 000 rida) tuli alati range vahega meetodist. Otse ratsionaliseerimine ei õnnestunud. Tõendi tegemine võttis 250–720 s ja oli suurem osa kogu ajast.
+
+**Interpretatsioon.**
+
+- Laual nr 196, mida ükski lookahead-variant ei lahendanud, andis kahekordistamine **ilma ühegi trial-LP-ta** täpse tõendi 3 + 1 suure LP ja täpse sammuga, ehk 128 ankruga mudelil 29 416 reaga. Täismudelil on 52 216 rida.
+- **Sammu 09 prioriteet töötas kõige paremini.** Sammus 28 oli see eelsõelana recall@20 poolest juhuslikust valikust halvem. Need kaks tulemust ei ole vastuolus. Sammus 28 küsiti, kas vooru parim ankur on esimese 20 seas. Siin küsitakse, kas umbes 55% ankrutest moodustab piisava mudeli. Suure hulga piisavuse ja parima ankru leidmise jaoks on vaja erinevaid omadusi.
+- **Juhuslik järjestus ei ole alati piisav.** Laual nr 343 oli 128 juhusliku ankruga väärkaal 37,2.
+- **Dispersioonipõhine järjestus oli selgelt halvim.** 128 suurima dispersiooniga ankrut ei andnud ühelgi laual lahendit või tõendit, laual nr 218 jäi väärkaal 44 juurde. Põhjus on teadmata. Kavandatud diagnostika peab eristama korrelatsiooni, kehva katvuse, madala dispersiooniga ankrute vajalikkuse ja juhuse. Vt eelmist kavandatud sissekannet.
+- **Ulatus:** viis lauda, üks seeme iga järjestuse kohta, ajad koormuse all.
+
+### 31b · Ümberkaalumise jätk laual nr 196
+
+**Metoodika.** Sammu 30a ümberkaalumist jätkati kasutaja palvel vooru 2 kaaludest, voorud 3–5, koos viimase hulga täpse kontrolliga olenemata selle suurusest. Amendment 2 sammu 30a skriptile, sama commit `e7bdaa2`. [Tulemused](lp_group_sparse_dual_196_cont.json) · [Edenemine](lp_group_sparse_dual_196_cont_progress.log)
+
+**Tulemused.**
+
+| Voor | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ankruid | 220 | 172 | 135 | 109 | 92 | **83** |
+
+Voorude 3–5 LP-d võtsid koormuse all 1 670 s, 2 019 s ja 1 138 s.
+
+Voor 5 andis 83 ankruga mudeli, mõõtudega 19 156 × 14 890. Selle väärkaal oli \(-7\cdot10^{-11}\) ning täpne tõend tuli range vahega meetodist: \(\lvert T\rvert = 808\), väikseim vahe 4,2. Pakett `forum1106_196_groupsparse83_certificate.json` läbis isoleeritud standardteegi kontrollija ja negatiivsed kontrollid (PASS).
+
+**Interpretatsioon.** **83 ankrust piisab laual nr 196 rangelt.** See on ülempiir, mitte väikseima hulga suurus. Kumer asendaja ja ahne ümberkaalumine ei taga optimumi ning väikseim piisav hulk võib olla tunduvalt väiksem (kasutaja parandus). Vähenemine aeglustus voorude kaupa: 22%, 19%, 16%, 10%. Väikseima hulga suuruse kohta saab midagi öelda alles alampiiri põhjal, näiteks hädavajalike ankrute testist.
+
+### Otsused
+
+- Rasketel laudadel on **prioriteediga kahekordistamine** praegu parim kandidaat praktilise lahendaja jaoks: 5/5 lauda olid 128 ankruga arvuliselt piisavad.
+- Enne korduskatset tuleb parandada kaks asja: nulli lävi \(10^{-6}\) ja täismudeli LP ajapiir. Kolm läve tõttu tõendamata juhtu saab täpselt tõendada eraldi, ühekaupa, kui midagi muud ei jookse.
+- Schuri täiendi järjestuse eel tuleb teha kavandatud diagnostika: miks \(C_{ii}\) ebaõnnestus?
+
+### Lahtised küsimused
+
+- Mis eristab prioriteedi 128 hulka \(C_{ii}\) 128 hulgast: katvus, korrelatsioon või kindlate kandidaatide osakaal?
+- Kas 96 ankruga etapp lisaks 64 ja 128 vahele vähendaks kulu?
+- Milline on laua nr 196 väikseima piisava hulga alampiir?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `e7bdaa2f09262fd822861e184eeb7dee83412868` (eelregistreering ja amendment 2), `629f857c617c2b972c7ad558e96e4de24e1fe9c1` (tulemused).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K.
+- **Seemned:** juhuslik järjestus `Random(0)`, skautimine `Random(0)`, kovariatsioonipunktid Gaussi seemnetega 0–127.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_doubling.py --output lp_doubling.json
+python lp_group_sparse_dual.py --board 196 --output lp_group_sparse_dual_196_cont.json --continue-from lp_group_sparse_dual_196_round2.npz --first-round 3 --rounds 3 --certify-last
+python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_groupsparse83_certificate.json
+```
