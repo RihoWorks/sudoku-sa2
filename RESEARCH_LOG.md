@@ -1984,3 +1984,36 @@ python lp_portfolio_analysis.py
 python export_ids_proofs.py --source lp_portfolio_benchmark.json --output lp_portfolio_proofs.json
 python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_219_ids_certificate.json
 ```
+
+## 2026-11-29 · Kavandatud uurimissuund · Vektoresitused ja sarnasusotsing
+
+See on kavandatud suund, mitte tehtud katse. Ettepaneku tegi kasutaja sammude 26 ja 27 vahel. Praegused jooksud jätkuvad muutmata.
+
+### Küsimus
+
+Kas edukate täpsete tõendite ja ankrute mõju saab kodeerida vektoriteks nii, et nende sarnasus aitab uue Sudoku jaoks kasulikke seoseid ennustada? Sarnasus ei oleks tõend. See oleks odav viis tõendi otsingut suunata, nii et iga vihje kontrollitakse ikka täpse LP ja ratsionaalse duaaliga.
+
+### Kolm võimalikku esitust
+
+1. **Oleku vektor:** LP kandidaatide kaalud, 729 mõõdet. Selle abil saaks võrrelda edukaid ja ebaõnnestunud trajektoore, näiteks restart'i signaali leidmiseks. Teiste laudade lahenditega otse võrrelda pole mõtet, sest numbrite ümbernimetamine muudab vektorit, kuigi probleem jääb samaks.
+2. **Ankru mõju vektor:** \(v_a = x_{\text{pärast}} - x_{\text{enne}}\) iga trial-LP järel. Ühe skoori asemel kirjeldab see ankru mõju tervikuna. Suure koosinussarnasusega ankrud on tõenäoliselt üleliigsed, väikese sarnasusega ankrud võivad üksteist täiendada.
+3. **Tõendi vektor:** kasutatud piirangute tüübid, kandidaatidevahelised seosed, tõendi graafi struktuur ja duaalkordajate jaotus. Lahendamata laua struktuuri võrreldaks tõendatud laudade omaga, ehk otsitaks sarnaseid tõendeid.
+
+Alustada käsitsi koostatud tunnustest, koosinussarnasusest ja klasterdamisest. Närvivõrku ega õpitud embedding'ut alguses ei kasuta, sest täpseid tõendeid on praegu umbes 13–30.
+
+### Hinnang varasemate sammude põhjal
+
+- **Esitus 2 on kõige odavam ja konkreetsem.** Lookahead lahendab iga kandidaadi trial-LP niikuinii, nii et \(x_{\text{pärast}}\) salvestamine ei maksa peaaegu midagi. Kontrollitav hüpotees: kahe valitud ankru mõjuvektorite koosinussarnasus ennustab, kas teine ankur on üleliigne. Samm 19 näitas, et teine ankur on sageli üleliigne, ja üks võimalik rakendus oleks valida voorus mitmekesine ankrupaar. Kontrolliks on vaja sammu 19 tüüpi ühisvõimendi mõõtmist.
+- **Esitus 1 aitaks restart'i küsimuses.** Samm 26 näitas, et variandid lahendavad eri laudu. Kui ebaõnnestunud trajektooride olekud koonduvad varakult (näiteks lõpliku punkti lähedale või murdarvulisuse platoole), saaks katkestamise üle otsustada vektori, mitte ajapiiri põhjal.
+- **Esitusega 3 tuleb olla ettevaatlik.**
+  - Sama laua eri seemnete tõendite paarid kattusid sammus 11 vähe: Jaccardi sarnasus 0,036–0,159.
+  - Sammu 21 lokaalsed struktuuritunnused, mis olid sobitatud kontrollidega, ennustasid ankrute kasulikkust nõrgalt.
+  - Laudadevaheline võrdlus nõuab tunnuseid, mis ei muutu numbrite ümbernimetamisel ega laua sümmeetriate korral.
+  - Kui juba sama laua tõendid on nii erinevad, pole tõendite sarnasus laudade vahel tõenäoliselt tugev signaal.
+  - Hea esimene null-test: kas kahe laua tõendivektorite sarnasus on suurem kui sobitatud juhuslikel kontrollidel?
+
+### Kavandatud järjekord
+
+1. Salvestada lookahead'i trial-LP-de \(x_{\text{pärast}}\) vektorid ühel olemasoleval laudade komplektil ja mõõta, kas koosinussarnasus ennustab ühisvõimendit paremini kui sobitatud juhuslik kontroll.
+2. Pärast sammu 27b võrrelda edukate ja ebaõnnestunud trajektooride olekuvektoreid.
+3. Kui 1. või 2. näitab signaali, katsetada sümmeetriainvariantseid tõendivektoreid.
