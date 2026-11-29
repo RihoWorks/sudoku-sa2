@@ -1,0 +1,6 @@
+round 0: Optimal, 220 anchors, 2159 s
+  subset: None, exact=False
+round 1: Optimal, 172 anchors, 1420 s
+  subset: None, exact=False
+round 2: Optimal, 135 anchors, 704 s
+  subset: None, exact=False
