@@ -1,0 +1,1521 @@
+{
+ "variant": {
+  "scout_mode": "ids",
+  "batch": 2
+ },
+ "limit": 48,
+ "budget": 1200,
+ "results": [
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 8414,
+   "pair_variables": 196,
+   "seconds": 0.2157225999981165,
+   "support_rows": 111,
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 0,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 15702,
+   "pair_variables": 196,
+   "seconds": 0.36792399999831105,
+   "support_rows": 111,
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 8993,
+   "pair_variables": 196,
+   "seconds": 0.21570120000251336,
+   "support_rows": 111,
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 9171,
+   "pair_variables": 196,
+   "seconds": 0.21237750000000233,
+   "support_rows": 111,
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 4,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 7994,
+   "pair_variables": 196,
+   "seconds": 0.200861100005568,
+   "support_rows": 111,
+   "sequence": [
+    [
+     "r2c1=9",
+     "r2c2=5"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 15101,
+   "pair_variables": 283,
+   "seconds": 0.4164202000029036,
+   "support_rows": 140,
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 14126,
+   "pair_variables": 283,
+   "seconds": 0.4017066000014893,
+   "support_rows": 140,
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 13562,
+   "pair_variables": 283,
+   "seconds": 0.39527000000089174,
+   "support_rows": 140,
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 11751,
+   "pair_variables": 283,
+   "seconds": 0.3639190999965649,
+   "support_rows": 140,
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 5,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 10828,
+   "pair_variables": 283,
+   "seconds": 0.3547361000019009,
+   "support_rows": 140,
+   "sequence": [
+    [
+     "r1c1=5",
+     "r1c8=9"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 21196,
+   "pair_variables": 426,
+   "seconds": 0.7518254999959026,
+   "support_rows": 157,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 22521,
+   "pair_variables": 426,
+   "seconds": 0.8085969000021578,
+   "support_rows": 157,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 22035,
+   "pair_variables": 426,
+   "seconds": 0.7890792000034708,
+   "support_rows": 157,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 24385,
+   "pair_variables": 426,
+   "seconds": 0.8230005000004894,
+   "support_rows": 157,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 7,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 27833,
+   "pair_variables": 426,
+   "seconds": 0.891892600004212,
+   "support_rows": 157,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 20812,
+   "pair_variables": 365,
+   "seconds": 0.6442804999969667,
+   "support_rows": 200,
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 20549,
+   "pair_variables": 365,
+   "seconds": 0.6450054999950225,
+   "support_rows": 200,
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 22291,
+   "pair_variables": 365,
+   "seconds": 0.6629374999974971,
+   "support_rows": 200,
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 0,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 35777,
+   "pair_variables": 365,
+   "seconds": 1.112153499998385,
+   "support_rows": 200,
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 8,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 24389,
+   "pair_variables": 365,
+   "seconds": 0.7089817000014591,
+   "support_rows": 200,
+   "sequence": [
+    [
+     "r1c1=9",
+     "r1c7=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 25623,
+   "pair_variables": 426,
+   "seconds": 0.8677552999943146,
+   "support_rows": 162,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 22629,
+   "pair_variables": 426,
+   "seconds": 0.8039754999990691,
+   "support_rows": 162,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 21324,
+   "pair_variables": 426,
+   "seconds": 0.7720564999981434,
+   "support_rows": 162,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 27356,
+   "pair_variables": 426,
+   "seconds": 0.8832054000013159,
+   "support_rows": 162,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "norvig_top95",
+   "line": 9,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 1,
+   "anchors": 2,
+   "anchors_at_discovery": 2,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 0,
+   "simplex_iterations": 26993,
+   "pair_variables": 426,
+   "seconds": 0.8785152999989805,
+   "support_rows": 162,
+   "sequence": [
+    [
+     "r1c6=7",
+     "r3c8=7"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 5,
+   "anchors": 10,
+   "anchors_at_discovery": 10,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 1,
+   "simplex_iterations": 249669,
+   "pair_variables": 1979,
+   "seconds": 17.730184799998824,
+   "support_rows": 680,
+   "sequence": [
+    [
+     "r1c7=7",
+     "r1c7=9"
+    ],
+    [
+     "r4c3=2",
+     "r1c5=3"
+    ],
+    [
+     "r3c4=8",
+     "r8c6=3"
+    ],
+    [
+     "r6c5=4",
+     "r8c4=4"
+    ],
+    [
+     "r3c4=3",
+     "r7c6=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 1,
+   "variant": "ids_batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "anchors_at_discovery": 12,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 1,
+   "simplex_iterations": 516291,
+   "pair_variables": 2736,
+   "seconds": 50.89128950000304,
+   "support_rows": 1022,
+   "sequence": [
+    [
+     "r9c6=6",
+     "r9c7=6"
+    ],
+    [
+     "r7c4=9",
+     "r2c2=5"
+    ],
+    [
+     "r9c8=8",
+     "r6c7=8"
+    ],
+    [
+     "r8c4=3",
+     "r7c5=4"
+    ],
+    [
+     "r1c8=3",
+     "r3c9=5"
+    ],
+    [
+     "r8c5=4",
+     "r8c6=5"
+    ],
+    [
+     "r1c2=7",
+     "r1c3=6"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 2,
+   "variant": "ids_batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "anchors_at_discovery": 14,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 1,
+   "simplex_iterations": 683630,
+   "pair_variables": 2740,
+   "seconds": 63.68354830000317,
+   "support_rows": 1055,
+   "sequence": [
+    [
+     "r1c1=1",
+     "r1c1=2"
+    ],
+    [
+     "r2c1=6",
+     "r8c3=6"
+    ],
+    [
+     "r8c4=8",
+     "r2c2=8"
+    ],
+    [
+     "r8c6=3",
+     "r6c1=3"
+    ],
+    [
+     "r1c5=3",
+     "r3c7=3"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r1c2=5",
+     "r1c8=3"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 3,
+   "variant": "ids_batch2",
+   "rounds": 5,
+   "anchors": 10,
+   "anchors_at_discovery": 10,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 2,
+   "simplex_iterations": 203746,
+   "pair_variables": 1985,
+   "seconds": 18.390549600000668,
+   "support_rows": 884,
+   "sequence": [
+    [
+     "r1c3=2",
+     "r4c1=2"
+    ],
+    [
+     "r1c1=1",
+     "r1c1=2"
+    ],
+    [
+     "r7c2=3",
+     "r1c2=4"
+    ],
+    [
+     "r1c5=3",
+     "r6c7=3"
+    ],
+    [
+     "r6c5=8",
+     "r7c5=4"
+    ]
+   ]
+  },
+  {
+   "group": "A",
+   "dataset": "tdoku_1106",
+   "line": 1,
+   "seed": 4,
+   "variant": "ids_batch2",
+   "rounds": 7,
+   "anchors": 14,
+   "anchors_at_discovery": 14,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 2,
+   "simplex_iterations": 347203,
+   "pair_variables": 2736,
+   "seconds": 30.681622299998708,
+   "support_rows": 925,
+   "sequence": [
+    [
+     "r1c4=9",
+     "r1c7=7"
+    ],
+    [
+     "r4c2=8",
+     "r5c8=8"
+    ],
+    [
+     "r5c4=8",
+     "r2c2=8"
+    ],
+    [
+     "r8c4=8",
+     "r3c4=8"
+    ],
+    [
+     "r7c5=4",
+     "r7c8=1"
+    ],
+    [
+     "r1c5=3",
+     "r3c6=3"
+    ],
+    [
+     "r1c2=5",
+     "r1c8=3"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 2,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 11,
+   "anchors": 22,
+   "anchors_at_discovery": 22,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 2,
+   "simplex_iterations": 1661703,
+   "pair_variables": 3898,
+   "seconds": 319.88897230000293,
+   "support_rows": 2099,
+   "sequence": [
+    [
+     "r1c5=9",
+     "r1c6=6"
+    ],
+    [
+     "r1c5=8",
+     "r1c7=8"
+    ],
+    [
+     "r8c5=6",
+     "r4c4=6"
+    ],
+    [
+     "r4c5=9",
+     "r6c5=4"
+    ],
+    [
+     "r8c9=8",
+     "r9c9=8"
+    ],
+    [
+     "r9c9=2",
+     "r1c6=2"
+    ],
+    [
+     "r8c9=2",
+     "r1c2=9"
+    ],
+    [
+     "r9c8=1",
+     "r2c3=6"
+    ],
+    [
+     "r7c3=1",
+     "r8c9=1"
+    ],
+    [
+     "r4c4=9",
+     "r5c8=4"
+    ],
+    [
+     "r4c8=1",
+     "r1c9=1"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "norvig_hardest",
+   "line": 6,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 9,
+   "anchors": 18,
+   "anchors_at_discovery": 18,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 1,
+   "simplex_iterations": 936797,
+   "pair_variables": 3423,
+   "seconds": 118.14321409999684,
+   "support_rows": 1687,
+   "sequence": [
+    [
+     "r1c5=3",
+     "r1c9=3"
+    ],
+    [
+     "r1c7=2",
+     "r3c8=2"
+    ],
+    [
+     "r2c1=4",
+     "r5c8=5"
+    ],
+    [
+     "r3c8=4",
+     "r3c6=8"
+    ],
+    [
+     "r1c7=6",
+     "r8c4=8"
+    ],
+    [
+     "r2c4=4",
+     "r3c9=4"
+    ],
+    [
+     "r6c7=8",
+     "r2c4=9"
+    ],
+    [
+     "r4c9=1",
+     "r3c8=3"
+    ],
+    [
+     "r4c9=4",
+     "r5c1=4"
+    ]
+   ]
+  },
+  {
+   "group": "B",
+   "dataset": "tdoku_1106",
+   "line": 2,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 8,
+   "anchors": 16,
+   "anchors_at_discovery": 16,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 2,
+   "simplex_iterations": 776770,
+   "pair_variables": 3472,
+   "seconds": 106.26018170000316,
+   "support_rows": 1517,
+   "sequence": [
+    [
+     "r1c2=3",
+     "r1c2=9"
+    ],
+    [
+     "r1c5=5",
+     "r1c5=9"
+    ],
+    [
+     "r5c3=2",
+     "r4c3=2"
+    ],
+    [
+     "r9c3=5",
+     "r1c8=6"
+    ],
+    [
+     "r5c7=4",
+     "r4c5=4"
+    ],
+    [
+     "r1c7=5",
+     "r9c5=5"
+    ],
+    [
+     "r1c4=5",
+     "r5c7=2"
+    ],
+    [
+     "r1c5=8",
+     "r4c2=7"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 11,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 16,
+   "anchors": 32,
+   "anchors_at_discovery": null,
+   "exact_dual": false,
+   "solution_found": false,
+   "zero_wrong_mass": false,
+   "budget_exhausted": true,
+   "flat_rounds": 1,
+   "simplex_iterations": 3750494,
+   "pair_variables": 6715,
+   "seconds": 1200.4628184999965,
+   "support_rows": null,
+   "sequence": [
+    [
+     "r2c4=6",
+     "r8c2=5"
+    ],
+    [
+     "r2c2=7",
+     "r3c5=2"
+    ],
+    [
+     "r2c8=4",
+     "r4c7=4"
+    ],
+    [
+     "r8c2=4",
+     "r3c4=4"
+    ],
+    [
+     "r6c8=6",
+     "r1c7=4"
+    ],
+    [
+     "r9c5=5",
+     "r8c5=9"
+    ],
+    [
+     "r1c4=9",
+     "r4c1=9"
+    ],
+    [
+     "r1c5=9",
+     "r5c4=9"
+    ],
+    [
+     "r1c6=9",
+     "r2c9=9"
+    ],
+    [
+     "r9c5=6",
+     "r7c9=5"
+    ],
+    [
+     "r9c7=3",
+     "r7c1=3"
+    ],
+    [
+     "r2c9=3",
+     "r9c2=1"
+    ],
+    [
+     "r7c9=7",
+     "r9c4=6"
+    ],
+    [
+     "r3c3=6",
+     "r5c6=9"
+    ],
+    [
+     "r4c8=4",
+     "r2c5=4"
+    ],
+    [
+     "r1c6=4",
+     "r7c4=4"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 33,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 14,
+   "anchors": 28,
+   "anchors_at_discovery": 28,
+   "exact_dual": false,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 2,
+   "simplex_iterations": 3521598,
+   "pair_variables": 6105,
+   "seconds": 827.9561041000052,
+   "support_rows": null,
+   "sequence": [
+    [
+     "r1c1=8",
+     "r1c4=2"
+    ],
+    [
+     "r1c2=7",
+     "r1c3=7"
+    ],
+    [
+     "r6c6=7",
+     "r7c1=1"
+    ],
+    [
+     "r7c6=6",
+     "r9c6=9"
+    ],
+    [
+     "r6c3=6",
+     "r1c5=9"
+    ],
+    [
+     "r9c1=4",
+     "r9c4=2"
+    ],
+    [
+     "r5c6=3",
+     "r4c9=3"
+    ],
+    [
+     "r8c9=4",
+     "r1c9=2"
+    ],
+    [
+     "r7c9=4",
+     "r9c2=4"
+    ],
+    [
+     "r9c2=3",
+     "r9c4=3"
+    ],
+    [
+     "r6c9=4",
+     "r7c4=6"
+    ],
+    [
+     "r8c6=3",
+     "r7c1=4"
+    ],
+    [
+     "r7c6=3",
+     "r4c2=7"
+    ],
+    [
+     "r1c2=3",
+     "r2c9=4"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 62,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 12,
+   "anchors": 24,
+   "anchors_at_discovery": 24,
+   "exact_dual": true,
+   "solution_found": true,
+   "zero_wrong_mass": true,
+   "budget_exhausted": false,
+   "flat_rounds": 1,
+   "simplex_iterations": 2343623,
+   "pair_variables": 5301,
+   "seconds": 473.7773546000026,
+   "support_rows": 1470,
+   "sequence": [
+    [
+     "r6c4=9",
+     "r6c8=9"
+    ],
+    [
+     "r3c9=9",
+     "r2c4=7"
+    ],
+    [
+     "r9c7=9",
+     "r2c9=9"
+    ],
+    [
+     "r5c8=9",
+     "r5c8=1"
+    ],
+    [
+     "r8c9=9",
+     "r9c6=9"
+    ],
+    [
+     "r4c1=9",
+     "r5c4=9"
+    ],
+    [
+     "r7c9=6",
+     "r2c7=6"
+    ],
+    [
+     "r4c7=6",
+     "r5c3=6"
+    ],
+    [
+     "r3c8=8",
+     "r4c7=8"
+    ],
+    [
+     "r7c9=8",
+     "r8c9=4"
+    ],
+    [
+     "r3c6=8",
+     "r1c4=1"
+    ],
+    [
+     "r6c1=2",
+     "r3c5=8"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 88,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 15,
+   "anchors": 30,
+   "anchors_at_discovery": null,
+   "exact_dual": false,
+   "solution_found": false,
+   "zero_wrong_mass": false,
+   "budget_exhausted": true,
+   "flat_rounds": 3,
+   "simplex_iterations": 3975428,
+   "pair_variables": 6863,
+   "seconds": 1201.1025946000009,
+   "support_rows": null,
+   "sequence": [
+    [
+     "r1c4=2",
+     "r1c4=5"
+    ],
+    [
+     "r3c4=1",
+     "r3c6=1"
+    ],
+    [
+     "r1c6=2",
+     "r2c4=5"
+    ],
+    [
+     "r9c4=4",
+     "r2c1=6"
+    ],
+    [
+     "r6c1=1",
+     "r6c2=1"
+    ],
+    [
+     "r9c4=3",
+     "r9c4=6"
+    ],
+    [
+     "r5c6=6",
+     "r1c6=8"
+    ],
+    [
+     "r7c5=9",
+     "r5c6=8"
+    ],
+    [
+     "r5c7=8",
+     "r8c7=8"
+    ],
+    [
+     "r3c6=8",
+     "r4c7=8"
+    ],
+    [
+     "r5c7=7",
+     "r3c1=4"
+    ],
+    [
+     "r8c9=4",
+     "r3c3=1"
+    ],
+    [
+     "r3c1=8",
+     "r3c1=7"
+    ],
+    [
+     "r4c9=8",
+     "r9c7=7"
+    ],
+    [
+     "r9c8=7",
+     "r6c1=2"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 97,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 16,
+   "anchors": 32,
+   "anchors_at_discovery": null,
+   "exact_dual": false,
+   "solution_found": false,
+   "zero_wrong_mass": false,
+   "budget_exhausted": true,
+   "flat_rounds": 1,
+   "simplex_iterations": 3995707,
+   "pair_variables": 6599,
+   "seconds": 1200.127297900006,
+   "support_rows": null,
+   "sequence": [
+    [
+     "r3c8=3",
+     "r4c9=5"
+    ],
+    [
+     "r1c9=7",
+     "r4c4=5"
+    ],
+    [
+     "r5c7=9",
+     "r8c4=9"
+    ],
+    [
+     "r5c7=7",
+     "r4c7=4"
+    ],
+    [
+     "r3c6=3",
+     "r5c4=7"
+    ],
+    [
+     "r2c6=4",
+     "r4c7=5"
+    ],
+    [
+     "r2c5=8",
+     "r6c5=5"
+    ],
+    [
+     "r6c5=3",
+     "r1c1=7"
+    ],
+    [
+     "r8c6=9",
+     "r2c5=9"
+    ],
+    [
+     "r5c4=9",
+     "r8c8=9"
+    ],
+    [
+     "r2c6=3",
+     "r2c6=9"
+    ],
+    [
+     "r6c5=9",
+     "r5c8=9"
+    ],
+    [
+     "r8c9=7",
+     "r8c8=3"
+    ],
+    [
+     "r8c4=7",
+     "r8c4=3"
+    ],
+    [
+     "r8c6=1",
+     "r4c9=3"
+    ],
+    [
+     "r8c2=4",
+     "r8c6=4"
+    ]
+   ]
+  },
+  {
+   "group": "C",
+   "dataset": "forum1106",
+   "line": 101,
+   "seed": 0,
+   "variant": "ids_batch2",
+   "rounds": 16,
+   "anchors": 32,
+   "anchors_at_discovery": null,
+   "exact_dual": false,
+   "solution_found": false,
+   "zero_wrong_mass": false,
+   "budget_exhausted": true,
+   "flat_rounds": 2,
+   "simplex_iterations": 3808787,
+   "pair_variables": 6954,
+   "seconds": 1200.0144516999935,
+   "support_rows": null,
+   "sequence": [
+    [
+     "r9c6=7",
+     "r1c4=4"
+    ],
+    [
+     "r1c4=7",
+     "r1c7=7"
+    ],
+    [
+     "r6c2=3",
+     "r9c7=7"
+    ],
+    [
+     "r5c2=8",
+     "r6c3=4"
+    ],
+    [
+     "r2c2=3",
+     "r2c8=1"
+    ],
+    [
+     "r7c8=8",
+     "r2c1=8"
+    ],
+    [
+     "r1c8=3",
+     "r3c5=2"
+    ],
+    [
+     "r7c5=7",
+     "r1c6=6"
+    ],
+    [
+     "r4c1=5",
+     "r1c3=8"
+    ],
+    [
+     "r7c7=8",
+     "r8c9=4"
+    ],
+    [
+     "r4c3=4",
+     "r4c2=3"
+    ],
+    [
+     "r8c2=8",
+     "r4c6=4"
+    ],
+    [
+     "r7c5=4",
+     "r7c6=4"
+    ],
+    [
+     "r5c6=4",
+     "r4c5=4"
+    ],
+    [
+     "r2c5=4",
+     "r2c4=4"
+    ],
+    [
+     "r6c7=4",
+     "r8c4=4"
+    ]
+   ]
+  }
+ ]
+}
