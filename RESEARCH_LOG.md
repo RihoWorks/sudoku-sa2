@@ -2264,3 +2264,86 @@ python lp_vector_prefilter.py features
 python lp_vector_prefilter.py analyze
 python lp_vector_prefilter_curve.py
 ```
+
+## 2026-11-29 · 29 · Täismudeli täpsed tõendid range komplementaarsuse abil
+
+**Hüpotees.** Sammus 27a oli täismudeli väärkaal kõigil 22 laual arvuliselt null, kuid täpset duaali ei saadud ühelgi neist (H2 0/22). Duaalid olid tihedad ja ümardamine rikkus veerutingimusi. Täpse LP-lahendaja (SCIP 10 täpne režiim) ühekordne kasutamine ei õnnestunud: PySCIPOpt 6.3.0 Windowsi pakett, 48,3 MB ja allalaaditud kasutaja loal, oli kompileeritud ilma täpse režiimita („SCIP was compiled without exact solve support“) ning see eemaldati.
+
+Selle asemel ehitasime täpse tõendi ise. Kui tõstetud lahend \(x^*\) on täismudeli ainus optimum, annab Goldmani–Tuckeri range komplementaarsuse teoreem optimaalse duaali \(y\), millel kehtib \(A_T^\top y = c_T\) lahendi toel \(T\) ja kõigil ülejäänud veergudel on rangelt positiivne vahe. Sellist duaali ümardamine ei riku. Ümardamise järel tuleb täpselt taastada ainult võrdused \(T\)-l. Kui need kehtivad täpselt, siis \(b^\top y = (Ax^*)^\top y = c^\top x^* = 0\).
+
+**Metoodika.** [Teostus](lp_strict_dual.py) · [Jooks](lp_full_sa2_exact.py)
+
+1. **Range vahega duaal.** Lahendasime LP: maksimeerida \(\delta\) tingimustel \(A_T^\top y = c_T\), \(A_N^\top y + \delta \le c_N\), \(\lvert y\rvert \le 10^4\), \(\delta \le 1\). Lahendaja oli HiGHS-i sisepunktimeetod ilma crossover'ita, sest sisepunkt sobib siia isegi paremini kui tipp.
+2. **Ümardamine.** \(y\) ümardati võrele \(1/2^{32}\).
+3. **Võrduste taastamine.** Valisime \(\lvert T\rvert\) rida \(R\) nii, et plokk \(A[R, T]\) oleks pööratav: reapivotiga LU puudutatud ridadel. Seejärel lahendasime täpsete murdudega \(A[R,T]^\top z = c_T - A_T^\top y_{\text{ümar}}\), hõreda elimineerimisega ujukoma-LU pivotijärjekorras.
+4. **Täpne kontroll.** Kõik võrdused ja võrratused kontrolliti täisarvudega. Seejärel tulid `verify_and_select`, paketi koostamine ja standardteegi kontrollija.
+
+**Prototüüp laual nr 196,** tehtud enne eelregistreeringut:
+
+- \(\lvert T\rvert = 1\,711\) ja \(A_T\) oli täisastakuga.
+- LP crossover'iga: 2 700 s, väikseim vahe 1,0.
+- LP ilma crossover'ita: 775 s, väikseim vahe 9,6, võrduste jääk \(5\cdot10^{-11}\).
+- Täpne samm võttis 1,8 s.
+- Teel tuli parandada üks viga: `scipy.linalg.lu(..., p_indices=True)` tähendab \(A = L[p]U\), mitte \(A[p] = LU\).
+
+**Eelregistreering** on commit'is `3bb3aa9f88cd17d96f25d0b78a003cc29de5ec8d`.
+
+- **H1.** Kõik 22 lauda saavad täpse tõendi, mille standardteegi kontrollija vastu võtab.
+- Kui koondunud LP annab \(\delta \le 10^{-9}\), tähendab see, et lahend ei ole ainus optimum, ehk vastunäite kandidaati.
+- Seaded: 11 töötajat, ajapiir 3 600 s.
+
+**Amendment 1** (commit `05b4bf3f56f9f082aa0afdb6fba8643bbd3e871f`) tehti siis, kui 11 lauda 22-st oli valmis ja neist 3 jõudnud ajapiirini.
+
+- Skript märkis ajapiiri juhud ekslikult `no_strict_dual: True`. Nende iteraatide võrduste jääk oli umbes \(5\cdot10^4\), ehk LP ei olnud koondunud. Seetõttu ei ütle need ühesuse kohta midagi.
+- Klassifikatsioon parandati: vastunäite kandidaadiks loetakse ainult koondunud LP.
+- Ajapiirini jõudnud lauad käivitati hiljem uuesti eraldi väljundfaili: 3 töötajat, ajapiir 10 800 s.
+
+**Tulemused.** [Esimene jooks](lp_full_sa2_exact.json) · [Kordusjooks](lp_full_sa2_exact_rerun.json) · [Edenemine 1](lp_full_sa2_exact_progress.log) · [Edenemine 2](lp_full_sa2_exact_rerun_progress.log)
+
+| Jooks | Lauad | Tõestatud | Ajapiir | Viga |
+| --- | ---: | ---: | ---: | ---: |
+| Esimene, 11 töötajat, 3 600 s (14:22–16:21) | 22 | 12 | 10 | 0 |
+| Kordusjooks, 3 töötajat, 10 800 s (16:22–19:35) | 10 | 10 | 0 | 0 |
+| **Kokku** | **22** | **22** | – | 0 |
+
+- **Kõik 22 lauda tõestatud:** nr 11, 97, 101, 103, 141, 162, 177, 187, 196, 197, 203, 205, 214, 218, 221, 251, 257, 284, 318, 339, 360 ja 371.
+- **Vahe-LP-d** koondusid kõik (olek `Optimal`). Väikseim vahe oli 1,65–13,8, väikseim laual nr 221 ja suurim laual nr 284.
+- **Tõendi nimetajad** olid kõigil laudadel 10-kohalised.
+- **Laua kogukestus** oli 11 töötaja koormuse all 2 065–3 199 s, kordusjooksus 3 töötajaga 2 487–3 825 s.
+
+**Sõltumatud kontrollid.** Kõik 22 paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`) ja sammu 15 negatiivsed kontrollid. Kõik 22 olid PASS ning muudetud koopiad lükati tagasi kokku 145 korral. Mudelid olid 47 492–59 396 võrrandit ja 23 000–29 000 veergu. [Kontrollija logi](lp_full_sa2_exact_standalone.log) · [Negatiivsed kontrollid](lp_full_sa2_exact_tamper.log)
+
+**Interpretatsioon.**
+
+- **Kõik sammu 16 30 eelarvelauda on nüüd astme 2 Sherali–Adamsi relaksatsiooniga rangelt otsustatud.** 8 neist said hõreda otsingutõendi (sammud 25 ja 26), 22 täismudeli tõendi. Ka C-valimi lauad nr 11, 97 ja 101, mida ükski otsinguvariant ei lahendanud, said täpse tõendi.
+- **Piisavuse ja leidmise küsimus on nüüd rangelt lahutatud.** Nendel laudadel oli tõend kogu aeg olemas, aga otsing ei leidnud seda. Sammu 27a sõnastus „ainult arvuliselt lahutatud“ on sellega ületatud.
+- **Täismudel on nende laudade jaoks otsinguta lahendaja.** Kui tõste lubatav hulk sisaldab \(x\)-muutujates ainult ühte punkti, annab suvalise sihifunktsiooniga LP otse lahendi. Hind on üks suur LP, umbes 54 000 × 25 000, ja 15–60 minutit.
+- **Meetod on üldine.** Range vahega duaal, ümardamine ja täpne võrduste parandus sobivad igale suurele LP-le, mille optimum on unikaalne ja täisarvuline. Kui väikseim vahe on suur (siin vähemalt 1,65), ei riku ümardamine \(2^{-32}\) täpsusega midagi.
+- **Ulatus.** Tulemus kehtib kõigi 30 laua kohta 50-liikmelisest foorumivalimist pärast tõendatud eeltöötlust: tugev propagatsioon ja tõendatud välistused. See ei tõesta, et SA-2 otsustab iga 9 × 9 Sudoku.
+
+### Otsused
+
+- Sammu 27a H2 ebaõnnestumine on ületatud. Täismudeli tõendi saab nüüd alati, kui ühesus kehtib ja range vahega LP koondub.
+- Järgmiseks: rühmahõre duaal laual nr 196. Kas sellelt laualt leidub lühike tõend, ehk väike piisav ankruhulk, kui teame, et tõend on olemas?
+- Pärast seda tulevad kovariatsioonimaatriksi katsed kokkulepitud järjekorras: stabiilsus, kandidaadi skoor \(s_i\), spektri jälg 27b andmetel ja spektraalne portfell.
+
+### Lahtised küsimused
+
+- Kui väike on nende 22 laua vähim piisav ankruhulk? Kontrollimiseks: rühmahõre duaal ja kustutusfilter ülempiiriks, hädavajalikud ankrud alampiiriks.
+- Kas sama meetod lahendab suurema ja raskema valimi, näiteks 17 vihjega või `hardest` tüüpi lauad?
+- Kas vahe-LP-d saab kiirendada, näiteks soojendatud käivitusega täismudeli lahendist või väiksema kastiga?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `3bb3aa9f88cd17d96f25d0b78a003cc29de5ec8d` (eelregistreering ja meetod), `05b4bf3f56f9f082aa0afdb6fba8643bbd3e871f` (amendment 1), `71f90519eda8e8f88d9e20f5a9eba238010d105c` (tulemused ja kontrollilogid).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K. Paketid `forum1106_*_fullstrict_*` asuvad Gitist väljas kaustas `certificates_forum_sample/` ja luuakse uuesti alloleva käsuga.
+- **Seemned:** juhuslikkust ei kasutata.
+- **Allikas:** range komplementaarsus, A. J. Goldman ja A. W. Tucker, „Theory of linear programming“ (1956).
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_full_sa2_exact.py --output lp_full_sa2_exact.json
+python lp_full_sa2_exact.py --output lp_full_sa2_exact_rerun.json --boards 101 197 203 205 214 221 257 339 360 371 --workers 3 --time-limit 10800
+python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_fullstrict_certificate.json
+python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_196_fullstrict_certificate.json
+```
