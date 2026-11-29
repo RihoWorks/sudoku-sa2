@@ -59,6 +59,7 @@ ORDERINGS = ("random", "priority", "variance", "spectral")
 SIZES = (32, 64, 128)
 POINTS = 128
 TIME_LIMIT = 3600
+ZERO = 1e-6  # was 1e-9 in step 31a: IPM with crossover leaves 1e-9..1e-8 noise on true zeros (steps 27, 29)
 WORKERS = 10
 
 
@@ -123,7 +124,7 @@ def job(task):
                 cost = exact_feasible(rows, model, solution)
                 result = lp(cost, model)
                 stage["wrong_mass"] = float(-result.fun)
-                if -result.fun <= 1e-9:
+                if -result.fun <= ZERO:
                     stage["lp_seconds"] = perf_counter() - t
                     t = perf_counter()
                     certificate, method = exact_zero_dual(result.eqlin.marginals, model[0], model[1], cost), "rationalized"
