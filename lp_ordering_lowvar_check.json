@@ -1,0 +1,365 @@
+{
+ "note": "Exploratory follow-up of step 32 (not pre-registered): low-variance coverage of each 128-anchor set.\n\nFor every (board, ordering) of lp_ordering_diagnostic_solve.json: how many of the board's 40\nlowest-variance candidates (same 128 base-model points) the first 128 anchors contain, next to\nwhether the set was sufficient.",
+ "sets": [
+  {
+   "line": 219,
+   "ordering": "variance",
+   "lowest40_included": 0,
+   "sufficient": false
+  },
+  {
+   "line": 219,
+   "ordering": "priority",
+   "lowest40_included": 9,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "variance_low",
+   "lowest40_included": 40,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "random_0",
+   "lowest40_included": 19,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "random_1",
+   "lowest40_included": 23,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "random_2",
+   "lowest40_included": 24,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "random_3",
+   "lowest40_included": 18,
+   "sufficient": false
+  },
+  {
+   "line": 219,
+   "ordering": "random_4",
+   "lowest40_included": 20,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "stratified_0",
+   "lowest40_included": 24,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "stratified_1",
+   "lowest40_included": 23,
+   "sufficient": true
+  },
+  {
+   "line": 219,
+   "ordering": "stratified_2",
+   "lowest40_included": 15,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "variance",
+   "lowest40_included": 0,
+   "sufficient": false
+  },
+  {
+   "line": 274,
+   "ordering": "priority",
+   "lowest40_included": 10,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "variance_low",
+   "lowest40_included": 40,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "random_0",
+   "lowest40_included": 24,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "random_1",
+   "lowest40_included": 23,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "random_2",
+   "lowest40_included": 21,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "random_3",
+   "lowest40_included": 20,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "random_4",
+   "lowest40_included": 18,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "stratified_0",
+   "lowest40_included": 18,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "stratified_1",
+   "lowest40_included": 16,
+   "sufficient": true
+  },
+  {
+   "line": 274,
+   "ordering": "stratified_2",
+   "lowest40_included": 19,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "variance",
+   "lowest40_included": 0,
+   "sufficient": false
+  },
+  {
+   "line": 343,
+   "ordering": "priority",
+   "lowest40_included": 13,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "variance_low",
+   "lowest40_included": 40,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "random_0",
+   "lowest40_included": 19,
+   "sufficient": false
+  },
+  {
+   "line": 343,
+   "ordering": "random_1",
+   "lowest40_included": 25,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "random_2",
+   "lowest40_included": 18,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "random_3",
+   "lowest40_included": 26,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "random_4",
+   "lowest40_included": 25,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "stratified_0",
+   "lowest40_included": 19,
+   "sufficient": false
+  },
+  {
+   "line": 343,
+   "ordering": "stratified_1",
+   "lowest40_included": 21,
+   "sufficient": true
+  },
+  {
+   "line": 343,
+   "ordering": "stratified_2",
+   "lowest40_included": 18,
+   "sufficient": false
+  },
+  {
+   "line": 196,
+   "ordering": "variance",
+   "lowest40_included": 0,
+   "sufficient": false
+  },
+  {
+   "line": 196,
+   "ordering": "priority",
+   "lowest40_included": 8,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "variance_low",
+   "lowest40_included": 40,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "random_0",
+   "lowest40_included": 20,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "random_1",
+   "lowest40_included": 24,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "random_2",
+   "lowest40_included": 23,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "random_3",
+   "lowest40_included": 22,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "random_4",
+   "lowest40_included": 27,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "stratified_0",
+   "lowest40_included": 22,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "stratified_1",
+   "lowest40_included": 19,
+   "sufficient": true
+  },
+  {
+   "line": 196,
+   "ordering": "stratified_2",
+   "lowest40_included": 17,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "variance",
+   "lowest40_included": 0,
+   "sufficient": false
+  },
+  {
+   "line": 218,
+   "ordering": "priority",
+   "lowest40_included": 13,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "variance_low",
+   "lowest40_included": 40,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "random_0",
+   "lowest40_included": 17,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "random_1",
+   "lowest40_included": 24,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "random_2",
+   "lowest40_included": 25,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "random_3",
+   "lowest40_included": 27,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "random_4",
+   "lowest40_included": 25,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "stratified_0",
+   "lowest40_included": 26,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "stratified_1",
+   "lowest40_included": 18,
+   "sufficient": true
+  },
+  {
+   "line": 218,
+   "ordering": "stratified_2",
+   "lowest40_included": 24,
+   "sufficient": true
+  }
+ ],
+ "summary": {
+  "sufficient_mean": 22.5,
+  "insufficient_mean": 8.222222222222221,
+  "insufficient_without_variance": [
+   {
+    "line": 219,
+    "ordering": "random_3",
+    "lowest40_included": 18,
+    "sufficient": false
+   },
+   {
+    "line": 343,
+    "ordering": "random_0",
+    "lowest40_included": 19,
+    "sufficient": false
+   },
+   {
+    "line": 343,
+    "ordering": "stratified_0",
+    "lowest40_included": 19,
+    "sufficient": false
+   },
+   {
+    "line": 343,
+    "ordering": "stratified_2",
+    "lowest40_included": 18,
+    "sufficient": false
+   }
+  ]
+ }
+}

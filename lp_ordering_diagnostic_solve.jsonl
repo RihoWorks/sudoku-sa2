@@ -1,0 +1,55 @@
+{"line": 219, "ordering": "random_3", "rows": 29932, "integral": false, "sufficient": false, "seconds": 30.93861990000005}
+{"line": 219, "ordering": "variance", "rows": 29932, "integral": false, "sufficient": false, "seconds": 33.3871419000061}
+{"line": 274, "ordering": "variance", "rows": 30448, "integral": false, "sufficient": false, "seconds": 26.27804420000757}
+{"line": 219, "ordering": "random_1", "rows": 29932, "integral": true, "wrong_mass": -1.0416587571671308e-08, "sufficient": true, "seconds": 105.38630420000118}
+{"line": 219, "ordering": "stratified_0", "rows": 29932, "integral": true, "wrong_mass": 1.3164358043040912e-09, "sufficient": true, "seconds": 118.32192289999512}
+{"line": 219, "ordering": "random_2", "rows": 29932, "integral": true, "wrong_mass": -4.2480132577723227e-10, "sufficient": true, "seconds": 123.47495619999245}
+{"line": 219, "ordering": "stratified_1", "rows": 29932, "integral": true, "wrong_mass": 8.338378145561058e-12, "sufficient": true, "seconds": 124.81500229999074}
+{"line": 219, "ordering": "random_4", "rows": 29932, "integral": true, "wrong_mass": -3.56757116772209e-10, "sufficient": true, "seconds": 145.23080800000753}
+{"line": 219, "ordering": "variance_low", "rows": 29932, "integral": true, "wrong_mass": 1.862922359656202e-09, "sufficient": true, "seconds": 158.38593380000384}
+{"line": 219, "ordering": "random_0", "rows": 29932, "integral": true, "wrong_mass": -5.056642427307818e-09, "sufficient": true, "seconds": 161.41086299999733}
+{"line": 219, "ordering": "priority", "rows": 29932, "integral": true, "wrong_mass": 2.7893458654329296e-09, "sufficient": true, "seconds": 170.57628670000122}
+{"line": 219, "ordering": "stratified_2", "rows": 29932, "integral": true, "wrong_mass": -4.732675580098238e-09, "sufficient": true, "seconds": 140.43643279999378}
+{"line": 274, "ordering": "variance_low", "rows": 30448, "integral": true, "wrong_mass": -2.0178634561746635e-10, "sufficient": true, "seconds": 118.78454029999557}
+{"line": 343, "ordering": "variance", "rows": 29416, "integral": false, "sufficient": false, "seconds": 30.636469899996882}
+{"line": 274, "ordering": "priority", "rows": 30448, "integral": true, "wrong_mass": -1.5520429454729498e-09, "sufficient": true, "seconds": 119.68317309999838}
+{"line": 274, "ordering": "random_3", "rows": 30448, "integral": true, "wrong_mass": -1.8085878020290302e-09, "sufficient": true, "seconds": 105.95377690000169}
+{"line": 274, "ordering": "random_2", "rows": 30448, "integral": true, "wrong_mass": 3.764186400674281e-09, "sufficient": true, "seconds": 130.76782189999358}
+{"line": 274, "ordering": "random_0", "rows": 30448, "integral": true, "wrong_mass": 3.331916028327288e-09, "sufficient": true, "seconds": 140.46597819999442}
+{"line": 274, "ordering": "random_1", "rows": 30448, "integral": true, "wrong_mass": -3.1830530107885733e-09, "sufficient": true, "seconds": 153.10030489999917}
+{"line": 274, "ordering": "random_4", "rows": 30448, "integral": true, "wrong_mass": -3.7938836391020606e-10, "sufficient": true, "seconds": 127.82867889999761}
+{"line": 274, "ordering": "stratified_0", "rows": 30448, "integral": true, "wrong_mass": -8.339737764656e-10, "sufficient": true, "seconds": 125.44054580001102}
+{"line": 274, "ordering": "stratified_2", "rows": 30448, "integral": true, "wrong_mass": -1.469348104554717e-09, "sufficient": true, "seconds": 123.94756909999705}
+{"line": 274, "ordering": "stratified_1", "rows": 30448, "integral": true, "wrong_mass": -6.473156481780119e-11, "sufficient": true, "seconds": 131.70578319999913}
+{"line": 343, "ordering": "priority", "rows": 29416, "integral": true, "wrong_mass": 1.3105344437864627e-10, "sufficient": true, "seconds": 83.03058079999755}
+{"line": 343, "ordering": "variance_low", "rows": 29416, "integral": true, "wrong_mass": -7.893797017603994e-09, "sufficient": true, "seconds": 107.07525229999737}
+{"line": 343, "ordering": "random_0", "rows": 29416, "integral": true, "wrong_mass": 37.2022623582204, "sufficient": false, "seconds": 73.28648540000722}
+{"line": 196, "ordering": "variance", "rows": 29416, "integral": false, "sufficient": false, "seconds": 20.38895279999997}
+{"line": 343, "ordering": "stratified_0", "rows": 29416, "integral": true, "wrong_mass": 42.161294453471406, "sufficient": false, "seconds": 58.90539530001115}
+{"line": 343, "ordering": "random_2", "rows": 29416, "integral": true, "wrong_mass": 6.921369004148387e-10, "sufficient": true, "seconds": 92.22455140000966}
+{"line": 343, "ordering": "random_1", "rows": 29416, "integral": true, "wrong_mass": -2.386490977977564e-10, "sufficient": true, "seconds": 100.52845709999383}
+{"line": 343, "ordering": "random_3", "rows": 29416, "integral": true, "wrong_mass": -7.840187902799826e-09, "sufficient": true, "seconds": 94.45320659999561}
+{"line": 343, "ordering": "stratified_2", "rows": 29416, "integral": true, "wrong_mass": 42.622553823022436, "sufficient": false, "seconds": 70.53703789999417}
+{"line": 343, "ordering": "random_4", "rows": 29416, "integral": true, "wrong_mass": 5.255883207255829e-10, "sufficient": true, "seconds": 107.17845669999951}
+{"line": 196, "ordering": "variance_low", "rows": 29416, "integral": true, "wrong_mass": 1.3094120760201018e-09, "sufficient": true, "seconds": 81.37527299999783}
+{"line": 196, "ordering": "random_0", "rows": 29416, "integral": true, "wrong_mass": 3.7343532469571253e-10, "sufficient": true, "seconds": 77.0766994000005}
+{"line": 343, "ordering": "stratified_1", "rows": 29416, "integral": true, "wrong_mass": 2.1232489400068875e-10, "sufficient": true, "seconds": 115.8695374999952}
+{"line": 196, "ordering": "priority", "rows": 29416, "integral": true, "wrong_mass": -1.0268478329693521e-10, "sufficient": true, "seconds": 88.68633519999275}
+{"line": 196, "ordering": "random_3", "rows": 29416, "integral": true, "wrong_mass": -9.948515493041906e-10, "sufficient": true, "seconds": 62.77905319999263}
+{"line": 196, "ordering": "random_2", "rows": 29416, "integral": true, "wrong_mass": 1.0375598214144816e-09, "sufficient": true, "seconds": 70.16897990000143}
+{"line": 196, "ordering": "random_1", "rows": 29416, "integral": true, "wrong_mass": 6.452807020856626e-10, "sufficient": true, "seconds": 87.43147409999801}
+{"line": 196, "ordering": "stratified_0", "rows": 29416, "integral": true, "wrong_mass": -1.646992223538167e-10, "sufficient": true, "seconds": 83.38573700000416}
+{"line": 218, "ordering": "variance", "rows": 29416, "integral": true, "wrong_mass": 43.98314969526576, "sufficient": false, "seconds": 51.37278970000625}
+{"line": 196, "ordering": "random_4", "rows": 29416, "integral": true, "wrong_mass": 3.1747509517817358e-09, "sufficient": true, "seconds": 94.75962029999937}
+{"line": 196, "ordering": "stratified_1", "rows": 29416, "integral": true, "wrong_mass": 3.3751785002450455e-09, "sufficient": true, "seconds": 78.23009580001235}
+{"line": 218, "ordering": "variance_low", "rows": 29416, "integral": true, "wrong_mass": -2.782600947095573e-09, "sufficient": true, "seconds": 72.13355159999628}
+{"line": 218, "ordering": "random_0", "rows": 29416, "integral": true, "wrong_mass": 1.1252226917801642e-09, "sufficient": true, "seconds": 68.7055521000002}
+{"line": 196, "ordering": "stratified_2", "rows": 29416, "integral": true, "wrong_mass": 3.046756845775636e-10, "sufficient": true, "seconds": 91.28564230000484}
+{"line": 218, "ordering": "random_1", "rows": 29416, "integral": true, "wrong_mass": -3.929855429495243e-09, "sufficient": true, "seconds": 71.50834670000768}
+{"line": 218, "ordering": "priority", "rows": 29416, "integral": true, "wrong_mass": -1.6076915440961484e-10, "sufficient": true, "seconds": 84.71931369999947}
+{"line": 218, "ordering": "random_2", "rows": 29416, "integral": true, "wrong_mass": 4.084101182781499e-10, "sufficient": true, "seconds": 74.43074630000046}
+{"line": 218, "ordering": "random_3", "rows": 29416, "integral": true, "wrong_mass": -6.227402746753975e-10, "sufficient": true, "seconds": 60.261944500001846}
+{"line": 218, "ordering": "stratified_0", "rows": 29416, "integral": true, "wrong_mass": -6.087155260263404e-10, "sufficient": true, "seconds": 57.50670670000545}
+{"line": 218, "ordering": "random_4", "rows": 29416, "integral": true, "wrong_mass": 3.543786693350703e-09, "sufficient": true, "seconds": 69.73506479999924}
+{"line": 218, "ordering": "stratified_1", "rows": 29416, "integral": true, "wrong_mass": 2.164993522826614e-09, "sufficient": true, "seconds": 59.92581630000495}
+{"line": 218, "ordering": "stratified_2", "rows": 29416, "integral": true, "wrong_mass": 4.0719767818217714e-10, "sufficient": true, "seconds": 52.05426429999352}
