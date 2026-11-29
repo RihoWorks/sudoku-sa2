@@ -1,0 +1,179 @@
+{
+ "note": "Effective dimension of the relaxation's uncertainty along a trajectory (step 30, descriptive).\n\nQuestion (committed before running): is the uncertainty of the intermediate relaxations\nconcentrated in a few directions or spread over many, and does that differ between a board with a\nshort proof (#219: ids proved it with 13 anchors in step 26) and a board whose proof seems long\n(#196: ids failed in step 26; group-sparse duals use ~220 of 232 anchors)? No hypothesis with a\nthreshold; descriptive measurement only.\n\nFor each board, the anchors of its step 26 ids run are added in their recorded order; after k of\nthem (k = 0, 5, 10, 15, 20, as far as the run went) the model keys_for(rows, first k) is solved\nwith 32 random Gaussian objectives on the candidate columns (Random seed 0..31, zero on pairs).\nFrom the 32 candidate vectors: covariance spectrum, participation ratio (sum l)^2 / sum l^2, total\nvariance (trace), share of the top 5 eigenvalues, and stability: largest principal angle between\nthe top-5 subspaces of points 0-15 and 16-31.\nThe full lift itself has a single feasible x (step 29), so its covariance is zero and not measured.",
+ "boards": [
+  {
+   "board": 219,
+   "ids_proved": true,
+   "ids_anchors": 13,
+   "states": [
+    {
+     "anchors": 0,
+     "total_variance": 13.13994904325328,
+     "participation_ratio": 16.131459072648003,
+     "top5_share": 0.46235959085885164,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.6123347540118191,
+      1.4783105107986483,
+      1.0982419288488727,
+      1.0118176518220816,
+      0.8746766180633238,
+      0.743477831294116,
+      0.6503482219407117,
+      0.6121317001641624,
+      0.5328910538138725,
+      0.47842113152905785
+     ],
+     "max_principal_angle_deg_top5": 89.6217505242098
+    },
+    {
+     "anchors": 5,
+     "total_variance": 13.090055413437515,
+     "participation_ratio": 16.1285663618432,
+     "top5_share": 0.46107419267182226,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.6252889965513868,
+      1.480646972733105,
+      1.059162590967256,
+      0.9887278406807136,
+      0.8816603308476575,
+      0.737880573713797,
+      0.6554858855420546,
+      0.6059526390350547,
+      0.5328302174523757,
+      0.48051427253988177
+     ],
+     "max_principal_angle_deg_top5": 89.6486430988108
+    },
+    {
+     "anchors": 10,
+     "total_variance": 11.701477096172521,
+     "participation_ratio": 16.076228371766685,
+     "top5_share": 0.4644778723008183,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.4597804366906708,
+      1.2517345756410834,
+      1.0428814320010225,
+      0.8813297702664381,
+      0.7993509698077552,
+      0.6798126995378878,
+      0.6150819883561568,
+      0.5088859309705871,
+      0.43168837638689,
+      0.4034943955182712
+     ],
+     "max_principal_angle_deg_top5": 87.59384563882878
+    }
+   ]
+  },
+  {
+   "board": 196,
+   "ids_proved": false,
+   "ids_anchors": 23,
+   "states": [
+    {
+     "anchors": 0,
+     "total_variance": 11.858753163363728,
+     "participation_ratio": 16.220444216634952,
+     "top5_share": 0.445575938983374,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.557964597763185,
+      1.0676315439355857,
+      0.9704807482630952,
+      0.848594079871937,
+      0.8393041061040469,
+      0.723911300528875,
+      0.6801432226525235,
+      0.6180408777758755,
+      0.5273058073104049,
+      0.44749081658270573
+     ],
+     "max_principal_angle_deg_top5": 86.12562931779352
+    },
+    {
+     "anchors": 5,
+     "total_variance": 11.839714842073183,
+     "participation_ratio": 16.25400396329299,
+     "top5_share": 0.44533583522261605,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.5379819017835417,
+      1.0771980864983626,
+      0.9734020430028469,
+      0.8659223534906207,
+      0.818144913216893,
+      0.7286093659859769,
+      0.677410049684544,
+      0.6195738147529926,
+      0.5263268606460697,
+      0.4593786712676893
+     ],
+     "max_principal_angle_deg_top5": 84.82454751800648
+    },
+    {
+     "anchors": 10,
+     "total_variance": 11.426372537492398,
+     "participation_ratio": 16.288432564776855,
+     "top5_share": 0.4487250815304808,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.4324256644620352,
+      1.0670644011299515,
+      0.9936717587167344,
+      0.8523044790770411,
+      0.781833645098161,
+      0.7201201429797346,
+      0.632096302203513,
+      0.5574570917706371,
+      0.4913763513716934,
+      0.47983829340029016
+     ],
+     "max_principal_angle_deg_top5": 87.10602136158677
+    },
+    {
+     "anchors": 15,
+     "total_variance": 10.811683049335132,
+     "participation_ratio": 15.66568562064351,
+     "top5_share": 0.4593688725186205,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.4479619435199549,
+      1.003504191103086,
+      0.9986604985813379,
+      0.7979410324425669,
+      0.7184829867548155,
+      0.6846912565059896,
+      0.6211546450150519,
+      0.49845000153287616,
+      0.4884143713229978,
+      0.44012261278690906
+     ],
+     "max_principal_angle_deg_top5": 83.61266296336038
+    },
+    {
+     "anchors": 20,
+     "total_variance": 9.677755124788117,
+     "participation_ratio": 16.181530361580116,
+     "top5_share": 0.454902137102217,
+     "distinct_points": 32,
+     "eigenvalues_top10": [
+      1.1568002198855394,
+      0.963589059522129,
+      0.880100282463683,
+      0.7117692732806442,
+      0.6901726534660522,
+      0.5692008585790315,
+      0.5482037993502675,
+      0.4655539340732254,
+      0.40776223182255156,
+      0.40178290847388354
+     ],
+     "max_principal_angle_deg_top5": 89.99609097997843
+    }
+   ]
+  }
+ ]
+}
