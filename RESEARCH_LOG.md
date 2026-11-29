@@ -2821,3 +2821,121 @@ python lp_ordering_diagnostic.py stats
 python lp_ordering_diagnostic.py solve
 python lp_ordering_lowvar_check.py
 ```
+
+## 2026-11-30 · 33 · Madala dispersiooniga ankrud: keskmine, duaalid, tugevuskõverad ja uued lauad
+
+**Commit'ide märkus.** Katse tehti öösel ja kasutaja palvel ilma commit'ideta, sest commit vajab nõusolekut ja oleks töö peatanud. Eelregistreeringu tõestuseks on failis `preregistration_hashes.txt` skriptide SHA-256 räsid koos ajatemplitega. Need salvestati enne iga etapi käivitamist. Commit'id ja nende räsid lisatakse hommikul.
+
+**Hüpotees.** Sammus 32 oli väikseima \(C_{ii}\)-ga järjestus 128 ankru juures piisav 5/5 laual ja suurimaga 0/5. Kasutaja küsimus: kas loeb väike dispersioon või keskmine LP kaal? Väikese dispersiooniga kandidaat võib olla peaaegu alati 0, stabiilselt murdarvuline või peaaegu alati 1. Need on tõendi seisukohalt erinevad olukorrad. Kasutaja pakkus, et kõige huvitavam on stabiilselt murdarvuline juhtum.
+
+Eelregistreering (räsi `51dc7e04…`, 00:10:44):
+
+- **H1.** Diagnostiline väärkaal on `var_low` puhul väiksem kui `var_high` puhul igal suurusel vähemalt 4 laual 5-st.
+- **H2.** `lowvar_mid` väärkaal 64 ankru juures on väiksem või võrdne nii `lowvar_zero` kui ka `lowvar_one` omaga vähemalt 3 laual 5-st.
+- **H3.** Täismudeli tõendites on ankru duaalmassi ja \(C_{ii}\) Spearmani korrelatsioon negatiivne vähemalt 15 laual 22-st.
+- **H4.** `var_low` on 128 ankruga piisav vähemalt 8 laual 9 uuest ja `var_high` kuni 3 laual.
+
+**Amendment 1** (räsi `f03cc949…`, 00:21:20) tehti pärast tugevuskõvera etappi ja enne üldistuse etappi. Üldistuse etappi lisati `lowvar_mid` suurustel 96 ja 128 ning `var_low` suurusel 96.
+
+- **H5.** `lowvar_mid` on 96 ankruga piisav vähemalt 7 uuel laual 9-st.
+- **H6.** `lowvar_mid` on 96 ankruga piisav vähemalt sama paljudel laudadel kui `var_low`.
+
+**Metoodika.** Baasmudeli 128 Gaussi sihiga LP-punkti on samad mis sammus 32. Neist arvutati keskmine \(\mu_i\) ja dispersioon \(C_{ii}\). Rühmad: „null“ (\(\mu < 0{,}1\)), „üks“ (\(\mu > 0{,}9\)) ja „kesk“ (vahepealne).
+
+Järjestused:
+
+- `var_low` ja `var_high`;
+- prioriteet;
+- juhuslik, seemned 0–2;
+- `lowvar_zero`, `lowvar_mid` ja `lowvar_one`: kõigepealt valitud \(\mu\)-rühm kasvava \(C_{ii}\) järgi, seejärel ülejäänud kasvava \(C_{ii}\) järgi.
+
+Iga mudeli juures lahendati pime skautimis-LP seemnega 0. Tugevuse diagnostikaks arvutati ka suurim väärkaal teadaoleva lahendi suhtes. Seda ei kasutatud kunagi valikuks. **Piisav** tähendab täisarvulist skautimispunkti ja väärkaalu kuni \(10^{-6}\). Rasked etapid jooksid üksteise järel, kumbki üksi 10 töötajaga. [Kood](lp_lowvar_study.py)
+
+### Tulemused
+
+**Keskmine ja dispersioon** ([lp_lowvar_meanvar.json](lp_lowvar_meanvar.json)):
+
+- Baasmudelis ei ole ühtegi kandidaati, mille \(\mu > 0{,}9\). Rühm „üks“ on tühi, seega `lowvar_one` = `var_low`.
+- 40 väikseima dispersiooniga kandidaati olid laudadel nr 219, 274 ja 343 kõik rühmas „null“. Laudadel nr 196 ja 218 oli neid rühmas „null“ 34 ja 25.
+- \(C_{ii}\) ja \(\mu(1-\mu)\) Spearmani korrelatsioon oli 0,75–0,88.
+- Madal dispersioon tähendab baasrelaksatsioonis seega peamiselt „peaaegu alati 0“.
+
+**Duaalikaalud** ([lp_lowvar_duals.json](lp_lowvar_duals.json)):
+
+- **H3 leidis kinnitust kõigil 22 laual.** Ankru duaalmassi \(\sum\lvert y_r\rvert\) ja \(C_{ii}\) Spearmani korrelatsioon oli −0,41 … −0,67. Korrelatsioon \(\mu\)-ga oli nõrgem: −0,21 … −0,46. Täismudeli tõend kasutab seega rohkem väikese dispersiooniga ankruid.
+- **Rühmahõre duaal laual nr 196:** \(t_a\) ja \(C_{ii}\) Spearmani korrelatsioon oli voorudes 0–5 −0,39 … −0,50. Valitud ankrute keskmine dispersioonipersentiil langes ümberkaalumise käigus 0,49-lt 0,36-le.
+- **Lookahead'i hõredad tõendid** (9 tükki) seda nihet ei näita: kasutatud ankrute keskmine persentiil oli 0,40–0,59. Lookahead valib ankruid teistsuguse kriteeriumi järgi.
+
+**Tugevuskõverad, 5 lauda.** 180 tööd, vigu ei olnud. [Tulemused](lp_lowvar_curve.json)
+
+Esimene piisav suurus:
+
+| Järjestus | nr 219 | nr 274 | nr 343 | nr 196 | nr 218 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`lowvar_mid`** | **64** | 96 | **96** | 96 | 96 |
+| `var_low` (= `lowvar_one`) | 96 | 96 | 128 | 96 | 96 |
+| `lowvar_zero` | 96 | 96 | 128 | 96 | 96 |
+| prioriteet | 128 | 128 | 128 | 128 | 96 |
+| juhuslik 0 / 1 / 2 | 128 / 128 / 128 | 96 / 96 / 128 | – / 128 / 128 | 128 / 128 / 128 | 128 / 128 / 128 |
+| `var_high` | – | – | – | – | – |
+
+- 32 ja 64 ankru juures oli diagnostiline väärkaal kõigil järjestustel peaaegu sama, umbes 48–57. Piisavus tekib järsu hüppena 64 ja 128 ankru vahel.
+- `var_high` jäi 128 ankru juures ka diagnostiliselt kaugele: 41–49.
+- **H1 lükati ümber.** 32 ja 64 ankru juures ei olnud `var_low` järjekindlalt parem. Näiteks laual nr 219 oli 64 juures `var_low` 53,7 ja `var_high` 52,8. Eelis tekib alles 96 ankru juures.
+- **H2 leidis kinnitust 5/5 laual.** 64 ankru juures oli `lowvar_mid` väärkaal 0,0 / 48,6 / 44,7 / 44,7 / 45,3, `lowvar_zero` ja `lowvar_one` oma 53,7 / 54,9–55,0 / 51,0–51,6 / 47,8 / 47,8.
+
+**Üldistus, 9 uut lauda.** 63 tööd, vigu ei olnud. [Tulemused](lp_lowvar_generalize.json)
+
+| Järjestus ja suurus | Piisav |
+| --- | ---: |
+| `var_low` 96 | **9 / 9** |
+| `var_low` 128 | 9 / 9 |
+| `lowvar_mid` 96 | 8 / 9 (nr 101 ei olnud) |
+| `lowvar_mid` 128 | 9 / 9 |
+| juhuslik 0, 128 | 9 / 9 |
+| prioriteet 128 | 8 / 9 (nr 101 ei olnud) |
+| `var_high` 128 | 3 / 9 |
+
+- **H4 leidis kinnitust**: 9/9 ja 3/9.
+- **H5 leidis kinnitust**: 8/9.
+- **H6 lükati ümber**: uutel laudadel oli `var_low` 96 ankru juures 9/9, `lowvar_mid` 8/9.
+
+### Interpretatsioon
+
+- **Väikese dispersiooniga ankrud annavad tugevama relaksatsiooni kui suure dispersiooniga ankrud.** See kehtib kõigil 14 laual ja seda kinnitavad kolm sõltumatut vaatlust:
+  1. piisavus 96–128 ankru juures;
+  2. täismudeli tõendite duaalikaalud (22/22 lauda);
+  3. rühmahõreda duaali nihe väikese dispersiooni poole.
+- **Keskmise küsimus.** Baasrelaksatsioonis puuduvad „peaaegu kindlalt valitud“ kandidaadid. Väike dispersioon tähendab seal enamasti „peaaegu välistatud“. Kasutaja hüpotees stabiilselt murdarvulistest kandidaatidest pidas osaliselt paika:
+  - viiel kõverate laual oli `lowvar_mid` kõige kiirem järjestus, ühel laual juba 64 ankruga;
+  - uutel laudadel oli `var_low` sama hea või veidi parem.
+
+  Mõlemad kriteeriumid on tugevad. Kumb on parem, see sõltub laudadest, ja nende vahe on väike.
+- **Praktiline järeldus.** Odav \(C_{ii}\) baasmudelist (128 väikest LP-d, alla sekundi) koos 96 ankruga mudeliga oli piisav 9/9 uuel ja 4/5 vanal laual. Ilma ühegi trial-LP-ta oli see parem nii juhuslikust järjestusest kui ka prioriteedist.
+- **Ulatus.** Kokku 14 lauda samast 50-liikmelisest foorumivalimist, üks punktivalim ja üks skautimisseeme. Täpseid tõendeid selles sammus ei tehtud, piisavus on arvuline: väärkaal kuni \(10^{-6}\). Sammudes 29–32 andsid sellised juhud alati täpse tõendi, kuid siin seda ei kontrollitud.
+
+### Otsused
+
+- Kahekordistamise vaikejärjestuseks sobib `var_low` või `lowvar_mid` ning esimene katse tehakse 96 ankruga. Seda tuleb kontrollida koos täpsete tõenditega ja kogu ajaga, mitte ainult arvulise piisavusega.
+- Schuri täiendit ei ehitata (samm 32). See tulemus kinnitab otsust veel kord: tõend vajab väikese dispersiooniga ankruid.
+
+### Lahtised küsimused
+
+- Miks väikese dispersiooniga ankrud aitavad? Võimalik mehhanism: peaaegu välistatud kandidaadi \(a\) korrutisread \(x_a \cdot (\ldots)\) annavad tugevaid ülempiire paarimuutujatele, ja täismudeli duaal kasutab neid. Seda pole kontrollitud.
+- Kas 96 ankrut on piir, või piisab paljudel laudadel 80-st? Laual nr 196 oli rühmahõredal duaalil hulk 83 ankrut ja selle keskmine dispersioonipersentiil 0,36.
+- Kas tulemus kehtib ka teistes kogudes, näiteks Norvigi `hardest`, `top95` ja Tdoku?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `cfe1c2e4144a49bebc823f0fdca2fceaba684b08` (skript, räsid ja tulemused; commit tehti hommikul kasutaja loal). Eelregistreeringu räsid on failis `preregistration_hashes.txt`. Lõplik skript vastab amendment 1 räsile `f03cc949…`.
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K. Rasked etapid jooksid üksi.
+- **Kestus:** tugevuskõverad umbes 10 minutit seinakella järgi (summaarne tööaeg 5 593 s), üldistus umbes 25 minutit (6 089 s).
+- **Seemned:** Gaussi punktid 0–127, juhuslik järjestus 0–2, skautimine `Random(0)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_lowvar_study.py meanvar
+python lp_lowvar_study.py duals
+python lp_lowvar_study.py curve
+python lp_lowvar_study.py generalize
+```
