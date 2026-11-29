@@ -2461,3 +2461,82 @@ python lp_group_sparse_dual.py --board 196 --output lp_group_sparse_dual_196.jso
 python lp_covariance_dimension.py
 python lp_covariance_stability.py
 ```
+
+## 2026-11-29 · Kavandatud uurimissuund · Mitmekesine ankrute valik Schuri täiendiga
+
+See on kavandatud suund, mitte tehtud katse. Ettepaneku tegi kasutaja sammu 31a ajal. Täna uusi katseid ei käivitata. Järgmine katse algab alles siis, kui praegused tööd on lõppenud ja aktiivsed protsessid üle kontrollitud. Paralleelseid raskeid katseid vaikimisi ei käivitata.
+
+### Motivatsioon
+
+- **Samm 30c:** kandidaadi dispersioonist \(C_{ii}\) ja spektraalsest skoorist \(s_i\) saab stabiilse järjestuse, Spearman 0,88–0,94 128 punktiga.
+- **Samm 31a**, esialgsed tulemused: stabiilne järjestus ei olnud kasulik. 128 ankruga jõudsid täpse tõendini juhuslik järjestus ja prioriteet, sealhulgas pika tõendiga laual nr 196. \(C_{ii}\) ja \(s_i\) järjestuse korral jäi laudadel nr 219 ja 274 punkt 128 ankru juures murdarvuliseks ning täismudeli skautimis-LP jõudis koormuse all ajapiirini.
+- **Võimalik seletus:** suure dispersiooniga kandidaadid on korreleeritud ja kirjeldavad samu vabadusastmeid, nii et nende hulk on suur, kuid liiane. See sobib kokku sammu 19 tähelepanekuga, et ankrute ühismõju on sageli liiane.
+
+**Hüpotees.** Kovariatsiooni diagonaaliväline info võimaldab moodustada mitmekesisema ja tõendi jaoks kasulikuma ankruhulga ilma trial-LP-deta.
+
+### Meetod: ahne Schuri täiend (pivoted Cholesky)
+
+Alguses \(R^{(0)} = C\). Igal sammul valitakse kandidaat suurima jääkdispersiooniga, \(a_t = \arg\max_{i \notin S} R^{(t)}_{ii}\), ja jääkmaatriksit uuendatakse:
+\[
+R^{(t+1)} = R^{(t)} - \frac{R^{(t)}_{:,a_t} R^{(t)}_{a_t,:}}{R^{(t)}_{a_t a_t}}.
+\]
+
+See on ahne kovariatsiooni alammaatriksi determinandi maksimeerimine, ehk mitmekesise hulga valik.
+
+### Piirangud
+
+- SA-2 ankru lisamine ei ole sama mis kandidaadi fikseerimine. Schuri täiend on liiasuse heuristiline hinnang, mitte ankru mõju garantii.
+- Korrelatsioon ei tõesta tõendi jaoks liiasust.
+- \(m\) punktist arvutatud kovariatsiooni aste on kuni \(m-1\). 128 punkti korral ammendub aste **täpselt kahekordistamise 128 ankru etapil**. Seepärast tuleb enne katset fikseerida kas \(m \ge 256\) punkti või regulariseerimine \(C + \varepsilon I\) koos varureegliga.
+- \(C_{ii}\) stabiilsus ei taga Schuri täiendite ega saadud järjestuse stabiilsust.
+- Ahne valik ei taga globaalset optimumi.
+
+### Odav diagnostiline kontroll enne lahendamist
+
+Sammu 30c ja 31a LP-punkte ei salvestatud. Need tuleb uuesti arvutada: baasmudelil 128–256 väikest LP-d laua kohta, mis on kerge ühetuumaline töö.
+
+**Võrreldavad järjestused** 16, 32, 64 ja 128 esimese ankru jaoks:
+
+- juhuslik;
+- sammu 09 prioriteet;
+- \(C_{ii}\);
+- \(s_i\);
+- pivoted Cholesky;
+- **lisakontroll: kihistatud juhuslik valik.** See on juhuslik järjestus, mis jagab ankrud ühtlaselt lahtrite, ridade, veergude ja plokkide vahel. Juhusliku järjestuse edu võib tulla lihtsalt laua ühtlasest katmisest, mitte statistilisest sõltumatusest. See kontroll eristab neid kahte seletust.
+
+**Mõõdikud:**
+
+- keskmine absoluutne paariskorrelatsioon;
+- tugevalt korreleeritud paaride osakaal;
+- jaotus lahtrite, ridade, veergude ja plokkide vahel;
+- kaetud ja allesjäänud dispersioon;
+- järjestuse stabiilsus sõltumatute punktivalimite vahel.
+
+### Integratsioon kahekordistamisega
+
+Kui diagnostika annab põhjust jätkata, lisatakse failile `lp_doubling.py` järjestus `cholesky` ning võimalusel ka `stratified`. Ülejäänu jääb samaks: kasvatamine 32 → 64 → 128 → kõik, sama skautimine, lahendamine ja tõendamine. Teadaolevat lahendit, teiste laudade tõendeid ega treeningandmeid ei kasutata.
+
+**Lähtehüpoteesid**, mille täpsed lävendid fikseeritakse eelregistreeringus:
+
+- **H1.** Cholesky vähendab statistilist liiasust võrreldes \(C_{ii}\)-ga.
+- **H2.** Cholesky jõuab vähemalt osal laudadel täpse tõendini väiksema ankruhulgaga kui \(C_{ii}\).
+- **H3.** Cholesky kogukulu on väiksem või edukus suurem kui juhuslikul järjestusel sama eelarve juures. See on praktiliselt kõige olulisem hüpotees.
+
+**Mõõdikud:**
+
+- kogu arvutusaeg, sealhulgas kovariatsiooni LP-d;
+- LP-kutsete arv;
+- lahendi leidmise ja täpse tõendi aeg;
+- esimene piisav ankruhulk;
+- mudeli suurus;
+- tõestatud laudade arv;
+- ajapiirini jõudnud tööd;
+- mälu tipp.
+
+Kõik tõendid kontrollitakse sõltumatu täpse kontrollijaga.
+
+Kahekordistamise katse peaks vältima sammu 31a disainiviga: täismudeli skautimis-LP-l oli koormuse all liiga väike ajapiir. Samuti tuleks kasutada mõõdikuid, mis koormusest ei sõltu, näiteks mudeli suurust ja LP-kutsete arvu.
+
+### Põhimõte
+
+Eesmärk on väikseim arvutuslik kulu korrektse ja täpselt kontrollitava tulemuseni, mitte väikseim ankruhulk. Cholesky peab konkureerima lihtsa juhusliku järjestusega. Kui juhuslik järjestus on sama edukas ja odavam, on ka see väärtuslik tulemus.
