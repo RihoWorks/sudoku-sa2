@@ -17,6 +17,11 @@ H1: some round yields an S with at most 48 anchors (the lookahead anchor limit) 
 Reported descriptively: |S| per round, wrong mass of each S model, size of the exact proof.
 If |S| stays near the 232 candidates, a short proof is not found by this surrogate (which does not
 show that none exists).
+
+Amendment 1 (after round 0 gave 220 anchors in 2 171 s and the run was stopped on the user's
+request during the subset check): the subset check, which for 220 anchors is nearly the full lift
+and was running without a time limit, is skipped when |S| > 48 (H1 only concerns |S| <= 48) and has
+a 3600 s limit otherwise; y and t are saved after every round. Round 0 is rerun from scratch.
 """
 
 import os
@@ -45,6 +50,7 @@ from lp_strict_dual import exact_certificate, solution_support, strict_slack_dua
 
 THRESHOLD = 1e-6
 ROUNDS = 3
+LIMIT = 48
 
 
 def group_sparse_dual(matrix, cost, support, keys, size, weights, time_limit):
@@ -85,7 +91,7 @@ def check_subset(rows, solution, anchors):
     keys = keys_for(rows, anchors)
     matrix, rhs, pairs = rows.assemble(keys)
     cost = exact_feasible(rows, (matrix, rhs, pairs), solution)
-    result = linprog(cost, A_eq=matrix, b_eq=rhs, method="highs")
+    result = linprog(cost, A_eq=matrix, b_eq=rhs, method="highs", options={"time_limit": 3600})
     out = {"rows": matrix.shape[0], "pair_variables": len(pairs), "status": int(result.status),
            "wrong_mass": None if result.fun is None else float(-result.fun)}
     if result.status != 0 or -result.fun > 1e-7:
@@ -132,11 +138,16 @@ def main():
         entry.update(anchors=len(chosen), anchor_labels=[candidate_label(*rows.candidates[a]) for a in chosen],
                      objective=float(weights @ t), largest_t=float(t.max()))
         print(f"round {round_index}: {status}, {len(chosen)} anchors, {entry['lp_seconds']:.0f} s", file=sys.stderr, flush=True)
-        check, certificate = check_subset(rows, solution, chosen)
+        np.savez_compressed(args.output.with_name(f"{args.output.stem}_round{round_index}.npz"), y=y, t=t)
+        report["rounds"].append(entry)
+        args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+        if len(chosen) > LIMIT:
+            check, certificate = {"skipped": f"more than {LIMIT} anchors"}, None
+        else:
+            check, certificate = check_subset(rows, solution, chosen)
         entry["subset_check"] = check
         if certificate is not None:
             entry["zero_dual"] = certificate
-        report["rounds"].append(entry)
         args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"  subset: {check.get('wrong_mass')}, exact={check.get('exact', False)}", file=sys.stderr, flush=True)
         weights = 1.0 / (t + 1e-3)
