@@ -2347,3 +2347,117 @@ python lp_full_sa2_exact.py --output lp_full_sa2_exact_rerun.json --boards 101 1
 python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_fullstrict_certificate.json
 python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_196_fullstrict_certificate.json
 ```
+
+## 2026-11-29 · 30 · Lühikese tõendi otsing ja kovariatsiooni stabiilsus
+
+### 30a · Rühmahõre duaal laual nr 196
+
+**Hüpotees.** Laual nr 196 on täismudelis täpne tõend (samm 29), kuid ükski lookahead-variant seda ei leidnud. Kontrollisime, kas sama tõend on saadaval ka väikese ankruhulgaga, mis jääb otsingu 48 ankru piiresse. Eelregistreering on commit'is `7d5ce8d38aeabf8e4eac67c4f677efd00b6d7094`.
+
+- **H1.** Mõni voor leiab hulga, kus on kuni 48 ankrut ja mille mudelil on täpne nulltõend.
+
+**Metoodika.** Kõigi optimaalsete duaalide hulgast minimeerisime ankrupõhiste suuruste kaalutud summat:
+\[
+\min \sum_a w_a t_a \quad\text{tingimustel}\quad A_T^\top y = c_T,\; A_N^\top y \le c_N,\; \lvert y_r\rvert \le t_{\text{ankur}(r)} .
+\]
+See on ankrute arvu kumer asendaja. Baasridu ei karistatud. Lahendaja oli HiGHS-i sisepunktimeetod koos crossover'iga. Kaalud olid voorus 0 kõik 1, järgmistes voorudes \(w_a = 1/(t_a + 10^{-3})\). Voore oli kuni kolm. [Kood](lp_group_sparse_dual.py)
+
+**Amendment 1** (commit `7c46d5b9682f0971ee08b77802a8c4e08a02d928`). Esimeses katses andis voor 0 220 ankrut 2 171 sekundiga. Seejärel hakkas skript ilma ajapiirita kontrollima 220 ankru alammudelit, mis on peaaegu täismudel. Kasutaja palvel jooks peatati. Täiendus:
+
+- alammudeli kontroll jäetakse vahele, kui hulgas on üle 48 ankru, sest H1 käsitleb ainult kuni 48 ankruga hulki;
+- iga vooru \(y\) ja \(t\) salvestatakse kohe;
+- voor 0 tehti uuesti.
+
+Esimese katse 36 minutit läksid kaduma. [Esimese katse logi](lp_group_sparse_dual_196_attempt1.log)
+
+Teel tuli parandada ka üks viga: bashi heredoc muutis `\n` päris reavahetuseks ja skript ei kompileerunud. See parandati enne commit'i.
+
+**Tulemused.** [Tulemused](lp_group_sparse_dual_196.json) · [Edenemine](lp_group_sparse_dual_196_progress.log)
+
+| Voor | Ankruid \(t_a > 10^{-6}\) | \(t_a > 0{,}1\) | \(t_a > 1\) | LP aeg |
+| --- | ---: | ---: | ---: | ---: |
+| 0 (\(w = 1\)) | 220 | 212 | 121 | 2 159 s |
+| 1 | 172 | 150 | 92 | 1 420 s |
+| 2 | 135 | 109 | 81 | 704 s |
+
+Kordusjooksu voor 0 kordas esimese katse tulemust, 220 ankrut. **H1 lükati ümber:** ükski voor ei andnud kuni 48 ankruga hulka.
+
+**Interpretatsioon.**
+
+- Iga vooru \(y\) on täismudeli optimaalne duaal, mis kasutab ainult hulga \(S\) ankrute ridu. Seetõttu on \(S\) **arvuliselt** piisav ankruhulk. Selle laua tõendi suuruse ülempiir on seega umbes **135 ankrut 232-st**. Täpne tõend 135 ankru mudelile tegemata, sest kontroll jäi täienduse järgi vahele.
+- Ümberkaalumine vähendas hulka igas voorus umbes 22%, nii et piir ei ole veel stabiliseerunud. Rohkem voore võiks hulka edasi vähendada. Eelregistreeringus oli piiriks kolm vooru.
+- Duaali kaal on jaotunud ühtlaselt. Ka voorus 2 on \(t_a > 1\) veel 81 ankrul.
+- **Kuidas lugeda:** lühikest tõendit see surrogaat ei leidnud. See ei tõesta, et lühikest tõendit ei ole. Selleks oleks vaja alampiiri, näiteks täismudeli testi iga ankru eemaldamisega (hädavajalikud ankrud).
+- Lookahead jõudis sellel laual 23–34 ankruni. Kui tegelik vajadus on kümnetes ankrutes üle 48, ei saanudki otsing praeguse piiriga tõendini jõuda.
+
+### 30b · Kovariatsiooni efektiivne dimensioon (kirjeldav)
+
+**Küsimus**, kirja pandud enne jooksu (commit `b8a20da`): kas vahepealsete relaksatsioonide määramatus on koondunud vähestesse suundadesse ja kas see erineb lühikese tõendiga laua nr 219 ning tõenäoliselt pika tõendiga laua nr 196 vahel?
+
+**Metoodika.** Mõlemal laual järgiti sammu 26 `ids`-jooksu ankrujada. Pärast 0, 5, 10, 15 ja 20 ankrut lahendati mudel 32 juhusliku Gaussi sihifunktsiooniga. Isotroopse müra null-mudel oli 32 Gaussi punkti samas ruumis. [Kood](lp_covariance_dimension.py) · [Tulemused](lp_covariance_dimension.json)
+
+**Tulemused.**
+
+| | Osalussuhe | Top 5 osakaal | Suurim põhinurk 16 vs 16 |
+| --- | ---: | ---: | ---: |
+| nr 219 (0–10 ankrut) | 16,1 | 46% | 88–90° |
+| nr 196 (0–20 ankrut) | 15,7–16,3 | 45–46% | 84–90° |
+| isotroopne müra | 27,3 | 26% | 89° |
+
+Laual nr 196 langes koguvariatsioon 20 ankru jooksul 11,9-lt 9,7-le.
+
+**Interpretatsioon.** Määramatus on koondunum kui isotroopses müras, ehk struktuur on olemas. Laudade vahel aga erinevust ei olnud, seega ei ennusta efektiivne dimensioon tõendi pikkust. 16 punktiga valimis on top-5 alamruum ebastabiilne.
+
+### 30c · Kovariatsiooni stabiilsus valimi suuruse järgi (kirjeldav)
+
+**Küsimus**, kirja pandud enne jooksu (commit `9fa1397`): millised kovariatsioonist tuletatud suurused stabiliseeruvad valimi kasvades? Kasutaja tegi ettepaneku mõõta eraldi omavektoreid, alamruumi, kandidaatide skoore ja spektrit. Võrdlesime kahte sõltumatut valimit suurusega n = 16, 32, 64 ja 128. Olekud olid laual nr 219 pärast 0, 5 ja 10 ankrut ning laual nr 196 pärast 0, 10 ja 20 ankrut. Võrdluseks oli isotroopne null-mudel. [Kood](lp_covariance_stability.py) · [Tulemused](lp_covariance_stability.json)
+
+**Tulemused** (vahemikud olekute üle):
+
+| Suurus | n = 16 | n = 128 | Null-mudel |
+| --- | --- | --- | --- |
+| Kandidaadi dispersioon \(C_{ii}\), Spearman | 0,56–0,68 | **0,88–0,94** | ≈ 0 |
+| Spektraalne skoor \(s_i\) (k = 5), Spearman | 0,47–0,65 | 0,75–0,88 | ≈ 0 |
+| Top-20 kattuvus, \(C_{ii}\) | 2–8 / 20 | 13–14 / 20 | – |
+| Top-10 omaväärtuste suhteline erinevus | 0,09–0,14 | 0,04–0,05 | – |
+| Väikseim põhinurk (top 5) | 33–48° | 19–26° | 74–79° |
+| Viies põhinurk (top 5) | 83–89° | 65–88° | 86–89° |
+| Esimese omavektori \(\lvert\cos\rvert\) | 0,01–0,50 | 0,55–0,74 | – |
+
+**Interpretatsioon.**
+
+- **Kõige stabiilsem on kandidaatide järjestus dispersiooni järgi.** 128 punktiga on Spearmani korrelatsioon kahe valimi vahel 0,88–0,94. Lihtne dispersioon \(C_{ii}\) on stabiilsem kui spektraalne skoor \(s_i\).
+- **Spekter on stabiilne juba 16 punktiga.**
+- **Suunad stabiliseeruvad aeglaselt.** 128 punktiga on 2–3 esimest suunda üsna kindlad (väikseimad nurgad 19–26°), kuid 4. ja 5. suund jäävad ebastabiilseks. Ka esimese omavektori |cos| jääb vahemikku 0,55–0,74, mis viitab väikesele omaväärtuste vahele.
+- Kasutaja ennustus pidas paika: üksikud suunad hüplevad, kuid kandidaatide järjestus on stabiilne. Laual nr 196 on stabiilsus veidi väiksem kui laual nr 219.
+- **Ulatus:** kaks lauda, kolm olekut kummalgi. Laual nr 219 on olekud 0 ja 5 peaaegu identsed.
+
+### Otsused
+
+- Lühikese tõendi otsingu tulemus laual nr 196 on, et ülempiir on umbes 135 ankrut (arvuliselt). Tõend tundub olevat pikk, kuid alampiiri meil veel ei ole.
+- Kasutaja märkis, et eesmärk on arvutuslik kulu, mitte ankrute arv. Rasketel laudadel on täismudel ühe LP-na (2–25 minutit) praegu kiirem kui lookahead. Järgmiseks kandidaadiks on **kahekordistamine**: ankruid lisatakse odava järjestuse järgi suurustes 32 → 64 → 128 → kõik, iga suuruse kohta üks LP. Järjestuse jaoks sobib kõige stabiilsem odav suurus, kandidaadi dispersioon \(C_{ii}\) 64–128 punktist.
+- Adaptiivne kovariatsiooni hindamine, kus järgmised LP-d lahendatakse ±peakomponentide suundades, jääb plaani juhuks, kui suundi on vaja skautimiseks.
+
+### Lahtised küsimused
+
+- Kas rohkemate ümberkaalumise voorudega väheneb laua nr 196 piisav hulk alla 100 ankru? Kas 135 ankru hulgale saab täpse tõendi?
+- Milline on hädavajalike ankrute alampiir laual nr 196?
+- Kas kahekordistamine \(C_{ii}\) järjestusega lahendab rasked lauad täismudelist kiiremini ja lihtsad lauad lookahead'ist kiiremini?
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `7d5ce8d38aeabf8e4eac67c4f677efd00b6d7094`: 30a eelregistreering;
+  - `7c46d5b9682f0971ee08b77802a8c4e08a02d928`: 30a amendment 1;
+  - `b8a20da` ja `c406e4b`: 30b;
+  - `9fa1397` ja `2b1ca23`: 30c;
+  - `358f05ed6b2a4b0400c3c85e5fc9298d821a3b80`: 30a tulemused.
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K. 30b ja 30c jooksid samal ajal 30a-ga, kumbki ühel tuumal.
+- **Seemned:** 30b kasutab Gaussi suundi seemnetega 0–31. 30c kasutab seemneid 0–127 ja 1000–1127, null-mudelil seemneks valimi suurus.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_group_sparse_dual.py --board 196 --output lp_group_sparse_dual_196.json
+python lp_covariance_dimension.py
+python lp_covariance_stability.py
+```
