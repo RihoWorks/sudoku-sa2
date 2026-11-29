@@ -1,0 +1,233 @@
+{
+  "python_files_compiled": 54,
+  "bounded_dual": {
+    "10000": {
+      "status": 0,
+      "delta": -0.0,
+      "min_slack": 0.0,
+      "equality_residual": 0.0
+    },
+    "20000": {
+      "status": 0,
+      "delta": 1.0,
+      "min_slack": 1.0,
+      "equality_residual": 0.0
+    }
+  },
+  "rank_diagnostics": {
+    "unfinished_rounds": [
+      {
+        "dataset": "forum1106",
+        "line": 101,
+        "phase": "scout",
+        "trial_count": 27
+      },
+      {
+        "dataset": "forum1106",
+        "line": 88,
+        "phase": "scout",
+        "trial_count": 210
+      },
+      {
+        "dataset": "forum1106",
+        "line": 11,
+        "phase": "scout",
+        "trial_count": 121
+      },
+      {
+        "dataset": "forum1106",
+        "line": 62,
+        "phase": "scout",
+        "trial_count": 126
+      },
+      {
+        "dataset": "forum1106",
+        "line": 97,
+        "phase": "scout",
+        "trial_count": 97
+      },
+      {
+        "dataset": "forum1106",
+        "line": 33,
+        "phase": "uniqueness",
+        "trial_count": 15
+      }
+    ],
+    "trace_checks": {
+      "checkpoints": 102242,
+      "above_final_by_more_than_1e-7": 0
+    },
+    "archived": {
+      "S1": {
+        "10": {
+          "strict": 43,
+          "loose": 51,
+          "rounds": 117,
+          "saved": 19461229,
+          "total": 21026742,
+          "strict_share": 0.36752136752136755,
+          "loose_share": 0.4358974358974359,
+          "saved_share": 0.9255465730259115
+        },
+        "20": {
+          "strict": 54,
+          "loose": 63,
+          "rounds": 117,
+          "saved": 17941447,
+          "total": 21026742,
+          "strict_share": 0.46153846153846156,
+          "loose_share": 0.5384615384615384,
+          "saved_share": 0.8532680431423946
+        },
+        "30": {
+          "strict": 62,
+          "loose": 72,
+          "rounds": 117,
+          "saved": 16477578,
+          "total": 21026742,
+          "strict_share": 0.5299145299145299,
+          "loose_share": 0.6153846153846154,
+          "saved_share": 0.7836486508466219
+        }
+      },
+      "S2": {
+        "5": {
+          "strict": 21,
+          "loose": 23,
+          "rounds": 128,
+          "saved": 19633107,
+          "total": 21624998,
+          "strict_share": 0.1640625,
+          "loose_share": 0.1796875,
+          "saved_share": 0.9078894250071144
+        },
+        "10": {
+          "strict": 25,
+          "loose": 27,
+          "rounds": 128,
+          "saved": 19011253,
+          "total": 21624998,
+          "strict_share": 0.1953125,
+          "loose_share": 0.2109375,
+          "saved_share": 0.8791331680123161
+        }
+      },
+      "H2_two_stage_worth_it": false
+    },
+    "completed_only": {
+      "S1": {
+        "10": {
+          "strict": 43,
+          "loose": 49,
+          "rounds": 111,
+          "saved": 18302585,
+          "total": 19771838,
+          "strict_share": 0.38738738738738737,
+          "loose_share": 0.44144144144144143,
+          "saved_share": 0.9256896096356848
+        },
+        "20": {
+          "strict": 54,
+          "loose": 60,
+          "rounds": 111,
+          "saved": 16863092,
+          "total": 19771838,
+          "strict_share": 0.4864864864864865,
+          "loose_share": 0.5405405405405406,
+          "saved_share": 0.8528843904142852
+        },
+        "30": {
+          "strict": 62,
+          "loose": 69,
+          "rounds": 111,
+          "saved": 15478168,
+          "total": 19771838,
+          "strict_share": 0.5585585585585585,
+          "loose_share": 0.6216216216216216,
+          "saved_share": 0.7828391068144499
+        }
+      },
+      "S2": {
+        "5": {
+          "strict": 21,
+          "loose": 22,
+          "rounds": 122,
+          "saved": 18562801,
+          "total": 20370094,
+          "strict_share": 0.1721311475409836,
+          "loose_share": 0.18032786885245902,
+          "saved_share": 0.9112771399091236
+        },
+        "10": {
+          "strict": 25,
+          "loose": 26,
+          "rounds": 122,
+          "saved": 18013328,
+          "total": 20370094,
+          "strict_share": 0.20491803278688525,
+          "loose_share": 0.21311475409836064,
+          "saved_share": 0.8843026448478833
+        }
+      },
+      "H2_two_stage_worth_it": false
+    }
+  },
+  "vector_metrics": {
+    "rounds": 122,
+    "invalid_boards_in_archive": 0,
+    "metrics": {
+      "20": {
+        "knn_hit": 0.6147540983606558,
+        "knn_recall": 0.16420989200261393,
+        "priority_hit": 0.39344262295081966,
+        "priority_recall": 0.08719598311538625,
+        "random_hit": 0.47013529160451734,
+        "random_recall": 0.09142050411067915
+      },
+      "60": {
+        "knn_hit": 0.8934426229508197,
+        "knn_recall": 0.42022859897897963,
+        "priority_hit": 0.7213114754098361,
+        "priority_recall": 0.311826836034444,
+        "random_hit": 0.7675673107657193,
+        "random_recall": 0.2742615123320375
+      },
+      "80": {
+        "knn_hit": 0.9180327868852459,
+        "knn_recall": 0.5101120412522864,
+        "priority_hit": 0.8032786885245902,
+        "priority_recall": 0.40097645982314567,
+        "random_hit": 0.8328232854643332,
+        "random_recall": 0.3656820164427166
+      }
+    }
+  },
+  "resume": {
+    "stored_records": 22,
+    "time_limit_boards": [
+      101,
+      197,
+      203,
+      205,
+      214,
+      221,
+      257,
+      339,
+      360,
+      371
+    ],
+    "new_jobs_if_retrying_timed_out_boards_with_same_output": [],
+    "legacy_time_limit_no_strict_dual_flags": [
+      101,
+      197,
+      203,
+      205,
+      214,
+      221,
+      257,
+      339,
+      360,
+      371
+    ]
+  }
+}
