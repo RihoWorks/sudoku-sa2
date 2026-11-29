@@ -59,12 +59,12 @@ def solve(model, cost, limit=None):
 
 def run(rows, reference, selector, seed, *, limit=ANCHOR_LIMIT, keep_certificate=False, deadline=None, progress=None, warm=False, screen=False,
         batch=1, adaptive_ratio=None, adaptive_cap=4, measure_joint=False, lp_time_limit=None, checkpoints=None,
-        scout_mode="random", mix_weight=0.2):
+        scout_mode="random", mix_weight=0.2, prefix=()):
     lp_limit = TIME_LIMIT if lp_time_limit is None else lp_time_limit
     size = len(rows.candidates)
     rng = Random(seed)
     scout = [rng.randint(-100, 100) for _ in rows.candidates]  # identical to adaptive()
-    selected, rounds = [], []
+    selected, rounds = list(prefix), []  # prefix: anchors forced before the first LP (step 27b)
     solution = certificate = support = None
     lp_count = flat = 0
     iterations = 0
