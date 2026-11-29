@@ -46,6 +46,14 @@ class _Warm:
         _ok(self.highs.setOptionValue("time_limit", self.highs.getRunTime() + self.time_limit))
         _ok(self.highs.run())
         self.iterations += self.highs.getInfo().simplex_iteration_count
+        if self.highs.getModelStatus() not in (HighsModelStatus.kOptimal, HighsModelStatus.kTimeLimit):
+            # Numerical trouble in the warm start (status Unknown, step 24b): retry once from scratch.
+            # The caller restores the saved basis after every trial, so this does not leak.
+            self.cold_retries = getattr(self, "cold_retries", 0) + 1
+            _ok(self.highs.clearSolver())
+            _ok(self.highs.setOptionValue("time_limit", self.highs.getRunTime() + self.time_limit))
+            _ok(self.highs.run())
+            self.iterations += self.highs.getInfo().simplex_iteration_count
         if self.highs.getModelStatus() != HighsModelStatus.kOptimal:
             raise RuntimeError(f"Warm LP not optimal: {self.highs.modelStatusToString(self.highs.getModelStatus())}")
         return self.highs.getObjectiveValue()
