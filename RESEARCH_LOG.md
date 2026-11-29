@@ -2559,6 +2559,41 @@ Enne Cholesky järjestuse ehitamist tuleb kontrollida, kas liiasus üldse seleta
 
 Cholesky järjestust ehitatakse ainult siis, kui seletus a leiab kinnitust ning seletused c ja d mitte.
 
+## 2026-11-29 · Tõendite ja katsekoodi audit
+
+**Hüpotees.** Projekti põhitulemused peavad olema kontrollitavad algsetest Sudoku vihjetest ja arhiivi artefaktidest. Kontrollime eraldi, kas tõend on matemaatiliselt kehtiv, kas tõend kuulub valimisse ning kas katsekood toetab jõudluse ja heuristikate kohta tehtud järeldusi.
+
+**Metoodika.** Vaatasime üle baasmudeli, teise astme Sherali–Adamsi võrdusega mudeli, ankrupiirangud, tingimusliku eliminatsiooni, täpse duaali koostamise ja kontrolli ning hilisemate katsete valiku-, mõõtmis- ja jätkamisloogika. Forum1106 valimi puhul võrdlesime 50 laua numbrit valikuseemnega ja iga laua vihjeid arhiivitulemusega. Tõendipakettide eraldiseisev kontrollija ehitas maatriksid vihjetest ja kandidaatide domeenidest üles ning kontrollis duaali ratsionaalarvudega ilma LP-lahendajata. Viiel tingimuslikul laual arvutasime eemaldamiste tõendid uuesti ja kontrollisime iga partii ratsionaalset piiri enne domeenide muutmist. Reprodutseerisime sammu 06 ja kordasime varaseid kontrollskripte. Reastasime sammu 20 kandidaadid ka üksnes lõpetatud voorude kaupa ning arvutasime sammu 28 vektoreelsõela tabamuse kõrvale kasulike kandidaatide katvuse. Kontrollisime kõigi 54 projekti juurkausta Pythoni faili süntaksit.
+
+**Tulemused.**
+
+- Forum1106 valimis tõendasime täpselt **50/50 laua ühesuse**. Viis lauda sulgusid tingimusliku eliminatsiooniga, 15 said esimese läbimise hõreda tõendi, kaheksa järelkatse hõreda tõendi ja 22 täismudeli tõendi. Nr 62 originaaljooksul säilis 24 ankru järjestus, kuid duaalkordajaid ei salvestatud. Fikseeritud mudeli lahendamisel saime 1470 nullist erinevat kordajat. Uus tõend läbis eraldiseisva kontrolli ning kordajad on [auditi aruandes](audit_forum_certificates.json). Nelja varasema juurkaustas oleva tõendipaketi kontroll läbis samuti.
+- Sammu 06 kordus andis salvestatuga identse JSON-i. Kõik 12 varem lahendamata kontroll-lauda määrati täielikult, lisandus 754 kandidaatide välistust ja fikseerus 430 lahtrit. Varased kontrollid kinnitasid 4 × 4 loenduse 13 579 680 üheselt lahenduva vihjekomplekti kohta, 40 baaskatse lauda ning reeglite kontrolli 810 ühikus. Salvestatud 102 242 skautimisvahepunkti hulgas ei olnud ühtegi duaalsihi väärtust, mis oleks lõppoptimumi ületanud üle 1e−7.
+- Sammu 29 `no_strict_dual` võib tekkida duaali kordajate vahemiku ±10 000 tõttu ka siis, kui piiranguta mudelil on range duaal olemas. Väikeses analüütiliselt lahenduvas kontroll-LP-s saime selle kordajapiiriga vaheks 0 ning piiriga ±20 000 vaheks 1. Esialgse JSONL-i kõik kümme tolleaegse `no_strict_dual` märgisega kirjet olid ajapiiriga. See varasem staatuseviga on sammus 29 dokumenteeritud. Kümne ajapiiriga laua kordamine samasse väljundisse jätaks jätkamisloogika tõttu kõik kümme käivitamata. Arhiivis tehti kordus eraldi väljundisse ja täpsed tõendid läbisid auditi.
+- Sammu 20 järjestusanalüüsis arvestati kuut pooleli jäänud vooru, mille puhul kogu kandidaatide hulka polnud hinnatud. Lõpetatud voorudega muutus S1 top-20 range tabamus 54/117 → 54/111 ja S2 top-10 tabamus viigipiiri arvestades 27/128 → 26/122. Sammu 20 otsus kaheastmelist filtrit mitte jätkata püsib. Sammu 28 kNN top-80 leidis vähemalt ühe kasuliku kandidaadi 91,8% voorudest ja hõlmas voorude aritmeetilise keskmisena 51,0% kõigist kasulikest kandidaatidest. Suurema `k` kõvera skript jätab korduskontrolli `valid` filtri rakendamata. Selle artefakti kõik lauad olid kehtivad. [Arvutusaruanne](audit_experiment_diagnostics.json)
+
+**Interpretatsioon.** Täieliku õiguspärase lahendi teostatavus tõendab lahendi olemasolu. Täpselt lubatav duaal piirab valede kandidaatide kogukaalu nulliga ning tõendab ühesust, sest iga teine Sudokut rahuldav lahend annaks teostatava tõste positiivse väärkaaluga. See järeldus kehtib auditeeritud laudade puhul. Nullilise arvulise jäägi, ajapiiri ja piiratud duaalioptimumi põhjal jääb küsimus lahtiseks. Audit ei mõõtnud jõudlust uuesti ega tõesta 9 × 9 üldist piisavust.
+
+**Otsused.** Salvestasime auditi skriptid ja väljundid. Katsekoodi parandused jäid sellest ülevaatusest välja. Nr 196 jätkukatse faile audit ei muutnud. Tootmistulemuste tõlgendamisel on tõendi olek eraldi lahendaja olekust ja heuristikate tabamusmäärast.
+
+**Lahtised küsimused.** Sõltumatu arhiiv peaks sisaldama täielikke tõendipakette või taastatavaid tõendeid kõigi edukate jooksude kohta. Jätkamisloogika vajab katset, kus ajapiiriga töö käivitatakse sama väljundiga uuesti. Teise astme vastunäite jaoks oleks vaja üheselt lahenduvat lauda koos täpse teostatava murdpunktiga, mille väärkaal on positiivne.
+
+**Reprodutseeritavus.** Auditeeritud lähtekoodi seis `d512840`. Kontrollskriptid ja väljundid on commit’is `7395d80a10d5f6f43459256bceab8d4e9348d9a8`. Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1 ja highspy 1.16.0. Forum1106 valimi seeme `20261128`; muud arvutused kasutavad salvestatud või deterministlikke sisendeid. Valimi koosseisu kontrollisime kohalikust artefaktist. Algse TDoku ZIP-arhiivi kontrollsummat seekord uuesti ei arvutanud. Forum1106 olemasolevad tõendipaketid tuleb paigutada kataloogi `certificates_forum_sample`.
+
+```powershell
+$env:PYTHONPATH = '.deps'
+$env:OPENBLAS_NUM_THREADS = '1'
+python -B audit_forum_certificates.py --output audit_forum_certificates.json
+python -B audit_experiment_diagnostics.py --output audit_experiment_diagnostics.json
+python -B lp_experiment_quadratic_9x9.py
+python -B verify_unique_counts.py
+python -B verify_lp_9x9.py
+python -B verify_lp_rules_9x9.py
+Get-ChildItem -File -Filter '*certificate.json' | ForEach-Object {
+    python -I -S -B verify_adaptive_certificate.py $_.FullName
+}
+```
+
 ## 2026-11-29 · 31 · Mudeli kahekordistamine ja ümberkaalumise jätk laual nr 196
 
 Mõlemad katsed eelregistreeriti commit'is `e7bdaa2f09262fd822861e184eeb7dee83412868` ja need **jooksid samal ajal**: 10 kahekordistamise töötajat ja üks ümberkaalumise protsess. Seetõttu on ajad mõlemas katses koormuse tõttu umbes 2–3 korda pikemad. Kasutaja märkis seda ja edaspidi raskeid katseid samal ajal ei käivitata. Allpool võrreldakse aegu ainult sama jooksu sees ning lisaks kasutatakse koormusest sõltumatuid suurusi: ankrute arvu, mudeli suurust ja LP-de arvu.
