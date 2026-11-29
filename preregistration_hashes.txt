@@ -1,0 +1,10 @@
+# Pre-registration hashes recorded before running (no commits overnight, user request 2026-11-30)
+2026-11-30T00:10:44+02:00
+51dc7e047c757e259f10ea054086daad0faae51842cdbcc7efde98b1dce95c12 *lp_lowvar_study.py
+ed5c8eb97e6d52499b87339364ff1e94d5d76a793d1372e37a499ac47c7983ae *lp_doubling.py
+afba208d7e3fb0a1265f270bdc185cc9849382cd491952b2a5c5f8cfe162a76f *lp_ordering_diagnostic.py
+3f6b595e31efe3d2e3efcbc9f0fd8f483614638746af27a94703bb2b4ced582d *lp_resume.py
+
+# Amendment 1 to lp_lowvar_study.py, after the curve stage and before the generalize stage
+2026-11-30T00:21:20+02:00
+f03cc949d6db823ddc762dce976782ebfbceabb1552ab47182218cf022a475a6 *lp_lowvar_study.py

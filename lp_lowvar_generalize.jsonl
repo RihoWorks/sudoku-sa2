@@ -1,0 +1,63 @@
+{"line": 11, "ordering": "var_high", "anchors": 128, "rows": 29932, "integral": false, "sufficient": false, "seconds": 19.753568600004655}
+{"line": 97, "ordering": "var_high", "anchors": 128, "rows": 29416, "integral": false, "sufficient": false, "seconds": 22.35526569999638}
+{"line": 101, "ordering": "var_high", "anchors": 128, "rows": 29932, "integral": false, "sufficient": false, "seconds": 33.102033500006655}
+{"line": 101, "ordering": "priority", "anchors": 128, "rows": 29932, "integral": false, "sufficient": false, "seconds": 22.948675799998455}
+{"line": 162, "ordering": "var_high", "anchors": 128, "rows": 27352, "integral": false, "sufficient": false, "seconds": 22.041155299986713}
+{"line": 101, "ordering": "var_low", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": 4.393256200184696e-11, "sufficient": true, "seconds": 69.70825820000027}
+{"line": 97, "ordering": "priority", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": 6.613131461892897e-10, "sufficient": true, "seconds": 71.87801039998885}
+{"line": 97, "ordering": "random_0", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": -3.008744278837627e-09, "sufficient": true, "seconds": 73.29583119999734}
+{"line": 97, "ordering": "var_low", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": -1.332441907068962e-09, "sufficient": true, "seconds": 74.1071118000109}
+{"line": 11, "ordering": "var_low", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": 4.712884976690165e-10, "sufficient": true, "seconds": 82.685910900007}
+{"line": 11, "ordering": "priority", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": 8.030083573124946e-10, "sufficient": true, "seconds": 88.31498239999928}
+{"line": 11, "ordering": "random_0", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": -8.014065182367885e-10, "sufficient": true, "seconds": 97.27464679999684}
+{"line": 101, "ordering": "random_0", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": -3.2826943715267614e-09, "sufficient": true, "seconds": 84.53581969998777}
+{"line": 162, "ordering": "var_low", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -1.6199467412530702e-09, "sufficient": true, "seconds": 74.29335719998926}
+{"line": 177, "ordering": "var_high", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": 41.35341387576592, "sufficient": false, "seconds": 58.999434800003655}
+{"line": 177, "ordering": "var_low", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -1.1184717776096392e-10, "sufficient": true, "seconds": 67.0665685999993}
+{"line": 162, "ordering": "priority", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": 1.078168920054294e-08, "sufficient": true, "seconds": 90.56651180000335}
+{"line": 177, "ordering": "priority", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -1.5505265769484464e-09, "sufficient": true, "seconds": 85.81724309999845}
+{"line": 177, "ordering": "random_0", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -1.1465996597776785e-08, "sufficient": true, "seconds": 79.97326470000553}
+{"line": 284, "ordering": "var_low", "anchors": 128, "rows": 28900, "integral": true, "wrong_mass": -7.481289459428709e-10, "sufficient": true, "seconds": 74.43672599999991}
+{"line": 162, "ordering": "random_0", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": 1.8168929883960548e-09, "sufficient": true, "seconds": 94.60247689999233}
+{"line": 284, "ordering": "var_high", "anchors": 128, "rows": 28900, "integral": true, "wrong_mass": 1.2045581588227813e-11, "sufficient": true, "seconds": 67.54911249999714}
+{"line": 284, "ordering": "priority", "anchors": 128, "rows": 28900, "integral": true, "wrong_mass": -5.584863846990208e-10, "sufficient": true, "seconds": 73.15135119999468}
+{"line": 284, "ordering": "random_0", "anchors": 128, "rows": 28900, "integral": true, "wrong_mass": 1.0399750958292104e-09, "sufficient": true, "seconds": 77.79305540000496}
+{"line": 62, "ordering": "var_high", "anchors": 128, "rows": 30448, "integral": false, "sufficient": false, "seconds": 26.984914300002856}
+{"line": 33, "ordering": "var_low", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": 2.1318766308575063e-10, "sufficient": true, "seconds": 97.92917370000214}
+{"line": 33, "ordering": "priority", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": -7.16821306718715e-10, "sufficient": true, "seconds": 100.92722139999387}
+{"line": 33, "ordering": "random_0", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": -1.297710015775757e-09, "sufficient": true, "seconds": 106.3245220999961}
+{"line": 62, "ordering": "priority", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": -4.963424947900444e-10, "sufficient": true, "seconds": 107.6455249999999}
+{"line": 62, "ordering": "var_low", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": 1.6264683467472993e-10, "sufficient": true, "seconds": 112.7996817999956}
+{"line": 11, "ordering": "lowvar_mid", "anchors": 96, "rows": 22508, "integral": true, "wrong_mass": -2.7990239964474977e-09, "sufficient": true, "seconds": 33.82796490000328}
+{"line": 88, "ordering": "var_low", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": 5.753195516826366e-09, "sufficient": true, "seconds": 114.61414029999287}
+{"line": 101, "ordering": "lowvar_mid", "anchors": 96, "rows": 22508, "integral": false, "sufficient": false, "seconds": 8.32759069999156}
+{"line": 97, "ordering": "lowvar_mid", "anchors": 96, "rows": 22120, "integral": true, "wrong_mass": -3.0854666324484565e-10, "sufficient": true, "seconds": 36.11526030000823}
+{"line": 88, "ordering": "priority", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": -4.907276666336765e-10, "sufficient": true, "seconds": 126.10033109999495}
+{"line": 88, "ordering": "var_high", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": -4.392157912301541e-09, "sufficient": true, "seconds": 132.82034530000237}
+{"line": 162, "ordering": "lowvar_mid", "anchors": 96, "rows": 20568, "integral": true, "wrong_mass": -2.796451538136682e-10, "sufficient": true, "seconds": 38.36603689999902}
+{"line": 11, "ordering": "lowvar_mid", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": -4.773037118869945e-10, "sufficient": true, "seconds": 71.9040238000016}
+{"line": 97, "ordering": "lowvar_mid", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": 3.7582563665936714e-10, "sufficient": true, "seconds": 69.89688039998873}
+{"line": 177, "ordering": "lowvar_mid", "anchors": 96, "rows": 20568, "integral": true, "wrong_mass": 1.943980903041871e-11, "sufficient": true, "seconds": 30.976847300000372}
+{"line": 88, "ordering": "random_0", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": 1.4888706565804201e-09, "sufficient": true, "seconds": 121.99270160000015}
+{"line": 101, "ordering": "lowvar_mid", "anchors": 128, "rows": 29932, "integral": true, "wrong_mass": 2.6360059188081494e-10, "sufficient": true, "seconds": 74.48459960000764}
+{"line": 284, "ordering": "lowvar_mid", "anchors": 96, "rows": 21732, "integral": true, "wrong_mass": -4.724168583619696e-10, "sufficient": true, "seconds": 38.02063030000136}
+{"line": 33, "ordering": "lowvar_mid", "anchors": 96, "rows": 22120, "integral": true, "wrong_mass": -9.657390061930105e-11, "sufficient": true, "seconds": 34.21213929999794}
+{"line": 162, "ordering": "lowvar_mid", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -1.6998996670024348e-10, "sufficient": true, "seconds": 78.50434470000619}
+{"line": 177, "ordering": "lowvar_mid", "anchors": 128, "rows": 27352, "integral": true, "wrong_mass": -8.485435185161344e-10, "sufficient": true, "seconds": 71.79384399999981}
+{"line": 62, "ordering": "lowvar_mid", "anchors": 96, "rows": 22896, "integral": true, "wrong_mass": 3.612256859077292e-11, "sufficient": true, "seconds": 45.931213200005004}
+{"line": 284, "ordering": "lowvar_mid", "anchors": 128, "rows": 28900, "integral": true, "wrong_mass": -4.215792893264053e-11, "sufficient": true, "seconds": 71.93141949998972}
+{"line": 33, "ordering": "lowvar_mid", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": 2.3148511588669607e-10, "sufficient": true, "seconds": 71.223356100003}
+{"line": 88, "ordering": "lowvar_mid", "anchors": 96, "rows": 22896, "integral": true, "wrong_mass": 3.754142877931865e-12, "sufficient": true, "seconds": 46.12579360000382}
+{"line": 97, "ordering": "var_low", "anchors": 96, "rows": 22120, "integral": true, "wrong_mass": 5.540776256236835e-10, "sufficient": true, "seconds": 35.103420400002506}
+{"line": 101, "ordering": "var_low", "anchors": 96, "rows": 22508, "integral": true, "wrong_mass": -1.262320173711937e-10, "sufficient": true, "seconds": 34.176186400000006}
+{"line": 11, "ordering": "var_low", "anchors": 96, "rows": 22508, "integral": true, "wrong_mass": 1.2571939919085657e-09, "sufficient": true, "seconds": 48.45514470001217}
+{"line": 162, "ordering": "var_low", "anchors": 96, "rows": 20568, "integral": true, "wrong_mass": -1.804345072534499e-09, "sufficient": true, "seconds": 37.02430779999122}
+{"line": 177, "ordering": "var_low", "anchors": 96, "rows": 20568, "integral": true, "wrong_mass": -3.681362791371874e-10, "sufficient": true, "seconds": 35.234164000008604}
+{"line": 284, "ordering": "var_low", "anchors": 96, "rows": 21732, "integral": true, "wrong_mass": -1.939037173350236e-09, "sufficient": true, "seconds": 38.16818459999922}
+{"line": 62, "ordering": "lowvar_mid", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": 1.5728168355636576e-10, "sufficient": true, "seconds": 89.82499090000056}
+{"line": 33, "ordering": "var_low", "anchors": 96, "rows": 22120, "integral": true, "wrong_mass": -1.0065558850070346e-09, "sufficient": true, "seconds": 40.686670000010054}
+{"line": 62, "ordering": "var_low", "anchors": 96, "rows": 22896, "integral": true, "wrong_mass": -2.567968734241378e-09, "sufficient": true, "seconds": 46.308095399988815}
+{"line": 88, "ordering": "lowvar_mid", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": -5.765376284500708e-10, "sufficient": true, "seconds": 100.44940339999448}
+{"line": 88, "ordering": "var_low", "anchors": 96, "rows": 22896, "integral": true, "wrong_mass": -4.546989940904437e-09, "sufficient": true, "seconds": 47.60558509999828}
+{"line": 62, "ordering": "random_0", "anchors": 128, "rows": 30448, "integral": true, "wrong_mass": -6.897145657938763e-07, "sufficient": true, "seconds": 611.0035926000128}
+{"line": 33, "ordering": "var_high", "anchors": 128, "rows": 29416, "integral": true, "wrong_mass": -4.6899953238079837e-08, "sufficient": true, "seconds": 1449.1007947000035}
