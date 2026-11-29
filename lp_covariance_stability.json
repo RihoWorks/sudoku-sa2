@@ -1,0 +1,845 @@
+{
+ "note": "Stability of covariance-derived quantities versus sample size (step 30, descriptive).\n\nQuestion (committed before running): which covariance-derived quantities become stable as the\nnumber of random-objective LP points grows? Same boards, trajectories and point generation as\nlp_covariance_dimension.py; states: #219 after 0, 5, 10 anchors; #196 after 0, 10, 20 anchors.\nFor n = 16, 32, 64, 128 two independent samples of n points (seeds 0..n-1 and 1000..1000+n-1)\nare compared:\n  subspace     all five principal angles between the top-5 subspaces (degrees)\n  first axis   |cos| between the first eigenvectors\n  spectrum     mean relative difference of the top-10 eigenvalues\n  scores       s_i = sum_{j<=5} l_j v_ij^2 and the plain variance C_ii: Spearman correlation between\n               the two samples and the overlap of their top-20 candidates\nIsotropic Gaussian samples of the same shape give the null for every quantity.\nDescriptive only; no thresholds.",
+ "states": [
+  {
+   "board": 219,
+   "anchors": 0,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     40.3975578187178,
+     45.97405178778553,
+     59.43221529299968,
+     65.6823799476704,
+     88.84037740015661
+    ],
+    "first_axis_abs_cos": 0.16202182695138304,
+    "spectrum_rel_diff_top10": 0.09184425995210277,
+    "score_spearman": 0.6471018904410963,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.6617411393713297,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     79.24698066687873,
+     80.6825013096717,
+     82.40247035084224,
+     83.65500302447512,
+     85.85585886013548
+    ],
+    "first_axis_abs_cos": 0.04708456534530975,
+    "spectrum_rel_diff_top10": 0.04201512115755096,
+    "score_spearman": -0.19517797441875928,
+    "score_top20_overlap": 0,
+    "variance_spearman": -0.057600312762608734,
+    "variance_top20_overlap": 2
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 0,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     28.381821119700593,
+     48.331116470710725,
+     65.12101031593218,
+     78.19148976582791,
+     83.94620642042048
+    ],
+    "first_axis_abs_cos": 0.2820138148647923,
+    "spectrum_rel_diff_top10": 0.07179672059117129,
+    "score_spearman": 0.6929553089051632,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.8013103846736102,
+    "variance_top20_overlap": 10
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.6324357557695,
+     81.21538971718971,
+     84.13457247870882,
+     87.47883867850081,
+     88.95957727200664
+    ],
+    "first_axis_abs_cos": 0.04710814164300631,
+    "spectrum_rel_diff_top10": 0.021290803582279978,
+    "score_spearman": -0.046057921539307926,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.057336721594928086,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 0,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     26.769679823501153,
+     34.965371128526385,
+     51.55512984285282,
+     75.76676659818472,
+     85.23882489462677
+    ],
+    "first_axis_abs_cos": 0.7565300683067794,
+    "spectrum_rel_diff_top10": 0.05758044732276193,
+    "score_spearman": 0.7807737898274513,
+    "score_top20_overlap": 9,
+    "variance_spearman": 0.8891387773971794,
+    "variance_top20_overlap": 10
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.88258657723046,
+     79.62729210253009,
+     83.6248821641095,
+     85.35276717875996,
+     89.13794289207767
+    ],
+    "first_axis_abs_cos": 0.009151387006076856,
+    "spectrum_rel_diff_top10": 0.024175162441620938,
+    "score_spearman": 0.08356122146696142,
+    "score_top20_overlap": 2,
+    "variance_spearman": -0.011780590581250767,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 0,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     18.6450188350244,
+     25.643776736833264,
+     28.379417330656747,
+     48.88068468104439,
+     76.05227460819061
+    ],
+    "first_axis_abs_cos": 0.639408666983568,
+    "spectrum_rel_diff_top10": 0.04775870687714831,
+    "score_spearman": 0.8641173796266246,
+    "score_top20_overlap": 17,
+    "variance_spearman": 0.9427614421596109,
+    "variance_top20_overlap": 14
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     78.6355062434674,
+     79.38888454021357,
+     82.81768693579707,
+     86.33961559579085,
+     88.89444573380132
+    ],
+    "first_axis_abs_cos": 0.009953946925297245,
+    "spectrum_rel_diff_top10": 0.01608071931011408,
+    "score_spearman": -0.014372167352178354,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.06738945998069415,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 5,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     40.327172359829255,
+     46.297460603164076,
+     59.65895402045943,
+     65.37459437825635,
+     88.86631506206449
+    ],
+    "first_axis_abs_cos": 0.13909529257545183,
+    "spectrum_rel_diff_top10": 0.0942487323651047,
+    "score_spearman": 0.6479056853097203,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.6647421069904297,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     79.24698066687873,
+     80.6825013096717,
+     82.40247035084224,
+     83.65500302447512,
+     85.85585886013548
+    ],
+    "first_axis_abs_cos": 0.04708456534530975,
+    "spectrum_rel_diff_top10": 0.04201512115755096,
+    "score_spearman": -0.19517797441875928,
+    "score_top20_overlap": 0,
+    "variance_spearman": -0.057600312762608734,
+    "variance_top20_overlap": 2
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 5,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     28.529119767394334,
+     47.615773350720026,
+     64.7658853350727,
+     78.54865976402505,
+     85.38767100988156
+    ],
+    "first_axis_abs_cos": 0.3160482116968034,
+    "spectrum_rel_diff_top10": 0.07402475608151958,
+    "score_spearman": 0.6965621449428355,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.801069765932926,
+    "variance_top20_overlap": 10
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.6324357557695,
+     81.21538971718971,
+     84.13457247870882,
+     87.47883867850081,
+     88.95957727200664
+    ],
+    "first_axis_abs_cos": 0.04710814164300631,
+    "spectrum_rel_diff_top10": 0.021290803582279978,
+    "score_spearman": -0.046057921539307926,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.057336721594928086,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 5,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     26.96665243770332,
+     34.66662634536672,
+     48.49346911040473,
+     77.91580839478559,
+     87.18899956249136
+    ],
+    "first_axis_abs_cos": 0.7527853647140275,
+    "spectrum_rel_diff_top10": 0.06034918748884769,
+    "score_spearman": 0.7797836655937018,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.8873338949099394,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.88258657723046,
+     79.62729210253009,
+     83.6248821641095,
+     85.35276717875996,
+     89.13794289207767
+    ],
+    "first_axis_abs_cos": 0.009151387006076856,
+    "spectrum_rel_diff_top10": 0.024175162441620938,
+    "score_spearman": 0.08356122146696142,
+    "score_top20_overlap": 2,
+    "variance_spearman": -0.011780590581250767,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 5,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     18.578758517257743,
+     25.86455066335283,
+     28.087490320698983,
+     49.82285593555499,
+     77.16391790406708
+    ],
+    "first_axis_abs_cos": 0.6695244799704486,
+    "spectrum_rel_diff_top10": 0.05044584963438411,
+    "score_spearman": 0.8629893833686193,
+    "score_top20_overlap": 17,
+    "variance_spearman": 0.9432600116442084,
+    "variance_top20_overlap": 14
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     78.6355062434674,
+     79.38888454021357,
+     82.81768693579707,
+     86.33961559579085,
+     88.89444573380132
+    ],
+    "first_axis_abs_cos": 0.009953946925297245,
+    "spectrum_rel_diff_top10": 0.01608071931011408,
+    "score_spearman": -0.014372167352178354,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.06738945998069415,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 10,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     42.72848850829881,
+     59.76529333057545,
+     67.25894697755072,
+     68.96526668734144,
+     83.26486327822495
+    ],
+    "first_axis_abs_cos": 0.18949223676389923,
+    "spectrum_rel_diff_top10": 0.12595716246528413,
+    "score_spearman": 0.6140295898928307,
+    "score_top20_overlap": 5,
+    "variance_spearman": 0.6811110907573028,
+    "variance_top20_overlap": 4
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     79.24698066687873,
+     80.6825013096717,
+     82.40247035084224,
+     83.65500302447512,
+     85.85585886013548
+    ],
+    "first_axis_abs_cos": 0.04708456534530975,
+    "spectrum_rel_diff_top10": 0.04201512115755096,
+    "score_spearman": -0.19517797441875928,
+    "score_top20_overlap": 0,
+    "variance_spearman": -0.057600312762608734,
+    "variance_top20_overlap": 2
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 10,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     41.448943077259166,
+     55.67676677724962,
+     57.534470120475596,
+     64.15654802776639,
+     81.34338979759991
+    ],
+    "first_axis_abs_cos": 0.24790820637408043,
+    "spectrum_rel_diff_top10": 0.09164796073895501,
+    "score_spearman": 0.7064309353031301,
+    "score_top20_overlap": 10,
+    "variance_spearman": 0.7925817296906276,
+    "variance_top20_overlap": 6
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.6324357557695,
+     81.21538971718971,
+     84.13457247870882,
+     87.47883867850081,
+     88.95957727200664
+    ],
+    "first_axis_abs_cos": 0.04710814164300631,
+    "spectrum_rel_diff_top10": 0.021290803582279978,
+    "score_spearman": -0.046057921539307926,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.057336721594928086,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 10,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     34.49843531965666,
+     42.87840374778472,
+     45.5488608258808,
+     56.83037539430515,
+     89.82683250426372
+    ],
+    "first_axis_abs_cos": 0.6877627382529642,
+    "spectrum_rel_diff_top10": 0.061177808093446154,
+    "score_spearman": 0.8276237596028237,
+    "score_top20_overlap": 11,
+    "variance_spearman": 0.8902808745128054,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.88258657723046,
+     79.62729210253009,
+     83.6248821641095,
+     85.35276717875996,
+     89.13794289207767
+    ],
+    "first_axis_abs_cos": 0.009151387006076856,
+    "spectrum_rel_diff_top10": 0.024175162441620938,
+    "score_spearman": 0.08356122146696142,
+    "score_top20_overlap": 2,
+    "variance_spearman": -0.011780590581250767,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 219,
+   "anchors": 10,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     21.99752706901785,
+     29.11004559208735,
+     36.5786652822214,
+     49.079685484518144,
+     65.21442793694598
+    ],
+    "first_axis_abs_cos": 0.5525276820863245,
+    "spectrum_rel_diff_top10": 0.04338816138725271,
+    "score_spearman": 0.8780885344958941,
+    "score_top20_overlap": 16,
+    "variance_spearman": 0.9405345602061137,
+    "variance_top20_overlap": 14
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     78.6355062434674,
+     79.38888454021357,
+     82.81768693579707,
+     86.33961559579085,
+     88.89444573380132
+    ],
+    "first_axis_abs_cos": 0.009953946925297245,
+    "spectrum_rel_diff_top10": 0.01608071931011408,
+    "score_spearman": -0.014372167352178354,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.06738945998069415,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 0,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     41.61160303550441,
+     61.34816168436847,
+     62.46233197602294,
+     66.90482086225776,
+     82.82353963950422
+    ],
+    "first_axis_abs_cos": 0.010877341903978219,
+    "spectrum_rel_diff_top10": 0.1012949847666152,
+    "score_spearman": 0.4716986290002231,
+    "score_top20_overlap": 3,
+    "variance_spearman": 0.5574815753799914,
+    "variance_top20_overlap": 2
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     75.18642847717356,
+     76.34460579483918,
+     81.90055297234031,
+     85.49127747915178,
+     87.24304160292104
+    ],
+    "first_axis_abs_cos": 0.07372908141265096,
+    "spectrum_rel_diff_top10": 0.037825912661905395,
+    "score_spearman": 0.0044154111111223615,
+    "score_top20_overlap": 1,
+    "variance_spearman": 0.01870449549802213,
+    "variance_top20_overlap": 3
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 0,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     36.36775008514942,
+     44.222579378715345,
+     66.16119742007105,
+     75.2476680853627,
+     86.31416862561922
+    ],
+    "first_axis_abs_cos": 0.4987636568180152,
+    "spectrum_rel_diff_top10": 0.0894555532783239,
+    "score_spearman": 0.5641147463055898,
+    "score_top20_overlap": 5,
+    "variance_spearman": 0.6497104939763971,
+    "variance_top20_overlap": 7
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     77.7617431933665,
+     79.615739820695,
+     83.40759816959235,
+     86.03559018910065,
+     87.56616903833718
+    ],
+    "first_axis_abs_cos": 0.013113196044301799,
+    "spectrum_rel_diff_top10": 0.025287511358301616,
+    "score_spearman": 0.10544439123316632,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.044586438683901726,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 0,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     37.474820347971026,
+     41.60919553941406,
+     42.68376814461588,
+     53.88987962290918,
+     65.73512076956116
+    ],
+    "first_axis_abs_cos": 0.40382729959241814,
+    "spectrum_rel_diff_top10": 0.08914968320916103,
+    "score_spearman": 0.760123886717969,
+    "score_top20_overlap": 6,
+    "variance_spearman": 0.8209863887206693,
+    "variance_top20_overlap": 11
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.09270465588007,
+     79.72431004236232,
+     83.3215160980942,
+     87.12826540000115,
+     88.40592782249209
+    ],
+    "first_axis_abs_cos": 0.03755862675092928,
+    "spectrum_rel_diff_top10": 0.03115548763260617,
+    "score_spearman": 0.06400675524488268,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.0331900003746164,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 0,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     22.956063666441807,
+     28.241302928013393,
+     38.484919298897644,
+     45.39943339085222,
+     87.72556023649518
+    ],
+    "first_axis_abs_cos": 0.7044933743291661,
+    "spectrum_rel_diff_top10": 0.05314818721344121,
+    "score_spearman": 0.8078554726279785,
+    "score_top20_overlap": 12,
+    "variance_spearman": 0.8951749792066649,
+    "variance_top20_overlap": 14
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.38242295834651,
+     80.28671495004681,
+     83.23730881439707,
+     85.96426535337129,
+     89.4863577054533
+    ],
+    "first_axis_abs_cos": 0.09803598443118006,
+    "spectrum_rel_diff_top10": 0.024343620815668578,
+    "score_spearman": -0.032511640951444654,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.003769450943982699,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 10,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     47.97699539216769,
+     55.31224132338439,
+     62.76927944733083,
+     71.52490392201416,
+     84.08077438745082
+    ],
+    "first_axis_abs_cos": 0.13524351706479368,
+    "spectrum_rel_diff_top10": 0.09022392158768114,
+    "score_spearman": 0.4865951230291701,
+    "score_top20_overlap": 4,
+    "variance_spearman": 0.5827383727671058,
+    "variance_top20_overlap": 4
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     75.18642847717356,
+     76.34460579483918,
+     81.90055297234031,
+     85.49127747915178,
+     87.24304160292104
+    ],
+    "first_axis_abs_cos": 0.07372908141265096,
+    "spectrum_rel_diff_top10": 0.037825912661905395,
+    "score_spearman": 0.0044154111111223615,
+    "score_top20_overlap": 1,
+    "variance_spearman": 0.01870449549802213,
+    "variance_top20_overlap": 3
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 10,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     37.54726156979459,
+     40.75279602474875,
+     49.80115111792178,
+     69.91663918242259,
+     81.52493545627125
+    ],
+    "first_axis_abs_cos": 0.3944536521498598,
+    "spectrum_rel_diff_top10": 0.08302770740056482,
+    "score_spearman": 0.603371907922183,
+    "score_top20_overlap": 7,
+    "variance_spearman": 0.70894147604632,
+    "variance_top20_overlap": 7
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     77.7617431933665,
+     79.615739820695,
+     83.40759816959235,
+     86.03559018910065,
+     87.56616903833718
+    ],
+    "first_axis_abs_cos": 0.013113196044301799,
+    "spectrum_rel_diff_top10": 0.025287511358301616,
+    "score_spearman": 0.10544439123316632,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.044586438683901726,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 10,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     32.46231341686275,
+     37.814782183435746,
+     46.45016194131034,
+     66.0549842787657,
+     73.1036336071012
+    ],
+    "first_axis_abs_cos": 0.3092089888281859,
+    "spectrum_rel_diff_top10": 0.07156829407449414,
+    "score_spearman": 0.7107652205784083,
+    "score_top20_overlap": 9,
+    "variance_spearman": 0.8227624138221951,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.09270465588007,
+     79.72431004236232,
+     83.3215160980942,
+     87.12826540000115,
+     88.40592782249209
+    ],
+    "first_axis_abs_cos": 0.03755862675092928,
+    "spectrum_rel_diff_top10": 0.03115548763260617,
+    "score_spearman": 0.06400675524488268,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.0331900003746164,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 10,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     25.91705282232893,
+     31.238653151204705,
+     38.924070802466204,
+     60.677875804530125,
+     74.2344194253984
+    ],
+    "first_axis_abs_cos": 0.7390752538838156,
+    "spectrum_rel_diff_top10": 0.04752674422378958,
+    "score_spearman": 0.7542627223560199,
+    "score_top20_overlap": 6,
+    "variance_spearman": 0.8779936249065037,
+    "variance_top20_overlap": 13
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.38242295834651,
+     80.28671495004681,
+     83.23730881439707,
+     85.96426535337129,
+     89.4863577054533
+    ],
+    "first_axis_abs_cos": 0.09803598443118006,
+    "spectrum_rel_diff_top10": 0.024343620815668578,
+    "score_spearman": -0.032511640951444654,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.003769450943982699,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 20,
+   "n": 16,
+   "observed": {
+    "principal_angles_deg": [
+     32.924878322229866,
+     56.98062305244857,
+     69.63983691638663,
+     77.81722037974856,
+     84.31613230010149
+    ],
+    "first_axis_abs_cos": 0.07270472637601366,
+    "spectrum_rel_diff_top10": 0.14329425520077263,
+    "score_spearman": 0.5083401907871208,
+    "score_top20_overlap": 9,
+    "variance_spearman": 0.6717341346109036,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     75.18642847717356,
+     76.34460579483918,
+     81.90055297234031,
+     85.49127747915178,
+     87.24304160292104
+    ],
+    "first_axis_abs_cos": 0.07372908141265096,
+    "spectrum_rel_diff_top10": 0.037825912661905395,
+    "score_spearman": 0.0044154111111223615,
+    "score_top20_overlap": 1,
+    "variance_spearman": 0.01870449549802213,
+    "variance_top20_overlap": 3
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 20,
+   "n": 32,
+   "observed": {
+    "principal_angles_deg": [
+     37.02942853894448,
+     42.345111130022076,
+     53.70851468794509,
+     65.49574789731469,
+     79.52201818536184
+    ],
+    "first_axis_abs_cos": 0.4111833526869461,
+    "spectrum_rel_diff_top10": 0.09076007881629292,
+    "score_spearman": 0.6067196227104081,
+    "score_top20_overlap": 9,
+    "variance_spearman": 0.7550798024145362,
+    "variance_top20_overlap": 8
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     77.7617431933665,
+     79.615739820695,
+     83.40759816959235,
+     86.03559018910065,
+     87.56616903833718
+    ],
+    "first_axis_abs_cos": 0.013113196044301799,
+    "spectrum_rel_diff_top10": 0.025287511358301616,
+    "score_spearman": 0.10544439123316632,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.044586438683901726,
+    "variance_top20_overlap": 0
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 20,
+   "n": 64,
+   "observed": {
+    "principal_angles_deg": [
+     38.89787182650488,
+     41.26886295445643,
+     42.02166336842147,
+     52.44772598483862,
+     64.69216569356313
+    ],
+    "first_axis_abs_cos": 0.26698843867664274,
+    "spectrum_rel_diff_top10": 0.04986003857670035,
+    "score_spearman": 0.7223727440706712,
+    "score_top20_overlap": 9,
+    "variance_spearman": 0.8357168368014435,
+    "variance_top20_overlap": 11
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     76.09270465588007,
+     79.72431004236232,
+     83.3215160980942,
+     87.12826540000115,
+     88.40592782249209
+    ],
+    "first_axis_abs_cos": 0.03755862675092928,
+    "spectrum_rel_diff_top10": 0.03115548763260617,
+    "score_spearman": 0.06400675524488268,
+    "score_top20_overlap": 1,
+    "variance_spearman": -0.0331900003746164,
+    "variance_top20_overlap": 1
+   }
+  },
+  {
+   "board": 196,
+   "anchors": 20,
+   "n": 128,
+   "observed": {
+    "principal_angles_deg": [
+     25.340116109288026,
+     31.200383524656083,
+     38.04259700803094,
+     55.51061281217298,
+     67.04085167142057
+    ],
+    "first_axis_abs_cos": 0.6777234905139982,
+    "spectrum_rel_diff_top10": 0.04611982252135817,
+    "score_spearman": 0.8182022978718714,
+    "score_top20_overlap": 13,
+    "variance_spearman": 0.9149055405990808,
+    "variance_top20_overlap": 13
+   },
+   "isotropic_null": {
+    "principal_angles_deg": [
+     74.38242295834651,
+     80.28671495004681,
+     83.23730881439707,
+     85.96426535337129,
+     89.4863577054533
+    ],
+    "first_axis_abs_cos": 0.09803598443118006,
+    "spectrum_rel_diff_top10": 0.024343620815668578,
+    "score_spearman": -0.032511640951444654,
+    "score_top20_overlap": 2,
+    "variance_spearman": 0.003769450943982699,
+    "variance_top20_overlap": 1
+   }
+  }
+ ]
+}
