@@ -2686,3 +2686,23 @@ python lp_doubling.py --output lp_doubling.json
 python lp_group_sparse_dual.py --board 196 --output lp_group_sparse_dual_196_cont.json --continue-from lp_group_sparse_dual_196_round2.npz --first-round 3 --rounds 3 --certify-last
 python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_groupsparse83_certificate.json
 ```
+
+## 2026-11-29 · Auditi täiendus · Laua nr 196 83 ankru tõend
+
+**Hüpotees.** Sammu 31b lõpus valminud 83 ankru pakett tõendab sama valimilaua ühesust, mida auditi põhiosas kontrollisime täismudeliga.
+
+**Metoodika.** Võrdlesime paketi vihjeid ja lahendit algse Forum1106 jooksuga ning tõendi korrutisridade ankrusilte sammu 31b viimase vooru ankrusiltidega. Käivitasime täpse standardteegi kontrollija isoleeritud režiimis. Suuri LP-sid ega ümberkaalumist uuesti ei käivitanud.
+
+**Tulemused.** Vihjed ja lahend kattusid ning tõendis kasutatud 83 eri ankrut kattusid viimase vooru hulgaga. Kontrollija kinnitas 301 propagatsiooni- ja ühe tingimusliku eemaldamise ning 19 156 võrrandi ja 14 890 muutujaga mudeli ratsionaalse duaaltõendi.
+
+**Interpretatsioon.** 83 on selle laua piisava ankrute arvu kontrollitud ülempiir. Samas katses mõõdetud ajad ja väikseima võimaliku hulga suurus vajavad eraldi tõendusmaterjali.
+
+**Otsused.** Auditi järeldus hõlmab ka sammu 31b viimast tõendit. Algne pakett ja katsetulemused jäid muutmata.
+
+**Lahtised küsimused.** Väikseima piisava hulga suurus ja 83 ankruni viinud valiku üldistatavus teistele laudadele.
+
+**Reprodutseeritavus.** Katsetulemuste commit `629f857c617c2b972c7ad558e96e4de24e1fe9c1`. Python 3.12.14, ainult standardteek ja olemasolev tõendipakett. Kontrollis juhuslikkust ei kasutatud. Kõrvutuse allikad [Forum1106](lp_forum_sweep.jsonl) ja [sammu 31b tulemused](lp_group_sparse_dual_196_cont.json).
+
+```powershell
+python -I -S -B verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_groupsparse83_certificate.json
+```
