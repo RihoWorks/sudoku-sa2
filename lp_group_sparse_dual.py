@@ -22,6 +22,11 @@ Amendment 1 (after round 0 gave 220 anchors in 2 171 s and the run was stopped o
 request during the subset check): the subset check, which for 220 anchors is nearly the full lift
 and was running without a time limit, is skipped when |S| > 48 (H1 only concerns |S| <= 48) and has
 a 3600 s limit otherwise; y and t are saved after every round. Round 0 is rerun from scratch.
+
+Amendment 2 (step 31b, after rounds 0-2 gave 220, 172, 135 anchors): on the user's request the
+reweighting continues from the round-2 weights for rounds 3-5 (--continue-from, --first-round 3,
+--rounds 3), and the last set is checked exactly whatever its size (--certify-last), giving an
+exact upper bound on the number of anchors a proof of #196 needs.
 """
 
 import os
@@ -116,6 +121,10 @@ def main():
     parser.add_argument("--board", type=int, default=196)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--time-limit", type=float, default=7200)
+    parser.add_argument("--continue-from", type=Path, help="round npz whose t gives the next weights")
+    parser.add_argument("--first-round", type=int, default=0)
+    parser.add_argument("--rounds", type=int, default=ROUNDS)
+    parser.add_argument("--certify-last", action="store_true", help="exact check of the last set whatever its size")
     args = parser.parse_args()
     record = records()[args.board]
     rows = Rows.from_domains([{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]])
@@ -126,8 +135,11 @@ def main():
     cost = exact_feasible(rows, (matrix, rhs, pairs), solution)
     support = solution_support(cost, pairs, size)
     weights = np.ones(size)
+    if args.continue_from:
+        weights = 1.0 / (np.load(args.continue_from)["t"] + 1e-3)
     report = {"board": args.board, "candidates": size, "rounds": []}
-    for round_index in range(ROUNDS):
+    last_round = args.first_round + args.rounds - 1
+    for round_index in range(args.first_round, last_round + 1):
         started = perf_counter()
         y, t, status = group_sparse_dual(matrix, cost, support, keys, size, weights, args.time_limit)
         entry = {"round": round_index, "status": status, "lp_seconds": perf_counter() - started}
@@ -141,7 +153,7 @@ def main():
         np.savez_compressed(args.output.with_name(f"{args.output.stem}_round{round_index}.npz"), y=y, t=t)
         report["rounds"].append(entry)
         args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
-        if len(chosen) > LIMIT:
+        if len(chosen) > LIMIT and not (args.certify_last and round_index == last_round):
             check, certificate = {"skipped": f"more than {LIMIT} anchors"}, None
         else:
             check, certificate = check_subset(rows, solution, chosen)
