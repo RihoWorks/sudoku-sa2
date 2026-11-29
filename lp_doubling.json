@@ -1,0 +1,719 @@
+{
+ "results": [
+  {
+   "line": 196,
+   "ordering": "priority",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 1.8976451000053203
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 4.94762650001212
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": -1.0268478329693521e-10,
+     "lp_seconds": 124.78568410000298,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 2.1540446301410157,
+      "equality_residual": 4.871480996371247e-11
+     },
+     "certificate_seconds": 720.7899457000021,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.13965230000030715,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 852.5605824000086
+  },
+  {
+   "line": 196,
+   "ordering": "random",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 3.6200001999968663
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 11.935447000010754
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 3.7343532469571253e-10,
+     "lp_seconds": 105.55630240000028,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 2.4545941168003083,
+      "equality_residual": 5.729816621169448e-11
+     },
+     "certificate_seconds": 504.64674280000327,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.05091130000073463,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 625.8094355999929
+  },
+  {
+   "line": 196,
+   "ordering": "spectral",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 3.334266200006823
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 9.127344099993934
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": false,
+     "lp_seconds": 45.1144692000089
+    },
+    {
+     "anchors": 228,
+     "rows": 52216,
+     "integral": true,
+     "wrong_mass": 2.9941647314443422e-09,
+     "lp_seconds": 1326.486978300003
+    }
+   ],
+   "ordering_seconds": 2.9162169999908656,
+   "seconds": 1386.9792936000013
+  },
+  {
+   "line": 196,
+   "ordering": "variance",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 4.75523379999504
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 11.30252169999585
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": false,
+     "lp_seconds": 55.272155500002555
+    },
+    {
+     "anchors": 228,
+     "rows": 52216,
+     "integral": true,
+     "wrong_mass": 1.0617839883204375e-08,
+     "lp_seconds": 2829.534887200003
+    }
+   ],
+   "ordering_seconds": 2.9783562000084203,
+   "seconds": 2903.8431692000013
+  },
+  {
+   "line": 218,
+   "ordering": "priority",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 2.8946740999963367
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 7.887713699994492
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": -1.6076915440961484e-10,
+     "lp_seconds": 149.01325359998737,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 0.9999999999999999,
+      "min_slack": 1.4211324009026498,
+      "equality_residual": 4.729372449219227e-11
+     },
+     "certificate_seconds": 532.0317084999988,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.21555049999733455,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 692.042927500006
+  },
+  {
+   "line": 218,
+   "ordering": "random",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 4.436026099996525
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 11.903992799998377
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 1.1252226917801642e-09,
+     "lp_seconds": 136.785080200003
+    },
+    {
+     "anchors": 224,
+     "rows": 51304,
+     "integral": true,
+     "wrong_mass": -5.647528140082076e-09,
+     "lp_seconds": 1095.8559036000079,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 0.9999999999999992,
+      "min_slack": 5.825132045520149,
+      "equality_residual": 6.184563972055912e-11
+     },
+     "certificate_seconds": 1233.273355199999,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.064921700002742,
+   "proved_at": 224,
+   "exact": true,
+   "seconds": 2482.319301800002
+  },
+  {
+   "line": 218,
+   "ordering": "spectral",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 3.66257850000693
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 11.572849000003771
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 39.1447100999736,
+     "lp_seconds": 135.7603808999993
+    },
+    {
+     "anchors": 224,
+     "rows": 51304,
+     "integral": true,
+     "wrong_mass": -2.0786446243064397e-09,
+     "lp_seconds": 919.5733120000077,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 0.9999999999999999,
+      "min_slack": 8.473527945479873,
+      "equality_residual": 5.820766091346741e-11
+     },
+     "certificate_seconds": 1151.3503520000086,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 2.684980899997754,
+   "proved_at": 224,
+   "exact": true,
+   "seconds": 2224.604480299997
+  },
+  {
+   "line": 218,
+   "ordering": "variance",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 4.063185299994075
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 12.256112400005804
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 43.98314969526576,
+     "lp_seconds": 103.65347599999222
+    },
+    {
+     "anchors": 224,
+     "rows": 51304,
+     "integral": true,
+     "wrong_mass": -2.6007195770028172e-09,
+     "lp_seconds": 1298.2818689999986,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 8.387583703402925,
+      "equality_residual": 5.820766091346741e-11
+     },
+     "certificate_seconds": 1161.0812546000088,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 2.486210299990489,
+   "proved_at": 224,
+   "exact": true,
+   "seconds": 2581.8221306999912
+  },
+  {
+   "line": 219,
+   "ordering": "priority",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7660,
+     "integral": false,
+     "lp_seconds": 1.8354028000030667
+    },
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "integral": false,
+     "lp_seconds": 4.965014899993548
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "integral": true,
+     "wrong_mass": 2.7893458654329296e-09,
+     "lp_seconds": 301.8132258000114
+    },
+    {
+     "anchors": 246,
+     "rows": 57308,
+     "integral": true,
+     "wrong_mass": -1.9457835197473177e-08,
+     "lp_seconds": 5210.108359999998,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 0.9999999999999999,
+      "min_slack": 9.788939732687027,
+      "equality_residual": 9.987388693843968e-11
+     },
+     "certificate_seconds": 1807.0231940999947,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.12286380000296049,
+   "proved_at": 246,
+   "exact": true,
+   "seconds": 7325.868084300004
+  },
+  {
+   "line": 219,
+   "ordering": "random",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7660,
+     "integral": false,
+     "lp_seconds": 2.299568600006751
+    },
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "integral": false,
+     "lp_seconds": 6.19387750000169
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "integral": true,
+     "wrong_mass": -5.056642427307818e-09,
+     "lp_seconds": 298.5558643999975,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 1.6118179092152616,
+      "equality_residual": 5.127276381244883e-11
+     },
+     "certificate_seconds": 576.9261817000079,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.019598500002757646,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 883.9951148000109
+  },
+  {
+   "line": 219,
+   "ordering": "spectral",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7660,
+     "integral": false,
+     "lp_seconds": 1.7247681000008015
+    },
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "integral": false,
+     "lp_seconds": 6.531039399997098
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "integral": false,
+     "lp_seconds": 31.2363333000103
+    }
+   ],
+   "ordering_seconds": 1.1335862999985693,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 3663.625576899998
+  },
+  {
+   "line": 219,
+   "ordering": "variance",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7660,
+     "integral": false,
+     "lp_seconds": 1.7729326999979094
+    },
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "integral": false,
+     "lp_seconds": 6.630802600004245
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "integral": false,
+     "lp_seconds": 42.64036540000234
+    }
+   ],
+   "ordering_seconds": 1.109523100007209,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 3652.7034353000054
+  },
+  {
+   "line": 274,
+   "ordering": "priority",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7792,
+     "integral": false,
+     "lp_seconds": 1.359483399995952
+    },
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "integral": false,
+     "lp_seconds": 6.329903400008334
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "integral": true,
+     "wrong_mass": -1.5520429454729498e-09,
+     "lp_seconds": 219.78509250000934,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 1.5800572917632962,
+      "equality_residual": 8.471090495731914e-11
+     },
+     "certificate_seconds": 294.8683248000016,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.12661140000273008,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 522.4694399
+  },
+  {
+   "line": 274,
+   "ordering": "random",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7792,
+     "integral": false,
+     "lp_seconds": 1.8868658999999752
+    },
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "integral": false,
+     "lp_seconds": 6.7855526999919675
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "integral": true,
+     "wrong_mass": 3.331916028327288e-09,
+     "lp_seconds": 251.14451339999505
+    },
+    {
+     "anchors": 244,
+     "rows": 57824,
+     "integral": true,
+     "wrong_mass": 4.914200634381176e-09,
+     "lp_seconds": 4130.584540900003
+    }
+   ],
+   "ordering_seconds": 0.018190899994806387,
+   "seconds": 4390.419680999999
+  },
+  {
+   "line": 274,
+   "ordering": "spectral",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7792,
+     "integral": false,
+     "lp_seconds": 1.8043555000040215
+    },
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "integral": false,
+     "lp_seconds": 5.903411299994332
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "integral": false,
+     "lp_seconds": 33.36945699999342
+    }
+   ],
+   "ordering_seconds": 1.0619090000109281,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 3654.842532800001
+  },
+  {
+   "line": 274,
+   "ordering": "variance",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7792,
+     "integral": false,
+     "lp_seconds": 1.6969524000014644
+    },
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "integral": false,
+     "lp_seconds": 7.545476700004656
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "integral": false,
+     "lp_seconds": 35.81700490000367
+    }
+   ],
+   "ordering_seconds": 1.0590664000046672,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 3666.974866500008
+  },
+  {
+   "line": 343,
+   "ordering": "priority",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 1.4718571999983396
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 4.459751499991398
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 1.3105344437864627e-10,
+     "lp_seconds": 128.44875520000642,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 1.0,
+      "min_slack": 1.0572476302122595,
+      "equality_residual": 8.685674401931465e-11
+     },
+     "certificate_seconds": 252.03175110000302,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.13257219998922665,
+   "proved_at": 128,
+   "exact": true,
+   "seconds": 386.54471809999086
+  },
+  {
+   "line": 343,
+   "ordering": "random",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 1.747734100004891
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 5.408978799998295
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": true,
+     "wrong_mass": 37.2022623582204,
+     "lp_seconds": 107.16329550000955
+    },
+    {
+     "anchors": 247,
+     "rows": 56548,
+     "integral": true,
+     "wrong_mass": -1.1243929073587845e-08,
+     "lp_seconds": 4260.030944700004,
+     "strict_slack": {
+      "status": "Optimal",
+      "delta": 0.9999999999999992,
+      "min_slack": 2.711161421759698,
+      "equality_residual": 8.86757334228605e-11
+     },
+     "certificate_seconds": 2270.5472774999944,
+     "exact": true,
+     "method": "strict_slack"
+    }
+   ],
+   "ordering_seconds": 0.016986200003884733,
+   "proved_at": 247,
+   "exact": true,
+   "seconds": 6644.915243700001
+  },
+  {
+   "line": 343,
+   "ordering": "spectral",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 3.3206272999959765
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 11.525399699996342
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": false,
+     "lp_seconds": 44.33906389999902
+    }
+   ],
+   "ordering_seconds": 2.660869900006219,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 3695.1270280000026
+  },
+  {
+   "line": 343,
+   "ordering": "variance",
+   "stages": [
+    {
+     "anchors": 32,
+     "rows": 7528,
+     "integral": false,
+     "lp_seconds": 1.6813036000094144
+    },
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "integral": false,
+     "lp_seconds": 6.084798099996988
+    },
+    {
+     "anchors": 128,
+     "rows": 29416,
+     "integral": false,
+     "lp_seconds": 37.60768799998914
+    }
+   ],
+   "ordering_seconds": 1.4511499000072945,
+   "error": "RuntimeError: LP status 1: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+   "seconds": 4147.7840814999945
+  }
+ ]
+}
