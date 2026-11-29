@@ -16,6 +16,12 @@ H1: all 22 boards get an exact certificate that the standard-library verifier ac
 A board whose strict-slack LP gives delta <= 1e-9 is reported as "no strict dual": by strict
 complementarity this means the lifted solution is not the unique optimum of the full lift, i.e. a
 counterexample candidate, which would then need an exact primal point.
+
+Amendment 1 (after 11 of 22 boards: 8 exact proofs, 3 time limits with equality residual ~5e4):
+"no strict dual" is reported only for a converged LP (status Optimal); a time-limit iterate is
+inconclusive (the first run's JSONL flags those 3 boards wrongly and is corrected in the analysis).
+Boards that hit the time limit are rerun afterwards with --workers 3 --time-limit 10800 into a
+separate output file; nothing else changes.
 """
 
 import os
@@ -44,7 +50,7 @@ TIME_LIMIT = 3600
 WORKERS = 11
 
 
-def job(number):
+def job(number, time_limit=TIME_LIMIT):
     started = perf_counter()
     out = {"line": number}
     try:
@@ -59,10 +65,12 @@ def job(number):
             raise RuntimeError("Lifted solution is not feasible")
         out.update(rows=matrix.shape[0], columns=matrix.shape[1], tight_columns=int(support.sum()))
         t = perf_counter()
-        y, info = strict_slack_dual_ipm(matrix, cost, support, time_limit=TIME_LIMIT)
+        y, info = strict_slack_dual_ipm(matrix, cost, support, time_limit=time_limit)
         out.update(slack_lp=info, slack_lp_seconds=perf_counter() - t)
         if y is None or info["delta"] <= 1e-9:
-            return {**out, "exact_dual": False, "no_strict_dual": y is not None, "seconds": perf_counter() - started}
+            # Only a converged LP says anything about uniqueness; a time-limit iterate is inconclusive.
+            return {**out, "exact_dual": False, "no_strict_dual": y is not None and info["status"] == "Optimal",
+                    "seconds": perf_counter() - started}
         t = perf_counter()
         certificate, diagnostics = exact_certificate(matrix, cost, support, y)
         out.update(exact_step=diagnostics, exact_seconds=perf_counter() - t)
@@ -86,13 +94,17 @@ def job(number):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--boards", type=int, nargs="*")
+    parser.add_argument("--workers", type=int, default=WORKERS)
+    parser.add_argument("--time-limit", type=float, default=TIME_LIMIT)
     args = parser.parse_args()
+    todo = args.boards or boards()
     partial = args.output.with_suffix(".jsonl")
     done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []
     finished = {r["line"] for r in done}
     results = list(done)
-    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
-        for future in as_completed([pool.submit(job, n) for n in boards() if n not in finished]):
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        for future in as_completed([pool.submit(job, n, args.time_limit) for n in todo if n not in finished]):
             item = future.result()
             results.append(item)
             with partial.open("a", encoding="utf-8", newline="\n") as stream:
