@@ -2176,3 +2176,91 @@ python lp_full_sa2_l1_probe.py 196 1e-9
 python lp_early_choice_experiment.py --output lp_early_choice.json
 python lp_early_choice_analysis.py
 ```
+
+## 2026-11-29 · 28 · Vektoreelsõel ankrute jaoks (tagasivaateline test)
+
+**Hüpotees.** Kontrollisime kavandatud uurimissuuna esimest testi: kas odav ankruvektor ja lähimad naabrid suudavad valida väikese kandidaatide hulga, milles on peaaegu alati vähemalt üks kasulik ankur? Kui jah, saaks trial-LP-d teha ainult selle hulga jaoks. Eelregistreering on commit'is `bbe80807cf8336fa61cc7ed2dc3d044544dc15be`, enne ühegi tunnuse arvutamist.
+
+- **H1.** kNN recall@20 ≥ sammu 09 prioriteedi recall@20 + 0,10.
+- **H2.** kNN recall@20 ≥ 0,90.
+- **H3.** kNN paneb vooru parima ankru oma 20 parima hulka sagedamini kui prioriteet.
+
+Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka H2.
+
+**Metoodika.**
+
+- **Andmed.** Sammu 20 kirje: üheksa rasket lauda, neist kolm B-valimist ja kuus C-valimist. Otsinguks oli muutmata juhusliku skautimisega lookahead seemnega 0, iga vooru kohta on teada iga kasutamata ankru täpne võimendus. Uusi trial-LP-sid ei lahendatud.
+- **Vooru punkti taastamine.** Kirje ei salvesta vooru LP punkti, seega ehitati iga skautimisvoor ankrujada põhjal uuesti: sama mudel, seemne 0 skautimiskulu ja sama `solve()`. Kontrolliks arvutati igal laual kolmes voorus valitud ankru liikumine külma LP-ga uuesti. **Kõik 27 kontrolli langesid salvestatud võimendusega kokku 10⁻¹³ täpsusega.**
+- **Ankru vektor, 11 tunnust.** Kõik tunnused on arvutatud ainult vooru seisust ja ei sõltu numbrite tähistusest:
+  - \(x_a\) ja murdarvulisus;
+  - sammu 09 rearikkumise lipp;
+  - väikseim partnerite mahutavus miinus \(x_a\);
+  - lahtri domeeni suurus ja kolm sorditud ühikusuurust;
+  - suurim \(x\) grupikaaslaste seas;
+  - murdarvuliste kandidaatide arv neljas grupis;
+  - valitud ankrute arv neis gruppides.
+
+  Iga tunnus z-normaliseeriti vooru sees.
+- **Ennustus.** Iga laud jäeti kordamööda välja (*leave-one-board-out*). Kandidaadi skoor oli tema 50 lähima naabri (koosinussarnasus) keskmine silt.
+- **Silt „kasulik”:** võimendus on vähemalt pool vooru parimast.
+- **Võrdlused:** sammu 09 prioriteet, mis on sama järjestus, mida kasutas sammus 14 ebaõnnestunud `lookahead_top16`, ja juhusliku top-k oodatav recall.
+- **Amendment 1**, enne ühegi tunnuse või tulemuse nägemist: esimene jooks katkes, sest eelarvelaua viimane voor võib katkeda trial-LP-de keskel ja siis puudub valitud ankur. Sellised voorud jäeti välja. Laua tasemel tekkinud viga salvestatakse nüüd tulemusena, mitte ei katkesta jooksu. Commit `fa98df2f5fe52bc4014e21314670f909fa7fa742`.
+
+**Tulemused.** Analüüsiti 122 vooru. 67 nullmõjuga vooru jäeti välja, samuti katkenud ja ühesusfaasi voorud. Keskmiselt oli vooru kandidaatidest kasulikud **3,8%**, ehk umbes 9 ankrut 230-st. [Tulemused](lp_vector_prefilter.json) · [Tunnused](lp_vector_prefilter_features.npz)
+
+| recall | kNN | prioriteet | juhuslik |
+| --- | ---: | ---: | ---: |
+| @10, kõik | **0,50** | 0,20 | 0,29 |
+| @20, kõik | **0,61** | 0,39 | 0,47 |
+| @20, B (3 lauda, 37 vooru) | 0,49 | 0,57 | 0,53 |
+| @20, C (6 lauda, 85 vooru) | **0,67** | 0,32 | 0,44 |
+| vooru parim ankur top 20 hulgas, kõik | **0,18** | 0,13 | – |
+
+- **H1 leidis kinnitust:** 0,61 ≥ 0,39 + 0,10.
+- **H2 lükati ümber:** 0,61 jäi kaugele alla 0,90.
+- **H3 leidis kinnitust:** 0,18 > 0,13.
+
+**Eelregistreerimata uuriv lisa:** recall suurema k korral. [Kõverad](lp_vector_prefilter_curve.json) · [Kood](lp_vector_prefilter_curve.py)
+
+| k | 30 | 40 | 60 | 80 | 120 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| kNN | 0,77 | 0,82 | 0,89 | 0,92 | 0,98 |
+| prioriteet | 0,52 | 0,56 | 0,72 | 0,80 | 0,89 |
+| juhuslik | 0,58 | 0,66 | 0,77 | 0,83 | 0,91 |
+
+**Interpretatsioon.**
+
+- **Prioriteet on rasketel laudadel juhuslikust valikust halvem.** Selle recall@20 oli 0,39, juhusliku valiku oma 0,47, ja C-valimis vastavalt 0,32 ja 0,44. See seletab sammu 14 tulemust: `lookahead_top16` jättis kasulikud ankrud süsteemselt välja, mitte ainult juhuslikult.
+- **Tunnuste ühine muster sisaldab infot**, mida ükski tunnus üksi ei andnud (sammud 20–22). C-valimis oli kNN-i recall@20 0,67, prioriteedil 0,32. Siiski on vooru parim ankur kNN-i 20 parima hulgas vaid 18% voorudest.
+- **20 ankru eelsõelaks sellest ei piisa.** 90% recall'i saavutamiseks on vaja umbes 60–80 kandidaati 230-st. See säästaks trial-LP-sid umbes 3–4 korda, mitte suurusjärgu võrra.
+- **B-valimis ei olnud kNN parem kui juhuslik valik.** Need on lauad, mida lookahead lahendab. Seega ei ole kindel, et eelsõel säilitaks edu just seal, kus see praegu olemas on.
+- **Ulatus.** Ainult 9 lauda ja üks seeme. Silt on vooru võimendus, mis ei tähenda tingimata tõendi jaoks kasulikku ankrut (sammud 22 ja 26). Hinnatakse kirjes salvestatud trajektoori: kui eelsõel valiks teisiti, poleks järgmisi voore enam näha. Suurema k kõverad on eelregistreerimata.
+
+### Otsused
+
+- Eelregistreeritud kriteeriumi järgi **päris jooksu eelsõelaga ei tee**, sest H2 ei kehtinud.
+- Vektorite suund ei ole suletud: tunnuste ühine muster ennustab C-valimis selgelt paremini kui prioriteet. Kui hiljem kaalutakse eelsõela, peaks see olema „kNN top-60–80” ehk umbes 3-kordne sääst. Enne seda tuleb kontrollida B-valimi probleemi ning kasutada sihtmärgina tõendis tegelikult kasutatud ankruid.
+- Sammu 09 prioriteeti ei tohi kasutada eelsõelana.
+
+### Lahtised küsimused
+
+- Kas kNN ennustab paremini, kui sihtmärk on tõendis kasutatud ankur? Selleks on vaja jooksude kirjet koos tõenditega, näiteks sammude 26–27 tõestatud laudadelt.
+- Kas mõjuvektorid (\(x_{\text{pärast}} - x_{\text{enne}}\), kavandatud esitus 2) ennustavad paremini kui oleku tunnused?
+- Miks ei töötanud kNN B-valimis? Kas põhjus on B-voorude väikeses arvus (37) või selles, et nende laudade kasulikud ankrud erinevad C-laudade omadest?
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `bbe80807cf8336fa61cc7ed2dc3d044544dc15be`: eelregistreering;
+  - `fa98df2f5fe52bc4014e21314670f909fa7fa742`: amendment 1;
+  - `30b94a7afa48926a067bd5d41249fb31a190c4fc`: tunnused, tulemused ja uurivad kõverad.
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Tunnuste arvutamine võttis 9 protsessiga mõne minuti, analüüs mõne sekundi.
+- **Seemned:** kirje skautimisseeme 0. Analüüs juhuslikkust ei kasuta.
+- **Artefaktid:** [Katsekood](lp_vector_prefilter.py) · [Sammu 20 kirje](lp_score_record.jsonl)
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_vector_prefilter.py features
+python lp_vector_prefilter.py analyze
+python lp_vector_prefilter_curve.py
+```
