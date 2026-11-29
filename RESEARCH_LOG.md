@@ -1808,3 +1808,100 @@ python -m pip install -r requirements-incremental.txt
 python lp_constraint_kinds.py --output lp_constraint_kinds.json
 python lp_ids_benchmark.py --output lp_ids_benchmark.json
 ```
+
+## 2026-11-29 · 25 · Uute tõendite kontroll ja 2 × 2 võrdlus
+
+### 25a · Laudade nr 33 ja 88 tõendite sõltumatu kontroll
+
+Samm 24b salvestas iga jooksu ankrujada, kuid mitte duaali. Neli C-valimi tõendit tuli seetõttu eraldi uuesti ehitada:
+
+- laud nr 33 variantidega `ids` ja `ids_mix`;
+- laud nr 88 variantidega `ids` ja `ids_mix`.
+
+Skript koostas iga lõppmudeli ainult ankrujada põhjal, lahendas ühesus-LP ja ratsionaliseeris duaali. Duaali kontrollis ta täpsete murdudega, pakkis tõendi sammu 10 vormingusse ning käivitas standardteegi kontrollija.
+
+| Tõend | Ankruid | Mudel (võrrandid × veerud) | Duaali nullist erinevaid ridu | Standardteegi kontroll |
+| --- | ---: | --- | ---: | --- |
+| nr 33 `ids` | 20 | 4 792 × 4 678 | 1 278 | läbis |
+| nr 33 `ids_mix` | 21 | 5 020 × 4 895 | 1 712 | läbis |
+| nr 88 `ids` | 19 | 4 724 × 4 700 | 1 503 | läbis |
+| nr 88 `ids_mix` | 17 | 4 252 × 4 264 | 1 797 | läbis |
+
+Kõigi nelja tõendi HiGHS-i duaal ratsionaliseerus otse. Kontrollija kinnitas ka propagatsiooni välistused: 287 välistust laual nr 33 ja 285 laual nr 88. Tingimuslikke välistusi neil laudadel ei olnud. Sammu 15 negatiivsed kontrollid lükkasid laudade nr 33 ja 88 `ids` pakettide puhul tagasi kõik muudetud koopiad.
+
+**Laud nr 88 on seega sõltumatult kinnitatud uus juht, kus astme 2 relaksatsioon otsustab raske Sudoku ühesuse.** Sammudes 16 ja 19 seda lauda lahendada ei õnnestunud. [Tõendid](lp_ids_proofs.json) · [Teostus](export_ids_proofs.py)
+
+### 25b · Insenerivõlg
+
+Sammus 24b tagastas HiGHS soojas trial-LP-s oleku „Unknown“. Nüüd proovib `_Warm._run` sama LP-d korra nullist, kui olek ei ole optimaalne ega ajapiir. Kontrollisime, et `top95` nr 4 ja 9 ankrujadad jäid sammuga 14 identseks.
+
+### 25c · 2 × 2: skautimissuund × ankrute arv voorus
+
+**Hüpotees.** Kontrollisime, kas täisarvulisuse suuna eelised (samm 24b) ja kahe ankru valiku eelised (samm 19) liituvad või segavad üksteist. Kolm lahtrit olid juba olemas samades tingimustes: soe käivitus, ankrupiir 48, 14 töötajat ja samad valimid.
+
+- **juhuslik + 1 ankur:** sammu 24b `baseline`;
+- **juhuslik + 2 ankrut:** sammu 19 `batch2`, kus LP ajapiir oli 120 s;
+- **täisarvulisus + 1 ankur:** sammu 24b `ids`.
+
+Uuesti käivitasime ainult neljanda lahtri `ids_batch2`: `scout_mode="ids"` ja `batch=2`. Commit'is `1e58e7f49cfd1e7b91cada9a102daf7e138a5f45` fikseerisime kolm hüpoteesi:
+
+- **H1.** `ids_batch2` otsustab vähemalt kolm C-valimi lauda kuuest. Laud on otsustatud, kui jooks lõpeb täpse tõendi või null-kaaluga.
+- **H2.** A+B peale vajab see kõige rohkem nii palju simplex'i iteratsioone kui `batch2` (5,67 miljonit) ja kui `ids` (6,63 miljonit).
+- **H3.** Täpne tõend kõigis 33 A+B jooksus.
+
+**Tulemused.** Kõik 39 tööd lõppesid vigadeta. [Tulemused](lp_ids_batch_benchmark.json) · [Edenemise logi](lp_ids_batch_benchmark_progress.log)
+
+| Lahter | A+B iteratsioonid | A+B tõendid | B ankrud | C ankrud | C otsustatud | Otsustatud C-lauad |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| juhuslik + 1 | 6,82 mln | 32 / 33 | 44 | 146 | 0 | – |
+| juhuslik + 2 | **5,67 mln** | 33 / 33 | 50 | 172 | 1 | nr 62 (null-kaal) |
+| täisarvulisus + 1 | 6,63 mln | 33 / 33 | 43 | 134 | **2** | nr 33, nr 88 (tõendid) |
+| täisarvulisus + 2 | 5,86 mln | 33 / 33 | 56 | 178 | **2** | nr 62 (tõend), nr 33 (null-kaal) |
+
+`ids_batch2` vajas rasketel laudadel järgmiselt:
+
+- Norvigi nr 2: 22 ankrut, 320 s;
+- Norvigi nr 6: 18 ankrut, 118 s;
+- Tdoku nr 2: 16 ankrut, 106 s.
+
+Lauad nr 11, 88, 97 ja 101 jäid 1 200 s jooksul lahendamata, kõik 30–32 ankruga.
+
+**Interpretatsioon.**
+
+- **H1 lükati ümber.** Kombinatsioon otsustas kaks lauda, sama palju kui `ids` üksi, kuid **teised lauad**. Laud nr 88 jäi kahe ankru valikuga lahendamata ja juurde tuli nr 62.
+- **H2 lükati ümber.** 5,86 miljonit iteratsiooni on vähem kui `ids` vajas, kuid rohkem kui `batch2`.
+- **H3 leidis kinnitust.**
+
+Eelised ei liitu lihtsalt. Sammu 19 järgi on teine ankur sageli üleliigne. Täisarvulisuse suunaga kombineerituna muudab see trajektoori nii, et lahenduvad teised lauad.
+
+Kõigi sammude 19, 24 ja 25 variantide peale kokku on kuuest C-lauast otsustatud kolm: nr 33, 62 ja 88. Nr 11, 97 ja 101 jäid lahendamata kõigi variantidega. See viitab **portfellile**: kui käivitada mitu varianti paralleelselt ja peatada esimese tõendi järel, otsustaks see selles valimis kolm lauda kuuest.
+
+Ulatus: üks seeme ja kuus C-lauda. Varem kogutud lahtrid on mõõdetud eri päevadel, kuid samades tingimustes. Sammu 19 `batch2` kasutas LP ajapiiri 120 s, mis selle jooksu ei katkestanud.
+
+### Otsused
+
+- Ühe ankru ja täisarvulisuse suunaga variant (`ids`) jääb peamiseks.
+- Kahe ankru valik ei ole koos täisarvulisuse suunaga parem, mistõttu kombinatsiooni edasi ei arenda.
+- Järgmine samm võib olla väikese portfelli (`ids`, `ids_batch2`, `batch2`) järelkontroll sammu 16 ülejäänud 24 eelarvelaual. Iga laud saaks eelarve kõigile variantidele kokku, et kulu jääks võrreldavaks.
+
+### Lahtised küsimused
+
+- Mis eristab laudu nr 11, 97 ja 101, mis ei lahenenud ühegi variandiga? Kas need on tõelised vastunäite kandidaadid või vajavad nad lihtsalt pikemat eelarvet?
+- Kas `ids` trajektoor takerdub laual nr 88 kahe ankru korral mõnda murdarvulisse punkti?
+- Kas portfelli tulemus kordub teiste seemnetega?
+
+### Reprodutseeritavus
+
+- **Commit'id**
+  - `0120decf40f6490175223bb79a9a5fb857f8c51e`: 25a tõendid;
+  - `1e58e7f49cfd1e7b91cada9a102daf7e138a5f45`: 25b ja 25c eelregistreering;
+  - `64ffd8edebf237b56ecab8e840a18aa55823481b`: 25c tulemused.
+- **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat. Tõendipaketid asuvad Gitist väljas kaustas `certificates_forum_sample/` ja need luuakse uuesti käsuga `python export_ids_proofs.py`.
+- **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0.
+- **Artefaktid** [Tõendite eksport](export_ids_proofs.py) · [2 × 2 kood](lp_ids_batch_benchmark.py)
+
+```powershell
+python export_ids_proofs.py
+python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_88_ids_certificate.json
+python lp_ids_batch_benchmark.py --output lp_ids_batch_benchmark.json
+```
