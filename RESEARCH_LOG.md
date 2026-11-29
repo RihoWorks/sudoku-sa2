@@ -2047,3 +2047,132 @@ Halb eelsõel vähendab ainult edukust ja kiirust. Väljastatud tõendite korrek
 - **Kontrollid:** juhuslik k-valik ja sammu 09 prioriteedi top-k, mis on sama, mida kasutas `lookahead_top16`.
 - **Edasi minna ainult siis**, kui vektorotsing ületab rasketel laudadel selgelt prioriteedi top-k-d. Alles siis tasub kontrollida eelsõela päris lookahead-jooksus.
 - **Ettevaatust:** vooru parim võimendus ei tähenda tingimata tõendi jaoks kasulikku ankrut (sammud 22 ja 26). Hiljem tuleks sihtmärgina kasutada ka tõendis tegelikult kasutatud ankruid.
+
+## 2026-11-29 · 27 · Täismudeli piisavus ja varajaste valikute mõju
+
+Kontrollisime kahte eri küsimust. Samm 27a uurib **piisavust**: kas lahendamata laudadel on täpseks tõendiks vajalik info astme 2 tõstes üldse olemas. Samm 27b uurib **leidmist**: kui palju sõltub lookahead-otsingu edu varajastest valikutest. Mõlemad katsed eelregistreeriti enne jooksu. Esmalt tehti 27a ja alles siis 27b, et jooksud ei konkureeriks protsessori pärast.
+
+### 27a · Täismudel 22 lahendamata laual
+
+**Hüpotees.** Eelregistreering on commit'is `9772b860ebfd8a68024f1a8abf5a4d8ff6e9a641`. Enne seda tehti üks proovijooks laual nr 103: mudel 54 060 × 25 759 valmis 0,2 sekundiga, sisepunktimeetod koos crossover'iga lahendas selle 373 sekundiga ja väärkaal oli −1,2·10⁻⁸, duaalsimpleks jõudis 900 s ajapiirini.
+
+- **H1.** Kõigil 22 laual on täismudeli suurim väärkaal arvuliselt ≤ 10⁻⁶.
+- **H2.** Nende kõigi kohta saab täpse ratsionaalse duaali, mille standardteegi kontrollija vastu võtab.
+
+**Metoodika.**
+
+- **Lauad:** sammu 16 30 eelarvelauast need 22, millel puudub täpne tõend: nr 11, 97, 101, 103, 141, 162, 177, 187, 196, 197, 203, 205, 214, 218, 221, 251, 257, 284, 318, 339, 360 ja 371.
+- **Täismudel:** iga kandidaat on ankur, ehk mudel sisaldab kõiki sammudes 9–26 kasutatud korrutisridu. Seega on täismudeli null alampiir igale adaptiivsele mudelile. Teadaolevat lahendit kasutati ainult diagnostilise sihifunktsioonina.
+- **Lahendaja:** HiGHS-i sisepunktimeetod koos crossover'iga, ajapiir 3 600 s laua kohta, 11 ühelõimelist töötajat. Ujukomalahend ja duaal salvestati enne täpse aritmeetika etappi.
+- **Täpne etapp:** duaal ratsionaliseeriti otse. Kui see ei õnnestunud, kasutati sammu 10 ℓ1-taastamist.
+
+**Tulemused.** Kõik 22 lauda lahendati, ajapiiri ei saabunud ühelgi. LP aeg oli 104–1 557 s ja kogu jooks kestis 12:12–12:44. [Tulemused](lp_full_sa2_check.json) · [Edenemise logi](lp_full_sa2_check_progress.log)
+
+- **Suurim väärkaal** oli kõigil laudadel vahemikus −1,7·10⁻⁸ … +8,2·10⁻⁸. Suurim väärtus, 8,2·10⁻⁸, oli laual nr 371. **H1 kehtib arvuliselt.** Ka C-valimi lauad nr 11, 97 ja 101, mida ükski otsinguvariant ei lahendanud, said arvulise nulli. Vastunäite kandidaati ei leitud.
+- **Täpset duaali ei saadud ühelgi laual (0/22). H2 lükati ümber.** Täpse aritmeetika etapp lõppes igal laual umbes 33 sekundiga ilma tõendita.
+
+**Uurivad sondid laual nr 196.** Need tehti pärast esimeste tulemuste nägemist ja ei olnud eelregistreeritud. [Sondid](lp_full_sa2_probes.json)
+
+| Sond | Tulemus |
+| --- | --- |
+| HiGHS-i duaali nullist erinevad read | 19 032 rida, mis puudutavad 228 ankrut 232-st |
+| Nende 228 ankru mudel, duaalsimpleks (amendment 1, [kood](lp_full_sa2_reduce.py)) | väärkaal 7,1·10⁻⁹, täpset duaali pole |
+| Ankrud duaalmassi järgi, top-k ([kood](lp_full_sa2_rank_probe.py)) | k = 16: väärkaal 52,5; k = 32: 51,8; k = 64: 48,1; k = 96: 43,5 |
+| ℓ1-minimaalne duaal täismudelil, \(b^\top y \ge -10^{-9}\) ([kood](lp_full_sa2_l1_probe.py)) | 638 s, 18 169 tugirida, 228 ankrut, max \(\lvert y\rvert\) = 84; alammudel jälle ilma täpse duaalita |
+
+HiGHS-i duaali suurimad absoluutväärtused olid umbes 4·10⁵.
+
+**Interpretatsioon.**
+
+- Kõigil 22 laual on täismudeli optimum arvuliselt null. Tulemus on **paljulubav, kuid matemaatiliselt kinnitamata**: arvuline null ilma täpse tõendita ei välista väga väikese positiivse väärkaaluga punkti. Sammus 07 leiti sarnane väärtus, 1,8·10⁻⁹, ja ka toona jäi küsimus lahtiseks.
+- Täpne tõend ebaõnnestus, sest **duaal ei ole hõre**. Isegi ℓ1-minimaalne duaal kasutas laual nr 196 18 169 rida ja 228 ankrut. Lahendatud laudade tõendid kasutasid 13–28 ankrut ja umbes 700–2 000 duaalrida. Meie ratsionaliseerimine ümardab iga kordaja eraldi ja nõuab kõigi veerukitsenduste täpset täitmist. Tihedal ja halvasti tingitud duaalil see ei õnnestu.
+- **Seletuse kandidaat**, kuid mitte tõestatud väide: kui need lauad on SA-2 järgi otsustatud, vajavad nad peaaegu kogu tõstet, mitte väikest ankruhulka. Siis ei saagi 25–34 ankru juures peatuv otsing tõendit leida. Seda toetab ka top-k sond: 96 ankruga jäi väärkaal veel 43 juurde. Ühe laua sondid ja ℓ1-lahendi mitteunikaalsus ei luba seda veel üldistada.
+- **Piisavuse ja leidmise küsimus on lahutatud ainult arvuliselt.** Rangeks lahutuseks on vaja täpset LP-lahendajat või hõredat täpset duaali.
+
+### 27b · Varajaste valikute mõju laual nr 219
+
+**Hüpotees.** Eelregistreering on commit'is `4994be3347149c43b8b55d931c5f9806891a5c84`. Laud nr 219 lahenes sammus 26 `ids` variandiga 94 sekundiga ja 13 ankruga. `ids` režiimis mõjutab seeme ainult esimese skautimis-LP juhuslikku suunda, pärast seda on trajektoor deterministlik. Harud, igaühes 10 jooksu:
+
+- `seeds`: seemned 0–9;
+- `first1`: seeme 0 ja juhuslik sunnitud esimene ankur, kümme erinevat ankrut;
+- `first3`: seeme 0, sama esimene ankur nagu `first1` jooksul ning kaks juhuslikku lisaankrut, nii et harud on pesastatud.
+
+Hüpoteesid:
+
+- **H1.** Vähemalt 3 uut seemet üheksast ebaõnnestub.
+- **H2.** Vähemalt 3 jooksu `first1` harust ebaõnnestub.
+- **H3.** `first3` harus ebaõnnestub rohkem jooksusid kui `first1` harus.
+
+Lõplike ankruhulkade kattuvus (Jaccard) lisati analüüsi kasutaja soovil pärast eelregistreeringut, kuid enne tulemuste nägemist. See on kirjeldav mõõdik.
+
+**Metoodika.**
+
+- **Seaded:** soe käivitus, ankrupiir 48, LP ajapiiri ei olnud, 1 200 s eelarve jooksu kohta, 14 töötajat. Funktsioonil `run()` on nüüd parameeter `prefix`, mille vaikeväärtus on tühi. Seeme 0 kordas sammu 26 jooksu: 13 ankrut ja 87 s.
+- **Ajamõõtmiste segaja:** 27b esimese umbes 8 minuti jooksul töötas samal ajal üks 27a ℓ1-sondi protsess.
+
+**Tulemused.** Kõik 30 tööd lõppesid vigadeta, kestus 12:44–13:09. [Tulemused](lp_early_choice.json) · [Analüüs](lp_early_choice_analysis.json)
+
+| Haru | Tõendeid | Ebaõnnestunud | Tõendi ankrud | Tõendi aeg |
+| --- | ---: | --- | --- | --- |
+| `seeds` | **4 / 10** | seemned 3–8, kõik eelarve tõttu | 13, 17, 22, 23 | 87–911 s |
+| `first1` | **10 / 10** | – | 12–22 (mediaan 14) | 82–752 s |
+| `first3` | 8 / 10 | jooks 0 (eelarve), jooks 6 (null-väärkaal ilma täpse duaalita) | 15–22 | 160–786 s |
+
+- **H1 leidis kinnitust:** 6 uut seemet üheksast ebaõnnestus.
+- **H2 lükati ümber:** `first1` harus ei ebaõnnestunud ükski jooks.
+- **H3 leidis kinnitust:** `first3` harus ebaõnnestus 2 jooksu, `first1` harus 0.
+
+**Faasid.** Viis ebaõnnestunud seemet kuuest (4–8) ei leidnud lahendit üldse, ehk jäid skautimisfaasi. Seeme 3 leidis lahendi juba 3 ankruga, kuid ei jõudnud 1 200 s jooksul ühesuse tõendini.
+
+**Lõplike ankruhulkade kattuvus seemne 0 hulgaga** (Jaccardi keskmine):
+
+| Haru | Keskmine kattuvus | Vahemik |
+| --- | ---: | --- |
+| `seeds` | 0,17 | 0,03–0,30 |
+| `first1` | 0,68 | 0,41–0,93 |
+| `first3` | 0,43 | 0,16–0,81 |
+
+Edukate jooksude omavaheline keskmine kattuvus oli 0,38, ebaõnnestunute oma 0,08 ning edukate ja ebaõnnestunute vahel 0,14.
+
+**Restart'i esialgne simulatsioon** `seeds` haru ajajaotuse põhjal: oodatav aeg tõendini on 987 s, kui restart tehakse 100 s järel, 1 384 s 300 s järel ja 2 318 s ilma restart'ita (1 200 s järel).
+
+**Interpretatsioon.**
+
+- **Skautimise suund mõjutab otsingut palju rohkem kui esimene ankur.** Kui seemne 0 skautimissuund säilis, taastus otsing juhuslikust esimesest ankrust alati: 10/10 tõendit ja lõplik hulk kattus algsega keskmiselt 0,68 ulatuses. Teine skautimissuund viis hoopis teise trajektoorini, kattuvus keskmiselt 0,17, ja lõppes kuuel juhul kümnest eduta. Kolm sunnitud ankrut häirisid otsingut rohkem kui üks, kuid vähem kui teine seeme.
+- **Ebaõnnestumised on peamiselt skautimisfaasis.** Otsing ei leia lahendit, mitte ei jää hätta ühesuse tõestamisega. Edukad trajektoorid jõuavad sarnaste ankruhulkadeni, ebaõnnestunud hajuvad eri suundadesse.
+- **Samm 26 tuleb seda arvestades ümber hinnata.** Laua nr 219 94-sekundiline lahendus oli osaliselt õnnelik seeme: kümnest seemnest lahendasid selle 1 200 s jooksul neli ja alla 100 s ainult üks. Seega võib sammu 26 portfellis nähtud mitmekesisus („iga laud lahenes ainult ühe variandiga“) tulla suuresti skautimise juhuslikkusest, mitte variantide endi erinevusest.
+- **Restart'i hinnang on ebakindel.** See põhineb nelja edukal jooksul, millest üks oli väga kiire. Lühike restart näib kasulik, kuid seda peab kontrollima päris restart-algoritmiga fikseeritud eelarvega ja mitmel laual.
+- **Ulatus:** üks laud, 30 jooksu, aeg mõõdetud 14 paralleelse töö koormuse all.
+
+### Otsused
+
+- Täismudel annab lahendamata laudadel arvulise nulli. Ankrute otsingu optimeerimist ei peata, kuid range lahutuse jaoks on järgmine samm täpne LP-lahendaja (näiteks SoPlexi ratsionaalne režiim või QSopt_ex). Selle allalaadimiseks on vaja kasutaja luba.
+- Restart'i ja portfelli edasine võrdlus peab hõlmama ka **seemneid**, mitte ainult variante. Üks variant mitme seemnega võib anda sama mitmekesisuse kui mitu varianti.
+- Vektorite suunda (eelmised kaks kavandatud sissekannet) see tulemus ei muuda. Skautimisfaasi tähtsus viitab aga sellele, et olekuvektorid (esitus 1) võiksid tuvastada ebaõnnestuva trajektoori juba varakult.
+
+### Lahtised küsimused
+
+- Kas täpne LP-lahendaja kinnitab täismudeli nulli? Kui see leiab mõnel laual positiivse väärkaaluga ratsionaalse punkti, on see vastunäide.
+- Kui väike on lahendamata laual vähim ankruhulk, mille väärkaal on null? Sondid annavad ainult nõrga vihje, et see on suur.
+- Kas fikseeritud eelarvega päris restart-algoritm (uus seeme iga T sekundi järel) lahendab rohkem eelarvelaudu kui üks pikk jooks? Kas portfell „üks variant mitme seemnega“ on sama hea kui sammu 26 kolm varianti?
+- Miks leidis seeme 3 lahendi juba 3 ankruga, kuid ei tõestanud ühesust 1 200 s jooksul?
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `9772b860ebfd8a68024f1a8abf5a4d8ff6e9a641`: 27a eelregistreering;
+  - `4994be3347149c43b8b55d931c5f9806891a5c84`: 27b eelregistreering ja `prefix`;
+  - `92c9742c9bf394233e03284ea443773963560e5d`: tulemused, sondid ja analüüs.
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K. Täismudeli lahendid (`*_full_solve.npz`) asuvad Gitist väljas kaustas `certificates_forum_sample/`.
+- **Seemned:** 27a ei kasuta juhuslikkust. 27b kasutab skautimisseemneid 0–9 ning sunnitud ankruid `Random(1000).sample` ja `Random(2000 + i)`.
+- **Artefaktid:** [Täismudeli kood](lp_full_sa2_check.py) · [Varajaste valikute kood](lp_early_choice_experiment.py) · [Analüüs](lp_early_choice_analysis.py)
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_full_sa2_check.py --output lp_full_sa2_check.json
+python lp_full_sa2_reduce.py --output lp_full_sa2_reduce.json --boards 196
+python lp_full_sa2_rank_probe.py 196 16 24 32 48 64 96
+python lp_full_sa2_l1_probe.py 196 1e-9
+python lp_early_choice_experiment.py --output lp_early_choice.json
+python lp_early_choice_analysis.py
+```
