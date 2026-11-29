@@ -1,0 +1,476 @@
+{
+ "results": [
+  {
+   "line": 11,
+   "rows": 55220,
+   "columns": 26851,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999999,
+    "min_slack": 5.709666118706991,
+    "equality_residual": 6.474465408246033e-11
+   },
+   "slack_lp_seconds": 2952.886012399991,
+   "exact_step": {
+    "rows_corrected": 1770,
+    "nonzero_dual_rows": 55220,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 5.709666120586917
+   },
+   "exact_seconds": 15.497318399997312,
+   "exact_dual": true,
+   "package": "forum1106_11_fullstrict_certificate.json",
+   "nonzero_dual_rows": 55220,
+   "seconds": 2981.0186617
+  },
+  {
+   "line": 97,
+   "rows": 53356,
+   "columns": 25965,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999997,
+    "min_slack": 6.00615753862462,
+    "equality_residual": 3.3651303965598345e-11
+   },
+   "slack_lp_seconds": 3000.261092200002,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 53356,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 6.006157538387924
+   },
+   "exact_seconds": 5.4303018000064185,
+   "exact_dual": true,
+   "package": "forum1106_97_fullstrict_certificate.json",
+   "nonzero_dual_rows": 53356,
+   "seconds": 3014.34709879999
+  },
+  {
+   "line": 101,
+   "rows": 57076,
+   "columns": 28681,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -51209.66084485488,
+    "equality_residual": 72842.18079398427
+   },
+   "slack_lp_seconds": 3666.2209227999992,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3666.4441443000105
+  },
+  {
+   "line": 103,
+   "rows": 54060,
+   "columns": 25759,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999998,
+    "min_slack": 9.24101600060385,
+    "equality_residual": 6.889422365929931e-11
+   },
+   "slack_lp_seconds": 2620.5914446000097,
+   "exact_step": {
+    "rows_corrected": 1770,
+    "nonzero_dual_rows": 54060,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 9.241016000742093
+   },
+   "exact_seconds": 5.899574800001574,
+   "exact_dual": true,
+   "package": "forum1106_103_fullstrict_certificate.json",
+   "nonzero_dual_rows": 54060,
+   "seconds": 2635.225901900005
+  },
+  {
+   "line": 141,
+   "rows": 53584,
+   "columns": 26158,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 8.170440813042205,
+    "equality_residual": 5.67297320230864e-11
+   },
+   "slack_lp_seconds": 3097.370902800001,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 53584,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 8.170440811896697
+   },
+   "exact_seconds": 5.780419399990933,
+   "exact_dual": true,
+   "package": "forum1106_141_fullstrict_certificate.json",
+   "nonzero_dual_rows": 53584,
+   "seconds": 3110.5214140000026
+  },
+  {
+   "line": 162,
+   "rows": 47704,
+   "columns": 23866,
+   "tight_columns": 1485,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999999,
+    "min_slack": 11.320328447999827,
+    "equality_residual": 8.787992555880919e-11
+   },
+   "slack_lp_seconds": 2055.8556931000057,
+   "exact_step": {
+    "rows_corrected": 1485,
+    "nonzero_dual_rows": 47704,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 11.320328447967768
+   },
+   "exact_seconds": 2.8355557000031695,
+   "exact_dual": true,
+   "package": "forum1106_162_fullstrict_certificate.json",
+   "nonzero_dual_rows": 47704,
+   "seconds": 2065.3475692000065
+  },
+  {
+   "line": 177,
+   "rows": 47492,
+   "columns": 23655,
+   "tight_columns": 1485,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999997,
+    "min_slack": 12.396171305204916,
+    "equality_residual": 1.3028511602897197e-10
+   },
+   "slack_lp_seconds": 2065.6063768999884,
+   "exact_step": {
+    "rows_corrected": 1485,
+    "nonzero_dual_rows": 47492,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 12.396171305095777
+   },
+   "exact_seconds": 2.5156482000020333,
+   "exact_dual": true,
+   "package": "forum1106_177_fullstrict_certificate.json",
+   "nonzero_dual_rows": 47492,
+   "seconds": 2074.6630577000033
+  },
+  {
+   "line": 187,
+   "rows": 53128,
+   "columns": 25700,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 7.605360307713909,
+    "equality_residual": 7.113953870430123e-11
+   },
+   "slack_lp_seconds": 2403.619403699995,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 53128,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 7.605360307730734
+   },
+   "exact_seconds": 4.685771299991757,
+   "exact_dual": true,
+   "package": "forum1106_187_fullstrict_certificate.json",
+   "nonzero_dual_rows": 53128,
+   "seconds": 2416.125224100004
+  },
+  {
+   "line": 196,
+   "rows": 52216,
+   "columns": 24849,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999999,
+    "min_slack": 9.565341742123564,
+    "equality_residual": 4.615685611497611e-11
+   },
+   "slack_lp_seconds": 2427.2756311999983,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 52216,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 9.565341740148142
+   },
+   "exact_seconds": 4.531187900007353,
+   "exact_dual": true,
+   "package": "forum1106_196_fullstrict_certificate.json",
+   "nonzero_dual_rows": 52216,
+   "seconds": 2439.2147982000024
+  },
+  {
+   "line": 197,
+   "rows": 56612,
+   "columns": 28215,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -52603.1174464941,
+    "equality_residual": 52772.00191659153
+   },
+   "slack_lp_seconds": 3616.8346021000034,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3617.087227199998
+  },
+  {
+   "line": 203,
+   "rows": 56380,
+   "columns": 27973,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -55998.73802948934,
+    "equality_residual": 49440.078322637084
+   },
+   "slack_lp_seconds": 3649.538653999989,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3649.802354600004
+  },
+  {
+   "line": 205,
+   "rows": 54952,
+   "columns": 27503,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -46677.54043357487,
+    "equality_residual": 71762.74917496156
+   },
+   "slack_lp_seconds": 3695.25531719999,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3695.4881808000064
+  },
+  {
+   "line": 214,
+   "rows": 54952,
+   "columns": 27482,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -57535.64871871836,
+    "equality_residual": 40926.40429193103
+   },
+   "slack_lp_seconds": 3650.713724000001,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3650.9441492999904
+  },
+  {
+   "line": 218,
+   "rows": 51304,
+   "columns": 24018,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 7.8052167089008435,
+    "equality_residual": 5.275069270282984e-11
+   },
+   "slack_lp_seconds": 2996.7858425999875,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 51304,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 7.805216709850356
+   },
+   "exact_seconds": 5.335067199994228,
+   "exact_dual": true,
+   "package": "forum1106_218_fullstrict_certificate.json",
+   "nonzero_dual_rows": 51304,
+   "seconds": 3010.117876199991
+  },
+  {
+   "line": 221,
+   "rows": 57308,
+   "columns": 28924,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -75739.94659288002,
+    "equality_residual": 42485.355738207334
+   },
+   "slack_lp_seconds": 3819.6922471,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3819.898923600005
+  },
+  {
+   "line": 251,
+   "rows": 53364,
+   "columns": 25106,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999992,
+    "min_slack": 8.951115842986837,
+    "equality_residual": 4.9112713895738125e-11
+   },
+   "slack_lp_seconds": 3147.104307699992,
+   "exact_step": {
+    "rows_corrected": 1770,
+    "nonzero_dual_rows": 53364,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 8.95111584290862
+   },
+   "exact_seconds": 4.977906600004644,
+   "exact_dual": true,
+   "package": "forum1106_251_fullstrict_certificate.json",
+   "nonzero_dual_rows": 53364,
+   "seconds": 3159.454660999996
+  },
+  {
+   "line": 257,
+   "rows": 59396,
+   "columns": 31008,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -67938.90629529717,
+    "equality_residual": 49657.32080225036
+   },
+   "slack_lp_seconds": 4092.7833714000008,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 4093.3211649000004
+  },
+  {
+   "line": 284,
+   "rows": 50628,
+   "columns": 24182,
+   "tight_columns": 1653,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 0.9999999999999998,
+    "min_slack": 13.807420513950092,
+    "equality_residual": 6.355094228638336e-11
+   },
+   "slack_lp_seconds": 2593.1511373999965,
+   "exact_step": {
+    "rows_corrected": 1653,
+    "nonzero_dual_rows": 50628,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 13.80742051359266
+   },
+   "exact_seconds": 3.9366068999952404,
+   "exact_dual": true,
+   "package": "forum1106_284_fullstrict_certificate.json",
+   "nonzero_dual_rows": 50628,
+   "seconds": 2603.012711599993
+  },
+  {
+   "line": 318,
+   "rows": 53584,
+   "columns": 26156,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 12.774207099158957,
+    "equality_residual": 5.820766091346741e-11
+   },
+   "slack_lp_seconds": 3183.8545105000085,
+   "exact_step": {
+    "rows_corrected": 1711,
+    "nonzero_dual_rows": 53584,
+    "denominator_digits": 10,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "min_loose_slack": 12.774207097943872
+   },
+   "exact_seconds": 6.692383600005996,
+   "exact_dual": true,
+   "package": "forum1106_318_fullstrict_certificate.json",
+   "nonzero_dual_rows": 53584,
+   "seconds": 3199.404265300007
+  },
+  {
+   "line": 339,
+   "rows": 54124,
+   "columns": 28535,
+   "tight_columns": 1596,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -89519.92419246025,
+    "equality_residual": 52845.67424198693
+   },
+   "slack_lp_seconds": 3684.905355499999,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3685.2605949999997
+  },
+  {
+   "line": 360,
+   "rows": 58932,
+   "columns": 30502,
+   "tight_columns": 1770,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -45988.91245478786,
+    "equality_residual": 66927.67377301032
+   },
+   "slack_lp_seconds": 3660.975310000009,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3661.3728478999983
+  },
+  {
+   "line": 371,
+   "rows": 58372,
+   "columns": 30945,
+   "tight_columns": 1711,
+   "slack_lp": {
+    "status": "Time limit reached",
+    "delta": 0.0,
+    "min_slack": -55899.0997627267,
+    "equality_residual": 47558.238037703646
+   },
+   "slack_lp_seconds": 3720.0129232000036,
+   "exact_dual": false,
+   "no_strict_dual": true,
+   "seconds": 3720.4115587999986
+  }
+ ]
+}
