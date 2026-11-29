@@ -2540,3 +2540,21 @@ Kahekordistamise katse peaks vältima sammu 31a disainiviga: täismudeli skautim
 ### Põhimõte
 
 Eesmärk on väikseim arvutuslik kulu korrektse ja täpselt kontrollitava tulemuseni, mitte väikseim ankruhulk. Cholesky peab konkureerima lihtsa juhusliku järjestusega. Kui juhuslik järjestus on sama edukas ja odavam, on ka see väärtuslik tulemus.
+
+### Täiendus: kõigepealt seletuse kontroll (kasutaja rõhutusel)
+
+Enne Cholesky järjestuse ehitamist tuleb kontrollida, kas liiasus üldse seletab \(C_{ii}\) järjestuse ebaõnnestumist. Konkureerivad seletused annavad eri ennustusi:
+
+| Seletus | Ennustus |
+| --- | --- |
+| a) korrelatsioon ehk liiasus | \(C_{ii}\) top-128 keskmine paaris-\(\lvert\text{corr}\rvert\) on selgelt suurem kui juhusliku 128 hulga oma |
+| b) halb katvus | \(C_{ii}\) ankrud koonduvad vähestesse lahtritesse ja ühikutesse, juhuslikud ei koondu |
+| c) vaja on madala dispersiooniga ankruid | vastupidine järjestus (väikseim \(C_{ii}\) enne) töötab vähemalt sama hästi kui juhuslik |
+| d) juhus | ka teiste seemnetega juhuslik järjestus ebaõnnestub 128 ankru juures |
+
+**Diagnostika järjekord:**
+
+1. Ilma suurte LP-deta: samade hulkade korrelatsioon ja katvus baasmudeli punktidest. See kontrollib seletusi a ja b.
+2. 128 ankru mudel neljas variandis: \(C_{ii}\) kõrge, \(C_{ii}\) madal, mitme seemnega juhuslik ja kihistatud juhuslik. Mõõdetakse skautimispunkti täisarvulisust ja väärkaalu. See kontrollib seletusi c ja d.
+
+Cholesky järjestust ehitatakse ainult siis, kui seletus a leiab kinnitust ning seletused c ja d mitte.
