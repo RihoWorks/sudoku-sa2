@@ -1905,3 +1905,82 @@ python export_ids_proofs.py
 python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_88_ids_certificate.json
 python lp_ids_batch_benchmark.py --output lp_ids_batch_benchmark.json
 ```
+
+## 2026-11-29 · 26 · Variantide portfell sammu 16 ülejäänud eelarvelaudadel
+
+**Hüpotees.** Sammus 25 otsustasid eri variandid C-valimis eri laudu. Kontrollisime, kas sama muster kordub sammu 16 ülejäänud 24 eelarvelaual ja kas kolme variandi portfell on parem kui parim üksik variant. Eelregistreering on commit'is `bfc6773892db414c94a4910f9a747c69ef5d603f`, enne esimest jooksu.
+
+- **H1.** `ids` tõestab 1 200 s jooksul vähemalt 4 lauda 24-st.
+- **H2 (mitmekesisus).** Kolme variandi ühend, kus igal variandil on 1 200 s, tõestab vähemalt 2 lauda rohkem kui `ids` üksi.
+- **H3 (võrdne kulu).** Portfell, kus igal variandil on 400 s (kokku 1 200 s), tõestab vähemalt sama palju laudu kui `ids` üksi 1 200 s jooksul. C-valimi põhjal oli seis 0 : 2, seega eeldasime, et H3 lükatakse ümber.
+
+Põhimõõdik on täpne ratsionaalne null-duaal („tõestatud“). Teisene mõõdik on „otsustatud“: tõestatud või null-väärkaal.
+
+**Metoodika.**
+
+- **Lauad:** sammu 16 30 eelarvelauast need 24, mis ei kuulunud C-valimisse: nr 103, 141, 162, 177, 187, 196, 197, 203, 205, 214, 218, 219, 221, 239, 251, 257, 274, 284, 311, 318, 339, 343, 360 ja 371. Seeme 0.
+- **Variandid:** `ids` (täisarvulisuse suund, üks ankur voorus), `ids_batch2` (sama suund, kaks ankrut) ja `batch2` (juhuslik suund, kaks ankrut).
+- **Seaded:** soe käivitus, ankrupiir 48, LP ajapiiri ei olnud, 14 ühelõimelist töötajat ja ühisvõimendi diagnostikat ei kasutatud.
+- **Lühem eelarve:** jooksu trajektoor sõltub eelarvest ainult peatumisaja kaudu. Seetõttu loeti 400 s tulemus samast jooksust: kas jooks lõppes 400 s jooksul.
+- **Tõendid:** duaal salvestati jooksu ajal. Paketid ehitati siiski uuesti ankrujada põhjal sammu 25 skriptiga, sest sooja mudeli reajärjestus erineb kokkupandud mudeli omast. Skript sai parameetrid `--source` ja `--output`. Vaikimisi käivitus andis sammu 25 faili `lp_ids_proofs.json` baidi haaval sama tulemuse.
+
+**Tulemused.** Kõik 72 tööd lõppesid vigadeta. Kestus oli 1 h 43 min, kell 10:01–11:44. [Tulemused](lp_portfolio_benchmark.json) · [Analüüs](lp_portfolio_analysis.json) · [Edenemise logi](lp_portfolio_benchmark_progress.log)
+
+| Laud | Variant | Aeg | Ankruid | Paarimuutujaid | Iteratsioone | Tulemus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| nr 219 | `ids` | 94 s | 13 | 2 947 | 0,87 mln | tõend |
+| nr 343 | `ids_batch2` | 200 s | 22 | 4 912 | 0,93 mln | tõend |
+| nr 274 | `batch2` | 223 s | 22 | 4 876 | 0,91 mln | tõend |
+| nr 239 | `batch2` | 953 s | 28 | 5 923 | 2,76 mln | tõend |
+| nr 311 | `ids` | 1 044 s | 25 | 5 272 | 4,09 mln | tõend |
+| nr 371 | `ids_batch2` | 967 s | 32 | 7 250 | 2,45 mln | null-väärkaal, täpset duaali ei saadud |
+
+Ülejäänud 18 lauda jäid kõigi kolme variandiga lahendamata. Iga selline jooks kasutas kogu 1 200 s eelarve ja jõudis 22–34 ankruni.
+
+| | `ids` | `ids_batch2` | `batch2` | Ühend |
+| --- | --- | --- | --- | --- |
+| tõestatud 1 200 s jooksul | nr 219, 311 | nr 343 | nr 239, 274 | **5** |
+| tõestatud 400 s jooksul | nr 219 | nr 343 | nr 274 | **3** |
+| otsustatud 1 200 s jooksul | nr 219, 311 | nr 343, 371 | nr 239, 274 | **6** |
+
+- **H1 lükati ümber:** `ids` tõestas 2 lauda, mitte vähemalt 4.
+- **H2 leidis kinnitust:** ühend tõestas 5 lauda, `ids` üksi 2.
+- **H3 leidis sellel valimil kinnitust:** võrdse kuluga portfell tõestas 3 lauda, `ids` üksi 2. See oli vastupidine meie C-valimi põhjal tehtud ootusele.
+
+Standardteegi kontrollija kinnitas kõik viis tõendit, ka isoleeritud käivitusega `python -I -S`. Sammu 15 negatiivsed kontrollid lükkasid kõigi viie paketi kõik muudetud koopiad tagasi (PASS). Kõik duaalid ratsionaliseerusid HiGHS-i lahendist otse. [Tõendid](lp_portfolio_proofs.json)
+
+Keskmine ankrute arv oli `ids` puhul 24,3, `ids_batch2` puhul 29,2 ja `batch2` puhul 29,8. Kokku tegid variandid vastavalt 88,3, 72,3 ja 66,1 miljonit simplex'i iteratsiooni. Kuna peaaegu kõik jooksud lõppesid eelarve tõttu, näitavad need arvud pigem läbilaskevõimet kui tõhusust.
+
+**Interpretatsioon.**
+
+- **Variandid lahendavad eri laude.** Kõigil 30 eelarvelaual kokku (C-valim ja 24 uut) on tõendeid 8: `ids` nr 33, 88, 219 ja 311, `ids_batch2` nr 62 ja 343 ning `batch2` nr 239 ja 274. Ükski laud ei saanud tõendit kahe variandiga. Seega ei ole üks variant teisest lihtsalt kiirem. Ankruvaliku trajektoor määrab, kas tõend leitakse.
+- **Võrdne kulu ei ole kindel võit.** Uuel valimil oli portfell 3 : 2 parem, C-valimis aga 0 : 2 halvem. Mõlemad valimid kokku annavad 3 : 4. Väikeste arvude juures tähendab see, et võrdse kuluga portfell ja `ids` on umbes võrdväärsed. Portfelli selge eelis tuleb siis, kui lisada CPU-aega: 3 × 1 200 s andis 30 laual 8 tõendit, `ids` üksi 4.
+- **Lahendatud laudadel kulus vähe ankruid.** Kiired tõendid tekkisid 13–22 ankruga. Lahendamata jooksud jõudsid seevastu 25–34 ankruni ilma tõendita. Ankrute arv ei ole seega tõendi leidmise kitsaskoht. Pigem võtab otsing vale suuna ja ei pöördu sealt tagasi.
+- **Ulatus:** üks seeme. Aeg on mõõdetud 14 paralleelse töö koormuse all. Sammu 16 algne jooks oli külm ja kasutas ühte juhuslikku ankrut, seega osa võidust tuleb lihtsalt soojast käivitusest.
+
+### Otsused
+
+- Kõigi kolme variandi tõendid on kasulikud, sest need ei kattu. Praktilise lahendaja jaoks sobib portfell, mis jagab sama eelarve variantide vahel. Lisa-CPU olemasolul tasub käivitada kõik variandid täis eelarvega.
+- 18 + 3 = 21 lauda jäid kõigi variantidega lahendamata. Neid ei käsitle vastunäidetena, sest ükski jooks ei näidanud, et SA-2 tõendit ei oleks. Need on otsingu jaoks rasked lauad.
+
+### Lahtised küsimused
+
+- Kas mitme seemnega (sama variant, eri skautimisseeme) saab sama palju mitmekesisust kui eri variantidega? Kui jah, piisab portfelliks ühest variandist mitme seemnega.
+- Miks jäi laua nr 371 `ids_batch2` jooksu null-väärkaal täpse duaalita? Kas ℓ1-taastamine leiaks selle?
+- Kas 21 lahendamata lauast mõni laheneb pikema eelarve või suurema ankrupiiriga? Või on mõni neist SA-2 jaoks tõeline vastunäide? Seda saaks kontrollida täis SA-2 mudeliga, mis on suur, kuid ühe laua jaoks võib-olla teostatav.
+
+### Reprodutseeritavus
+
+- **Commit'id:** `bfc6773892db414c94a4910f9a747c69ef5d603f` (eelregistreering ja katsekood), `ebee8ab0d3384e5a234c0897177f385076e051f7` (tulemused, analüüs, tõendid ja eksportija parameetrid).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K, kasutusel 14 töötajat.
+- **Seemned:** skautimisseeme 0.
+- **Tõendipaketid:** asuvad Gitist väljas kaustas `certificates_forum_sample/`.
+- **Artefaktid:** [Katsekood](lp_portfolio_benchmark.py) · [Analüüs](lp_portfolio_analysis.py) · [Tõendite eksport](export_ids_proofs.py)
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_portfolio_benchmark.py --output lp_portfolio_benchmark.json
+python lp_portfolio_analysis.py
+python export_ids_proofs.py --source lp_portfolio_benchmark.json --output lp_portfolio_proofs.json
+python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_219_ids_certificate.json
+```
