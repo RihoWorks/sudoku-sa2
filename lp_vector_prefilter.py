@@ -10,6 +10,9 @@ is rebuilt from the recorded anchor sequence (same model, same seed-0 scout cost
 Validity check: in three rounds per board the move of the recorded chosen anchor is recomputed
 with the cold move LP and must equal the recorded gain within 1e-5; a board that fails is excluded
 and reported. Uniqueness-phase rounds are excluded and counted (they need the solution).
+Amendment 1 (after the first feature run crashed, before any feature or result was seen): a budget
+board's last round can stop during its trials and then has no chosen anchor; such interrupted
+rounds are excluded and counted, and a board that raises is recorded as an error, not a crash.
 
 Anchor vector, computed from the round state only and invariant under relabelling the digits:
   x_a; min(x_a, 1 - x_a); the step 9 row-violation flag; the smallest partner capacity minus x_a
@@ -93,7 +96,8 @@ def board_job(task):
     size = len(rows.candidates)
     sequence = [index[label] for label in board["sequence"]]
     out, checks, skipped = [], [], 0
-    scored = [step for step in board["rounds"] if step["trials"]]
+    scored = [step for step in board["rounds"] if step["trials"] and step["added_index"] is not None]
+    interrupted = sum(1 for step in board["rounds"] if step["trials"] and step["added_index"] is None)
     check_rounds = {scored[i]["anchors"] for i in np.linspace(0, len(scored) - 1, 3).round().astype(int)} if scored else set()
     for step in scored:
         if step["phase"] != "scout":
@@ -118,7 +122,16 @@ def board_job(task):
                     "priority_rank": [priority_order.index(a) for a in candidates]})
     valid = all(abs(recorded - recomputed) <= 1e-5 for _, recorded, recomputed in checks)
     return {"dataset": dataset, "line": line, "rounds": out, "checks": checks, "valid": valid,
-            "uniqueness_rounds_skipped": skipped}
+            "uniqueness_rounds_skipped": skipped, "interrupted_rounds_skipped": interrupted}
+
+
+def safe_board_job(task):
+    try:
+        return board_job(task)
+    except Exception as error:  # recorded, never silently dropped
+        return {"dataset": task[0], "line": task[1], "rounds": [], "checks": [], "valid": False,
+                "uniqueness_rounds_skipped": 0, "interrupted_rounds_skipped": 0,
+                "error": f"{type(error).__name__}: {error}"}
 
 
 def features():
@@ -127,13 +140,14 @@ def features():
     if len(tasks) != 9:
         raise RuntimeError(f"Expected nine recorded boards, found {len(tasks)}")
     with ProcessPoolExecutor(max_workers=9) as pool:
-        results = list(pool.map(board_job, tasks))
+        results = list(pool.map(safe_board_job, tasks))
     meta, arrays = [], {}
     for b, result in enumerate(results):
         group = "B" if result["dataset"] != "forum1106" else "C"
         meta.append({"board": b, "group": group, "dataset": result["dataset"], "line": result["line"],
                      "valid": result["valid"], "checks": result["checks"],
                      "uniqueness_rounds_skipped": result["uniqueness_rounds_skipped"],
+                     "interrupted_rounds_skipped": result["interrupted_rounds_skipped"], "error": result.get("error"),
                      "rounds": [{"anchors": r["anchors"], "candidates": r["candidates"]} for r in result["rounds"]]})
         for i, r in enumerate(result["rounds"]):
             arrays[f"b{b}_r{i}_x"] = np.array(r["features"], dtype=float)
@@ -205,7 +219,8 @@ def analyze(output):
     pooled = summary(per_round)
     report = {"k_neighbours": K_NEIGHBOURS, "useful_ratio": USEFUL, "features": FEATURES,
               "boards": [{k: m[k] for k in ("board", "group", "dataset", "line", "valid", "checks",
-                                            "uniqueness_rounds_skipped")} for m in meta],
+                                            "uniqueness_rounds_skipped", "interrupted_rounds_skipped", "error")}
+                         for m in meta],
               "flat_rounds_excluded": int(flat), "pooled": pooled,
               "by_group": {g: summary([e for e in per_round if e["group"] == g]) for g in ("B", "C")},
               "by_board": {str(b): summary([e for e in per_round if e["board"] == b])
