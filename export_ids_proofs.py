@@ -1,5 +1,8 @@
 """Rebuild, package and verify the step 24b proofs for forum boards #33 and #88 (step 25).
 
+Step 26 reuses it for the portfolio run: --source lp_portfolio_benchmark.json --output lp_portfolio_proofs.json
+(sequences of two-anchor rounds are flattened in the order the anchors were added).
+
 The step 24b benchmark stored each run's anchor sequence but not its dual. For every C-board run
 that ended with an exact proof, this script reassembles the final model from the anchor labels
 alone, solves the uniqueness LP, rationalizes the dual (l1 recovery of step 10 as fallback),
@@ -7,6 +10,7 @@ checks it with exact fractions, packages it in the step 10 format and checks the
 standard-library verifier (python -I -S verify_adaptive_certificate.py works on the same files).
 """
 
+from argparse import ArgumentParser
 import json
 from pathlib import Path
 
@@ -28,19 +32,24 @@ PACKAGE_DIR = ROOT / "certificates_forum_sample"
 
 
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--source", default="lp_ids_benchmark.json", help="benchmark results with anchor sequences")
+    parser.add_argument("--output", default="lp_ids_proofs.json")
+    args = parser.parse_args()
     sweep = {r["number"]: r for r in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines())}
-    runs = json.loads((ROOT / "lp_ids_benchmark.json").read_text(encoding="utf-8"))["results"]
+    runs = json.loads((ROOT / args.source).read_text(encoding="utf-8"))["results"]
     PACKAGE_DIR.mkdir(exist_ok=True)
     proofs = []
     for run in runs:
-        if run["group"] != "C" or not run.get("exact_dual"):
+        if run.get("group", "C") != "C" or not run.get("exact_dual"):
             continue
         record = sweep[run["line"]]
         domains = [{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]]
         rows = Rows.from_domains(domains)
         solution = decode(record["solution"])
         index = {candidate_label(*c): i for i, c in enumerate(rows.candidates)}
-        anchors = [index[label] for label in run["sequence"]]
+        labels = [label for step in run["sequence"] for label in (step if isinstance(step, list) else [step])]
+        anchors = [index[label] for label in labels]
         keys = keys_for(rows, anchors)
         model = rows.assemble(keys)
         matrix, rhs, pairs = model
@@ -62,15 +71,15 @@ def main():
         support = verify_and_select(rows, keys, certificate, solution)
         stem = f"forum1106_{run['line']}_{run['variant']}"
         source = {"givens": record["givens"], "lift": {"domains_after_certified_zeros": record["domains_after_certified_zeros"]}}
-        export(source, run["sequence"], record["solution"], certificate, folder=PACKAGE_DIR,
+        export(source, labels, record["solution"], certificate, folder=PACKAGE_DIR,
                certificate_name=f"{stem}_certificate.json", matrix_name=f"{stem}_certificate.mtx",
                base_name=f"{stem}_base_matrix.mtx")
         verify(PACKAGE_DIR / f"{stem}_certificate.json")
-        proofs.append({"board": run["line"], "variant": run["variant"], "anchors": run["sequence"],
+        proofs.append({"board": run["line"], "variant": run["variant"], "anchors": labels,
                        "rows": matrix.shape[0], "pair_variables": len(pairs), "method": method,
                        "nonzero_dual_rows": len(certificate), "verified_support_rows": len(support),
                        "package": f"{stem}_certificate.json", "solution": record["solution"], "zero_dual": certificate})
-    (ROOT / "lp_ids_proofs.json").write_text(json.dumps({"proofs": proofs}, indent=1) + "\n", encoding="utf-8",
+    (ROOT / args.output).write_text(json.dumps({"proofs": proofs}, indent=1) + "\n", encoding="utf-8",
                                              newline="\n")
     for p in proofs:
         print(p["board"], p["variant"], len(p["anchors"]), "anchors", p["method"], p["nonzero_dual_rows"], "dual rows")

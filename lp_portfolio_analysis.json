@@ -1,0 +1,206 @@
+{
+ "boards": [
+  103,
+  141,
+  162,
+  177,
+  187,
+  196,
+  197,
+  203,
+  205,
+  214,
+  218,
+  219,
+  221,
+  239,
+  251,
+  257,
+  274,
+  284,
+  311,
+  318,
+  339,
+  343,
+  360,
+  371
+ ],
+ "errors": [],
+ "at_1200_per_variant": {
+  "proved": {
+   "per_variant": {
+    "ids": [
+     219,
+     311
+    ],
+    "ids_batch2": [
+     343
+    ],
+    "batch2": [
+     239,
+     274
+    ]
+   },
+   "union": [
+    219,
+    239,
+    274,
+    311,
+    343
+   ]
+  },
+  "decided": {
+   "per_variant": {
+    "ids": [
+     219,
+     311
+    ],
+    "ids_batch2": [
+     343,
+     371
+    ],
+    "batch2": [
+     239,
+     274
+    ]
+   },
+   "union": [
+    219,
+    239,
+    274,
+    311,
+    343,
+    371
+   ]
+  }
+ },
+ "at_400_per_variant": {
+  "proved": {
+   "per_variant": {
+    "ids": [
+     219
+    ],
+    "ids_batch2": [
+     343
+    ],
+    "batch2": [
+     274
+    ]
+   },
+   "union": [
+    219,
+    274,
+    343
+   ]
+  },
+  "decided": {
+   "per_variant": {
+    "ids": [
+     219
+    ],
+    "ids_batch2": [
+     343
+    ],
+    "batch2": [
+     274
+    ]
+   },
+   "union": [
+    219,
+    274,
+    343
+   ]
+  }
+ },
+ "H1_ids_proves_at_least_4": false,
+ "H2_union_beats_ids_by_2": true,
+ "H3_equal_cost_portfolio_at_least_ids": true,
+ "iterations": {
+  "ids": 88255680,
+  "ids_batch2": 72254277,
+  "batch2": 66141690
+ },
+ "seconds_of_proofs": {
+  "ids": [
+   94,
+   1044
+  ],
+  "ids_batch2": [
+   200
+  ],
+  "batch2": [
+   223,
+   953
+  ]
+ },
+ "anchors_of_proofs": {
+  "ids": [
+   13,
+   25
+  ],
+  "ids_batch2": [
+   22
+  ],
+  "batch2": [
+   22,
+   28
+  ]
+ },
+ "c_set_context": {
+  "at_1200": {
+   "proved": {
+    "per_variant": {
+     "ids": [
+      33,
+      88
+     ],
+     "ids_batch2": [
+      62
+     ],
+     "batch2": []
+    },
+    "union": [
+     33,
+     62,
+     88
+    ]
+   },
+   "decided": {
+    "per_variant": {
+     "ids": [
+      33,
+      88
+     ],
+     "ids_batch2": [
+      33,
+      62
+     ],
+     "batch2": []
+    },
+    "union": [
+     33,
+     62,
+     88
+    ]
+   }
+  },
+  "at_400": {
+   "proved": {
+    "per_variant": {
+     "ids": [],
+     "ids_batch2": [],
+     "batch2": []
+    },
+    "union": []
+   },
+   "decided": {
+    "per_variant": {
+     "ids": [],
+     "ids_batch2": [],
+     "batch2": []
+    },
+    "union": []
+   }
+  }
+ }
+}
