@@ -2706,3 +2706,24 @@ python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_
 ```powershell
 python -I -S -B verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_groupsparse83_certificate.json
 ```
+
+## 2026-11-29 · Parandused · Codexi koodiülevaate neli leidu
+
+Codex vaatas koodi üle ja leidis neli probleemi. Kontrollisime kõiki nelja koodi ja andmete põhjal ning kõik pidasid paika. Ükski varem avaldatud täpne tõend nende tõttu ei muutu. Parandused on commit'is `2e972b2424df4c009810a344f4b4131226d68725`.
+
+1. **Kastiga piiratud range vahega duaal (sammud 29 ja 31).** Kui duaal on piiratud kastiga \(\lvert y\rvert \le 10^4\), tähendab \(\delta = 0\) ainult seda, et kastis ei leidu rangelt komplementaarset duaali. Ühesuse puudumist see ei tõesta. Sammu 29 eelregistreeringu lause „\(\delta \le 0\) → vastunäite kandidaat“ oli seega loogiliselt vale. Kontrollisime seda laua nr 219 13 ankruga tõendimudelil:
+   - kast \(10^2\): LP on lubamatu;
+   - kast \(10^4\): \(\delta = 0{,}0025\);
+   - kast \(10^6\): \(\delta = 1\).
+
+   Vabade muutujatega LP ei sobinud lahenduseks, sest crossover'ita sisepunktimeetod andis samale mudelile vastuse „lubamatu“. **Parandus:**  suurendab kasti järjest (\(10^4\), \(10^6\), \(10^8\)). Kui ka suurim kast ei anna positiivset \(\delta\)-t, märgitakse tulemus kujul , mitte vastunäitena. Täpse sammu ümardusnimetaja väheneb nüüd automaatselt, et suuremad \(y\) väärtused ei tekitaks int64 ületäitumist. Kõigil 22 sammu 29 laual oli \(\delta \approx 1\), seega nende tulemused ei muutu.
+2. **Korduskäivitus sama väljundiga jättis ajapiiriga tööd vahele.** Neli skripti lugesid JSONL-faili iga kirje lõpetatuks, ka vea ja ajapiiri. Sammus 29 kasutasime kordusjooksuks eraldi väljundit, nii et tulemusi see ei mõjutanud. **Parandus:** uus abimoodul . Iga skript määrab ise, millal töö on lõpetatud, lõpetamata töid käivitatakse uuesti ja lõppväljundisse jääb iga võtme viimane kirje. Kontroll sammu 29 esimese jooksu peal: 12 tõestatud lauda jäetakse vahele ja 10 ajapiiriga lauda käivitatakse uuesti.
+3. **Sammu 20 analüüs luges sisse 6 katkenud vooru.** Kirjes oli trial-LP-dega voore 195, neist 6 katkesid eelarve tõttu enne ankru valimist. Sama vea parandasime sammu 28 jaoks täiendusega, kuid sammu 20 analüüsi see ei jõudnud. **Parandus:**  jätab need voorud välja. Uus analüüs on failis [lp_score_stability_corrected.json](lp_score_stability_corrected.json); algne fail jääb alles. Näited muutustest:
+   - S1 top-20 range tabamus 46,2% → 48,6%;
+   - S2 (m = 10) range tabamus 19,5% → 20,5%;
+   - Q1 mediaan 0,608 → 0,598.
+
+   Kõik kolm otsustusreeglit H1–H3 jäävad samaks. Laiska ja kaheastmelist hindamist ikka kasutusele ei võeta.
+4. **Edukas katse salvestas ainult tõendi staatuse.** Näiteks laua nr 62 tõend (samm 25) tuli ankrujadast uuesti ehitada. Sammu 31a `lp_doubling.py` kontrollis tõendeid, aga ei salvestanud neid. Seetõttu on sammu 31a 128 ankru tõendid lauadele nr 196, 218, 274 ja 343 küll kontrollitud (`verify_and_select`), kuid neid ei saa praegu uuesti kontrollida ilma LP-d uuesti lahendamata. **Parandus:** edukas etapp salvestab nüüd duaali ja ankrud ning koostab paketi, mille standardteegi kontroller kohe läbi vaatab. Kontroll: töö laud nr 343 prioriteediga, mis käivitati üksi, salvestas tõendi `forum1106_343_doubling_priority_128_certificate.json` (29 416 × 22 530) ja isoleeritud kontrollija kinnitas selle. **Kõrvaltähelepanek:** see töö võttis üksi joostes 140 s, sammu 31a koormuse all 387 s. See kinnitab, et koormus aeglustab umbes 2,8 korda.
+
+Lisaks märkisime juba sammus 31, et nulli lävi \(10^{-9}\) oli failis `lp_doubling.py` liiga range. Seda ei ole veel parandatud. Lävi tuleb enne järgmist kahekordistamise katset muuta \(10^{-6}\)-ks.
