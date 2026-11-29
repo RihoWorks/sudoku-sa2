@@ -2727,3 +2727,97 @@ Codex vaatas koodi üle ja leidis neli probleemi. Kontrollisime kõiki nelja koo
 4. **Edukas katse salvestas ainult tõendi staatuse.** Näiteks laua nr 62 tõend (samm 25) tuli ankrujadast uuesti ehitada. Sammu 31a `lp_doubling.py` kontrollis tõendeid, aga ei salvestanud neid. Seetõttu on sammu 31a 128 ankru tõendid lauadele nr 196, 218, 274 ja 343 küll kontrollitud (`verify_and_select`), kuid neid ei saa praegu uuesti kontrollida ilma LP-d uuesti lahendamata. **Parandus:** edukas etapp salvestab nüüd duaali ja ankrud ning koostab paketi, mille standardteegi kontroller kohe läbi vaatab. Kontroll: töö laud nr 343 prioriteediga, mis käivitati üksi, salvestas tõendi `forum1106_343_doubling_priority_128_certificate.json` (29 416 × 22 530) ja isoleeritud kontrollija kinnitas selle. **Kõrvaltähelepanek:** see töö võttis üksi joostes 140 s, sammu 31a koormuse all 387 s. See kinnitab, et koormus aeglustab umbes 2,8 korda.
 
 Lisaks märkisime juba sammus 31, et nulli lävi \(10^{-9}\) oli failis `lp_doubling.py` liiga range. Seda ei ole veel parandatud. Lävi tuleb enne järgmist kahekordistamise katset muuta \(10^{-6}\)-ks.
+
+## 2026-11-30 · 32 · Miks dispersioonijärjestus kahekordistamisel ebaõnnestus
+
+**Hüpotees.** Sammus 31a ei andnud \(C_{ii}\) ja \(s_i\) järjestuse esimesed 128 ankrut piisavat mudelit ühelgi viiest lauast, kuigi prioriteet (5/5) ja juhuslik järjestus (4/5) andsid. Enne Schuri täiendi järjestuse ehitamist kontrollisime kasutaja soovil, kas liiasus üldse seletab seda tulemust. Eelregistreering on commit'is `d8449ed`. Enne seda muudeti kahekordistamise nulli lävi \(10^{-6}\)-ks (commit `f457d19`).
+
+| Seletus | Eelregistreeritud kriteerium |
+| --- | --- |
+| a) korrelatsioon | \(C_{ii}\) hulga keskmine \(\lvert\text{corr}\rvert\) ületab juhusliku seemne 0 hulga oma vähemalt 0,05 võrra vähemalt 4 laual 5-st |
+| b) katvus | \(C_{ii}\) hulk katab juhuslikust vähem lahtreid vähemalt 4 laual 5-st |
+| c) vaja on madala dispersiooniga ankruid | vastupidine järjestus (väikseim \(C_{ii}\) enne) on piisav vähemalt 3 laual 5-st |
+| d) juhus | juhuslik järjestus on piisav vähem kui 70% 25 paarist (laud, seeme) |
+
+**Metoodika.** Lauad olid samad mis sammus 31a: nr 219, 274, 343, 196 ja 218. Baasmudelil arvutati 128 Gaussi sihiga LP-punkti. Järjestused:
+
+- \(C_{ii}\) kõrge ja madal;
+- prioriteet;
+- juhuslik, seemned 0–4;
+- kihistatud juhuslik, seemned 0–2: lahtreid läbitakse juhuslikus tsüklis.
+
+1. osas arvutati iga järjestuse esimese 128 ankru statistika. 2. osas lahendati 128 ankru mudeli skautimis-LP ja, kui punkt oli täisarvuline, ka ühesus-LP. **Piisav** tähendab täisarvulist punkti ja väärkaalu kuni \(10^{-6}\). 2. osa jooksis üksi, 10 töötajaga, kokku 55 tööd ja vigu ei olnud. [Kood](lp_ordering_diagnostic.py) · [1. osa](lp_ordering_diagnostic_stats.json) · [2. osa](lp_ordering_diagnostic_solve.json)
+
+**Tulemused, 1. osa** (vahemikud üle viie laua):
+
+| Hulk (128 ankrut) | Keskmine \(\lvert\text{corr}\rvert\) | Lahtreid | Ühikuid |
+| --- | --- | --- | --- |
+| \(C_{ii}\) kõrge | 0,132–0,147 | 56–57 | 165–173 |
+| prioriteet | 0,124–0,140 | 45–56 | 147–167 |
+| juhuslik | 0,108–0,127 | 53–60 | 157–173 |
+| kihistatud | 0,111–0,132 | 58–60 | 159–173 |
+| \(C_{ii}\) madal | 0,094–0,113 | 52–55 | 134–164 |
+
+**Tulemused, 2. osa:**
+
+| Järjestus | Piisav |
+| --- | ---: |
+| \(C_{ii}\) madal | **5 / 5** |
+| prioriteet | 5 / 5 |
+| juhuslik | 23 / 25 |
+| kihistatud juhuslik | 13 / 15 |
+| \(C_{ii}\) kõrge | **0 / 5** |
+
+Ebaõnnestumised väljaspool \(C_{ii}\) kõrget järjestust:
+
+- nr 219, juhuslik seeme 3: punkt jäi murdarvuliseks;
+- nr 343, juhuslik seeme 0: väärkaal 37,2;
+- nr 343, kihistatud seeme 0: väärkaal 42,2;
+- nr 343, kihistatud seeme 2: väärkaal 42,6.
+
+**Hüpoteeside hinnang:**
+
+- **H_a lükati ümber.** \(C_{ii}\) hulk on küll igal laual juhuslikust veidi korreleeritum, kuid vahe on ainult 0,016–0,030.
+- **H_b lükati ümber.** \(C_{ii}\) hulk katab juhuslikust vähem lahtreid ainult kahel laual viiest.
+- **H_c leidis kinnitust.** Vastupidine järjestus oli piisav kõigil viiel laual.
+- **H_d lükati ümber.** Juhuslik järjestus oli piisav 23 juhul 25-st (92%), nii et sammu 31a tulemus polnud juhus.
+
+**Korrelatsioon ja piisavus**, kirjeldav analüüs kõigil 55 hulgal: kui \(C_{ii}\) kõrge järjestus välja jätta, on ebaõnnestunud hulkade keskmine \(\lvert\text{corr}\rvert\) 0,115 ja piisavate oma 0,117. **Korrelatsioon ei ennusta piisavust.**
+
+**Eelregistreerimata uuriv lisa.** Kontrollisime, mitu laua 40 väikseima dispersiooniga kandidaadist on igas hulgas. [Kood](lp_ordering_lowvar_check.py) · [Tulemused](lp_ordering_lowvar_check.json)
+
+- \(C_{ii}\) kõrge: **0** 40-st igal laual;
+- \(C_{ii}\) madal: 40;
+- prioriteet: ainult **8–13**, kuid see oli piisav 5/5;
+- juhuslik ja kihistatud: piisavatel hulkadel 15–27, ebaõnnestunutel 18–19.
+
+**Interpretatsioon.**
+
+- \(C_{ii}\) järjestus ei ebaõnnestunud liiasuse ega kehva katvuse tõttu. Tema 128 ankrut jätavad **täielikult välja** baasrelaksatsiooni madala dispersiooniga kandidaadid, ehk need, mille kaal juhuslikes LP-punktides peaaegu ei muutu. Kui need ankrud puuduvad täielikult, mudel ei piisa. Kui neid on vähemalt mõni (prioriteedis 8–13), mudel piisab. Nende arv ei ennusta aga juhuslike hulkade puhul piisavust: ebaõnnestumised jäävad edukate vahemikku. Ainult madala dispersiooniga ankrute puudumine ei seleta seega kõike.
+- Võimalik mehhanism, mida pole kontrollitud: madala dispersiooniga kandidaatide korrutisread seovad stabiilsed suurused ebakindlatega ja kannavad seetõttu tõendis suurt osa infost. Seda saab kontrollida sammude 29–31 tõendite duaalikaalude jaotusega \(C_{ii}\) järgi.
+- **Schuri täiendi motivatsioon kadus.** Mitmekesisus ehk väike korrelatsioon ei ennusta piisavust, ja Schuri täiend valiks järjekindlalt suure jääkdispersiooniga kandidaate, ehk sama tüüpi hulga, mis \(C_{ii}\) kõrge järjestusega ebaõnnestus.
+- **Ulatus:** viis lauda, üks punktivalim, üks skautimisseeme. Laud nr 343 on ainuke laud, kus juhuslikud hulgad ebaõnnestusid sageli.
+
+### Otsused
+
+- Schuri täiendi (Cholesky) järjestust **ei ehitata**. Kriteerium, mis sai paika pandud enne diagnostikat, ei täitunud.
+- Praktiliseks kahekordistamiseks sobivad prioriteet ja \(C_{ii}\) madal järjestus. Kumbki oli siin 5/5.
+
+### Lahtised küsimused
+
+- Kas sammude 29–31 täpsetes tõendites on madala dispersiooniga ankrute ridade duaalikaal ebaproportsionaalselt suur?
+- Miks ebaõnnestusid laual nr 343 kolm juhuslikku või kihistatud hulka? Mis puudub neist võrreldes edukate hulkadega?
+- Kas \(C_{ii}\) madal järjestus jõuab piisava mudelini juba 64 või 96 ankruga, ehk kas see on prioriteedist odavam?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `f457d19` (lävi \(10^{-6}\)), `d8449ed` (eelregistreering), `61f238c25c3fb6f8754cf4ccc61a0f34b40cc7dc` (tulemused ja uuriv lisa).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). 2. osa jooksis üksi.
+- **Seemned:** Gaussi punktide seemned 0–127, juhuslik järjestus 0–4, kihistatud järjestus 0–2, skautimine `Random(0)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_ordering_diagnostic.py stats
+python lp_ordering_diagnostic.py solve
+python lp_ordering_lowvar_check.py
+```
