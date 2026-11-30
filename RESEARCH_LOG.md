@@ -3461,7 +3461,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
   - `5b1bd263e294bf5c6b89179ed999d007ef17ba22`: muudatus 1 ja esimese jooksu failid;
   - `52bc9165d4104829ae35c8b9dd75f6480321dd57`: tulemused ja kokkuvõtte skript.
 - **Keskkond:** Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0 (highspy, `.deps`), i7-13700K. Kasutati 5 töötajat.
-- **Seemned:** Gaussi baaspunktid 0–127 (`var_low`). proovisihid `np.random.default_rng(0..15)` (samad igal laual ja suurusel).
+- **Seemned:** Gaussi baaspunktid 0–127 (`var_low`); proovisihid `np.random.default_rng(0..15)` (samad igal laual ja suurusel).
 
 ```powershell
 $env:PYTHONPATH = ".deps"
