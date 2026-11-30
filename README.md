@@ -5,7 +5,7 @@ into a higher-dimensional space where hidden structure becomes linear. **Could a
 representation do the same for a Sudoku, so that the solution simply *appears* without any
 search?**
 
-Three days, 39 numbered experiments and about 120 commits later, the answer for the boards we
+Three days, 40 numbered experiments and about 135 commits later, the answer for the boards we
 tried is **yes**, with a mathematically checkable proof attached:
 
 - Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
@@ -35,7 +35,7 @@ Estonian, the language of the collaboration.
 
 1. [The short version](#1-the-short-version)
 2. [The mathematics](#2-the-mathematics)
-3. [The story, in five acts](#3-the-story-in-five-acts)
+3. [The story, in six acts](#3-the-story-in-six-acts)
 4. [The final pipeline](#4-the-final-pipeline)
 5. [Results](#5-results)
 6. [What did not work, and why](#6-what-did-not-work-and-why)
@@ -58,6 +58,7 @@ Estonian, the language of the collaboration.
 | Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
 | How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**. |
 | How fast? | 25–200 s per hard board on one desktop core, including the proof. |
+| And boards with several solutions? | On 13 of 16 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching. |
 | What about boards with several solutions? | Ongoing (step 39): can SA-2 find *all* solutions and prove the count without branching? |
 
 ---
@@ -150,7 +151,7 @@ Each elimination carries its own small dual in the certificate package.
 
 ---
 
-## 3. The story, in five acts
+## 3. The story, in six acts
 
 ### Act I: "Surely the LP is enough" (steps 1–5)
 
@@ -233,6 +234,74 @@ Each elimination carries its own small dual in the certificate package.
   pipeline proved it in **46 s with 64 anchors**. (It is a different kind of method, so this is not
   a race, but "near-solutions" do not trouble the SA-2 relaxation.)
 
+### Act VI: From a single point to the geometry of all solutions (step 39)
+
+Everything so far assumed a unique solution. The collaborator asked what happens when there are
+several. The question came from a slip: while discussing the "Nasty" board we had mentioned
+removing its top-left 7, and that board turned out to have exactly **5** solutions. Our first
+reaction was "then it is no longer a proper Sudoku". The collaborator's reply: *what kind of
+Sudoku solver cannot find one solution out of five?* So the new goal was to find **all**
+solutions and **prove how many there are**, still without a single discrete branch.
+
+**The idea.** Let $P$ be the SA-2 relaxation projected onto the candidate variables and $S$ the
+set of solutions found. If $P = \operatorname{conv}(S)$, the relaxation is exactly the polytope of
+the solutions. Every integral point of $P$ is then a vertex of $\operatorname{conv}(S)$, i.e. one of
+the found solutions, so the board has **exactly $\lvert S\rvert$ solutions**. That is a statement about a
+polytope, and polytopes can be certified with LP duality.
+
+**Finding.** Random-objective LPs end at vertices (IPM with crossover). Integral vertices are
+solutions. Once $k$ solutions are known, we look for a direction in which $P$ sticks out of
+$\operatorname{conv}(S_k)$. Either a new vertex appears, or the check below certifies that there is
+none.
+
+**Proving, in the order the collaborator insisted on:**
+
+1. **Support.** One LP shows that $P$ puts no weight outside the union of the solutions'
+   candidates.
+2. **Affine hull first.** If $\operatorname{conv}(S)$ is lower-dimensional, checking its facets is
+   not enough, because $P$ could leave $\operatorname{aff}(S)$ in a direction no facet sees. So
+   every equation of $\operatorname{aff}(S)$ that does not already follow from the Sudoku equations
+   is proved with a minimum and a maximum LP.
+3. **Facets.** One LP per facet of $\operatorname{conv}(S)$ inside $\operatorname{aff}(S)$.
+
+Every check has the form "the maximum of $\ell^\top x$ over $P$ is $\beta$". It gets the same kind
+of exact certificate as the uniqueness proofs. Shifting the cost by $\beta$ times one group row
+(group rows sum to 1) turns the target value into 0. The strict-slack construction of step 29
+then runs on the optimal **face**: its support is the union of the rank-one lifts of the
+solutions that lie on that face.
+
+**What happened** (17 boards: Nasty without the 7, plus 16 forum boards with one clue removed;
+counts from a backtracking counter were used for comparison only):
+
+| | Boards |
+| --- | ---: |
+| All solutions found and the count proved exactly (2, 3, 4, 5 or 8 solutions) | **13** |
+| Count found and checked numerically, but not every certificate exact (#284−45, 8 solutions) | 1 |
+| Time limit or solver failure (#257−68, #219−59) | 2 |
+| Stopped unfinished after 6 h (#339−62) | 1 |
+| **Wrong counts** | **0** |
+
+- **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
+  solutions differ in 32 cells.
+- **A surprise in the geometry.** On every proved board the solutions were affinely independent:
+  $\dim\operatorname{aff}(S) = \lvert S\rvert - 1$, and $\operatorname{conv}(S)$ is a **simplex** with $\lvert S\rvert$
+  facets. The relaxation's polytope was exactly this simplex. We do not yet know whether that is a
+  property of Sudoku (the differences between solutions forming independent cycles) or a selection
+  effect, since the boards with richer geometry may be exactly the ones that failed.
+- **#284−45 is the interesting failure.** It has 8 solutions, $\dim = 7$ and 3 extra affine
+  equations. Only 4 of its 8 facets got an exact certificate; the support and affine checks
+  found no strict-slack dual ($\delta = 0$ even with a $10^8$ box). Our untested explanation: the
+  projection may be exact while the *lifted* pair variables still have freedom. Pairs $x_{ab}$
+  with $a$ and $b$ from different solutions would make the true face support larger than the
+  union of rank-one lifts. The collaborator's verification plan is in the log, and it is the first
+  task of step 41.
+- **Cost.** Time is driven mainly by model size: 10–16 minutes at 96 anchors, 30–46 at 128 and
+  3–5 hours at 192. The number of solutions comes second, since each facet is its own LP.
+
+These certificates were checked in exact rational arithmetic during the run. They have not yet
+been exported for the standalone verifier the way the uniqueness proofs are. That is also on the
+step 41 list.
+
 ---
 
 ## 4. The final pipeline
@@ -283,6 +352,29 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 
 **Counterexamples found: 0.**
 
+### Boards with several solutions (step 39)
+
+| Board | Solutions | Anchors | dim aff(S) | Facets | Exact certificates | Time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nasty − top-left 7 | **5 proved** | 96 | 4 | 5 | 6 / 6 | 16 min |
+| #311−56 | **2 proved** | 96 | 1 | 2 | 3 / 3 | 10 min |
+| #284−4 | **4 proved** | 96 | 3 | 4 | 5 / 5 | 12 min |
+| #218−41 | **4 proved** | 96 | 3 | 4 | 5 / 5 | 15 min |
+| #187−64 | **3 proved** | 96 | 2 | 3 | 4 / 4 | 10 min |
+| #101−20 | **2 proved** | 128 | 1 | 2 | 3 / 3 | 33 min |
+| #97−37 | **4 proved** | 128 | 3 | 4 | 5 / 5 | 34 min |
+| #318−34 | **3 proved** | 128 | 2 | 3 | 4 / 4 | 31 min |
+| #318−54 | **5 proved** | 128 | 4 | 5 | 8 / 8 (one extra affine equation) | 46 min |
+| #343−42 | **3 proved** | 192 | 2 | 3 | 4 / 4 | 3.0 h |
+| #343−68 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.0 h |
+| #371−28 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.4 h |
+| #197−0 | **8 proved** | 192 | 6 | 8 | 9 / 9 | 5.1 h |
+| #284−45 | 8, numerical only | 128 | 7 | 8 | 4 / 15 | 1.6 h |
+| #257−68, #219−59 | time limit / solver failure | | | | | |
+| #339−62 | stopped unfinished | | | | | |
+
+"#284−45" means forum board 284 with the clue in cell 45 removed. Wrong counts: **0**.
+
 ### Pipeline (step 34), 30 budget boards
 
 | Ordering | Exact proofs | Proved at 64 / 96 / 128 anchors | Time per board |
@@ -323,6 +415,8 @@ registered before it was run.
 | 33 | Low variance helps already at 32–64 anchors | No: all orderings are equal there; the advantage appears as a jump at 96 | Sufficiency is a threshold phenomenon |
 | 35 | Cheap propagation "reach" predicts dual weight | 0/22 boards better than variance | Reach correlates with variance but not with the dual |
 | 36 | Inside low-variance anchors, rows with *uncertain* partners matter most | Opposite: removing rows with stable partners gives 0/30 sufficient, removing uncertain ones gives 14/30 | The proof needs ties *among* the stable candidates (step 38 confirmed partner stability, not pair closure, is the cause) |
+| 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | Probably the lifted pair variables keep freedom on the optimal face, so the assumed support is too small (untested) |
+| 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
 
 ### Process mistakes we made and fixed
 
@@ -334,6 +428,9 @@ registered before it was run.
 - **Zero threshold 1e-9 was too strict.** IPM with crossover leaves 1e-9..1e-8 noise on true
   zeros; it is now 1e-6.
 - **Stacking two heavy jobs** slowed both. We now run them one at a time.
+- **No time limit on the certification phase** (step 39): one board ran 5 hours where the
+  search phase was capped at 90 minutes. To be fixed in step 41, together with a rare
+  duplicate-vertex bug.
 - **An overclaim corrected by the collaborator:** "about 80 anchors are needed" → "83 anchors
   suffice; the minimum may be smaller".
 
@@ -374,22 +471,16 @@ the solution.
 
 ## 8. Open questions and current work
 
-- **Running now (step 39): multiple solutions without branching.** A real solver must also handle
-  boards with several solutions. Can SA-2 *find all of them and prove the count* with no discrete
-  branching? The plan:
-  1. Random-objective LPs find vertices of the relaxation $P$; integral vertices are solutions.
-  2. Prove $P \subseteq \operatorname{conv}(S)$ in the right order:
-     - (a) support;
-     - (b) **affine hull first**: every equation of $\operatorname{aff}(S)$ not implied by the
-       Sudoku equations, both directions;
-     - (c) facets of $\operatorname{conv}(S)$ inside $\operatorname{aff}(S)$.
-  3. Give every check an exact certificate, with the strict-complementarity method generalised to
-     optimal *faces*.
-
-  If it succeeds, "this board has exactly 5 solutions, here they are" becomes a certified
-  statement. A fractional vertex means only that *this* hull-recovery method failed with *this*
-  model, not that the count is unprovable. The test boards are the "Nasty" Sudoku without its
-  top-left 7 (5 solutions) and 16 single-clue removals from forum boards (2–8 solutions).
+- **Running now (step 40): is it really the variance?** On 40 fresh hard boards, with equal
+  budgets of 64, 96 and 128 anchors, `var_low` is compared with the mean, the maximum, the zero
+  frequency, the fractionality of a single LP point (the classic partial-RLT choice) and chance.
+  If the mean or the zero frequency does as well, the honest description is "near-zero
+  candidates", not "low variance".
+- **Next (step 41): make the solution counts verifiable outside the solver.** Export COUNT
+  certificates for the standalone verifier, test the lifted-support explanation on #284−45, add a
+  time limit to the certification phase, and start from a single scout solution.
+- Can every finite solution set be certified this way, or only when $\operatorname{conv}(S)$ is a
+  simplex? Does the affine independence of the solutions hold beyond the boards where it worked?
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
 - What is the true minimal anchor set (83 suffice on #196)? Can the stable block be identified
   directly and the model shrunk below 64 anchors?
@@ -460,7 +551,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 | Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
-| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py` |
+| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40) |
 | Multiple solutions (step 39) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
