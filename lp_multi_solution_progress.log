@@ -1,0 +1,16 @@
+1/17 forum1106_187_minus_64 COUNT(3) proved count=3 ref=3 628s
+2/17 nasty_minus_top_left_7 COUNT(5) proved count=5 ref=5 968s
+3/17 forum1106_218_minus_41 COUNT(4) proved count=4 ref=4 912s
+4/17 forum1106_101_minus_20 COUNT(2) proved count=2 ref=2 2001s
+5/17 forum1106_97_minus_37 COUNT(4) proved count=4 ref=4 2044s
+6/17 forum1106_284_minus_4 COUNT(4) proved count=4 ref=4 728s
+7/17 forum1106_311_minus_56 COUNT(2) proved count=2 ref=2 602s
+8/17 forum1106_318_minus_34 COUNT(3) proved count=3 ref=3 1850s
+9/17 forum1106_257_minus_68 time_limit count=None ref=4 5735s
+10/17 forum1106_284_minus_45 numerical only count=8 ref=8 5585s
+11/17 forum1106_318_minus_54 COUNT(5) proved count=5 ref=5 2764s
+12/17 forum1106_219_minus_59 RuntimeError: Simplex fallback failed too: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None) count=None ref=7 7792s
+13/17 forum1106_343_minus_42 COUNT(3) proved count=3 ref=3 10752s
+14/17 forum1106_197_minus_0 COUNT(8) proved count=8 ref=8 18521s
+15/17 forum1106_343_minus_68 COUNT(5) proved count=5 ref=5 10696s
+16/17 forum1106_371_minus_28 COUNT(5) proved count=5 ref=5 12173s
