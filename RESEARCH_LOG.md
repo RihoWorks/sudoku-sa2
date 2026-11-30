@@ -3678,7 +3678,7 @@ python experiments/lp_user_puzzle.py nasty
 
 **Hüpotees.** Selgub, kas `var_low` töötab tänu dispersioonile või piisab lihtsamast signaalist.
 - Võrdluseks on keskmine, maksimum ja nullide sagedus.
-- Lisaks võrdleme ühe LP-punkti murdarvulisusega. Osalise RLT klassikaline valik on kõige murdarvulisemad muutujad ([Sherali ja Lee 1996](https://doi.org/10.1016/0166-218X(94)00133-W)).
+- Lisaks võrdleme ühe LP-punkti murdarvulisusega. Osalise RLT klassikaline valik on kõige murdarvulisemad muutujad ([Sherali ja Lee 1996](https://doi.org/10.1016/0166-218X(95)00060-5)).
 - Kava tuli kasutaja kirjanduse eelotsingust (vt sammude 40–45 kava).
 - Eelregistreering on commit'is `33871d4` ([kood](experiments/lp_ordering_compare.py)).
 
