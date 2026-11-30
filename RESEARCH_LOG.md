@@ -71,7 +71,7 @@ Kas 9 × 9 ühe lahendiga ülesannetel, kus üksikkandidaatide reeglid peatuvad,
 - **Katse Git-commit** `e6e83b0ce914ee2ad7069907d6a6bfdd2cf730ab`. Commit sisaldab katsekoodi, salvestatud raportit, sõltuvuste versioone ja sõltumatut loenduskontrolli.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy LP-lahendaja `method="highs"`. [Sõltuvused](requirements.txt)
 - **Juhuarvuseemned** `0` lahendamatute laudade valimile ja `1` murdarvulise kontrollpunkti otsingule. Ammendav loendus ja 26 otsest LP-kontrolli on deterministlikud.
-- **Artefaktid** [Katse lähtekood](lp_experiment.py) · [Loenduskontroll](verify_unique_counts.py) · [Salvestatud raport](results/step02/lp_results.json)
+- **Artefaktid** [Katse lähtekood](sudoku_lp/lp_experiment.py) · [Loenduskontroll](experiments/verify_unique_counts.py) · [Salvestatud raport](results/step02/lp_results.json)
 
 Giti algseisu kontrollimisel kordasime katset. Uuesti genereeritud JSON kattus salvestatud raportiga ning loenduskontroll kinnitas kõik arvud etteantud lahtrite arvu kaupa.
 
@@ -134,7 +134,7 @@ Säilitame need 40 lauda korduvkasutatava kontrollvalimina ja 42. ning 44. gener
 - **Katse Git-commit** `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Juhuarvuseeme** `291128` täislaudade ja kustutamisjärjekorra jaoks.
-- **Artefaktid** [Katsekood](lp_experiment_9x9.py) · [Salvestatud raport](results/step03/lp_results_9x9.json) · [Sõltumatu ühesuse ja algse LP kontroll](verify_lp_9x9.py)
+- **Artefaktid** [Katsekood](sudoku_lp/lp_experiment_9x9.py) · [Salvestatud raport](results/step03/lp_results_9x9.json) · [Sõltumatu ühesuse ja algse LP kontroll](experiments/verify_lp_9x9.py)
 
 Korduskäivitus andis sama raporti. Ühine propagatsioonifunktsioon andis ka 4 × 4 katses varasemaga identse JSON-raporti ning sõltumatu 4 × 4 loenduskontroll läbis.
 
@@ -192,7 +192,7 @@ Järgmises jõudluskatses kasutame võrdlusbaasina tugevaimat siin kontrollitud 
 - **Katse Git-commit** `eb0b806250b2eaa9acb7202ed4e36304f812e905`. Lähtevalim on commit’is `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Juhuarvuseeme** `291128` pärineb sammu 03 valimist. Siin uusi laudu ei genereeritud ning reeglid ja kontrollid töötasid deterministlikult.
-- **Artefaktid** [Katsekood](lp_experiment_rules_9x9.py) · [Sisse loetud lähteraport](results/step03/lp_results_9x9.json) · [Katseraport](results/step04/lp_results_rules_9x9.json) · [Reeglite kontroll](verify_lp_rules_9x9.py)
+- **Artefaktid** [Katsekood](sudoku_lp/lp_experiment_rules_9x9.py) · [Sisse loetud lähteraport](results/step03/lp_results_9x9.json) · [Katseraport](results/step04/lp_results_rules_9x9.json) · [Reeglite kontroll](experiments/verify_lp_rules_9x9.py)
 
 Kordusjooks andis sama raporti. Ühise propagatsioonifunktsiooni muudatuse järel kattusid nii varasem 4 × 4 kui ka varasem 9 × 9 raport salvestatud raportitega.
 
@@ -240,7 +240,7 @@ Uurimistöö põhifookus on matemaatilisel representatsioonil. Täpne diskreetne
 
 - **Kontrollvalimi Git-commit** `52a8facb24381b46ea8cb964cdfdd56fb66e421d`. Lähteraportid pärinevad commit’idest `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5` ja `eb0b806250b2eaa9acb7202ed4e36304f812e905`.
 - **Keskkond ja juhuarvuseeme** Python 3.12, NumPy 2.5.5, SciPy 1.18.1. Seeme `291128` kuulub algsele valimile. Eksport ei kasuta uut juhuslikkust. [Sõltuvused](requirements.txt)
-- **Artefaktid** [Ekspordiskript koos kontrollidega](build_representation_controls_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json)
+- **Artefaktid** [Ekspordiskript koos kontrollidega](experiments/build_representation_controls_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -293,7 +293,7 @@ Säilitame otsese ruutmudeli ja väiksemate LP-de kaudu saadud täpsed välistus
 
 - **Katse Git-commit** `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1`. Fikseeritud sisend pärineb commit’ist `52a8facb24381b46ea8cb964cdfdd56fb66e421d`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Uut juhuslikkust ei kasutatud. Algse kontrollvalimi seeme on `291128`. [Sõltuvused](requirements.txt)
-- **Artefaktid** [Katsekood ja tõendite kontroll](lp_experiment_quadratic_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json) · [Katseraport](results/step06/lp_results_quadratic_9x9.json)
+- **Artefaktid** [Katsekood ja tõendite kontroll](sudoku_lp/lp_experiment_quadratic_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json) · [Katseraport](results/step06/lp_results_quadratic_9x9.json)
 
 Korduskäivitus andis sama raporti. Valik `--pilot` piirab käivituse laudadega 12, 42 ja 28.
 
@@ -325,7 +325,7 @@ Millistel laudadel jäävad tingimusliku meetodi eraldi testid hätta, kuigi üh
 
 ### Reprodutseeritavus
 
-Võrrandite kontroll põhineb commit’i `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1` otsesel mudelil. Samaväärsuse tuletus on algebrailine ja ei kasuta juhuslikkust ega sõltuvusi. [Otsese mudeli ja tingimuslike testide teostus](lp_experiment_quadratic_9x9.py)
+Võrrandite kontroll põhineb commit’i `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1` otsesel mudelil. Samaväärsuse tuletus on algebrailine ja ei kasuta juhuslikkust ega sõltuvusi. [Otsese mudeli ja tingimuslike testide teostus](sudoku_lp/lp_experiment_quadratic_9x9.py)
 
 ## 2026-11-28 · 08 · Sõltumatu valim, 16 × 16 ja vastunäite otsing
 
@@ -392,7 +392,7 @@ Kuidas leida ühe lahendiga laual ratsionaalne paarimuutujate tunnistaja, millel
 - **Katse Git-commit** `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Salvestatud raportites on platvormi andmed ja iga arvulise jooksu ajapiir. Raportis olevad ajad ja protsessi mälutipud sõltuvad käivituskeskkonnast.
 - **Valik ja seemned** Põhikatse järjekord oli allikate failijärjekord. Tdoku 1106 esimesed kolm kirjet pärinevad commit’i `af426180dc53aef89b82868e7b3fdfcf42165654` failist `data.zip`. Katsekood ei kasuta juhuslikkust.
-- **Artefaktid** [Mõõtekood](lp_benchmark_external.py) · [Tingimuslike seisakute ja salvestatud duaaltõendi kontroll](verify_conditional_stalls.py) · [Norvig top95 tulemused](results/step08/lp_external_top95.json) · [Norvig hardest tulemused](results/step08/lp_external_hardest.json) · [Tdoku tulemused](results/step08/lp_external_forum.json) · [16 × 16 tulemused](results/step08/lp_external_scaled16.json)
+- **Artefaktid** [Mõõtekood](sudoku_lp/lp_benchmark_external.py) · [Tingimuslike seisakute ja salvestatud duaaltõendi kontroll](experiments/verify_conditional_stalls.py) · [Norvig top95 tulemused](results/step08/lp_external_top95.json) · [Norvig hardest tulemused](results/step08/lp_external_hardest.json) · [Tdoku tulemused](results/step08/lp_external_forum.json) · [16 × 16 tulemused](results/step08/lp_external_scaled16.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -462,7 +462,7 @@ Säilitame automaatselt leitud võrrandite järjekorra ja täpse duaaltõendi ko
 - **Katse Git-commit** `198d534f387cbe608bb5632ba0366eb949875d62`. Fikseeritud kandidaadid ja varasem tõend pärinevad sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. [Lähtejuht](results/step08/lp_external_forum_line1_reduced.json)
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Seemned** Käivitasime etteantud vastuseta variandi seemnetega 0–4. Salvestatud ja ilma LP-lahendajata kontrollitav tõend on seemnelt 0. Selle korduskäivitus andis sama kandidaatide järjekorra, lahendi ja duaaltõendi.
-- **Kood ja tõendid** [Katsekood](lp_experiment_adaptive_9x9.py) · [Seemne 0 tõend](results/step09/lp_adaptive_blind.json) · [Kontrolli väljund](results/step09/lp_adaptive_verified_blind.json)
+- **Kood ja tõendid** [Katsekood](sudoku_lp/lp_experiment_adaptive_9x9.py) · [Seemne 0 tõend](results/step09/lp_adaptive_blind.json) · [Kontrolli väljund](results/step09/lp_adaptive_verified_blind.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -522,7 +522,7 @@ Kas järgmise LP puhul saab jooksvalt valida baasi säilitamise või eeltöötlu
 - **Katse Git-commit** `55937083fd12d62155d6d9de47282d6d39b0431a`. Salvestatud viie vooru algne jada pärineb commit’ist `198d534f387cbe608bb5632ba0366eb949875d62`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja eraldi HiGHS `highspy` 1.16.0. Kontrollipaketi käivitamiseks piisab Pythoni standardteegist. [Mõõtmise sõltuvused](requirements-incremental.txt)
 - **Seemned ja piirid** 9 × 9 replay kasutab varem salvestatud seemet 0 ja viit kordust. 16 × 16 valik kasutab seemet 0, üht kordust ja nelja sekundi solverieelarvet. Duaali taaste kontrollib varem ebaõnnestunud seemneid 2 ja 3. Graafikatse kasutab seemet 0 ning sama ploki- ja ankrupiiri nagu varasem valik.
-- **Artefaktid** [Maatriksite ja tõendi kirjeldus](docs/ADAPTIVE_CERTIFICATE.md) · [Baasi taaskasutuse kood](lp_benchmark_incremental.py) · [Duaali taastamise kood](diagnose_adaptive_duals.py)
+- **Artefaktid** [Maatriksite ja tõendi kirjeldus](docs/ADAPTIVE_CERTIFICATE.md) · [Baasi taaskasutuse kood](experiments/lp_benchmark_incremental.py) · [Duaali taastamise kood](sudoku_lp/diagnose_adaptive_duals.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -595,7 +595,7 @@ Säilitame mõlema ankru kasutuse ja ühiste konfliktinaabrite arvu kandidaatset
 - **Katse Git-commit** `38122fdfdedb944566247b6ad9c790e7445f3b52`.
 - **Keskkond** Python 3.12.14 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS. [Sõltuvused](requirements.txt)
 - **Seemned** Juhuvalimite seeme `291129`, igas kontrollis 200 valimit. Ülekandekatse sihifunktsiooni seeme `0`.
-- **Artefaktid** [Struktuurikatse kood](analyze_adaptive_structure.py) · [Struktuuritulemused ja täpsed duaaltõendid](results/step11/lp_structure_results.json) · [Vastunäite proovi kood](probe_quadratic_counterexample.py) · [Vastunäite proovi tulemused](results/step11/lp_structure_counterexample_probe.json)
+- **Artefaktid** [Struktuurikatse kood](sudoku_lp/analyze_adaptive_structure.py) · [Struktuuritulemused ja täpsed duaaltõendid](results/step11/lp_structure_results.json) · [Vastunäite proovi kood](experiments/probe_quadratic_counterexample.py) · [Vastunäite proovi tulemused](results/step11/lp_structure_counterexample_probe.json)
 
 Struktuurikatse kordusjooks andis sama JSON-i. Vastunäite proovi kontrollisime salvestatud staatuste põhjal. Ajapiiriga LP-jooksude käitumine võib erinevas arvutuskeskkonnas muutuda.
 
@@ -663,7 +663,7 @@ Jätame adaptiivse meetodi vaikevalikuks `fractionality`. Mõlemad võrgustikure
 - **Katse Git-commit** `8d7a98b31cf2cbeb1eccdbaa2871f7b71377656c`. Tdoku lähteseis pärineb sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. Struktuurimõõdikud pärinevad sammu 11 commit'ist `38122fdfdedb944566247b6ad9c790e7445f3b52`.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`, mis vastab failile [requirements.txt](requirements.txt). Kontrolliks kasutatud NumPy 2.4.6 ja SciPy 1.18.0 andsid identse raporti. Kogu jooks kestis umbes 14 sekundit.
 - **Seemned** Sihifunktsiooni seeme `0`. Plokk 8 ja ankrupiir 32 on skriptis fikseeritud.
-- **Artefaktid** [Katsekood](lp_anchor_network_experiment.py) · [Valikureeglid adaptiivses meetodis](lp_experiment_adaptive_9x9.py) · [Katseraport](results/step12/lp_anchor_network_results.json)
+- **Artefaktid** [Katsekood](experiments/lp_anchor_network_experiment.py) · [Valikureeglid adaptiivses meetodis](sudoku_lp/lp_experiment_adaptive_9x9.py) · [Katseraport](results/step12/lp_anchor_network_results.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -751,7 +751,7 @@ Ankrute valik on endiselt väärt uurimissuund, sest ahne oraakli ja senise reeg
 - **Eelregistreeritud katsekood** on commit'is `910d2cbb249a839cc4cc6a7064b0abf2712dc824`. Tulemused on commit'is `e3831ff502a285d723c73831d980c2dabf8b9bf9`. Lähtelauad pärinevad sammudest 08 ja 12.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. [Sõltuvused](requirements.txt)
 - **Seemned ja piirid** Uut juhuslikkust ei kasutatud. Kõik reeglid lisavad ühe ankru vooru kohta, ankrute ülempiir on 32 ja ühe LP ajapiir 15 sekundit. Viigid lahendatakse deterministlikult.
-- **Artefaktid** [Katsekood](lp_anchor_lookahead_experiment.py) · [Katseraport](results/step13/lp_anchor_lookahead_results.json)
+- **Artefaktid** [Katsekood](sudoku_lp/lp_anchor_lookahead_experiment.py) · [Katseraport](results/step13/lp_anchor_lookahead_results.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -843,7 +843,7 @@ Teeme `lookahead`-ist adaptiivse meetodi peamise valikureegli. `fractionality` j
 - **Eelregistreeritud katsekood** on commit'is `61001482972b913759e941f8f8828830045eda9b`. Tulemused, ekspordiskript ja tõendid on commit'is `f115ce56aa0e726067098f9e5fc1907d2a1f0fca`.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. [Sõltuvused](requirements.txt)
 - **Seemned ja piirid** Põhivalimis seemned 0–4, uurivas osas seeme 0. Ühe ankru voorud, ülempiir 32 ankrut, ühe LP ajapiir 15 s ja ekspordi ühesus-LP ajapiir 60 s. Põhivalimi täisjooks kestis umbes 11 minutit ja uuriv osa umbes 26 minutit.
-- **Artefaktid** [Katsekood](lp_blind_lookahead_experiment.py) · [Tõendite eksport](export_blind_lookahead_proofs.py) · [Duaali taastamine](diagnose_adaptive_duals.py)
+- **Artefaktid** [Katsekood](experiments/lp_blind_lookahead_experiment.py) · [Tõendite eksport](experiments/export_blind_lookahead_proofs.py) · [Duaali taastamine](sudoku_lp/diagnose_adaptive_duals.py)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -909,7 +909,7 @@ Sammu 14 kolme raske laua astme 2 tulemus on nüüd sõltumatult kontrollitud. E
 - **Commit** `21398d4c9515fa6ef2368d675c18e6b9038e783f`. Tõendid pärinevad sammu 14 commit'ist `f115ce56aa0e726067098f9e5fc1907d2a1f0fca`.
 - **Keskkond** Eksport kasutas Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS-i kaustast `.deps`. Kontrollija ja negatiivsed kontrollid kasutavad ainult Python 3.12 standardteeki käsuga `python -I -S`.
 - **Seemned** Juhuslikkust ei kasutatud.
-- **Artefaktid** [Ekspordikood](export_adaptive_certificate.py) · [Kontrollija](verify_adaptive_certificate.py) · [Negatiivsed kontrollid](check_verifier_tamper.py)
+- **Artefaktid** [Ekspordikood](sudoku_lp/export_adaptive_certificate.py) · [Kontrollija](verifier/verify_adaptive_certificate.py) · [Negatiivsed kontrollid](verifier/check_verifier_tamper.py)
 
 ```powershell
 python export_adaptive_certificate.py
@@ -994,7 +994,7 @@ Valimit ja tulemusi enam ümber ei klassifitseeri. 30 eelarvelauda on järelkont
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. Masin oli Intel i7-13700K (16 tuuma), kasutusel 14 töötajat. Kontrollija vajab ainult standardteeki. Ajad sõltuvad masinast ja koormusest, seega eelarvelaudade arv võib teises keskkonnas erineda.
 - **Seemned** Valimi seeme 20261128 ja skautimise seeme 0.
 - **Andmed** `data.zip` ei ole Gitis. Selle URL ja räsid on eespool ning skript kontrollib räsisid enne valimi loosimist. Tõendipaketid (umbes 4,7 MiB) asuvad Giti-välises kaustas `certificates_forum_sample/` ja need luuakse JSONL-failist uuesti käsuga `package`.
-- **Artefaktid** [Katsekood](lp_forum_sweep.py) · [Kontrollija](verify_adaptive_certificate.py) · [Negatiivsed kontrollid](check_verifier_tamper.py)
+- **Artefaktid** [Katsekood](experiments/lp_forum_sweep.py) · [Kontrollija](verifier/verify_adaptive_certificate.py) · [Negatiivsed kontrollid](verifier/check_verifier_tamper.py)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -1017,7 +1017,7 @@ Enne täiskäivitust fikseerisime commit'is `dda37f072cc8221c82a48393b05accf517b
 
 ### Metoodika
 
-- **Teostus.** [`lp_lookahead_warm.py`](lp_lookahead_warm.py) laadib iga vooru alguses kaks mudelit HiGHS-i, kumbki üks kord.
+- **Teostus.** [`lp_lookahead_warm.py`](experiments/lp_lookahead_warm.py) laadib iga vooru alguses kaks mudelit HiGHS-i, kumbki üks kord.
   - Liikumismudel lahendab \(\min\sum(p+q)\) tingimustel \(x-p+q=x_S\).
   - Pärast lahendi leidmist lisandub valede kandidaatide kaalu mudel.
 
@@ -1067,7 +1067,7 @@ Kasutame edaspidi `warm=True` vaikimisi, sest valik on identne ja jooks kiirem. 
   - `3e647cd452f4ea2522e2c3e0e91d64dab50137cf`: tulemused ja mõlema katse logid.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. [Sõltuvused](requirements-incremental.txt) Masin oli Intel i7-13700K ja katse töötas üksi ühes protsessis. Ajad sõltuvad masinast ja koormusest.
 - **Seemned** Põhivalimis skautimisseemned 0–4, rasketel laudadel seeme 0.
-- **Artefaktid** [Soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_warm_benchmark.py)
+- **Artefaktid** [Soe teostus](experiments/lp_lookahead_warm.py) · [Katsekood](experiments/lp_warm_benchmark.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1087,7 +1087,7 @@ Pärast uurivat profiili fikseerisime enne täiskäivitust commit'is `b8c0ae2234
 
 ### Metoodika
 
-- **Profiil (uuriv).** Kolme raske laua salvestatud ankrujadadest võtsime iga laua kohta neli skautimisfaasi olekut: 0, umbes kolmandik, umbes kaks kolmandikku ja viimane ankur enne lõppu. Igas olekus mõõtsime iga valimata ankru sooja trial-LP aega nelja osana: rea koostamine, HiGHS-i lisamine, simplex ning kustutamine koos baasi taastamisega. Lisaks loendasime simplex'i iteratsioonid. [Profiili kood](profile_lookahead_trials.py)
+- **Profiil (uuriv).** Kolme raske laua salvestatud ankrujadadest võtsime iga laua kohta neli skautimisfaasi olekut: 0, umbes kolmandik, umbes kaks kolmandikku ja viimane ankur enne lõppu. Igas olekus mõõtsime iga valimata ankru sooja trial-LP aega nelja osana: rea koostamine, HiGHS-i lisamine, simplex ning kustutamine koos baasi taastamisega. Lisaks loendasime simplex'i iteratsioonid. [Profiili kood](experiments/profile_lookahead_trials.py)
 - **Eelsõel.** Hoiame fikseerituna jooksva LP-punkti \(x_S\) ja selle paarimuutujate väärtused \(y^\*\). Seejärel küsime, kas ankru \(a\) korrutisvõrrandid on rahuldatavad ainult tema uute paariveergude abil. Tegu on väikese lubatavus-LP-ga, milles on umbes 300 rida. Kui vastus on jah, jääb punkt \((x_S,y^\*)\) laiendatud mudelis lubatavaks. Siis on vähim liikumine null ja ka valede kandidaatide maksimaalne kaal ei vähene. Selline ankur saab skoori \((0,0)\) ilma trial-LP-ta. Kui vastus on ei, otsustab trial-LP nagu varem. Lubatavuse tolerants oli \(10^{-9}\).
 - **Liides.** Uus valik on `run(..., warm=True, screen=True)`. Vaikeväärtustega andis `run()` sammu 14 tulemuse muutmata.
 
@@ -1144,7 +1144,7 @@ Samme 17 ja 18 kokku võttes ei vähenda aega märkimisväärselt ei soe käivit
   - `693a948ecd538e349ff97f6177184916566a6299`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja katse töötas ühes protsessis. Ajad sõltuvad masinast ja koormusest. Sammus 17 kestis Norvigi nr 2 soe jooks 184 s, siin 237 s.
 - **Seemned** Põhivalimis skautimisseemned 0–4, rasketel laudadel seeme 0.
-- **Artefaktid** [Profiili kood](profile_lookahead_trials.py) · [Profiil](results/step18/lp_lookahead_profile.json) · [Eelsõel ja soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_screen_benchmark.py)
+- **Artefaktid** [Profiili kood](experiments/profile_lookahead_trials.py) · [Profiil](results/step18/lp_lookahead_profile.json) · [Eelsõel ja soe teostus](experiments/lp_lookahead_warm.py) · [Katsekood](experiments/lp_screen_benchmark.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1270,7 +1270,7 @@ Ulatus: üks skautimisseeme valimites B ja C, ajad mõõdetud 14-kordse koormuse
   - `718d7e1c2c023b5c8dc996226a02773656881369`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K, kasutusel 14 töötajat.
 - **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0.
-- **Artefaktid** [Katsekood](lp_batch_benchmark.py) · [Valikureeglid](lp_blind_lookahead_experiment.py)
+- **Artefaktid** [Katsekood](experiments/lp_batch_benchmark.py) · [Valikureeglid](experiments/lp_blind_lookahead_experiment.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1362,7 +1362,7 @@ Edasised suunad:
   - `d6431b36d772014c69abe19c5978eb0baf69dcef`: salvestatud skoorid (2,5 MiB) ja analüüsi tulemus.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 9 paralleelset protsessi.
 - **Seemned** Skautimisseeme 0.
-- **Artefaktid** [Salvestus ja analüüs](lp_score_stability.py) · [Soe teostus koos kontrollpunktidega](lp_lookahead_warm.py)
+- **Artefaktid** [Salvestus ja analüüs](experiments/lp_score_stability.py) · [Soe teostus koos kontrollpunktidega](experiments/lp_lookahead_warm.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1473,7 +1473,7 @@ Edasi ei kuhja me uusi ennustajaid. Esmalt mõtleme ümber, mida ankru kasulikku
   - `2531a8069d6e6f1d905827b47a4a521701ab4344`: A-osa, B-osa algne väljund, märgiparandus ja parandatud kokkuvõte.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. B-osas kasutati 14 töötajat.
 - **Seemned** Permutatsioonid ja valim seemnega 291130, skautimissiht seemnega 0.
-- **Artefaktid** [Analüüsikood](lp_activation_analysis.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
+- **Artefaktid** [Analüüsikood](experiments/lp_activation_analysis.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
 
 ```powershell
 python lp_activation_analysis.py a --output lp_activation_part_a.json
@@ -1572,7 +1572,7 @@ Järgmise sammuna kaalume kahte suunda:
   - `53288b29e85a03b2799f1e47c0661ed03ff356ab`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat. Kogu jooks kestis umbes 37 minutit.
 - **Seemned** Suunad ja kandidaadid seemnega \(291131+\text{oleku indeks}\). Olekud pärinevad sammu 20 skautimisseemnega 0 trajektooridelt.
-- **Artefaktid** [Katsekood](lp_utility_metrics.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
+- **Artefaktid** [Katsekood](experiments/lp_utility_metrics.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1675,7 +1675,7 @@ Korduv koosseis (lahtrikorrutised ülekaalus, plokikorrutised alakaalus) jääb 
   - `33c7a2d53a397950f750eefbd39f7888e48b5e53`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. B-osa kestis 41 s.
 - **Seemned** Skautimissiht seemnega 0. Muud juhuslikkust ei kasutatud.
-- **Artefaktid** [Analüüsikood](lp_dual_structure.py)
+- **Artefaktid** [Analüüsikood](experiments/lp_dual_structure.py)
 
 ```powershell
 python lp_dual_structure.py a --output lp_dual_structure_a.json
@@ -1801,7 +1801,7 @@ Täisarvulisuse suund on esimene muudatus pärast sammu 14, mis lahendas varem l
   - 24b: `96aedec47840e782c4b677dc79adda83c3d2931e` (eelregistreering ja `scout_mode`) ja `100c86f79ec70644bcbdd3cdccd5d26f3610de4e` (tulemused).
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat.
 - **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0. `ids_mix` juhuslik komponent on sama seemnega skautimissuund.
-- **Artefaktid** [24a kood](lp_constraint_kinds.py) · [24b kood](lp_ids_benchmark.py) · [Skautimisrežiimid](lp_blind_lookahead_experiment.py)
+- **Artefaktid** [24a kood](experiments/lp_constraint_kinds.py) · [24b kood](experiments/lp_ids_benchmark.py) · [Skautimisrežiimid](experiments/lp_blind_lookahead_experiment.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1829,7 +1829,7 @@ Skript koostas iga lõppmudeli ainult ankrujada põhjal, lahendas ühesus-LP ja 
 
 Kõigi nelja tõendi HiGHS-i duaal ratsionaliseerus otse. Kontrollija kinnitas ka propagatsiooni välistused: 287 välistust laual nr 33 ja 285 laual nr 88. Tingimuslikke välistusi neil laudadel ei olnud. Sammu 15 negatiivsed kontrollid lükkasid laudade nr 33 ja 88 `ids` pakettide puhul tagasi kõik muudetud koopiad.
 
-**Laud nr 88 on seega sõltumatult kinnitatud uus juht, kus astme 2 relaksatsioon otsustab raske Sudoku ühesuse.** Sammudes 16 ja 19 seda lauda lahendada ei õnnestunud. [Tõendid](results/step25/lp_ids_proofs.json) · [Teostus](export_ids_proofs.py)
+**Laud nr 88 on seega sõltumatult kinnitatud uus juht, kus astme 2 relaksatsioon otsustab raske Sudoku ühesuse.** Sammudes 16 ja 19 seda lauda lahendada ei õnnestunud. [Tõendid](results/step25/lp_ids_proofs.json) · [Teostus](experiments/export_ids_proofs.py)
 
 ### 25b · Insenerivõlg
 
@@ -1898,7 +1898,7 @@ Ulatus: üks seeme ja kuus C-lauda. Varem kogutud lahtrid on mõõdetud eri päe
   - `64ffd8edebf237b56ecab8e840a18aa55823481b`: 25c tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat. Tõendipaketid asuvad Gitist väljas kaustas `certificates_forum_sample/` ja need luuakse uuesti käsuga `python export_ids_proofs.py`.
 - **Seemned** A-valimis skautimisseemned 0–4, B- ja C-valimis seeme 0.
-- **Artefaktid** [Tõendite eksport](export_ids_proofs.py) · [2 × 2 kood](lp_ids_batch_benchmark.py)
+- **Artefaktid** [Tõendite eksport](experiments/export_ids_proofs.py) · [2 × 2 kood](experiments/lp_ids_batch_benchmark.py)
 
 ```powershell
 python export_ids_proofs.py
@@ -1975,7 +1975,7 @@ Keskmine ankrute arv oli `ids` puhul 24,3, `ids_batch2` puhul 29,2 ja `batch2` p
 - **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K, kasutusel 14 töötajat.
 - **Seemned:** skautimisseeme 0.
 - **Tõendipaketid:** asuvad Gitist väljas kaustas `certificates_forum_sample/`.
-- **Artefaktid:** [Katsekood](lp_portfolio_benchmark.py) · [Analüüs](lp_portfolio_analysis.py) · [Tõendite eksport](export_ids_proofs.py)
+- **Artefaktid:** [Katsekood](experiments/lp_portfolio_benchmark.py) · [Analüüs](experiments/lp_portfolio_analysis.py) · [Tõendite eksport](experiments/export_ids_proofs.py)
 
 ```powershell
 $env:PYTHONPATH = ".deps"
@@ -2076,9 +2076,9 @@ Kontrollisime kahte eri küsimust. Samm 27a uurib **piisavust**: kas lahendamata
 | Sond | Tulemus |
 | --- | --- |
 | HiGHS-i duaali nullist erinevad read | 19 032 rida, mis puudutavad 228 ankrut 232-st |
-| Nende 228 ankru mudel, duaalsimpleks (amendment 1, [kood](lp_full_sa2_reduce.py)) | väärkaal 7,1·10⁻⁹, täpset duaali pole |
-| Ankrud duaalmassi järgi, top-k ([kood](lp_full_sa2_rank_probe.py)) | k = 16: väärkaal 52,5; k = 32: 51,8; k = 64: 48,1; k = 96: 43,5 |
-| ℓ1-minimaalne duaal täismudelil, \(b^\top y \ge -10^{-9}\) ([kood](lp_full_sa2_l1_probe.py)) | 638 s, 18 169 tugirida, 228 ankrut, max \(\lvert y\rvert\) = 84; alammudel jälle ilma täpse duaalita |
+| Nende 228 ankru mudel, duaalsimpleks (amendment 1, [kood](experiments/lp_full_sa2_reduce.py)) | väärkaal 7,1·10⁻⁹, täpset duaali pole |
+| Ankrud duaalmassi järgi, top-k ([kood](experiments/lp_full_sa2_rank_probe.py)) | k = 16: väärkaal 52,5; k = 32: 51,8; k = 64: 48,1; k = 96: 43,5 |
+| ℓ1-minimaalne duaal täismudelil, \(b^\top y \ge -10^{-9}\) ([kood](experiments/lp_full_sa2_l1_probe.py)) | 638 s, 18 169 tugirida, 228 ankrut, max \(\lvert y\rvert\) = 84; alammudel jälle ilma täpse duaalita |
 
 HiGHS-i duaali suurimad absoluutväärtused olid umbes 4·10⁵.
 
@@ -2165,7 +2165,7 @@ Edukate jooksude omavaheline keskmine kattuvus oli 0,38, ebaõnnestunute oma 0,0
   - `92c9742c9bf394233e03284ea443773963560e5d`: tulemused, sondid ja analüüs.
 - **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K. Täismudeli lahendid (`*_full_solve.npz`) asuvad Gitist väljas kaustas `certificates_forum_sample/`.
 - **Seemned:** 27a ei kasuta juhuslikkust. 27b kasutab skautimisseemneid 0–9 ning sunnitud ankruid `Random(1000).sample` ja `Random(2000 + i)`.
-- **Artefaktid:** [Täismudeli kood](lp_full_sa2_check.py) · [Varajaste valikute kood](lp_early_choice_experiment.py) · [Analüüs](lp_early_choice_analysis.py)
+- **Artefaktid:** [Täismudeli kood](experiments/lp_full_sa2_check.py) · [Varajaste valikute kood](experiments/lp_early_choice_experiment.py) · [Analüüs](experiments/lp_early_choice_analysis.py)
 
 ```powershell
 $env:PYTHONPATH = ".deps"
@@ -2220,7 +2220,7 @@ Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka 
 - **H2 lükati ümber:** 0,61 jäi kaugele alla 0,90.
 - **H3 leidis kinnitust:** 0,18 > 0,13.
 
-**Eelregistreerimata uuriv lisa:** recall suurema k korral. [Kõverad](results/step28/lp_vector_prefilter_curve.json) · [Kood](lp_vector_prefilter_curve.py)
+**Eelregistreerimata uuriv lisa:** recall suurema k korral. [Kõverad](results/step28/lp_vector_prefilter_curve.json) · [Kood](experiments/lp_vector_prefilter_curve.py)
 
 | k | 30 | 40 | 60 | 80 | 120 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -2256,7 +2256,7 @@ Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka 
   - `30b94a7afa48926a067bd5d41249fb31a190c4fc`: tunnused, tulemused ja uurivad kõverad.
 - **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Tunnuste arvutamine võttis 9 protsessiga mõne minuti, analüüs mõne sekundi.
 - **Seemned:** kirje skautimisseeme 0. Analüüs juhuslikkust ei kasuta.
-- **Artefaktid:** [Katsekood](lp_vector_prefilter.py) · [Sammu 20 kirje](results/step20/lp_score_record.jsonl)
+- **Artefaktid:** [Katsekood](experiments/lp_vector_prefilter.py) · [Sammu 20 kirje](results/step20/lp_score_record.jsonl)
 
 ```powershell
 $env:PYTHONPATH = ".deps"
@@ -2271,7 +2271,7 @@ python lp_vector_prefilter_curve.py
 
 Selle asemel ehitasime täpse tõendi ise. Kui tõstetud lahend \(x^*\) on täismudeli ainus optimum, annab Goldmani–Tuckeri range komplementaarsuse teoreem optimaalse duaali \(y\), millel kehtib \(A_T^\top y = c_T\) lahendi toel \(T\) ja kõigil ülejäänud veergudel on rangelt positiivne vahe. Sellist duaali ümardamine ei riku. Ümardamise järel tuleb täpselt taastada ainult võrdused \(T\)-l. Kui need kehtivad täpselt, siis \(b^\top y = (Ax^*)^\top y = c^\top x^* = 0\).
 
-**Metoodika.** [Teostus](lp_strict_dual.py) · [Jooks](lp_full_sa2_exact.py)
+**Metoodika.** [Teostus](sudoku_lp/lp_strict_dual.py) · [Jooks](experiments/lp_full_sa2_exact.py)
 
 1. **Range vahega duaal.** Lahendasime LP: maksimeerida \(\delta\) tingimustel \(A_T^\top y = c_T\), \(A_N^\top y + \delta \le c_N\), \(\lvert y\rvert \le 10^4\), \(\delta \le 1\). Lahendaja oli HiGHS-i sisepunktimeetod ilma crossover'ita, sest sisepunkt sobib siia isegi paremini kui tipp.
 2. **Ümardamine.** \(y\) ümardati võrele \(1/2^{32}\).
@@ -2360,7 +2360,7 @@ python -I -S check_verifier_tamper.py certificates_forum_sample\forum1106_196_fu
 \[
 \min \sum_a w_a t_a \quad\text{tingimustel}\quad A_T^\top y = c_T,\; A_N^\top y \le c_N,\; \lvert y_r\rvert \le t_{\text{ankur}(r)} .
 \]
-See on ankrute arvu kumer asendaja. Baasridu ei karistatud. Lahendaja oli HiGHS-i sisepunktimeetod koos crossover'iga. Kaalud olid voorus 0 kõik 1, järgmistes voorudes \(w_a = 1/(t_a + 10^{-3})\). Voore oli kuni kolm. [Kood](lp_group_sparse_dual.py)
+See on ankrute arvu kumer asendaja. Baasridu ei karistatud. Lahendaja oli HiGHS-i sisepunktimeetod koos crossover'iga. Kaalud olid voorus 0 kõik 1, järgmistes voorudes \(w_a = 1/(t_a + 10^{-3})\). Voore oli kuni kolm. [Kood](experiments/lp_group_sparse_dual.py)
 
 **Amendment 1** (commit `7c46d5b9682f0971ee08b77802a8c4e08a02d928`). Esimeses katses andis voor 0 220 ankrut 2 171 sekundiga. Seejärel hakkas skript ilma ajapiirita kontrollima 220 ankru alammudelit, mis on peaaegu täismudel. Kasutaja palvel jooks peatati. Täiendus:
 
@@ -2394,7 +2394,7 @@ Kordusjooksu voor 0 kordas esimese katse tulemust, 220 ankrut. **H1 lükati ümb
 
 **Küsimus**, kirja pandud enne jooksu (commit `b8a20da`): kas vahepealsete relaksatsioonide määramatus on koondunud vähestesse suundadesse ja kas see erineb lühikese tõendiga laua nr 219 ning tõenäoliselt pika tõendiga laua nr 196 vahel?
 
-**Metoodika.** Mõlemal laual järgiti sammu 26 `ids`-jooksu ankrujada. Pärast 0, 5, 10, 15 ja 20 ankrut lahendati mudel 32 juhusliku Gaussi sihifunktsiooniga. Isotroopse müra null-mudel oli 32 Gaussi punkti samas ruumis. [Kood](lp_covariance_dimension.py) · [Tulemused](results/step30/lp_covariance_dimension.json)
+**Metoodika.** Mõlemal laual järgiti sammu 26 `ids`-jooksu ankrujada. Pärast 0, 5, 10, 15 ja 20 ankrut lahendati mudel 32 juhusliku Gaussi sihifunktsiooniga. Isotroopse müra null-mudel oli 32 Gaussi punkti samas ruumis. [Kood](experiments/lp_covariance_dimension.py) · [Tulemused](results/step30/lp_covariance_dimension.json)
 
 **Tulemused.**
 
@@ -2410,7 +2410,7 @@ Laual nr 196 langes koguvariatsioon 20 ankru jooksul 11,9-lt 9,7-le.
 
 ### 30c · Kovariatsiooni stabiilsus valimi suuruse järgi (kirjeldav)
 
-**Küsimus**, kirja pandud enne jooksu (commit `9fa1397`): millised kovariatsioonist tuletatud suurused stabiliseeruvad valimi kasvades? Kasutaja tegi ettepaneku mõõta eraldi omavektoreid, alamruumi, kandidaatide skoore ja spektrit. Võrdlesime kahte sõltumatut valimit suurusega n = 16, 32, 64 ja 128. Olekud olid laual nr 219 pärast 0, 5 ja 10 ankrut ning laual nr 196 pärast 0, 10 ja 20 ankrut. Võrdluseks oli isotroopne null-mudel. [Kood](lp_covariance_stability.py) · [Tulemused](results/step30/lp_covariance_stability.json)
+**Küsimus**, kirja pandud enne jooksu (commit `9fa1397`): millised kovariatsioonist tuletatud suurused stabiliseeruvad valimi kasvades? Kasutaja tegi ettepaneku mõõta eraldi omavektoreid, alamruumi, kandidaatide skoore ja spektrit. Võrdlesime kahte sõltumatut valimit suurusega n = 16, 32, 64 ja 128. Olekud olid laual nr 219 pärast 0, 5 ja 10 ankrut ning laual nr 196 pärast 0, 10 ja 20 ankrut. Võrdluseks oli isotroopne null-mudel. [Kood](experiments/lp_covariance_stability.py) · [Tulemused](results/step30/lp_covariance_stability.json)
 
 **Tulemused** (vahemikud olekute üle):
 
@@ -2608,7 +2608,7 @@ Mõlemad katsed eelregistreeriti commit'is `e7bdaa2f09262fd822861e184eeb7dee8341
 - **H1.** Vähemalt kahel lühikese tõendiga laual jõuab \(C_{ii}\) täpse tõendini kuni 128 ankruga ja kiiremini kui juhuslik järjestus ja prioriteet.
 - **H2.** Vähemalt ühel pika tõendiga laual jõuab mõni järjestus täpse tõendini kuni 128 ankruga.
 
-[Kood](lp_doubling.py) · [Tulemused](results/step31/lp_doubling.json) · [Edenemine](results/step31/lp_doubling_progress.log)
+[Kood](experiments/lp_doubling.py) · [Tulemused](results/step31/lp_doubling.json) · [Edenemine](results/step31/lp_doubling_progress.log)
 
 **Kaks disainiviga, mis avastati jooksu ajal ja mida eelregistreeringust ei parandatud:**
 
@@ -2746,7 +2746,7 @@ Lisaks märkisime juba sammus 31, et nulli lävi \(10^{-9}\) oli failis `lp_doub
 - juhuslik, seemned 0–4;
 - kihistatud juhuslik, seemned 0–2: lahtreid läbitakse juhuslikus tsüklis.
 
-1. osas arvutati iga järjestuse esimese 128 ankru statistika. 2. osas lahendati 128 ankru mudeli skautimis-LP ja, kui punkt oli täisarvuline, ka ühesus-LP. **Piisav** tähendab täisarvulist punkti ja väärkaalu kuni \(10^{-6}\). 2. osa jooksis üksi, 10 töötajaga, kokku 55 tööd ja vigu ei olnud. [Kood](lp_ordering_diagnostic.py) · [1. osa](results/step32/lp_ordering_diagnostic_stats.json) · [2. osa](results/step32/lp_ordering_diagnostic_solve.json)
+1. osas arvutati iga järjestuse esimese 128 ankru statistika. 2. osas lahendati 128 ankru mudeli skautimis-LP ja, kui punkt oli täisarvuline, ka ühesus-LP. **Piisav** tähendab täisarvulist punkti ja väärkaalu kuni \(10^{-6}\). 2. osa jooksis üksi, 10 töötajaga, kokku 55 tööd ja vigu ei olnud. [Kood](experiments/lp_ordering_diagnostic.py) · [1. osa](results/step32/lp_ordering_diagnostic_stats.json) · [2. osa](results/step32/lp_ordering_diagnostic_solve.json)
 
 **Tulemused, 1. osa** (vahemikud üle viie laua):
 
@@ -2784,7 +2784,7 @@ Ebaõnnestumised väljaspool \(C_{ii}\) kõrget järjestust:
 
 **Korrelatsioon ja piisavus**, kirjeldav analüüs kõigil 55 hulgal: kui \(C_{ii}\) kõrge järjestus välja jätta, on ebaõnnestunud hulkade keskmine \(\lvert\text{corr}\rvert\) 0,115 ja piisavate oma 0,117. **Korrelatsioon ei ennusta piisavust.**
 
-**Eelregistreerimata uuriv lisa.** Kontrollisime, mitu laua 40 väikseima dispersiooniga kandidaadist on igas hulgas. [Kood](lp_ordering_lowvar_check.py) · [Tulemused](results/step32/lp_ordering_lowvar_check.json)
+**Eelregistreerimata uuriv lisa.** Kontrollisime, mitu laua 40 väikseima dispersiooniga kandidaadist on igas hulgas. [Kood](experiments/lp_ordering_lowvar_check.py) · [Tulemused](results/step32/lp_ordering_lowvar_check.json)
 
 - \(C_{ii}\) kõrge: **0** 40-st igal laual;
 - \(C_{ii}\) madal: 40;
@@ -2849,7 +2849,7 @@ Järjestused:
 - juhuslik, seemned 0–2;
 - `lowvar_zero`, `lowvar_mid` ja `lowvar_one`: kõigepealt valitud \(\mu\)-rühm kasvava \(C_{ii}\) järgi, seejärel ülejäänud kasvava \(C_{ii}\) järgi.
 
-Iga mudeli juures lahendati pime skautimis-LP seemnega 0. Tugevuse diagnostikaks arvutati ka suurim väärkaal teadaoleva lahendi suhtes. Seda ei kasutatud kunagi valikuks. **Piisav** tähendab täisarvulist skautimispunkti ja väärkaalu kuni \(10^{-6}\). Rasked etapid jooksid üksteise järel, kumbki üksi 10 töötajaga. [Kood](lp_lowvar_study.py)
+Iga mudeli juures lahendati pime skautimis-LP seemnega 0. Tugevuse diagnostikaks arvutati ka suurim väärkaal teadaoleva lahendi suhtes. Seda ei kasutatud kunagi valikuks. **Piisav** tähendab täisarvulist skautimispunkti ja väärkaalu kuni \(10^{-6}\). Rasked etapid jooksid üksteise järel, kumbki üksi 10 töötajaga. [Kood](experiments/lp_lowvar_study.py)
 
 ### Tulemused
 
@@ -2949,7 +2949,7 @@ python lp_lowvar_study.py generalize
 
 Mõlemad salvestati enne vastava etapi käivitamist. Enne põhiregistreeringut tehti üks proovijooks: laud nr 219 `var_low` järjestusega ja `top95` nr 1.
 
-**Hüpotees.** Sammus 33 oli piisavus ainult arvuline. Siin kontrollisime kogu ahelat koos täpsete tõenditega. [Kood](lp_lowvar_pipeline.py)
+**Hüpotees.** Sammus 33 oli piisavus ainult arvuline. Siin kontrollisime kogu ahelat koos täpsete tõenditega. [Kood](experiments/lp_lowvar_pipeline.py)
 
 1. Baasmudeli 128 Gaussi sihiga LP-punktist arvutatakse \(C_{ii}\) ja \(\mu\).
 2. Järjestus: `var_low` (väikseim dispersioon enne) või `lowvar_mid` (stabiilselt murdarvulised enne).
@@ -3036,7 +3036,7 @@ python lp_lowvar_pipeline.py tdoku --zip <path to data.zip>
 
 ## 2026-11-30 · 35 · Miks väikese dispersiooniga ankrud aitavad: rollid olemasolevates tõendites
 
-**Hüpotees.** Sammud 32–33 näitasid, et väikese dispersiooniga ankrud kannavad tõendis suurt duaalmassi, aga mitte miks. Kontrollisime kahte konkureerivat mehhanismi. Uusi LP-sid ei lahendatud: kasutasime ainult olemasolevaid täpseid tõendeid. Eelregistreering on commit'is `9ade4e2` ([kood](lp_mechanism.py)).
+**Hüpotees.** Sammud 32–33 näitasid, et väikese dispersiooniga ankrud kannavad tõendis suurt duaalmassi, aga mitte miks. Kontrollisime kahte konkureerivat mehhanismi. Uusi LP-sid ei lahendatud: kasutasime ainult olemasolevaid täpseid tõendeid. Eelregistreering on commit'is `9ade4e2` ([kood](experiments/lp_mechanism.py)).
 
 Ankru rida \((a, g)\) on \(-x_a + \sum_{i \in g} x_{ai} = 0\). Tõendis \(c\cdot x - y^\top(Ax-b) \ge 0\) on real kaks võimalikku rolli:
 
@@ -3102,7 +3102,7 @@ python lp_mechanism.py
 
 ## 2026-11-30 · 36 · Ridade ablatsioon väikese dispersiooniga ankrutes
 
-**Hüpotees.** Samm 35 näitas korrelatsiooni kaudu, et väikese dispersiooniga ankrute read täidavad tõendis paaride piiraja rolli. Täpsustatud oletus oli: piiramine on vajalik eelkõige neis ridades, kus partner on ebakindel. Seda kontrollisime põhjuslikult, eemaldades ridu ja lahendades mudeli uuesti. Kui oletus peab paika, saab ridu valida ka ankru sees. Eelregistreering on commit'is `a788706` ([kood](lp_row_ablation.py)).
+**Hüpotees.** Samm 35 näitas korrelatsiooni kaudu, et väikese dispersiooniga ankrute read täidavad tõendis paaride piiraja rolli. Täpsustatud oletus oli: piiramine on vajalik eelkõige neis ridades, kus partner on ebakindel. Seda kontrollisime põhjuslikult, eemaldades ridu ja lahendades mudeli uuesti. Kui oletus peab paika, saab ridu valida ka ankru sees. Eelregistreering on commit'is `a788706` ([kood](experiments/lp_row_ablation.py)).
 
 **Metoodika.**
 
@@ -3178,7 +3178,7 @@ python lp_row_ablation.py
 - Laud võeti kasutaja pildilt ja kasutaja kinnitas, et see on õigesti sisestatud. Artikli ruudustikuga seda ei kõrvutatud.
 - Laud on `7....9.5..1.....3...23..7....45...7.8.....2.......64...9..1.....8..6......54....7`, antud numbreid on 22.
 - Kasutati sama koodi mis sammu 34 Norvigi ja Tdoku etapis (`collection_job`), järjestused `var_low` ja `lowvar_mid`.
-- Lisaks proovisime varianti ilma vasaku ülanurga 7-ta, mida on uuritud ka artiklis [1]. [Kood](lp_user_puzzle.py)
+- Lisaks proovisime varianti ilma vasaku ülanurga 7-ta, mida on uuritud ka artiklis [1]. [Kood](experiments/lp_user_puzzle.py)
 
 ### Tulemused
 
@@ -3222,7 +3222,7 @@ python lp_user_puzzle.py
 
 ## 2026-11-30 · 38 · Partneri stabiilsus või suletud paarid: sobitatud ridade ablatsioon
 
-**Hüpotees.** Sammus 36 olid hädavajalikud read, mille partnerid on stabiilsed. Uuriv lisa näitas aga, et nende ridade partnerid on sagedamini ise ankrud, ehk paarid on „suletud“. Kumb omadus loeb? Eraldasime need sobitatud eemaldamisega. Eelregistreering on commit'is `42800e3` ([kood](lp_row_closure.py)).
+**Hüpotees.** Sammus 36 olid hädavajalikud read, mille partnerid on stabiilsed. Uuriv lisa näitas aga, et nende ridade partnerid on sagedamini ise ankrud, ehk paarid on „suletud“. Kumb omadus loeb? Eraldasime need sobitatud eemaldamisega. Eelregistreering on commit'is `42800e3` ([kood](experiments/lp_row_closure.py)).
 
 **Metoodika.**
 
@@ -3318,7 +3318,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 - **Kõige lähem eelkäija on Sherali ja Lee (1996).** Sudoku kandidaadimudel on hulgapartitsioneerimise ülesanne \(Ax=\mathbf{1},\ x\in\{0,1\}^n\). Artikli §3 spetsialiseerib RLT samale ülesandeklassile, sealhulgas ühisest võrrandist tulenevatele nullkorrutistele. §5 soovitab osalist tõstet suure mudeli vältimiseks. Valikusignaal on ühes baasmudeli optimaalses tipupunktis murdarvuliseks jäänud muutujad ja eesmärk see punkt välistada. Projekti `var_low` järjestab kandidaadid 128 juhusliku sihifunktsiooniga LP optimumidest mõõdetud dispersiooni järgi, väikseim enne. Selle konkreetse valikureegli eelkäijat otsing ei leidnud. Ka hilisem RLT lõigete genereerimine kasutab sageli parajasti nähtava punkti rikkumisi. [Sherali ja Lee 1996](https://doi.org/10.1016/0166-218X(95)00060-5) · [Balas, Ceria ja Cornuéjols 1993](https://doi.org/10.1007/BF01581273) · [Bestuzheva, Gleixner ja Achterberg 2024](https://arxiv.org/abs/2211.13545)
 - **Sudoku LP ja ühesus on varasem uurimissuund.** Provan (2009) tõestab teatud reeglitega lahenduvate laudade puhul baasmudeli ühesuse. Dukes ja Nimegeers (2024) uurivad baasmudeli spektrit ja suuremate hõredate Sudoku ülesannete murdarvulist täiendamist. Williams (2026, eeltrükk) võrdleb lahendi leidmist ja ühesuse tõendamist MILP-i ja CP-SAT-iga. Läbivaadatud tööd ei anna projektiga kattuvat raske 9 × 9 valimi SA-2 täpsuse eksperimenti. Algne SA-hierarhia ja täpse ratsionaalse LP lahendamise põhimõtted on varasemad. [Provan 2009](https://doi.org/10.4169/193009709X460822) · [Dukes ja Nimegeers 2024](https://arxiv.org/abs/2310.15279) · [Williams 2026](https://arxiv.org/html/2610.37411v1) · [Sherali ja Adams 1990](https://doi.org/10.1137/0403036) · [Gleixner, Steffy ja Wolter 2016](https://doi.org/10.1287/ijoc.2016.0692)
 - **Dispersioonisignaali eristus.** Juhuslike lineaarsete sihtide kaudu tippude leidmine on tuntud. Isotroopse Gaussi korral kaalub valim tippe nende normaalkoonuste nurkade järgi. Meie skoor eelistab kandidaate, mis neis optimumides vähe muutuvad. Sammu 33 järgi on need sageli nullilähedased ning dispersioon ja \(\mu(1-\mu)\) olid viiel uuritud laual korrelatsioonis 0,75–0,88. Sammus 34 said 55 lauda täpse tõendi kuni 128 ankruga, neist 23 olid eeltöötluse järel lahtised lauad teisest Tdoku kogust. Kaks järjestust andsid algsel 30 eelarvelaual mõlemad 30/30. 85 paketti sisaldavad sama laua kordusi eri järjestustega. [Damle ja Sun 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6393938/) · [Sammu 33 artefakt](results/step33/lp_lowvar_meanvar.json) · [Sammu 34 kontrollilogi](results/step34/lp_lowvar_pipeline_standalone.log)
-- **Mitme lahendi puhul on kumera katte kontroll standardne polüeedrigeomeetria.** Uudsuse kandidaat on empiiriline leid, et konkreetsetel mitme lahendiga Sudoku laudadel võib juba osalise või täieliku SA-2 kandidaadiprojektsioon olla täpselt lahendite kumer kate. Sammu 39 vahearuandes oli vaatamise hetkel 8/17 lõpetatud lauda, kõigil jooksu järgi täpsed kontrollid. Praegune aruanne talletab duaali diagnostika ega talleta duaalkordajaid korduskontrolliks. Eeltöötluse eemaldamised vajavad samuti koos väljundiga kontrollitavaid tõendeid. Samm 39 oli pooleli ja selle lõpptulemust selles sissekandes ei hinnatud. [Avis ja Fukuda 1992](https://doi.org/10.1007/BF02293050) · [Sammu 39 kood](lp_multi_solution.py)
+- **Mitme lahendi puhul on kumera katte kontroll standardne polüeedrigeomeetria.** Uudsuse kandidaat on empiiriline leid, et konkreetsetel mitme lahendiga Sudoku laudadel võib juba osalise või täieliku SA-2 kandidaadiprojektsioon olla täpselt lahendite kumer kate. Sammu 39 vahearuandes oli vaatamise hetkel 8/17 lõpetatud lauda, kõigil jooksu järgi täpsed kontrollid. Praegune aruanne talletab duaali diagnostika ega talleta duaalkordajaid korduskontrolliks. Eeltöötluse eemaldamised vajavad samuti koos väljundiga kontrollitavaid tõendeid. Samm 39 oli pooleli ja selle lõpptulemust selles sissekandes ei hinnatud. [Avis ja Fukuda 1992](https://doi.org/10.1007/BF02293050) · [Sammu 39 kood](experiments/lp_multi_solution.py)
 
 **Interpretatsioon.** Kõige paremini piiritletud võimalik panus on mitme juhusliku baasmudeli optimumi põhjal arvutatud madala dispersiooni kasutamine osalise RLT ankrute valikuks koos kontrollitava täpsuse mõõtmisega. Hõreda tõste idee ise on otseselt kaetud varasema tööga. Üksikutel laudadel tõestatud täpsus on kinnitav eksperimentaalne tulemus. Universaalne 9 × 9 väide ja meetodi ülekantavus teistele hulgapartitsioneerimise ülesannetele on lahtised. Sammu 38 ablatsioon toetab stabiilsete partneritega ridade rolli uuritud mudelites. Tõendi täpsem mehhanism vajab eraldi kontrolli.
 
@@ -3330,7 +3330,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 ## 2026-11-30 · 39 · Mitme lahendiga lauad: kõigi lahendite leidmine ja arvu tõestamine ilma hargnemiseta
 
-**Hüpotees.** Kas SA-2 projektsioon kandidaatidele \(P\) võrdub mitme lahendiga laudadel lahendite kumera kattega \(\operatorname{conv}(S)\)? Kui jah, saab kõik lahendid leida juhusliku sihiga LP-de tippudest. Nende arvu saab tõestada täpsete duaalidega, ilma diskreetse hargnemiseta. Eelregistreering on commit'is `316a2af` ([kood](lp_multi_solution.py)) ja kavandatud suund on kirjas eespool.
+**Hüpotees.** Kas SA-2 projektsioon kandidaatidele \(P\) võrdub mitme lahendiga laudadel lahendite kumera kattega \(\operatorname{conv}(S)\)? Kui jah, saab kõik lahendid leida juhusliku sihiga LP-de tippudest. Nende arvu saab tõestada täpsete duaalidega, ilma diskreetse hargnemiseta. Eelregistreering on commit'is `316a2af` ([kood](experiments/lp_multi_solution.py)) ja kavandatud suund on kirjas eespool.
 
 - **H1:** vähemalt 12/17 lauda jõuab mingil mudeli suurusel arvulise võrduseni \(P = \operatorname{conv}(S)\), kus \(|S|\) on võrdlusarv.
 - **H2:** vähemalt 10/17 laual saab iga lõppkontroll täpse tõendi.
@@ -3365,7 +3365,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 - **Peatamine:**
   - Jooks peatati kokkuleppel umbes 6 h 10 min järel.
   - Laud nr 339−62 jäi lõpetamata ja selle kohta kirjet ei ole.
-  - Peatamise tõttu `main()` kokkuvõtet ei kirjutanud. [Kokkuvõtte skript](lp_multi_solution_summarize.py) arvutab sama koodiga JSONL-ist faili `lp_multi_solution.json`.
+  - Peatamise tõttu `main()` kokkuvõtet ei kirjutanud. [Kokkuvõtte skript](experiments/lp_multi_solution_summarize.py) arvutab sama koodiga JSONL-ist faili `lp_multi_solution.json`.
 
 ### Tulemused
 
@@ -3505,7 +3505,7 @@ Kava pakkus kasutaja kirjanduse eelotsingu põhjal. Minu kommentaarid on kirjas 
   - `docs/`: `ADAPTIVE_CERTIFICATE.md`, `related_work_sources.json` ja `preregistration_hashes.txt`.
   - Failinimed ei muutunud.
   - Kood (`*.py`) jäi selles osas juurkausta.
-- **Teed.** [paths.py](paths.py) funktsioon `artifact(nimi)` leiab faili nime järgi.
+- **Teed.** [paths.py](sudoku_lp/paths.py) funktsioon `artifact(nimi)` leiab faili nime järgi.
   - Nimi peab olema üheselt määratud, vastasel juhul tekib viga.
   - Uued, veel olemata failid lähevad kausta `results/unsorted/`, mis on Gitist väljas.
   - Skriptides asendati `ROOT / "nimi"`, `Path(__file__).with_name(...)` ja käsurea `--output`/`--source` tüüp funktsiooniga `artifact`.

@@ -132,10 +132,10 @@ We compute such a $y$ in **exact rational arithmetic**:
 
 The resulting **certificate package** contains the givens, the preprocessing evidence, the matrix
 in Matrix Market format and the rational dual. It is checked by
-[`verify_adaptive_certificate.py`](verify_adaptive_certificate.py). The verifier rebuilds the
+[`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py). The verifier rebuilds the
 Sudoku equations from scratch, uses only `fractions` and `json`, and runs as
-`python -I -S verify_adaptive_certificate.py <package.json>`. Tamper tests (corrupt a dual entry,
-a row, the solution, …) are rejected; see [`check_verifier_tamper.py`](check_verifier_tamper.py).
+`python -I -S verifier/verify_adaptive_certificate.py <package.json>`. Tamper tests (corrupt a dual entry,
+a row, the solution, …) are rejected; see [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py).
 
 ### 2.4 Preprocessing, which is also certified
 
@@ -258,7 +258,7 @@ for k in 64, 96, 128, …, all:
         done
 ```
 
-Code: [`lp_lowvar_pipeline.py`](lp_lowvar_pipeline.py). Typical cost: ~132 LPs, most of them the
+Code: [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py). Typical cost: ~132 LPs, most of them the
 tiny point LPs, plus one strict-slack LP for the certificate.
 
 ---
@@ -330,7 +330,7 @@ registered before it was run.
   case. A box-limited $\delta = 0$ is now "inconclusive", never a counterexample (Codex review
   fix).
 - **Resume logic** treated interrupted jobs as finished. Fixed with
-  [`lp_resume.py`](lp_resume.py).
+  [`lp_resume.py`](sudoku_lp/lp_resume.py).
 - **Zero threshold 1e-9 was too strict.** IPM with crossover leaves 1e-9..1e-8 noise on true
   zeros; it is now 1e-6.
 - **Stacking two heavy jobs** slowed both. We now run them one at a time.
@@ -407,20 +407,23 @@ installed into `.deps`.
 ```powershell
 python -m pip install numpy scipy
 python -m pip install --target .deps highspy==1.16.0
-$env:PYTHONPATH = ".deps"
+$env:PYTHONPATH = ".deps;."
 ```
+
+Run everything from the repository root. `PYTHONPATH` must contain `.deps` (HiGHS) and `.`
+(the `sudoku_lp` package); experiments import each other by name from their own folder.
 
 Prove the "Nasty" Sudoku and verify the certificate:
 
 ```powershell
-python lp_user_puzzle.py nasty
-python -I -S verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
+python experiments/lp_user_puzzle.py nasty
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
 ```
 
 Run the pipeline on the 30 budget boards (5 workers, about 15 minutes):
 
 ```powershell
-python lp_lowvar_pipeline.py budget
+python experiments/lp_lowvar_pipeline.py budget
 ```
 
 The verifier needs nothing but the standard library. `-I -S` isolates it from site packages and
@@ -433,21 +436,36 @@ it is large (about 360 MB). Every package can be regenerated from the commands i
 
 ## 10. Repository map
 
+```text
+sudoku_lp/      shared code: candidate model, preprocessing, degree-two lift, exact duals,
+                certificate export, artifact paths (paths.py)
+verifier/       standard-library certificate verifier and tamper test (run with python -I -S)
+experiments/    one script per research-log step, plus analyses and audits
+data/           input boards
+results/stepNN/ outputs of research-log step NN (results/audit/ for the audits)
+certificates/   tracked proof packages; forum_sample/ holds the generated ones (git-ignored)
+docs/           certificate format, pre-registration hashes, literature register
+```
+
+Module names are the ones the research log uses, so a step's script is easy to find. Shared
+modules that began as early experiments (steps 2–13) kept their names when they moved into
+`sudoku_lp/`.
+
 | Area | Files |
 | --- | --- |
 | Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt) |
-| Model building | [`lp_experiment_adaptive_9x9.py`](lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](lp_anchor_lookahead_experiment.py) (`keys_for`) |
-| Preprocessing | [`lp_experiment_rules_9x9.py`](lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](lp_experiment_quadratic_9x9.py) (LP conditioning) |
-| Exact certificates | [`lp_strict_dual.py`](lp_strict_dual.py), [`export_adaptive_certificate.py`](export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verify_adaptive_certificate.py), [`check_verifier_tamper.py`](check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |
-| Final pipeline | [`lp_lowvar_pipeline.py`](lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](lp_user_puzzle.py) |
+| Model building | [`lp_experiment_adaptive_9x9.py`](sudoku_lp/lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](sudoku_lp/lp_anchor_lookahead_experiment.py) (`keys_for`) |
+| Preprocessing | [`lp_experiment_rules_9x9.py`](sudoku_lp/lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](sudoku_lp/lp_experiment_quadratic_9x9.py) (LP conditioning) |
+| Exact certificates | [`lp_strict_dual.py`](sudoku_lp/lp_strict_dual.py), [`export_adaptive_certificate.py`](sudoku_lp/export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py), [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |
+| Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
 | Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py` |
-| Multiple solutions (step 39) | [`lp_multi_solution.py`](lp_multi_solution.py) |
+| Multiple solutions (step 39) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
 | Proof packages | [`certificates/`](certificates) (tracked examples); `certificates/forum_sample/` (generated, git-ignored) |
-| Paths | [`paths.py`](paths.py): scripts name artifacts by file name and `artifact()` finds them |
+| Paths | [`paths.py`](sudoku_lp/paths.py): scripts name artifacts by file name and `artifact()` finds them; new steps write to `step_dir(N)` |
 
 ---
 

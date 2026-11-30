@@ -3,13 +3,13 @@
 Paketis on ülesande etteantud numbrid, kõik domeenivälistuste tõendid, lõpliku LP maatriks ning täisarvuline lahend ja ratsionaalne duaaltõend. Kontrollija taastab Sudoku võrrandid iseseisvalt ja võrdleb neid eksporditud maatriksiga. Käivitamiseks piisab Pythoni standardteegist.
 
 ```powershell
-python -I -S verify_adaptive_certificate.py
+python -I -S verifier/verify_adaptive_certificate.py
 ```
 
 - [Matrix Market maatriks](../certificates/adaptive_certificate.mtx) sisaldab 5 704 rida ja 4 795 veergu. Esimesed 212 veergu on kandidaadid, ülejäänud 4 583 on paarid. Maatriksifaili koordinaadid algavad ühest.
 - [Algne Matrix Market maatriks](../certificates/adaptive_base_matrix.mtx) sisaldab 324 summavõrrandit vahetult pärast etteantud numbrite fikseerimist. Kandidaadiveerud on lahtri ja seejärel sümboli järjekorras. Paremal pool on kõigil ridadel 1.
 - [Tõendi andmed](../certificates/adaptive_certificate.json) sisaldavad `givens`, `solution`, maatriksi veergude ja ridade kirjeldust, paremat poolt `rhs`, minimeeritavat sihivektorit `objective` ja duaalkordajaid `dual`. JSON-is algavad kõik indeksid nullist, ka lahtrid ja sümbolid. Lauastringides kasutatakse sümboleid 1–9 ja tühikut märgitakse punktiga.
-- [Standardteegi kontrollija](../verify_adaptive_certificate.py) kontrollib võrrandeid täpsete täis- ja murdarvudega. [Ekspordikood](../export_adaptive_certificate.py) taasesitab failid projekti katsetarkvara abil.
+- [Standardteegi kontrollija](../verifier/verify_adaptive_certificate.py) kontrollib võrrandeid täpsete täis- ja murdarvudega. [Ekspordikood](../sudoku_lp/export_adaptive_certificate.py) taasesitab failid projekti katsetarkvara abil.
 
 ## Võrrandite koostamine
 
@@ -36,10 +36,10 @@ Sama vorminguga paketid on olemas ka kolme raske laua kohta, mille täpsed astme
 | Tdoku 1106 nr 2 | 3 196 × 3 084 | 288 | 6 |
 
 ```powershell
-python -I -S verify_adaptive_certificate.py certificates/lookahead_norvig_hardest_2_certificate.json
-python -I -S verify_adaptive_certificate.py certificates/lookahead_norvig_hardest_6_certificate.json
-python -I -S verify_adaptive_certificate.py certificates/lookahead_tdoku_1106_2_certificate.json
-python -I -S check_verifier_tamper.py
+python -I -S verifier/verify_adaptive_certificate.py certificates/lookahead_norvig_hardest_2_certificate.json
+python -I -S verifier/verify_adaptive_certificate.py certificates/lookahead_norvig_hardest_6_certificate.json
+python -I -S verifier/verify_adaptive_certificate.py certificates/lookahead_tdoku_1106_2_certificate.json
+python -I -S verifier/check_verifier_tamper.py
 ```
 
-[Negatiivsed kontrollid](../check_verifier_tamper.py) muudavad paketi koopias ühe koha ja nõuavad, et kontrollija selle tagasi lükkaks. [Ekspordikood](../export_adaptive_certificate.py) taasesitab paketid käsuga `python export_adaptive_certificate.py --lookahead`.
+[Negatiivsed kontrollid](../verifier/check_verifier_tamper.py) muudavad paketi koopias ühe koha ja nõuavad, et kontrollija selle tagasi lükkaks. [Ekspordikood](../sudoku_lp/export_adaptive_certificate.py) taasesitab paketid käsuga `python sudoku_lp/export_adaptive_certificate.py --lookahead`.
