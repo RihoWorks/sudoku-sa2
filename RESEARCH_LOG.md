@@ -3327,3 +3327,164 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 **Lahtised küsimused.** Võrrelda samal fikseeritud uuel valimil ja võrdse ankrueelarvega `var_low` järjestust ühe baasmudeli tipu murdarvulisuse, juhusliku valiku ning üksnes keskmise \(\mu\) järgi järjestamisega. Hoida tõendi õnnestumine ja aeg eraldi mõõdikutena. Laiendada viiteotsingut varasemate hulgapartitsioneerimise tööde järgnevatele tsitaatidele. Kontrollida sammu 39 lõplike tõendite taasesitatavust väljaspool lahendajat.
 
 **Reprodutseeritavus.** Võrdluse lähtekoodi seis `66bf842aabfc89526eebbcd307e9db72e241d43f`. Märksõnade, allikate ja võrdluste [register](related_work_sources.json) on commit’is `a276415f60030e5ee9edb99886a53fa547cbae81`. Uusi LP-sid ei käivitatud ning käivituskäske, paketiversioone ja uusi juhuseemneid eelotsingul polnud.
+
+## 2026-11-30 · 39 · Mitme lahendiga lauad: kõigi lahendite leidmine ja arvu tõestamine ilma hargnemiseta
+
+**Hüpotees.** Kas SA-2 projektsioon kandidaatidele \(P\) võrdub mitme lahendiga laudadel lahendite kumera kattega \(\operatorname{conv}(S)\)? Kui jah, saab kõik lahendid leida juhusliku sihiga LP-de tippudest. Nende arvu saab tõestada täpsete duaalidega, ilma diskreetse hargnemiseta. Eelregistreering on commit'is `316a2af` ([kood](lp_multi_solution.py)) ja kavandatud suund on kirjas eespool.
+
+- **H1:** vähemalt 12/17 lauda jõuab mingil mudeli suurusel arvulise võrduseni \(P = \operatorname{conv}(S)\), kus \(|S|\) on võrdlusarv.
+- **H2:** vähemalt 10/17 laual saab iga lõppkontroll täpse tõendi.
+- **H3:** (kontrollkatse, rikkumist ei oodata) ükski tõestatud arv ei erine võrdlusarvust.
+
+**Metoodika.**
+
+- **Lauad:** 17 lauda.
+  - Nasty ilma vasaku ülanurga 7-ta (samm 37).
+  - 16 forum1106 eelarvelauda, millest on eemaldatud üks antud number.
+  - Võrdlusarv tuli tagasivõtmisega loendurist ja seda kasutati ainult võrdluseks.
+- **Mudelid:** `var_low` ankrud suurustega 64, 96, 128, 192 ja kõik.
+- **Iga suuruse kohta:**
+  1. 16 juhusliku sihiga LP-d (IPM koos crossoveriga annab tipu).
+  2. Kui mõni tipp on murdarvuline, minnakse järgmise suuruse juurde.
+  3. Kui kõik tipud on täisarvulised, otsitakse uusi tippe kumera katte välissuundades. Seda tehakse kuni 50 korda.
+  4. Seejärel kontrollitakse kasutaja nõutud järjekorras:
+     - (a) tugi;
+     - (b) \(\operatorname{aff}(S)\) võrrandid, mis ei tulene grupivõrranditest, igaüks min ja max kaudu;
+     - (c) iga \(\operatorname{conv}(S)\) tahk \(\operatorname{aff}(S)\) sees.
+- **Tõend:** iga kontroll saab täpse tahu tõendi.
+  - Range lõtvusega duaal arvutatakse kastides 1e4 → 1e6 → 1e8.
+  - Tõend ümardatakse ja parandatakse täpselt ratsionaalarvudes.
+  - Tugi \(T\) on optimaalse tahu astak-üks tõstete ühend.
+  - Kontrollitakse täpselt \(A^\top y \le c\) ja \(b^\top y = 0\).
+- **Parameetrid:** 5 töötajat, laua ajapiirang 5400 s (kehtib ainult leidmise faasis), LP ajapiirang 3600 s.
+- **Muudatus 1** (`5b1bd26`):
+  - Esimeses jooksus tabas HiGHS-i viga „Solve error“ Gaussi sihtide LP-sid 3 laual 5-st.
+  - Seepärast on sihid nüüd täisarvulised, \(\operatorname{rint}(1000\,g)\).
+  - IPM-i vea korral kasutatakse duaalset simpleksit.
+  - Esimese jooksu failid on säilitatud nimedega `lp_multi_solution_run1*`. Kõik 17 lauda jooksutati uuesti.
+- **Peatamine:**
+  - Jooks peatati kokkuleppel umbes 6 h 10 min järel.
+  - Laud nr 339−62 jäi lõpetamata ja selle kohta kirjet ei ole.
+  - Peatamise tõttu `main()` kokkuvõtet ei kirjutanud. [Kokkuvõtte skript](lp_multi_solution_summarize.py) arvutab sama koodiga JSONL-ist faili `lp_multi_solution.json`.
+
+### Tulemused
+
+[Tulemused](lp_multi_solution.json) · [Edenemine](lp_multi_solution_progress.log)
+
+| Laud | Tulemus | Arv / võrdlus | Ankrud | dim aff(S) | Jääkvõrrandid | Tahud | Täpsed tõendid | Aeg (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 187−64 | **COUNT(3) tõestatud** | 3 / 3 | 96 | 2 | 0 | 3 | 4 / 4 | 628 |
+| Nasty − 7 | **COUNT(5) tõestatud** | 5 / 5 | 96 | 4 | 0 | 5 | 6 / 6 | 968 |
+| 218−41 | **COUNT(4) tõestatud** | 4 / 4 | 96 | 3 | 0 | 4 | 5 / 5 | 912 |
+| 284−4 | **COUNT(4) tõestatud** | 4 / 4 | 96 | 3 | 0 | 4 | 5 / 5 | 728 |
+| 311−56 | **COUNT(2) tõestatud** | 2 / 2 | 96 | 1 | 0 | 2 | 3 / 3 | 602 |
+| 101−20 | **COUNT(2) tõestatud** | 2 / 2 | 128 | 1 | 0 | 2 | 3 / 3 | 2001 |
+| 97−37 | **COUNT(4) tõestatud** | 4 / 4 | 128 | 3 | 0 | 4 | 5 / 5 | 2044 |
+| 318−34 | **COUNT(3) tõestatud** | 3 / 3 | 128 | 2 | 0 | 3 | 4 / 4 | 1850 |
+| 318−54 | **COUNT(5) tõestatud** | 5 / 5 | 128 | 4 | 1 | 5 | 8 / 8 | 2764 |
+| 343−42 | **COUNT(3) tõestatud** | 3 / 3 | 192 | 2 | 0 | 3 | 4 / 4 | 10752 |
+| 343−68 | **COUNT(5) tõestatud** | 5 / 5 | 192 | 4 | 0 | 5 | 6 / 6 | 10696 |
+| 371−28 | **COUNT(5) tõestatud** | 5 / 5 | 192 | 4 | 0 | 5 | 6 / 6 | 12173 |
+| 197−0 | **COUNT(8) tõestatud** | 8 / 8 | 192 | 6 | 0 | 8 | 9 / 9 | 18521 |
+| 284−45 | ainult arvuline | 8 / 8 | 128 | 7 | 3 | 8 | 4 / 15 | 5585 |
+| 257−68 | ajapiirang | – / 4 | 192 | – | – | – | – | 5735 |
+| 219−59 | viga: simpleks jõudis ajapiiranguni | – / 7 | 64 | – | – | – | – | 7792 |
+| 339−62 | lõpetamata (peatatud) | – / ? | – | – | – | – | – | – |
+
+- **Kokku:**
+  - 13 lauda 17-st sai täpselt tõestatud arvu;
+  - 14 lauda jõudis arvulise kumera katteni õige arvuga;
+  - **ükski arv ei olnud vale**.
+- **H1 leidis kinnitust** (14 ≥ 12), **H2 leidis kinnitust** (13 ≥ 10), **H3 leidis kinnitust**. Lõpetamata laud ei saa H1 ega H2 tulemust muuta.
+- **Tõestatud dimensioonid:** igal tõestatud laual oli \(\dim \operatorname{aff}(S) = |S| - 1\) ja tahkude arv oli \(|S|\). See tähendab, et leitud lahendid on afiinselt sõltumatud ja \(\operatorname{conv}(S)\) on simpleks.
+  - Ainsana oli laual 318−54 üks jääkvõrrand, mis ei tulene grupivõrranditest. Selle min ja max said täpse tõendi.
+- **Nr 284−45:**
+  - Laual on 8 lahendit, \(\dim = 7\), 3 jääkvõrrandit ja 8 tahku. Täpse tõendi said ainult 4 tahku 8-st.
+  - Tugi ja kõik 6 afiinset kontrolli lõppesid tulemusega „no strict-slack dual“, s.t \(\delta = 0\) ka kastis 1e8.
+- **IPM-i vead:** IPM-i vigu oli 4, kõik laudadel Nasty − 7, 218−41 ja 101−20. Kõigil neil juhtudel õnnestus simpleksiga jätkata.
+- **Ajapiirangud:**
+  - Nr 219−59: simpleks jõudis 64 ankru juures LP ajapiiranguni (3600 s).
+  - Nr 257−68: 192 ankru juures saadi kätte 4 lahendit, kuid laua ajapiirang lõpetas töö.
+- **Aeg sõltub eelkõige mudeli suurusest:**
+
+  | Ankrud | Aeg (s) |
+  | ---: | --- |
+  | 96 | 600–970 |
+  | 128 | 1850–2760 |
+  | 192 | 10 700–18 500 |
+
+  Teisena mõjutab aega lahendite arv, sest iga tahk on eraldi LP. Näiteks oli 192 ankru juures 8 lahendiga laua aeg 18 521 s, 5 lahendiga laudadel aga 10 696–12 173 s.
+  - Sertifitseerimise faasil ei ole laua ajapiirangut. Laua 197−0 aeg 18 521 s on seetõttu üle laua ajapiirangu 5400 s.
+
+### Interpretatsioon
+
+- **Põhiküsimuse vastus on enamikul laudadel jah.**
+  - Kõik lahendid leiti ilma ühegi diskreetse hargnemiseta.
+  - Nende arv tõestati ilma ühegi diskreetse hargnemiseta. Tõestus kehtib 13 laual, sh Nasty − 7 COUNT(5).
+  - Osalise SA-2 projektsioon oli nendel laudadel täpselt lahendite kumer kate (simpleks).
+- **Tõestatud geomeetria on üllatavalt lihtne.**
+  - Iga tõestatud laua lahendid olid afiinselt sõltumatud.
+  - Pole kontrollitud, kas see on Sudoku eripära (erinevused moodustavad sõltumatud tsüklid) või valiku nihe: keerulisema geomeetriaga lauad võisid ebaõnnestuda.
+  - Nr 284−45 (8 lahendit, \(\dim = 7\), aga 3 jääkvõrrandit) viitab, et esineb ka keerulisemat struktuuri.
+- **Nr 284−45, kontrollimata hüpotees.**
+  - Hüpotees: projektsioon võib olla täpne, kuid tõstetud ruumis on segapaaridel \(x_{ab}\) (kus \(a\) ja \(b\) on eri lahendites) vabadust.
+  - Siis on optimaalse tahu tegelik tugi suurem kui astak-üks tõstete ühend. Range lõtvusega duaal sellel toel puudub (\(\delta = 0\)), kuigi kontrollitav väide ise võib olla tõene.
+  - See on põhjendatud seletus, mitte veel kontrollitud tulemus. Kontrolliplaan on lahtistes küsimustes.
+- **Tõendi ulatus.**
+  - Kõik täpsed kontrollid tehti protsessi sees ratsionaalarvudes. Duaalkordajaid ei ole veel eksporditud ega sõltumatult kontrollitud, nagu oli sammu 34 ühesustõendite puhul.
+  - Eeltöötluse eemaldused vajavad samuti kontrollitavat tõendit.
+  - Seepärast on tulemus praegu „täpselt kontrollitud jooksu ajal“, mitte veel „sõltumatult taaskontrollitav tõend“.
+
+### Otsused
+
+- Meetod töötab. Samm 41 keskendub selle kontrollitavusele ja kiirusele, mitte uuele ideele.
+- Teadaolevad vead, mis parandatakse sammus 41:
+  - sertifitseerimise faasil puudub laua ajapiirang;
+  - kui rikkumine on ainult müra, võidakse \(S\)-i lisada täisarvuline tipu duplikaat. Sel jooksul see tulemusi ei mõjutanud.
+
+### Lahtised küsimused
+
+- **Nr 284−45 tõstetud tugi** (kasutaja kontrolliplaan):
+  1. Leida IPM-iga (ilma crossoverita) optimaalse tahu sisepunkt.
+  2. Võrrelda selle tuge astak-üks tõstete ühendiga.
+  3. Leida täiendavad positiivsed paarimuutujad.
+  4. Kinnitada iga täiendava paari positiivsus täpselt: maksimeerida \(x_{ab}\) tingimustel \(Az = b\), \(z \ge 0\), \(c^\top z = 0\), ratsionaliseerida tipp ja kontrollida see täpselt tunnistajana.
+  5. Konstrueerida range lõtvusega tõend uuesti laiendatud toega.
+- **Duaalkordajate eksport:** eksportida COUNT-tõendite duaalkordajad ja laiendada sõltumatut kontrollijat mitme lahendi tõenditele.
+- **Lõpetamata lauad:** nr 219−59, 257−68 ja 339−62 tuleb kiirendatud versiooniga uuesti läbi jooksutada.
+- **Afiinne sõltumatus:** kas see kehtib laiemalt või ainult nendel laudadel, kus meetod õnnestus?
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `316a2af9d7501ccc9d36d6da9ef94a54ec14359e`: eelregistreering ja kood;
+  - `5b1bd263e294bf5c6b89179ed999d007ef17ba22`: muudatus 1 ja esimese jooksu failid;
+  - `52bc9165d4104829ae35c8b9dd75f6480321dd57`: tulemused ja kokkuvõtte skript.
+- **Keskkond:** Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0 (highspy, `.deps`), i7-13700K. Kasutati 5 töötajat.
+- **Seemned:** Gaussi baaspunktid 0–127 (`var_low`). proovisihid `np.random.default_rng(0..15)` (samad igal laual ja suurusel).
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_multi_solution.py
+python lp_multi_solution_summarize.py
+```
+
+## Kavandatud suunad · Sammud 40–45 (kirjutatud 2026-11-30, pole veel tehtud)
+
+Kava pakkus kasutaja kirjanduse eelotsingu põhjal. Minu kommentaarid on kirjas iga sammu juures.
+
+- **40 · Dispersioon, keskmine, maksimum ja murdarvulisus.** Fikseeritud uuel valimil ja võrdse ankrueelarvega võrreldakse järgmisi järjestusi: `random`, `fractional_single`, `mean_low`, `var_low`, `max_low`, `zero_frequency` ja `lowvar_mid`. Tõendi õnnestumine ja aeg on eraldi mõõdikud.
+  - Kommentaar: tuleb mõõta, kui palju järjestused kattuvad. Kui `var_low`, `mean_low` ja `zero_frequency` valivad suures osas samad ankrud, ei saa nende mõju eristada.
+- **41 · Geomeetria juhitud mitme lahendi meetod.**
+  - Eksportida COUNT-tõendid ja laiendada sõltumatut kontrollijat.
+  - Lisada sertifitseerimise faasile laua ajapiirang.
+  - Kontrollida nr 284−45 tõstetud tuge.
+  - Alustada ühest skautlahendist ja lõpetada esimese murdarvulise punkti juures.
+- **42 · Grupiankrud** (Sherali ja Adams 1998).
+  - Kommentaar: kasulik ainult koos agregeeritud paarimuutujatega, sest muidu on mudel sama mis praegu.
+- **43 · Projitseeritud SA-2 lõiked** (Sherali, Lee ja Kim 2005).
+  - Kommentaar: sammudes 7–8 olid üksiku ankru lõiked nõrgemad, seega tuleb mõõta, mitu ringi on vaja.
+- **44 · Redutseerimise tingimused** (Sherali, Smith ja Adams 2000).
+- **45 · Teised hulgapartitsioneerimise ülesanded.**
+- **Täistekstid:** täistekstide allalaadimiseks küsitakse luba eraldi, koos failinime, allika ja suurusega.
+- **Allikad:** Sherali ja Adams (1998); Sherali, Lee ja Kim (2005); Sherali ja Lee (1996); Avis ja Fukuda (1992); Emiris jt (kumera katte oraakliga konstrueerimine); Sherali, Smith ja Adams (2000). Viited on [registris](related_work_sources.json).
