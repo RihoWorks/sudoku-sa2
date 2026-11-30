@@ -3219,3 +3219,90 @@ python lp_row_ablation.py
 $env:PYTHONPATH = ".deps"
 python lp_user_puzzle.py
 ```
+
+## 2026-11-30 · 38 · Partneri stabiilsus või suletud paarid: sobitatud ridade ablatsioon
+
+**Hüpotees.** Sammus 36 olid hädavajalikud read, mille partnerid on stabiilsed. Uuriv lisa näitas aga, et nende ridade partnerid on sagedamini ise ankrud, ehk paarid on „suletud“. Kumb omadus loeb? Eraldasime need sobitatud eemaldamisega. Eelregistreering on commit'is `42800e3` ([kood](lp_row_closure.py)).
+
+**Metoodika.**
+
+- Mudelid olid samad mis sammus 36: 30 eelarvelauda, `var_low`, sammu 34 tõestatud suurus.
+- Iga ankrurea kohta arvutati kaks näitajat:
+  - \(h\): partnerite suurim \(C_{ii}\);
+  - \(s\): ankrute osa partnerite seas.
+- Read jagati ühe näitaja järgi 10 kihti. Igas kihis eemaldati kolmandik ridu teise näitaja järgi:
+  - `closed_hmatched` ja `open_hmatched`: kihid \(h\) järgi, eemaldati suurima või väikseima \(s\)-ga read;
+  - `stable_smatched` ja `uncertain_smatched`: kihid \(s\) järgi, eemaldati väikseima või suurima \(h\)-ga read.
+- Hüpoteesid:
+  - **H1:** `open` on piisav vähemalt 8 laual rohkem kui `closed`;
+  - **H2:** `uncertain` on piisav vähemalt 8 laual rohkem kui `stable`.
+- Jooks: 120 tööd, 5 töötajat, vigu ei olnud.
+
+### Tulemused
+
+[Tulemused](lp_row_closure.json) · [Edenemine](lp_row_closure_progress.log)
+
+| Variant | Eemaldatud ridade keskmine \(s\) | Eemaldatud ridade keskmine \(h\) | Täisarvuline | Piisav |
+| --- | ---: | ---: | ---: | ---: |
+| kõik read (võrdlus) | 0,36 | 0,084 | – | – |
+| `closed_hmatched` | **0,61** | 0,083 | 0 | **0 / 30** |
+| `open_hmatched` | **0,11** | 0,084 | 4 | **2 / 30** (nr 257, 343) |
+| `stable_smatched` | 0,38 | **0,066** | 0 | **0 / 30** |
+| `uncertain_smatched` | 0,36 | **0,103** | 17 | **15 / 30** |
+
+- Sobitamine õnnestus: sobitatud näitaja erines kogu hulgast vähe.
+- **H1 lükati ümber** (vahe 2). **H2 leidis kinnitust** (vahe 15).
+- `uncertain_smatched` piisas peaaegu samadel laudadel kui sammu 36 `drop_uncertain`.
+
+### Interpretatsioon
+
+- **Loeb partneri stabiilsus, mitte paaride suletus.**
+  - Kui \(h\) on fikseeritud, ei ole vahet, kas eemaldada suletud või avatud paaridega read. Mõlemal juhul on tulemus sama halb kui juhusliku eemaldamise korral sammus 36 (2–3/30), kuigi \(s\) kontrast oli väga suur (0,61 vs 0,11).
+  - Kui \(s\) on fikseeritud, tekitab juba väike \(h\) kontrast (0,066 vs 0,103) vahe 0/30 vs 15/30.
+- Sammu 36 uuriva lisa segav tegur seega tulemust ei seleta.
+- Mudelile on hädavajalikud read, mis seovad väikese dispersiooniga ankru teiste stabiilsete kandidaatidega. Sammu 35 rollijaotus (stabiilsed ankrud on paaride piirajad) jääb kehtima, kuid põhjuslikult olulised on piirangud stabiilsete kandidaatide vahel. Võimalik seletus, mida pole kontrollitud: tõend „kinnitab“ stabiilsete, peaaegu välistatud kandidaatide ploki kõigepealt omavahel, ja alles see piirab ebakindlaid kandidaate.
+- **Praktiliselt:** ebakindlate partneritega ridadest saab kolmandiku ära jätta ainult umbes pooltel laudadel. See ei ole universaalne reegel.
+
+### Otsused
+
+- Mehhanismi uurimine on selles etapis piisav. Edasi liigume mitme lahendiga laudade juurde (vt allpool).
+
+### Lahtised küsimused
+
+- Kas stabiilsete kandidaatide omavaheline plokk on väiksem kui 96 ankrut? See tähendab: kas piisaks näiteks 64 ankrust, kui hoida kõik stabiilsete partneritega read ja jätta osa teisi välja?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `42800e36aabd797d80e5f766eafc9aefb17e856d` (eelregistreering ja kood), `bf942c2ed16e816291e388c553df911ee2d47544` (tulemused).
+- **Keskkond:** sama mis sammus 36. Kasutati 5 töötajat.
+- **Märkus:** sammudes 35–38 kontrollisin enne käivitamist jooksvaid protsesse nimega `python.exe`, kuid protsess on `python3.12.exe`. Kontroll ei töötanud, aga töid ei kuhjunud, sest käivitasin need ükshaaval.
+- **Seemned:** Gaussi punktid 0–127, skautimine `Random(0)`, viikide murdmine `Random(0)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_row_closure.py
+```
+
+## Kavandatud suund · Mitme lahendiga lauad ilma diskreetse hargnemiseta (kirjutatud 2026-11-30, pole veel tehtud)
+
+**Motivatsioon (kasutaja).** Lahendaja peab hakkama saama ka mitme lahendiga laudadega. Nasty laud ilma vasaku ülanurga 7-ta on sellise laua näide: sellel on 5 lahendit (samm 37). Seal tuli lahendite arv tagasivõtmisega loendurist, mitte SA-2-st. Eesmärk on eristada tulemusi UNIQUE, MULTIPLE(k), UNSAT ja UNKNOWN.
+
+Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma ühegi diskreetse hargnemiseta?**
+
+**Meetod.** \(P\) on relaksatsioon projitseerituna kandidaatidele ja \(S\) on leitud lahendite hulk.
+
+1. **Leidmine.** Juhusliku sihiga LP-d lõpetavad tippudes. Täisarvuline tipp on lahend. Kui on leitud \(k\) lahendit, otsime LP-ga suunda, kus \(P\) ulatub \(\operatorname{conv}(S_k)\)-st välja. Tulemus on kas uus tipp või tõend, et sellist suunda ei ole.
+2. **Arvu tõestamine**, ehk tõestus, et \(P \subseteq \operatorname{conv}(S)\). Kasutaja täpsustuse järgi on järjekord oluline:
+   - (a) tugi: üks LP tõestab, et lahendite ühendist väljaspool ei ole kaalu;
+   - (b) **afiinne kate**: iga \(\operatorname{aff}(S)\) võrrandi kohta tõestatakse maksimum ja miinimum, välja arvatud need võrrandid, mis tulenevad grupivõrranditest. Ilma selleta võiks \(P\) ulatuda \(\operatorname{aff}(S)\)-st välja suunas, mida tahkude kontroll ei näe;
+   - (c) iga tahk \(\operatorname{aff}(S)\) sees, üks LP tahu kohta.
+
+   Iga LP saab täpse duaali. Kui \(P \subseteq \operatorname{conv}(S)\), on \(P\) iga täisarvuline punkt üks \(S\) elementidest, seega on lahendeid täpselt \(|S|\).
+3. **Murdarvuline tipp** tähendab ainult seda, et kumera katte taastamine selle mudeliga ei õnnestunud. See ei tähenda, et lahendite arvu ei saa SA-2 abil tõestada (kasutaja täpsustus). \(P\) täisarvuliste punktide hulk võib ikkagi olla täpselt \(S\).
+4. **Kovariatsioon diagnostikana** (mitte tõendina). Kui lahendeid on 5, siis:
+   - astak üle nelja, kui see on arvuliselt usaldusväärne, viitab relaksatsiooni lisavabadustele;
+   - madal astak viitab omavahel seotud erinevustele.
+
+   Kui punktid on tippudes, on kõige otsesem näitaja eristuvate tippude loend. Peakomponente saab kasutada järgmise tipu otsingusuundadena.
+
+**Kavandatud esimene katse.** Nasty laud ilma vasaku ülanurga 7-ta. Lisaks mõned Nasty variandid, kust on eemaldatud üks antud number. Tagasivõtmisega loendurit kasutatakse ainult võrdluseks, mitte tõendis.
