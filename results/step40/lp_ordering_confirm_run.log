@@ -1,0 +1,741 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+forum_hardest_1905_11+_2169_step40b_var_low_96_certificate.json: 20956 equations, 15506 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15506 LP proof.
+forum_hardest_1905_11+_2169_step40b_lowvar_mid_64_certificate.json: 14044 equations, 11423 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11423 LP proof.
+forum_hardest_1905_11+_2169_step40b_max_low_t0_64_certificate.json: 14044 equations, 11344 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11344 LP proof.
+forum_hardest_1905_11+_2169_step40b_max_low_t1_64_certificate.json: 14044 equations, 11345 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11345 LP proof.
+forum_hardest_1905_11+_2169_step40b_max_low_t2_64_certificate.json: 14044 equations, 11345 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11345 LP proof.
+forum_hardest_1905_11+_2169_step40b_max_var_64_certificate.json: 14044 equations, 11344 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11344 LP proof.
+forum_hardest_1905_11+_3908_step40b_var_low_96_certificate.json: 22120 equations, 17656 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17656 LP proof.
+forum_hardest_1905_11+_3908_step40b_lowvar_mid_64_certificate.json: 14824 equations, 12846 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 12846 LP proof.
+forum_hardest_1905_11+_3908_step40b_max_low_t0_96_certificate.json: 22120 equations, 17656 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17656 LP proof.
+forum_hardest_1905_11+_3908_step40b_max_low_t1_96_certificate.json: 22120 equations, 17669 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17669 LP proof.
+forum_hardest_1905_11+_3908_step40b_max_low_t2_96_certificate.json: 22120 equations, 17667 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17667 LP proof.
+forum_hardest_1905_11+_3908_step40b_max_var_96_certificate.json: 22120 equations, 17650 columns, 0 conditional eliminations.
+Verified 282 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17650 LP proof.
+forum_hardest_1905_11+_9838_step40b_var_low_64_certificate.json: 14044 equations, 10798 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10798 LP proof.
+forum_hardest_1905_11+_9838_step40b_lowvar_mid_64_certificate.json: 14044 equations, 10840 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10840 LP proof.
+forum_hardest_1905_11+_9838_step40b_max_low_t0_64_certificate.json: 14044 equations, 10817 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10817 LP proof.
+forum_hardest_1905_11+_9838_step40b_max_low_t1_64_certificate.json: 14044 equations, 10812 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10812 LP proof.
+forum_hardest_1905_11+_9838_step40b_max_low_t2_64_certificate.json: 14044 equations, 10811 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10811 LP proof.
+forum_hardest_1905_11+_9838_step40b_max_var_64_certificate.json: 14044 equations, 10796 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 14044 × 10796 LP proof.
+forum_hardest_1905_11+_9838_step40b_random_0_96_certificate.json: 20956 equations, 14736 columns, 4 conditional eliminations.
+Verified 283 propagation eliminations, 4 conditional eliminations, and the exact 20956 × 14736 LP proof.
+forum_hardest_1905_11+_10998_step40b_var_low_96_certificate.json: 21732 equations, 16081 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 21732 × 16081 LP proof.
+forum_hardest_1905_11+_10998_step40b_lowvar_mid_64_certificate.json: 14564 equations, 11807 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 14564 × 11807 LP proof.
+forum_hardest_1905_11+_10998_step40b_max_low_t0_64_certificate.json: 14564 equations, 11736 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 14564 × 11736 LP proof.
+forum_hardest_1905_11+_10998_step40b_max_low_t1_64_certificate.json: 14564 equations, 11736 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 14564 × 11736 LP proof.
+forum_hardest_1905_11+_10998_step40b_max_low_t2_64_certificate.json: 14564 equations, 11736 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 14564 × 11736 LP proof.
+forum_hardest_1905_11+_10998_step40b_max_var_64_certificate.json: 14564 equations, 11736 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 14564 × 11736 LP proof.
+forum_hardest_1905_11+_10998_step40b_random_0_96_certificate.json: 21732 equations, 16158 columns, 9 conditional eliminations.
+Verified 281 propagation eliminations, 9 conditional eliminations, and the exact 21732 × 16158 LP proof.
+forum_hardest_1905_11+_15145_step40b_var_low_96_certificate.json: 21732 equations, 16318 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16318 LP proof.
+forum_hardest_1905_11+_15145_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16393 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16393 LP proof.
+forum_hardest_1905_11+_15145_step40b_max_low_t0_96_certificate.json: 21732 equations, 16311 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16311 LP proof.
+forum_hardest_1905_11+_15145_step40b_max_low_t1_96_certificate.json: 21732 equations, 16311 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16311 LP proof.
+forum_hardest_1905_11+_15145_step40b_max_low_t2_96_certificate.json: 21732 equations, 16313 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16313 LP proof.
+forum_hardest_1905_11+_15145_step40b_max_var_96_certificate.json: 21732 equations, 16311 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16311 LP proof.
+forum_hardest_1905_11+_15145_step40b_random_0_96_certificate.json: 21732 equations, 16408 columns, 2 conditional eliminations.
+Verified 285 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16408 LP proof.
+forum_hardest_1905_11+_21807_step40b_var_low_96_certificate.json: 22120 equations, 17007 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17007 LP proof.
+forum_hardest_1905_11+_21807_step40b_lowvar_mid_64_certificate.json: 14824 equations, 12432 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 14824 × 12432 LP proof.forum_hardest_1905_11+_1216_step40b_var_low_64_certificate.json: 14044 equations, 11431 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11431 LP proof.
+forum_hardest_1905_11+_1216_step40b_lowvar_mid_64_certificate.json: 14044 equations, 11509 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11509 LP proof.
+forum_hardest_1905_11+_1216_step40b_max_low_t0_64_certificate.json: 14044 equations, 11441 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11441 LP proof.
+forum_hardest_1905_11+_1216_step40b_max_low_t1_64_certificate.json: 14044 equations, 11441 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11441 LP proof.
+forum_hardest_1905_11+_1216_step40b_max_low_t2_64_certificate.json: 14044 equations, 11441 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11441 LP proof.
+forum_hardest_1905_11+_1216_step40b_max_var_64_certificate.json: 14044 equations, 11441 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 14044 × 11441 LP proof.
+forum_hardest_1905_11+_1216_step40b_random_0_96_certificate.json: 20956 equations, 15717 columns, 0 conditional eliminations.
+Verified 276 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15717 LP proof.
+forum_hardest_1905_11+_3516_step40b_var_low_96_certificate.json: 21732 equations, 16591 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16591 LP proof.
+forum_hardest_1905_11+_3516_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16658 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16658 LP proof.
+forum_hardest_1905_11+_3516_step40b_max_low_t0_96_certificate.json: 21732 equations, 16589 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16589 LP proof.
+forum_hardest_1905_11+_3516_step40b_max_low_t1_96_certificate.json: 21732 equations, 16589 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16589 LP proof.
+forum_hardest_1905_11+_3516_step40b_max_low_t2_96_certificate.json: 21732 equations, 16589 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16589 LP proof.
+forum_hardest_1905_11+_3516_step40b_max_var_96_certificate.json: 21732 equations, 16589 columns, 2 conditional eliminations.
+Verified 282 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16589 LP proof.
+forum_hardest_1905_11+_9428_step40b_var_low_96_certificate.json: 21732 equations, 16746 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16746 LP proof.
+forum_hardest_1905_11+_9428_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16805 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16805 LP proof.
+forum_hardest_1905_11+_9428_step40b_max_low_t0_96_certificate.json: 21732 equations, 16736 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16736 LP proof.
+forum_hardest_1905_11+_9428_step40b_max_low_t1_96_certificate.json: 21732 equations, 16723 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16723 LP proof.
+forum_hardest_1905_11+_9428_step40b_max_low_t2_96_certificate.json: 21732 equations, 16726 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16726 LP proof.
+forum_hardest_1905_11+_9428_step40b_max_var_96_certificate.json: 21732 equations, 16735 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16735 LP proof.
+forum_hardest_1905_11+_9428_step40b_random_0_96_certificate.json: 21732 equations, 16839 columns, 4 conditional eliminations.
+Verified 278 propagation eliminations, 4 conditional eliminations, and the exact 21732 × 16839 LP proof.
+forum_hardest_1905_11+_14790_step40b_var_low_64_certificate.json: 14824 equations, 11690 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11690 LP proof.
+forum_hardest_1905_11+_14790_step40b_lowvar_mid_64_certificate.json: 14824 equations, 11752 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11752 LP proof.
+forum_hardest_1905_11+_14790_step40b_max_low_t0_64_certificate.json: 14824 equations, 11693 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11693 LP proof.
+forum_hardest_1905_11+_14790_step40b_max_low_t1_64_certificate.json: 14824 equations, 11693 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11693 LP proof.
+forum_hardest_1905_11+_14790_step40b_max_low_t2_64_certificate.json: 14824 equations, 11693 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11693 LP proof.
+forum_hardest_1905_11+_14790_step40b_max_var_64_certificate.json: 14824 equations, 11693 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 11693 LP proof.
+forum_hardest_1905_11+_14790_step40b_random_0_96_certificate.json: 22120 equations, 16062 columns, 1 conditional eliminations.
+Verified 299 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16062 LP proof.
+forum_hardest_1905_11+_18168_step40b_var_low_96_certificate.json: 21732 equations, 17310 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17310 LP proof.
+forum_hardest_1905_11+_18168_step40b_lowvar_mid_96_certificate.json: 21732 equations, 17396 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17396 LP proof.
+forum_hardest_1905_11+_18168_step40b_max_low_t0_96_certificate.json: 21732 equations, 17299 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17299 LP proof.
+forum_hardest_1905_11+_18168_step40b_max_low_t1_96_certificate.json: 21732 equations, 17307 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17307 LP proof.
+forum_hardest_1905_11+_18168_step40b_max_low_t2_96_certificate.json: 21732 equations, 17305 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17305 LP proof.
+forum_hardest_1905_11+_18168_step40b_max_var_96_certificate.json: 21732 equations, 17302 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17302 LP proof.
+forum_hardest_1905_11+_18168_step40b_random_0_96_certificate.json: 21732 equations, 17358 columns, 2 conditional eliminations.
+Verified 274 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17358 LP proof.
+forum_hardest_1905_11+_25011_step40b_var_low_64_certificate.json: 15344 equations, 11422 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11422 LP proof.forum_hardest_1905_11+_1203_step40b_var_low_96_certificate.json: 22120 equations, 17283 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17283 LP proof.
+forum_hardest_1905_11+_1203_step40b_lowvar_mid_64_certificate.json: 14824 equations, 12605 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 12605 LP proof.
+forum_hardest_1905_11+_1203_step40b_max_low_t0_96_certificate.json: 22120 equations, 17292 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17292 LP proof.
+forum_hardest_1905_11+_1203_step40b_max_low_t1_96_certificate.json: 22120 equations, 17292 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17292 LP proof.
+forum_hardest_1905_11+_1203_step40b_max_low_t2_96_certificate.json: 22120 equations, 17292 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17292 LP proof.
+forum_hardest_1905_11+_1203_step40b_max_var_96_certificate.json: 22120 equations, 17292 columns, 0 conditional eliminations.
+Verified 286 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17292 LP proof.
+forum_hardest_1905_11+_8127_step40b_var_low_96_certificate.json: 21344 equations, 16563 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 16563 LP proof.
+forum_hardest_1905_11+_8127_step40b_lowvar_mid_64_certificate.json: 14304 equations, 12160 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 12160 LP proof.
+forum_hardest_1905_11+_8127_step40b_max_low_t0_64_certificate.json: 14304 equations, 12049 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 12049 LP proof.
+forum_hardest_1905_11+_8127_step40b_max_low_t1_64_certificate.json: 14304 equations, 12049 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 12049 LP proof.
+forum_hardest_1905_11+_8127_step40b_max_low_t2_64_certificate.json: 14304 equations, 12049 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 12049 LP proof.
+forum_hardest_1905_11+_8127_step40b_max_var_64_certificate.json: 14304 equations, 12049 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 12049 LP proof.
+forum_hardest_1905_11+_8127_step40b_random_0_96_certificate.json: 21344 equations, 16634 columns, 2 conditional eliminations.
+Verified 273 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 16634 LP proof.
+forum_hardest_1905_11+_10182_step40b_var_low_64_certificate.json: 14824 equations, 11829 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11829 LP proof.
+forum_hardest_1905_11+_10182_step40b_lowvar_mid_64_certificate.json: 14824 equations, 11861 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11861 LP proof.
+forum_hardest_1905_11+_10182_step40b_max_low_t0_64_certificate.json: 14824 equations, 11828 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11828 LP proof.
+forum_hardest_1905_11+_10182_step40b_max_low_t1_64_certificate.json: 14824 equations, 11823 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11823 LP proof.
+forum_hardest_1905_11+_10182_step40b_max_low_t2_64_certificate.json: 14824 equations, 11828 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11828 LP proof.
+forum_hardest_1905_11+_10182_step40b_max_var_64_certificate.json: 14824 equations, 11823 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 14824 × 11823 LP proof.
+forum_hardest_1905_11+_10182_step40b_random_0_96_certificate.json: 22120 equations, 16276 columns, 12 conditional eliminations.
+Verified 286 propagation eliminations, 12 conditional eliminations, and the exact 22120 × 16276 LP proof.
+forum_hardest_1905_11+_14171_step40b_var_low_96_certificate.json: 22508 equations, 17129 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 22508 × 17129 LP proof.
+forum_hardest_1905_11+_14171_step40b_lowvar_mid_64_certificate.json: 15084 equations, 12510 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 15084 × 12510 LP proof.
+forum_hardest_1905_11+_14171_step40b_max_low_t0_96_certificate.json: 22508 equations, 17110 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 22508 × 17110 LP proof.
+forum_hardest_1905_11+_14171_step40b_max_low_t1_96_certificate.json: 22508 equations, 17110 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 22508 × 17110 LP proof.
+forum_hardest_1905_11+_14171_step40b_max_low_t2_96_certificate.json: 22508 equations, 17110 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 22508 × 17110 LP proof.
+forum_hardest_1905_11+_14171_step40b_max_var_96_certificate.json: 22508 equations, 17110 columns, 4 conditional eliminations.
+Verified 293 propagation eliminations, 4 conditional eliminations, and the exact 22508 × 17110 LP proof.
+forum_hardest_1905_11+_18500_step40b_var_low_96_certificate.json: 20956 equations, 14843 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 20956 × 14843 LP proof.
+forum_hardest_1905_11+_18500_step40b_lowvar_mid_64_certificate.json: 14044 equations, 10959 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 14044 × 10959 LP proof.
+forum_hardest_1905_11+_18500_step40b_max_low_t0_64_certificate.json: 14044 equations, 10917 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 14044 × 10917 LP proof.
+forum_hardest_1905_11+_18500_step40b_max_low_t1_96_certificate.json: 20956 equations, 14860 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 20956 × 14860 LP proof.
+forum_hardest_1905_11+_18500_step40b_max_low_t2_64_certificate.json: 14044 equations, 10925 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 14044 × 10925 LP proof.
+forum_hardest_1905_11+_18500_step40b_max_var_64_certificate.json: 14044 equations, 10908 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 14044 × 10908 LP proof.
+forum_hardest_1905_11+_18500_step40b_random_0_96_certificate.json: 20956 equations, 14904 columns, 1 conditional eliminations.
+Verified 284 propagation eliminations, 1 conditional eliminations, and the exact 20956 × 14904 LP proof.
+forum_hardest_1905_11+_23645_step40b_var_low_96_certificate.json: 21732 equations, 16624 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16624 LP proof.
+forum_hardest_1905_11+_23645_step40b_lowvar_mid_64_certificate.json: 14564 equations, 12167 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 14564 × 12167 LP proof.forum_hardest_1905_11+_1710_step40b_var_low_64_certificate.json: 14564 equations, 11540 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 14564 × 11540 LP proof.
+forum_hardest_1905_11+_1710_step40b_lowvar_mid_64_certificate.json: 14564 equations, 11593 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 14564 × 11593 LP proof.
+forum_hardest_1905_11+_1710_step40b_max_low_t0_96_certificate.json: 21732 equations, 15799 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 15799 LP proof.
+forum_hardest_1905_11+_1710_step40b_max_low_t1_96_certificate.json: 21732 equations, 15796 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 15796 LP proof.
+forum_hardest_1905_11+_1710_step40b_max_low_t2_96_certificate.json: 21732 equations, 15803 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 15803 LP proof.
+forum_hardest_1905_11+_1710_step40b_max_var_96_certificate.json: 21732 equations, 15792 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 15792 LP proof.
+forum_hardest_1905_11+_1710_step40b_random_0_96_certificate.json: 21732 equations, 15877 columns, 1 conditional eliminations.
+Verified 292 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 15877 LP proof.
+forum_hardest_1905_11+_8208_step40b_var_low_96_certificate.json: 21344 equations, 15892 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15892 LP proof.
+forum_hardest_1905_11+_8208_step40b_lowvar_mid_64_certificate.json: 14304 equations, 11653 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 14304 × 11653 LP proof.
+forum_hardest_1905_11+_8208_step40b_max_low_t0_96_certificate.json: 21344 equations, 15886 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15886 LP proof.
+forum_hardest_1905_11+_8208_step40b_max_low_t1_96_certificate.json: 21344 equations, 15886 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15886 LP proof.
+forum_hardest_1905_11+_8208_step40b_max_low_t2_96_certificate.json: 21344 equations, 15886 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15886 LP proof.
+forum_hardest_1905_11+_8208_step40b_max_var_96_certificate.json: 21344 equations, 15886 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15886 LP proof.
+forum_hardest_1905_11+_8208_step40b_random_0_96_certificate.json: 21344 equations, 15937 columns, 2 conditional eliminations.
+Verified 281 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15937 LP proof.
+forum_hardest_1905_11+_11670_step40b_var_low_96_certificate.json: 21732 equations, 16732 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16732 LP proof.
+forum_hardest_1905_11+_11670_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16839 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16839 LP proof.
+forum_hardest_1905_11+_11670_step40b_max_low_t0_96_certificate.json: 21732 equations, 16742 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16742 LP proof.
+forum_hardest_1905_11+_11670_step40b_max_low_t1_96_certificate.json: 21732 equations, 16755 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16755 LP proof.
+forum_hardest_1905_11+_11670_step40b_max_low_t2_96_certificate.json: 21732 equations, 16750 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16750 LP proof.
+forum_hardest_1905_11+_11670_step40b_max_var_96_certificate.json: 21732 equations, 16733 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 16733 LP proof.
+forum_hardest_1905_11+_17497_step40b_var_low_64_certificate.json: 14564 equations, 12103 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12103 LP proof.
+forum_hardest_1905_11+_17497_step40b_lowvar_mid_64_certificate.json: 14564 equations, 12220 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12220 LP proof.
+forum_hardest_1905_11+_17497_step40b_max_low_t0_64_certificate.json: 14564 equations, 12112 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12112 LP proof.
+forum_hardest_1905_11+_17497_step40b_max_low_t1_64_certificate.json: 14564 equations, 12112 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12112 LP proof.
+forum_hardest_1905_11+_17497_step40b_max_low_t2_64_certificate.json: 14564 equations, 12112 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12112 LP proof.
+forum_hardest_1905_11+_17497_step40b_max_var_64_certificate.json: 14564 equations, 12112 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12112 LP proof.
+forum_hardest_1905_11+_17497_step40b_random_0_64_certificate.json: 14564 equations, 12212 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 14564 × 12212 LP proof.
+forum_hardest_1905_11+_20932_step40b_var_low_96_certificate.json: 22120 equations, 16824 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16824 LP proof.
+forum_hardest_1905_11+_20932_step40b_lowvar_mid_64_certificate.json: 14824 equations, 12315 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 14824 × 12315 LP proof.
+forum_hardest_1905_11+_20932_step40b_max_low_t0_96_certificate.json: 22120 equations, 16829 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16829 LP proof.
+forum_hardest_1905_11+_20932_step40b_max_low_t1_96_certificate.json: 22120 equations, 16829 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16829 LP proof.
+forum_hardest_1905_11+_20932_step40b_max_low_t2_96_certificate.json: 22120 equations, 16829 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16829 LP proof.
+forum_hardest_1905_11+_20932_step40b_max_var_96_certificate.json: 22120 equations, 16829 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16829 LP proof.
+forum_hardest_1905_11+_20932_step40b_random_0_96_certificate.json: 22120 equations, 16894 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16894 LP proof.
+forum_hardest_1905_11+_28545_step40b_var_low_96_certificate.json: 21344 equations, 15395 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 21344 × 15395 LP proof.forum_hardest_1905_11+_613_step40b_var_low_96_certificate.json: 21732 equations, 16726 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16726 LP proof.
+forum_hardest_1905_11+_613_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16784 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16784 LP proof.
+forum_hardest_1905_11+_613_step40b_max_low_t0_64_certificate.json: 14564 equations, 12171 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 14564 × 12171 LP proof.
+forum_hardest_1905_11+_613_step40b_max_low_t1_64_certificate.json: 14564 equations, 12170 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 14564 × 12170 LP proof.
+forum_hardest_1905_11+_613_step40b_max_low_t2_64_certificate.json: 14564 equations, 12175 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 14564 × 12175 LP proof.
+forum_hardest_1905_11+_613_step40b_max_var_64_certificate.json: 14564 equations, 12170 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 14564 × 12170 LP proof.
+forum_hardest_1905_11+_613_step40b_random_0_96_certificate.json: 21732 equations, 16782 columns, 0 conditional eliminations.
+Verified 283 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16782 LP proof.
+forum_hardest_1905_11+_6482_step40b_var_low_96_certificate.json: 21732 equations, 16719 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16719 LP proof.
+forum_hardest_1905_11+_6482_step40b_lowvar_mid_64_certificate.json: 14564 equations, 12218 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 14564 × 12218 LP proof.
+forum_hardest_1905_11+_6482_step40b_max_low_t0_96_certificate.json: 21732 equations, 16718 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16718 LP proof.
+forum_hardest_1905_11+_6482_step40b_max_low_t1_96_certificate.json: 21732 equations, 16717 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16717 LP proof.
+forum_hardest_1905_11+_6482_step40b_max_low_t2_96_certificate.json: 21732 equations, 16720 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16720 LP proof.
+forum_hardest_1905_11+_6482_step40b_max_var_96_certificate.json: 21732 equations, 16723 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16723 LP proof.
+forum_hardest_1905_11+_6482_step40b_random_0_96_certificate.json: 21732 equations, 16786 columns, 1 conditional eliminations.
+Verified 282 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16786 LP proof.
+forum_hardest_1905_11+_10902_step40b_var_low_96_certificate.json: 21732 equations, 16437 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16437 LP proof.
+forum_hardest_1905_11+_10902_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16512 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16512 LP proof.
+forum_hardest_1905_11+_10902_step40b_max_low_t0_96_certificate.json: 21732 equations, 16431 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16431 LP proof.
+forum_hardest_1905_11+_10902_step40b_max_low_t1_96_certificate.json: 21732 equations, 16431 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16431 LP proof.
+forum_hardest_1905_11+_10902_step40b_max_low_t2_96_certificate.json: 21732 equations, 16431 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16431 LP proof.
+forum_hardest_1905_11+_10902_step40b_max_var_96_certificate.json: 21732 equations, 16431 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16431 LP proof.
+forum_hardest_1905_11+_10902_step40b_random_0_96_certificate.json: 21732 equations, 16498 columns, 3 conditional eliminations.
+Verified 283 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16498 LP proof.
+forum_hardest_1905_11+_18607_step40b_var_low_64_certificate.json: 14304 equations, 11003 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 14304 × 11003 LP proof.
+forum_hardest_1905_11+_18607_step40b_lowvar_mid_64_certificate.json: 14304 equations, 11053 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 14304 × 11053 LP proof.
+forum_hardest_1905_11+_18607_step40b_max_low_t0_96_certificate.json: 21344 equations, 14996 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 21344 × 14996 LP proof.
+forum_hardest_1905_11+_18607_step40b_max_low_t1_96_certificate.json: 21344 equations, 14994 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 21344 × 14994 LP proof.
+forum_hardest_1905_11+_18607_step40b_max_low_t2_96_certificate.json: 21344 equations, 14994 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 21344 × 14994 LP proof.
+forum_hardest_1905_11+_18607_step40b_max_var_96_certificate.json: 21344 equations, 14993 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 21344 × 14993 LP proof.
+forum_hardest_1905_11+_18607_step40b_random_0_96_certificate.json: 21344 equations, 15029 columns, 0 conditional eliminations.
+Verified 293 propagation eliminations, 0 conditional eliminations, and the exact 21344 × 15029 LP proof.
+forum_hardest_1905_11+_25313_step40b_var_low_96_certificate.json: 22120 equations, 17558 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17558 LP proof.
+forum_hardest_1905_11+_25313_step40b_lowvar_mid_96_certificate.json: 22120 equations, 17630 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17630 LP proof.
+forum_hardest_1905_11+_25313_step40b_max_low_t0_96_certificate.json: 22120 equations, 17543 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17543 LP proof.
+forum_hardest_1905_11+_25313_step40b_max_low_t1_96_certificate.json: 22120 equations, 17543 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17543 LP proof.
+forum_hardest_1905_11+_25313_step40b_max_low_t2_96_certificate.json: 22120 equations, 17543 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17543 LP proof.
+forum_hardest_1905_11+_25313_step40b_max_var_96_certificate.json: 22120 equations, 17543 columns, 3 conditional eliminations.
+Verified 280 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 17543 LP proof.
+forum_hardest_1905_11+_36443_step40b_var_low_96_certificate.json: 21732 equations, 16070 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16070 LP proof.
+forum_hardest_1905_11+_25011_step40b_lowvar_mid_64_certificate.json: 15344 equations, 11448 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11448 LP proof.
+forum_hardest_1905_11+_25011_step40b_max_low_t0_64_certificate.json: 15344 equations, 11405 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11405 LP proof.
+forum_hardest_1905_11+_25011_step40b_max_low_t1_64_certificate.json: 15344 equations, 11402 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11402 LP proof.
+forum_hardest_1905_11+_25011_step40b_max_low_t2_64_certificate.json: 15344 equations, 11405 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11405 LP proof.
+forum_hardest_1905_11+_25011_step40b_max_var_64_certificate.json: 15344 equations, 11402 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11402 LP proof.
+forum_hardest_1905_11+_25011_step40b_random_0_64_certificate.json: 15344 equations, 11481 columns, 29 conditional eliminations.
+Verified 294 propagation eliminations, 29 conditional eliminations, and the exact 15344 × 11481 LP proof.
+forum_hardest_1905_11+_28394_step40b_var_low_96_certificate.json: 21344 equations, 15915 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15915 LP proof.
+forum_hardest_1905_11+_28394_step40b_lowvar_mid_96_certificate.json: 21344 equations, 15993 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15993 LP proof.
+forum_hardest_1905_11+_28394_step40b_max_low_t0_96_certificate.json: 21344 equations, 15942 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15942 LP proof.
+forum_hardest_1905_11+_28394_step40b_max_low_t1_96_certificate.json: 21344 equations, 15928 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15928 LP proof.
+forum_hardest_1905_11+_28394_step40b_max_low_t2_96_certificate.json: 21344 equations, 15927 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15927 LP proof.
+forum_hardest_1905_11+_28394_step40b_max_var_96_certificate.json: 21344 equations, 15914 columns, 2 conditional eliminations.
+Verified 280 propagation eliminations, 2 conditional eliminations, and the exact 21344 × 15914 LP proof.
+forum_hardest_1905_11+_37930_step40b_var_low_96_certificate.json: 22120 equations, 16554 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16554 LP proof.
+forum_hardest_1905_11+_37930_step40b_lowvar_mid_96_certificate.json: 22120 equations, 16599 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16599 LP proof.
+forum_hardest_1905_11+_37930_step40b_max_low_t0_96_certificate.json: 22120 equations, 16538 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16538 LP proof.
+forum_hardest_1905_11+_37930_step40b_max_low_t1_96_certificate.json: 22120 equations, 16538 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16538 LP proof.
+forum_hardest_1905_11+_37930_step40b_max_low_t2_96_certificate.json: 22120 equations, 16538 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16538 LP proof.
+forum_hardest_1905_11+_37930_step40b_max_var_96_certificate.json: 22120 equations, 16538 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16538 LP proof.
+forum_hardest_1905_11+_37930_step40b_random_0_96_certificate.json: 22120 equations, 16581 columns, 1 conditional eliminations.
+Verified 293 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16581 LP proof.
+forum_hardest_1905_11+_45210_step40b_var_low_64_certificate.json: 14824 equations, 11453 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 14824 × 11453 LP proof.
+forum_hardest_1905_11+_45210_step40b_lowvar_mid_96_certificate.json: 22120 equations, 15703 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 15703 LP proof.
+forum_hardest_1905_11+_45210_step40b_max_low_t0_64_certificate.json: 14824 equations, 11460 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 14824 × 11460 LP proof.
+forum_hardest_1905_11+_45210_step40b_max_low_t1_64_certificate.json: 14824 equations, 11460 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 14824 × 11460 LP proof.
+forum_hardest_1905_11+_45210_step40b_max_low_t2_64_certificate.json: 14824 equations, 11460 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 14824 × 11460 LP proof.
+forum_hardest_1905_11+_45210_step40b_max_var_64_certificate.json: 14824 equations, 11460 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 14824 × 11460 LP proof.
+forum_hardest_1905_11+_45210_step40b_random_0_96_certificate.json: 22120 equations, 15723 columns, 3 conditional eliminations.
+Verified 301 propagation eliminations, 3 conditional eliminations, and the exact 22120 × 15723 LP proof.
+forum_hardest_1905_11+_47461_step40b_var_low_96_certificate.json: 22120 equations, 16405 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 22120 × 16405 LP proof.
+forum_hardest_1905_11+_47461_step40b_lowvar_mid_64_certificate.json: 14824 equations, 12004 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 14824 × 12004 LP proof.
+forum_hardest_1905_11+_47461_step40b_max_low_t0_64_certificate.json: 14824 equations, 11956 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 14824 × 11956 LP proof.
+forum_hardest_1905_11+_47461_step40b_max_low_t1_64_certificate.json: 14824 equations, 11958 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 14824 × 11958 LP proof.
+forum_hardest_1905_11+_47461_step40b_max_low_t2_64_certificate.json: 14824 equations, 11958 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 14824 × 11958 LP proof.
+forum_hardest_1905_11+_47461_step40b_max_var_64_certificate.json: 14824 equations, 11958 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 14824 × 11958 LP proof.
+forum_hardest_1905_11+_47461_step40b_random_0_96_certificate.json: 22120 equations, 16468 columns, 7 conditional eliminations.
+Verified 289 propagation eliminations, 7 conditional eliminations, and the exact 22120 × 16468 LP proof.
+
+forum_hardest_1905_11+_36443_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16154 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16154 LP proof.
+forum_hardest_1905_11+_36443_step40b_max_low_t0_96_certificate.json: 21732 equations, 16087 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16087 LP proof.
+forum_hardest_1905_11+_36443_step40b_max_low_t1_96_certificate.json: 21732 equations, 16090 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16090 LP proof.
+forum_hardest_1905_11+_36443_step40b_max_low_t2_96_certificate.json: 21732 equations, 16077 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16077 LP proof.
+forum_hardest_1905_11+_36443_step40b_max_var_96_certificate.json: 21732 equations, 16060 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16060 LP proof.
+forum_hardest_1905_11+_36443_step40b_random_0_96_certificate.json: 21732 equations, 16145 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16145 LP proof.
+forum_hardest_1905_11+_38577_step40b_var_low_96_certificate.json: 22120 equations, 16844 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16844 LP proof.
+forum_hardest_1905_11+_38577_step40b_lowvar_mid_96_certificate.json: 22120 equations, 16899 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16899 LP proof.
+forum_hardest_1905_11+_38577_step40b_max_low_t0_96_certificate.json: 22120 equations, 16842 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16842 LP proof.
+forum_hardest_1905_11+_38577_step40b_max_low_t1_96_certificate.json: 22120 equations, 16837 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16837 LP proof.
+forum_hardest_1905_11+_38577_step40b_max_low_t2_96_certificate.json: 22120 equations, 16831 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16831 LP proof.
+forum_hardest_1905_11+_38577_step40b_max_var_96_certificate.json: 22120 equations, 16853 columns, 1 conditional eliminations.
+Verified 290 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16853 LP proof.
+forum_hardest_1905_11+_47662_step40b_var_low_64_certificate.json: 15084 equations, 11177 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 15084 × 11177 LP proof.
+forum_hardest_1905_11+_47662_step40b_lowvar_mid_96_certificate.json: 22508 equations, 15243 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 22508 × 15243 LP proof.
+forum_hardest_1905_11+_47662_step40b_max_low_t0_64_certificate.json: 15084 equations, 11164 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 15084 × 11164 LP proof.
+forum_hardest_1905_11+_47662_step40b_max_low_t1_64_certificate.json: 15084 equations, 11164 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 15084 × 11164 LP proof.
+forum_hardest_1905_11+_47662_step40b_max_low_t2_64_certificate.json: 15084 equations, 11164 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 15084 × 11164 LP proof.
+forum_hardest_1905_11+_47662_step40b_max_var_64_certificate.json: 15084 equations, 11164 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 15084 × 11164 LP proof.
+forum_hardest_1905_11+_47662_step40b_random_0_96_certificate.json: 22508 equations, 15281 columns, 15 conditional eliminations.
+Verified 303 propagation eliminations, 15 conditional eliminations, and the exact 22508 × 15281 LP proof.
+forum_hardest_1905_11+_48225_step40b_var_low_96_certificate.json: 22508 equations, 17225 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17225 LP proof.
+forum_hardest_1905_11+_48225_step40b_lowvar_mid_96_certificate.json: 22508 equations, 17278 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17278 LP proof.
+forum_hardest_1905_11+_48225_step40b_max_low_t0_96_certificate.json: 22508 equations, 17202 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17202 LP proof.
+forum_hardest_1905_11+_48225_step40b_max_low_t1_96_certificate.json: 22508 equations, 17202 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17202 LP proof.
+forum_hardest_1905_11+_48225_step40b_max_low_t2_96_certificate.json: 22508 equations, 17202 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17202 LP proof.
+forum_hardest_1905_11+_48225_step40b_max_var_96_certificate.json: 22508 equations, 17202 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17202 LP proof.
+forum_hardest_1905_11+_48225_step40b_random_0_96_certificate.json: 22508 equations, 17263 columns, 3 conditional eliminations.
+Verified 293 propagation eliminations, 3 conditional eliminations, and the exact 22508 × 17263 LP proof.
+
+forum_hardest_1905_11+_21807_step40b_max_low_t0_96_certificate.json: 22120 equations, 17007 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17007 LP proof.
+forum_hardest_1905_11+_21807_step40b_max_low_t1_96_certificate.json: 22120 equations, 17005 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17005 LP proof.
+forum_hardest_1905_11+_21807_step40b_max_low_t2_96_certificate.json: 22120 equations, 17007 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17007 LP proof.
+forum_hardest_1905_11+_21807_step40b_max_var_96_certificate.json: 22120 equations, 17007 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17007 LP proof.
+forum_hardest_1905_11+_21807_step40b_random_0_96_certificate.json: 22120 equations, 17055 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17055 LP proof.
+forum_hardest_1905_11+_31188_step40b_var_low_96_certificate.json: 20956 equations, 15458 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15458 LP proof.
+forum_hardest_1905_11+_31188_step40b_lowvar_mid_96_certificate.json: 20956 equations, 15535 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15535 LP proof.
+forum_hardest_1905_11+_31188_step40b_max_low_t0_96_certificate.json: 20956 equations, 15464 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15464 LP proof.
+forum_hardest_1905_11+_31188_step40b_max_low_t1_96_certificate.json: 20956 equations, 15476 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15476 LP proof.
+forum_hardest_1905_11+_31188_step40b_max_low_t2_96_certificate.json: 20956 equations, 15467 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15467 LP proof.
+forum_hardest_1905_11+_31188_step40b_max_var_96_certificate.json: 20956 equations, 15460 columns, 0 conditional eliminations.
+Verified 278 propagation eliminations, 0 conditional eliminations, and the exact 20956 × 15460 LP proof.
+forum_hardest_1905_11+_38316_step40b_var_low_96_certificate.json: 21732 equations, 16090 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16090 LP proof.
+forum_hardest_1905_11+_38316_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16122 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16122 LP proof.
+forum_hardest_1905_11+_38316_step40b_max_low_t1_96_certificate.json: 21732 equations, 16107 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16107 LP proof.
+forum_hardest_1905_11+_38316_step40b_max_low_t2_96_certificate.json: 21732 equations, 16106 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16106 LP proof.
+forum_hardest_1905_11+_38316_step40b_max_var_96_certificate.json: 21732 equations, 16081 columns, 0 conditional eliminations.
+Verified 290 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16081 LP proof.
+forum_hardest_1905_11+_42966_step40b_var_low_96_certificate.json: 22120 equations, 17125 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17125 LP proof.
+forum_hardest_1905_11+_42966_step40b_lowvar_mid_96_certificate.json: 22120 equations, 17176 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17176 LP proof.
+forum_hardest_1905_11+_42966_step40b_max_low_t0_96_certificate.json: 22120 equations, 17104 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17104 LP proof.
+forum_hardest_1905_11+_42966_step40b_max_low_t1_96_certificate.json: 22120 equations, 17104 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17104 LP proof.
+forum_hardest_1905_11+_42966_step40b_max_low_t2_96_certificate.json: 22120 equations, 17104 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17104 LP proof.
+forum_hardest_1905_11+_42966_step40b_max_var_96_certificate.json: 22120 equations, 17104 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 17104 LP proof.
+forum_hardest_1905_11+_48062_step40b_var_low_96_certificate.json: 22120 equations, 17021 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17021 LP proof.
+forum_hardest_1905_11+_48062_step40b_lowvar_mid_96_certificate.json: 22120 equations, 17082 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17082 LP proof.
+forum_hardest_1905_11+_48062_step40b_max_low_t0_96_certificate.json: 22120 equations, 17015 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17015 LP proof.
+forum_hardest_1905_11+_48062_step40b_max_low_t1_96_certificate.json: 22120 equations, 17019 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17019 LP proof.
+forum_hardest_1905_11+_48062_step40b_max_low_t2_96_certificate.json: 22120 equations, 17013 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17013 LP proof.
+forum_hardest_1905_11+_48062_step40b_max_var_96_certificate.json: 22120 equations, 17011 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17011 LP proof.
+forum_hardest_1905_11+_48062_step40b_random_0_96_certificate.json: 22120 equations, 17068 columns, 4 conditional eliminations.
+Verified 285 propagation eliminations, 4 conditional eliminations, and the exact 22120 × 17068 LP proof.
+
+forum_hardest_1905_11+_23645_step40b_max_low_t0_96_certificate.json: 21732 equations, 16626 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16626 LP proof.
+forum_hardest_1905_11+_23645_step40b_max_low_t1_96_certificate.json: 21732 equations, 16631 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16631 LP proof.
+forum_hardest_1905_11+_23645_step40b_max_low_t2_96_certificate.json: 21732 equations, 16632 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16632 LP proof.
+forum_hardest_1905_11+_23645_step40b_max_var_96_certificate.json: 21732 equations, 16618 columns, 1 conditional eliminations.
+Verified 283 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16618 LP proof.
+forum_hardest_1905_11+_36300_step40b_var_low_64_certificate.json: 14824 equations, 11487 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11487 LP proof.
+forum_hardest_1905_11+_36300_step40b_lowvar_mid_64_certificate.json: 14824 equations, 11544 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11544 LP proof.
+forum_hardest_1905_11+_36300_step40b_max_low_t0_64_certificate.json: 14824 equations, 11487 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11487 LP proof.
+forum_hardest_1905_11+_36300_step40b_max_low_t1_64_certificate.json: 14824 equations, 11487 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11487 LP proof.
+forum_hardest_1905_11+_36300_step40b_max_low_t2_64_certificate.json: 14824 equations, 11485 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11485 LP proof.
+forum_hardest_1905_11+_36300_step40b_max_var_64_certificate.json: 14824 equations, 11485 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 14824 × 11485 LP proof.
+forum_hardest_1905_11+_36300_step40b_random_0_96_certificate.json: 22120 equations, 15804 columns, 0 conditional eliminations.
+Verified 303 propagation eliminations, 0 conditional eliminations, and the exact 22120 × 15804 LP proof.
+forum_hardest_1905_11+_37920_step40b_var_low_64_certificate.json: 14824 equations, 11724 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 14824 × 11724 LP proof.
+forum_hardest_1905_11+_37920_step40b_lowvar_mid_96_certificate.json: 22120 equations, 16096 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 22120 × 16096 LP proof.
+forum_hardest_1905_11+_37920_step40b_max_low_t0_64_certificate.json: 14824 equations, 11708 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 14824 × 11708 LP proof.
+forum_hardest_1905_11+_37920_step40b_max_low_t1_64_certificate.json: 14824 equations, 11708 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 14824 × 11708 LP proof.
+forum_hardest_1905_11+_37920_step40b_max_low_t2_64_certificate.json: 14824 equations, 11708 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 14824 × 11708 LP proof.
+forum_hardest_1905_11+_37920_step40b_max_var_64_certificate.json: 14824 equations, 11708 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 14824 × 11708 LP proof.
+forum_hardest_1905_11+_37920_step40b_random_0_96_certificate.json: 22120 equations, 16091 columns, 6 conditional eliminations.
+Verified 294 propagation eliminations, 6 conditional eliminations, and the exact 22120 × 16091 LP proof.
+forum_hardest_1905_11+_39918_step40b_var_low_96_certificate.json: 21732 equations, 15743 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 21732 × 15743 LP proof.
+forum_hardest_1905_11+_39918_step40b_lowvar_mid_64_certificate.json: 14564 equations, 11549 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 14564 × 11549 LP proof.
+forum_hardest_1905_11+_39918_step40b_max_low_t0_64_certificate.json: 14564 equations, 11529 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 14564 × 11529 LP proof.
+forum_hardest_1905_11+_39918_step40b_max_low_t1_64_certificate.json: 14564 equations, 11529 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 14564 × 11529 LP proof.
+forum_hardest_1905_11+_39918_step40b_max_low_t2_64_certificate.json: 14564 equations, 11529 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 14564 × 11529 LP proof.
+forum_hardest_1905_11+_39918_step40b_max_var_64_certificate.json: 14564 equations, 11529 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 14564 × 11529 LP proof.
+forum_hardest_1905_11+_39918_step40b_random_0_96_certificate.json: 21732 equations, 15797 columns, 6 conditional eliminations.
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 21732 × 15797 LP proof.
+forum_hardest_1905_11+_45294_step40b_var_low_96_certificate.json: 21732 equations, 16080 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16080 LP proof.
+forum_hardest_1905_11+_45294_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16137 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16137 LP proof.
+forum_hardest_1905_11+_45294_step40b_max_low_t0_96_certificate.json: 21732 equations, 16058 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16058 LP proof.
+forum_hardest_1905_11+_45294_step40b_max_low_t1_96_certificate.json: 21732 equations, 16076 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16076 LP proof.
+forum_hardest_1905_11+_45294_step40b_max_low_t2_96_certificate.json: 21732 equations, 16074 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16074 LP proof.
+forum_hardest_1905_11+_45294_step40b_max_var_96_certificate.json: 21732 equations, 16062 columns, 1 conditional eliminations.
+Verified 289 propagation eliminations, 1 conditional eliminations, and the exact 21732 × 16062 LP proof.
+
+forum_hardest_1905_11+_28545_step40b_lowvar_mid_64_certificate.json: 14304 equations, 11318 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 14304 × 11318 LP proof.
+forum_hardest_1905_11+_28545_step40b_max_low_t0_64_certificate.json: 14304 equations, 11273 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 14304 × 11273 LP proof.
+forum_hardest_1905_11+_28545_step40b_max_low_t1_64_certificate.json: 14304 equations, 11273 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 14304 × 11273 LP proof.
+forum_hardest_1905_11+_28545_step40b_max_low_t2_64_certificate.json: 14304 equations, 11275 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 14304 × 11275 LP proof.
+forum_hardest_1905_11+_28545_step40b_max_var_64_certificate.json: 14304 equations, 11273 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 14304 × 11273 LP proof.
+forum_hardest_1905_11+_28545_step40b_random_0_96_certificate.json: 21344 equations, 15440 columns, 6 conditional eliminations.
+Verified 282 propagation eliminations, 6 conditional eliminations, and the exact 21344 × 15440 LP proof.
+forum_hardest_1905_11+_37831_step40b_var_low_96_certificate.json: 21732 equations, 16270 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16270 LP proof.
+forum_hardest_1905_11+_37831_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16328 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16328 LP proof.
+forum_hardest_1905_11+_37831_step40b_max_low_t0_96_certificate.json: 21732 equations, 16263 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16263 LP proof.
+forum_hardest_1905_11+_37831_step40b_max_low_t1_96_certificate.json: 21732 equations, 16263 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16263 LP proof.
+forum_hardest_1905_11+_37831_step40b_max_low_t2_64_certificate.json: 14564 equations, 11863 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 14564 × 11863 LP proof.
+forum_hardest_1905_11+_37831_step40b_max_var_96_certificate.json: 21732 equations, 16263 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16263 LP proof.
+forum_hardest_1905_11+_37831_step40b_random_0_96_certificate.json: 21732 equations, 16318 columns, 0 conditional eliminations.
+Verified 288 propagation eliminations, 0 conditional eliminations, and the exact 21732 × 16318 LP proof.
+forum_hardest_1905_11+_40686_step40b_var_low_96_certificate.json: 21732 equations, 16612 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16612 LP proof.
+forum_hardest_1905_11+_40686_step40b_lowvar_mid_96_certificate.json: 21732 equations, 16660 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16660 LP proof.
+forum_hardest_1905_11+_40686_step40b_max_low_t0_96_certificate.json: 21732 equations, 16601 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16601 LP proof.
+forum_hardest_1905_11+_40686_step40b_max_low_t1_96_certificate.json: 21732 equations, 16601 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16601 LP proof.
+forum_hardest_1905_11+_40686_step40b_max_low_t2_96_certificate.json: 21732 equations, 16601 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16601 LP proof.
+forum_hardest_1905_11+_40686_step40b_max_var_96_certificate.json: 21732 equations, 16602 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16602 LP proof.
+forum_hardest_1905_11+_40686_step40b_random_0_96_certificate.json: 21732 equations, 16707 columns, 3 conditional eliminations.
+Verified 281 propagation eliminations, 3 conditional eliminations, and the exact 21732 × 16707 LP proof.
+forum_hardest_1905_11+_48015_step40b_var_low_96_certificate.json: 22508 equations, 17939 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 17939 LP proof.
+forum_hardest_1905_11+_48015_step40b_lowvar_mid_96_certificate.json: 22508 equations, 18010 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 18010 LP proof.
+forum_hardest_1905_11+_48015_step40b_max_low_t0_96_certificate.json: 22508 equations, 17933 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 17933 LP proof.
+forum_hardest_1905_11+_48015_step40b_max_low_t1_96_certificate.json: 22508 equations, 17933 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 17933 LP proof.
+forum_hardest_1905_11+_48015_step40b_max_low_t2_96_certificate.json: 22508 equations, 17933 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 17933 LP proof.
+forum_hardest_1905_11+_48015_step40b_max_var_96_certificate.json: 22508 equations, 17933 columns, 1 conditional eliminations.
+Verified 287 propagation eliminations, 1 conditional eliminations, and the exact 22508 × 17933 LP proof.
+{
+ "sampled": 60,
+ "compared": 48,
+ "preprocessing": {
+  "propagation": 0,
+  "conditioning": 12
+ },
+ "errors": [],
+ "table": {
+  "var_low": {
+   "P64": 12,
+   "P96": 48,
+   "errors": 0,
+   "median_seconds": 85.44843169998785
+  },
+  "lowvar_mid": {
+   "P64": 24,
+   "P96": 48,
+   "errors": 0,
+   "median_seconds": 78.53446610001265
+  },
+  "max_low_t0": {
+   "P64": 18,
+   "P96": 47,
+   "errors": 0,
+   "median_seconds": 81.90690164999978
+  },
+  "max_low_t1": {
+   "P64": 17,
+   "P96": 48,
+   "errors": 0,
+   "median_seconds": 87.35724429998663
+  },
+  "max_low_t2": {
+   "P64": 19,
+   "P96": 48,
+   "errors": 0,
+   "median_seconds": 83.11974810001266
+  },
+  "max_var": {
+   "P64": 18,
+   "P96": 48,
+   "errors": 0,
+   "median_seconds": 81.18286959998659
+  },
+  "random_0": {
+   "P64": 2,
+   "P96": 33,
+   "errors": 0,
+   "median_seconds": 90.86806410001009
+  }
+ },
+ "pairs": {
+  "max_low_t0_vs_var_low": {
+   "wins": 8,
+   "losses": 2,
+   "p_one_sided": 0.0546875
+  },
+  "lowvar_mid_vs_var_low": {
+   "wins": 15,
+   "losses": 3,
+   "p_one_sided": 0.0037689208984375
+  },
+  "max_low_t1_vs_var_low": {
+   "wins": 7,
+   "losses": 2,
+   "p_one_sided": 0.08984375
+  },
+  "max_low_t2_vs_var_low": {
+   "wins": 9,
+   "losses": 2,
+   "p_one_sided": 0.03271484375
+  },
+  "max_var_vs_var_low": {
+   "wins": 8,
+   "losses": 2,
+   "p_one_sided": 0.0546875
+  },
+  "max_low_t0_vs_lowvar_mid": {
+   "wins": 4,
+   "losses": 10,
+   "p_one_sided": 0.9713134765625
+  }
+ },
+ "verdict": {
+  "H1": false,
+  "H2": true,
+  "H3": false,
+  "H4": false
+ }
+}
