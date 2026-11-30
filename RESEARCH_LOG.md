@@ -3099,3 +3099,123 @@ Replikatsioon oli kirjeldav: laua nr 196 83 ankruga rühmahõre tõend (samm 31b
 $env:PYTHONPATH = ".deps"
 python lp_mechanism.py
 ```
+
+## 2026-11-30 · 36 · Ridade ablatsioon väikese dispersiooniga ankrutes
+
+**Hüpotees.** Samm 35 näitas korrelatsiooni kaudu, et väikese dispersiooniga ankrute read täidavad tõendis paaride piiraja rolli. Täpsustatud oletus oli: piiramine on vajalik eelkõige neis ridades, kus partner on ebakindel. Seda kontrollisime põhjuslikult, eemaldades ridu ja lahendades mudeli uuesti. Kui oletus peab paika, saab ridu valida ka ankru sees. Eelregistreering on commit'is `a788706` ([kood](lp_row_ablation.py)).
+
+**Metoodika.**
+
+- Lauad ja mudel: 30 eelarvelauda, `var_low` järjestus ja see ankrute arv, millega samm 34 laua tõestas (96 või 128).
+- Iga ankrurea \((a, g)\) skoor \(h\) on suurim \(C_{ii}\) rea partnerite seas.
+- Eemaldati 1/3 ankruridadest, grupiridu ei eemaldatud.
+- Variandid:
+  - `full`;
+  - `drop_stable` (väikseima \(h\)-ga read);
+  - `drop_uncertain` (suurima \(h\)-ga read);
+  - juhuslik, seemned 0–2.
+- **Piisav** tähendab nagu sammudes 32–34: täisarvuline skautimispunkt ja väärkaal kuni \(10^{-6}\). Täpseid tõendeid ei ehitatud.
+- Hüpoteesid:
+  - **H1:** `drop_stable` piisav ≥ 24/30;
+  - **H2:** `drop_uncertain` piisav ≤ 10/30;
+  - **H3:** juhuslikud jäävad nende kahe vahele.
+- Jooks: 180 tööd, 5 töötajat, muud samal ajal ei jooksnud, vigu ei olnud.
+
+### Tulemused
+
+[Tulemused](lp_row_ablation.json) · [Edenemine](lp_row_ablation_progress.log)
+
+| Variant | Täisarvuline punkt | Piisav | Veerge (mediaan) | Aeg (mediaan) |
+| --- | ---: | ---: | ---: | ---: |
+| `full` | 30 | **30 / 30** | 17 636 | 35 s |
+| `drop_stable` | 0 | **0 / 30** | 16 316 | 8 s |
+| `drop_uncertain` | 17 | **14 / 30** | 14 884 | 24 s |
+| juhuslik 0 / 1 / 2 | 4 / 3 / 5 | 3 / 2 / 3 | umbes 17 470 | 8 s |
+
+- **H1 ja H2 lükati ümber, tulemus oli vastupidine.** H3 lükati ümber, kuigi juhuslikud jäid kahe variandi vahele, sest järjestus oli ennustatule vastupidine.
+- `drop_uncertain` piisas 14 laual: nr 62, 162, 177, 205, 218, 219, 221, 257, 284, 311, 318, 339, 343 ja 360.
+- Ajad sisaldavad ka ebaõnnestunud mudeleid, kus teist LP-d ei lahendatud, nii et neid ei saa otse võrrelda.
+
+**Eelregistreerimata uuriv lisa** kolmel laual (nr 196, 219, 343):
+
+- „Stabiilsete“ ridade partneritest on ankrud ise 45–68%, „ebakindlate“ ridade partneritest 34–38%.
+- Partnerite arv rea kohta on sarnane, 3,5–4,5.
+
+### Interpretatsioon
+
+- **Mudelile on hädavajalikud just need read, kus väikese dispersiooniga ankrul on stabiilsed partnerid.** Kui eemaldada kolmandik neist, ei jää mudel piisavaks ühelgi laual. See on juhuslikust eemaldamisest selgelt halvem. Ebakindlate partneritega ridadest saab kolmandiku ära jätta pooltel laudadel, ja see on juhuslikust selgelt parem.
+- **Sammu 35 täpsustatud M1 („piiratakse ebakindlate partneritega paare“) ei pea paika.** Sammu 35 põhitulemus (väikese dispersiooniga ankrud on piirajad) on korrelatsiooniline ja sellega vastuolus ei ole. Tõend vajab aga eelkõige seoseid stabiilsete kandidaatide vahel.
+- **Segav tegur.** Stabiilsete ridade partnerid on sagedamini ise ankrud. Sellisel paaril \(x_{ai}\) on kaks rida, mõlemalt otsalt, ja SA-2 järjepidevus seob need omavahel. See ablatsioon ei suuda eristada, kas loeb partneri stabiilsus või see, et partner on ise ankur ja paar on suletud. Seletus „suletud paaride plokk stabiilsete kandidaatide vahel“ on praegu uuriv oletus.
+- **Praktiline järeldus.** Valides ridu ankru sees, saab mudelit vähendada ainult osal laudadest (14/30). Universaalse reegli jaoks sellest ei piisa.
+
+### Otsused
+
+- Ridade valimist \(h\) järgi ahelasse ei lisata.
+- Sammu 35 tõlgendus on nüüd kitsam: rolli jaotus on olemas, kuid põhjuslikult olulised on stabiilsete kandidaatide omavahelised read.
+
+### Lahtised küsimused
+
+- Eristav katse: eemaldada sama arv ridu, mille partnerid on ankrud, versus ridu, mille partnerid ei ole ankrud, ja hoida partneri \(C_{ii}\) jaotus võrdne.
+- Kas `drop_uncertain` mudel annab neil 14 laual ka täpse tõendi, ja kas see on kiirem?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `a78870622e47b2225e32e0bf8d5fa533c01a9118` (eelregistreering ja kood), `7da562cdae4543fc9baa167d4b0fe93b752c413b` (tulemused).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Kasutati 5 töötajat.
+- **Seemned:** Gaussi punktid 0–127 (vahemälu `lp_lowvar_points_*.npz`), skautimine `Random(0)`, juhuslik ridade valik `Random(0..2)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_row_ablation.py
+```
+
+## 2026-11-30 · 37 · Aragón Artacho, Borweini ja Tami „Nasty“ Sudoku
+
+**Hüpotees.** Kasutaja tõi testiks laua, mille ta tuvastas kui Aragón Artacho, Borweini ja Tami Douglas–Rachfordi artikli „Nasty“ Sudoku [1]. Artiklis oli see nende meetodile raske, ja autorid seostavad raskust paljude „peaaegu lahenditega“. Küsimus: kas sammu 34 ahel jõuab sellel laual täpse tõendini? Kui ei, oleks see esimene kandidaat vastunäiteks. Katse ei olnud eelregistreeritud, see on üksik demonstratsioon.
+
+**Metoodika.**
+
+- Laud võeti kasutaja pildilt ja kasutaja kinnitas, et see on õigesti sisestatud. Artikli ruudustikuga seda ei kõrvutatud.
+- Laud on `7....9.5..1.....3...23..7....45...7.8.....2.......64...9..1.....8..6......54....7`, antud numbreid on 22.
+- Kasutati sama koodi mis sammu 34 Norvigi ja Tdoku etapis (`collection_job`), järjestused `var_low` ja `lowvar_mid`.
+- Lisaks proovisime varianti ilma vasaku ülanurga 7-ta, mida on uuritud ka artiklis [1]. [Kood](lp_user_puzzle.py)
+
+### Tulemused
+
+[Tulemused](lp_user_puzzle.json) · [Logi](lp_user_puzzle.log) · [Isoleeritud kontroll](lp_user_puzzle_standalone.log)
+
+- **Ühesus.** Lahendusi otsiv loendur leidis täpselt ühe lahendi: `743829156518647932962351748624598371879134265351276489496715823287963514135482697`.
+- **Eeltöötlus.** Propagatsioon eemaldas 301 kandidaati ja tingimustamine veel 3. Lahtiseks jäi 59 lahtrit ja 227 kandidaati.
+- `var_low`: 64 ankru juures oli punkt murdarvuline, 96 ankru juures saadi **täpne tõend**. Mudel oli 22 508 × 16 485. Kokku 54 s ja 132 LP-d.
+- `lowvar_mid`: **täpne tõend juba 64 ankruga**. Mudel oli 15 084 × 12 060. Kokku 46 s.
+- Mõlemad paketid läbisid isoleeritud standardteegi kontrolli (`python -I -S`).
+- **Ilma vasaku ülanurga 7-ta** on laual täpselt 5 lahendit, seega pole see korrektne Sudoku. Ühesuse tõendit sel juhul olla ei saa ja ahel ei käivitunud.
+
+### Interpretatsioon
+
+- Douglas–Rachfordi jaoks raske laud on SA-2 ahelale tavaline. See on sama kiire kui sammu 34 Tdoku `forum_hardest` lauad (mediaan 56 s), ja `lowvar_mid` piisas juba väikseimal suurusel.
+- See ei ole meetodite võrdlus: DR otsib lahendit projektsioonidega, meie tõestame relaksatsiooni piisavust. „Peaaegu lahendid“ ei takista SA-2 relaksatsiooni.
+- Laud ei olnud ka propagatsiooni ja tingimustamise jaoks lihtne, sest 59 lahtrit jäi lahtiseks.
+
+### Otsused
+
+- „Nasty“ laud lisatakse demonäidiste hulka, näiteks tulevase käsurea prototüübi jaoks.
+
+### Lahtised küsimused
+
+- Kas laud on täpselt sama mis artikli ruudustik? Seda tuleks võrrelda artikli joonisega.
+
+### Allikad
+
+1. F. J. Aragón Artacho, J. M. Borwein, M. K. Tam. *Recent Results on Douglas–Rachford Methods for Combinatorial Optimization Problems.* arXiv:1305.2657 (2013). https://arxiv.org/abs/1305.2657
+
+### Reprodutseeritavus
+
+- **Commit:** `b86666e4b51a1e4d804a54c09cf751400f578b8d` (kood, tulemused ja logid). Tõendipaketid `user_nasty_pipeline_*` asuvad Gitist väljas kaustas `certificates_forum_sample/`.
+- **Keskkond:** sama mis sammus 36, üks protsess.
+- **Seemned:** Gaussi punktid 0–127, skautimine `Random(0)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_user_puzzle.py
+```
