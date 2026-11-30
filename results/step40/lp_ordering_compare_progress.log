@@ -1,0 +1,40 @@
+1/40 line 2091 conditioning {} 3s
+2/40 line 6403 conditioning {} 3s
+3/40 line 3890 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 64, 'random_0': 64, 'random_1': 96, 'random_2': 64} 464s
+4/40 line 7454 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 64, 'random_1': 96, 'random_2': 64} 515s
+5/40 line 3220 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 660s
+6/40 line 1879 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 96, 'random_1': 96, 'random_2': 96} 741s
+7/40 line 8422 compared {'var_low': 64, 'mean_low': 64, 'max_low': 64, 'zero_frequency': 64, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 475s
+8/40 line 13248 conditioning {} 5s
+9/40 line 3488 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 96, 'random_1': 128, 'random_2': 128} 1067s
+10/40 line 16087 conditioning {} 3s
+11/40 line 8520 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 64, 'random_2': 96} 589s
+12/40 line 11581 compared {'var_low': 64, 'mean_low': 64, 'max_low': 64, 'zero_frequency': 64, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 478s
+13/40 line 9499 compared {'var_low': 64, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 96, 'random_1': 96, 'random_2': 96} 887s
+14/40 line 13533 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 96, 'random_0': 128, 'random_1': 96, 'random_2': 96} 797s
+15/40 line 20541 compared {'var_low': 64, 'mean_low': 64, 'max_low': 64, 'zero_frequency': 64, 'lowvar_mid': 64, 'fractional_single': 64, 'random_0': 64, 'random_1': 64, 'random_2': 64} 241s
+16/40 line 16426 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 128, 'random_1': 96, 'random_2': 96} 764s
+17/40 line 18523 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 96, 'random_1': 96, 'random_2': 96} 711s
+18/40 line 18175 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 128, 'random_1': 128, 'random_2': 96} 999s
+19/40 line 22849 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 608s
+20/40 line 30077 conditioning {} 2s
+21/40 line 21317 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 128, 'random_1': 96, 'random_2': 96} 836s
+22/40 line 33646 conditioning {} 4s
+23/40 line 28907 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 571s
+24/40 line 34363 conditioning {} 5s
+25/40 line 20708 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 96, 'random_1': 128, 'random_2': 128} 1117s
+26/40 line 26719 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 128, 'random_1': 96, 'random_2': 96} 968s
+27/40 line 30212 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 96, 'random_1': 96, 'random_2': 96} 697s
+28/40 line 34323 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 96, 'random_0': 128, 'random_1': 96, 'random_2': 128} 821s
+29/40 line 41781 conditioning {} 2s
+30/40 line 34593 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 96, 'random_1': 96, 'random_2': 128} 810s
+31/40 line 43565 conditioning {} 3s
+32/40 line 38003 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 128, 'lowvar_mid': 96, 'fractional_single': 96, 'random_0': 96, 'random_1': 128, 'random_2': 128} 1122s
+33/40 line 39660 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 128, 'random_0': 128, 'random_1': 96, 'random_2': 128} 1123s
+34/40 line 42055 compared {'var_low': 64, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 578s
+35/40 line 40633 compared {'var_low': 96, 'mean_low': 96, 'max_low': 64, 'zero_frequency': 96, 'lowvar_mid': 64, 'fractional_single': 96, 'random_0': 96, 'random_1': 96, 'random_2': 96} 982s
+36/40 line 48739 conditioning {} 6s
+37/40 line 43581 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 96, 'random_1': 128, 'random_2': 96} 1439s
+38/40 line 48306 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 128, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 128, 'random_1': None, 'random_2': 128} 1663s
+39/40 line 46371 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 96, 'fractional_single': 128, 'random_0': 128, 'random_1': 96, 'random_2': 128} 1761s
+40/40 line 44645 compared {'var_low': 96, 'mean_low': 96, 'max_low': 96, 'zero_frequency': 96, 'lowvar_mid': 128, 'fractional_single': 128, 'random_0': 128, 'random_1': 128, 'random_2': 128} 2019s
