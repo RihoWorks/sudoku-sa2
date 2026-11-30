@@ -3673,3 +3673,121 @@ python experiments/lp_user_puzzle.py nasty
 ### Reprodutseeritavus
 
 - Andmed on commit'is `52bc9165d4104829ae35c8b9dd75f6480321dd57`. Ajakava taastati mõne reaga Pythonis (5 töötajat, esitamise järjekord `boards()`, kestused failist `lp_multi_solution.jsonl`). Uusi LP-sid ei jooksutatud.
+
+## 2026-11-30 · 40 · Dispersioon, keskmine, maksimum, nullide sagedus, ühe punkti murdarvulisus ja juhuslik valik
+
+**Hüpotees.** Selgub, kas `var_low` töötab tänu dispersioonile või piisab lihtsamast signaalist.
+- Võrdluseks on keskmine, maksimum ja nullide sagedus.
+- Lisaks võrdleme ühe LP-punkti murdarvulisusega. Osalise RLT klassikaline valik on kõige murdarvulisemad muutujad ([Sherali ja Lee 1996](https://doi.org/10.1016/0166-218X(94)00133-W)).
+- Kava tuli kasutaja kirjanduse eelotsingust (vt sammude 40–45 kava).
+- Eelregistreering on commit'is `33871d4` ([kood](experiments/lp_ordering_compare.py)).
+
+Põhimõõdik on P96, s.t mitu lahtist lauda saab tõendi kuni 96 ankruga:
+- **H1:** `var_low` ≥ `mean_low` + 3;
+- **H2:** `var_low` ≥ `zero_frequency` + 3;
+- **H3:** `var_low` ≥ `fractional_single` + 5;
+- **H4:** `var_low` ≥ parim juhuslik järjestus + 5.
+
+Otsustusreegel: kui H1 ja H2 mõlemad ebaõnnestuvad, piisab lihtsamast signaalist. Siis tuleks kirjutada „peaaegu nullkandidaadid“, mitte „väike dispersioon“.
+
+**Metoodika.**
+
+- **Valim:** 40 uut lauda Tdoku `forum_hardest_1905_11+` kogust.
+  - Read valiti `Random(40).sample` abil ridadest, mida samm 34 ei kasutanud. Kattuvus sammuga 34 on 0.
+  - `data.zip` ja kogu räsi kontrolliti.
+  - Eeltöötlus oli sama mis sammus 34.
+- **Baaspunktid:** iga lahtise laua kohta 128 baasmudeli punkti (Gaussi seemned 0–127). Neist arvutati üheksa järjestust:
+  - väärtuspõhised: `var_low`, `mean_low`, `max_low`, `zero_frequency` (osa punkte, kus \(x_i \le 10^{-6}\)) ja `lowvar_mid`;
+  - `fractional_single`: \(\lvert x_i-0{,}5\rvert\) seemne 0 punktis;
+  - juhuslikud: `random_0..2`.
+- **Viigid:** kõigis järjestustes murti viigid sama juhusliku permutatsiooniga (`default_rng(1000)`).
+- **Võrdne eelarve:** iga järjestus sai 64, 96 ja 128 ankrut. Kõigi kandidaatide etappi ei olnud.
+- **Tõend:** samm 34 test. Iga tõend leiti range lõtvusega duaaliga, pakendati ja kontrolliti standardteegi kontrollijaga.
+- **Jooks:** 5 töötajat, muud ei jooksnud.
+- **Suitsutest:** enne eelregistreeringut tehti see valimist väljas, sammu 34 real 1814. See on eelregistreeringus kirjas ja tulemustesse ei kuulu.
+
+### Tulemused
+
+[Tulemused](results/step40/lp_ordering_compare.json) · [Edenemine](results/step40/lp_ordering_compare_progress.log)
+
+- **Valim:** 40 lauast lahendas 10 tingimustamine ja 30 läks võrdlusse. Vigu oli 0.
+- **Paketid:** valmis 269 paketti ja igaüks läbis jooksu ajal iseseisva kontrolli.
+- **Tõendita etapid:** igal etapil, kus väärkaal oli kuni \(10^{-6}\), leiti täpne tõend. Kõik 12 täisarvulist, kuid tõendita etappi olid mudelid, kus tegelik väärkaal oli 33–47.
+- **Arvutusaeg:** kokku 7,4 protsessoritundi.
+
+| Järjestus | P64 | P96 | P128 | Mediaanaeg (s) | Jaccard `var_low`-ga, k = 64 / 96 / 128 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `var_low` | 13 | **30** | 30 | 61 | – |
+| `max_low` | **20** | **30** | 30 | **30** | 0,61 / 0,62 / 0,61 |
+| `lowvar_mid` | **20** | 29 | 30 | **30** | 0,34 / 0,50 / 0,60 |
+| `mean_low` | 3 | **30** | 30 | 84 | 0,74 / 0,68 / 0,68 |
+| `zero_frequency` | 3 | 28 | 30 | 93 | 0,66 / 0,61 / 0,63 |
+| `fractional_single` | 2 | 16 | 30 | 122 | 0,08 / 0,19 / 0,34 |
+| `random_0` / `1` / `2` | 3 / 2 / 3 | 20 / 23 / 21 | 30 / 29 / 30 | 80–89 | 0,17 / 0,27–0,28 / 0,40 |
+
+- **Hüpoteesid:**
+  - **H1 lükati ümber** (30 vs 30).
+  - **H2 lükati ümber** (30 vs 28).
+  - **H3 leidis kinnitust** (30 vs 16).
+  - **H4 leidis kinnitust** (30 vs 23).
+- **P96 jäi lae vastu.** Kolm väärtuspõhist järjestust tõestasid 96 ankruga kõik 30 lauda. Samm 34 viitas sellele ette: seal oli `var_low` kõigil 23 laual piisav juba 96 ankruga. Eelregistreerimisel ma seda lage ei arvestanud.
+- **Kõrvalmõõdik P64 eristab järjestusi selgelt.** Paariviisilised võrdlused 64 ankru juures:
+  - `var_low` vs `mean_low`: 10 võitu, 0 kaotust;
+  - `var_low` vs `zero_frequency`: 10 võitu, 0 kaotust;
+  - `max_low` vs `var_low`: 8 võitu, 1 kaotus;
+  - `lowvar_mid` vs `var_low`: 8 võitu, 1 kaotus;
+  - `max_low` vs `lowvar_mid`: 3 võitu, 3 kaotust.
+- **Muud näitajad:**
+  - Võrdseid skoore oli mediaanina: `max_low` 172, `zero_frequency` 125, `fractional_single` 216, `var_low` 7, `mean_low` 4 (kandidaate keskmiselt 222).
+  - Spearmani korrelatsioon \(C_{ii}\)-ga: \(\mu\) 0,77, max 0,74, nullide sagedus 0,67, ühe punkti murdarvulisus −0,26.
+  - 128 punkti arvutamine võttis mediaanina 0,9 s.
+
+### Interpretatsioon
+
+- **Eelregistreeritud otsustusreegel käivitus formaalselt, kuid ma ei rakenda seda.** H1 ja H2 ebaõnnestusid ainult seetõttu, et põhimõõdik jäi lae vastu. Reegli eeldus, et lihtsam signaal töötab sama hästi, kehtib ainult 96 ankru juures, kus kõik väärtuspõhised järjestused on niikuinii piisavad.
+  - Väiksema eelarve juures on vastupidi: keskmine ja nullide sagedus jäävad juhusliku valiku tasemele (3/30), dispersioon aga mitte (13/30).
+  - See on kõrvalmõõdiku põhjal tehtud järeldus. Kinnitamiseks on vaja uut eelregistreeritud katset, kus põhimõõdik on P64.
+- **Ainult nullilähedus ei seleta tulemust.** `mean_low` ja `zero_frequency` valivad samuti peamiselt peaaegu alati nulli olevaid kandidaate (Jaccard `var_low`-ga 0,61–0,74). Neist ei piisa siiski 64 ankru juures. Oluline on, millised nullilähedased kandidaadid jõuavad esimese 64 hulka.
+- **Maksimum on dispersioonist parem.** `max_low` ja `lowvar_mid` tõestasid 64 ankru juures 20/30 lauda ja nende mediaanaeg oli poole lühem (30 s vs 61 s).
+  - `max_low` eelistab kandidaate, mis üheski optimumis suureks ei lähe.
+  - Seletuse kohta on ainult hüpotees, mida pole kontrollitud: `zero_frequency` paneb kõik alati nulli olevad kandidaadid juhuslikku järjekorda. `var_low` ja `max_low` eristavad ka harva ja vähesel määral nullist erinevaid kandidaate. Kuna `max_low`-l oli 172 võrdset skoori, on osa selle järjestusest samuti juhuslik.
+- **Ühe punkti murdarvulisus on halvem kui juhuslik valik** (P96 16 vs 20–23). Sammu 31a järgi oli kõige ebakindlamate valik samuti halb. Klassikaline osalise RLT valik ei sobi siin ankrute järjestamiseks.
+- **Ulatus:** 30 lauda ühest kogust, üks viikide murdmise permutatsioon ja üks skautimisseeme.
+
+### Otsused
+
+- Artiklis ei kirjutata „piisab nullilähedastest kandidaatidest“. Kõrvalmõõdik näitab, et mitme punkti statistika (dispersioon või maksimum) on oluline.
+- Järgmine samm on kinnitav katse:
+  - põhimõõdik P64;
+  - uus valim;
+  - võrreldakse `max_low`, `lowvar_mid` ja `var_low`;
+  - mitu viikide murdmise seemet;
+  - lisaks `max_low` ilma juhusliku viikide murdmiseta (viigid `var_low` järgi).
+
+  Selle katse koht kava järjekorras (enne või pärast sammu 41) tuleb kasutajaga kokku leppida.
+
+### Lahtised küsimused
+
+- Kas `max_low` eelis püsib uuel valimil, P64 põhimõõdikuna?
+- Milline osa `max_low` järjestusest tuleb viikide juhuslikust murdmisest?
+- Miks jääb `zero_frequency` 64 ankru juures alla, kuigi ta valib samuti nullilähedasi kandidaate? Kontrollida tuleks, kas määrav on 128-st punktist väheste nullist erinevate väärtuste suurus.
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `33871d43164b62712cf474452c9a188547b84237`: eelregistreering ja kood;
+  - `547ffc725bb76d6ab44e341f19809ccc2a11b379`: tulemused.
+- **Paketid:** kaust `certificates/forum_sample/step40/`, Gitist väljas.
+- **Keskkond:** Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, i7-13700K, 5 töötajat.
+- **Seemned:**
+  - valim `Random(40)`, välja jäeti sammu 34 `Random(34)` read;
+  - baaspunktid `default_rng(0..127)`;
+  - viigid `default_rng(1000)`;
+  - juhuslikud järjestused `default_rng(0..2)`;
+  - skautimine `Random(0)`.
+- **Andmed:** sammu 16 `data.zip` (SHA-256 `9be0601c…`) asub Gitist väljas.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_ordering_compare.py --zip <tee>\data.zip
+```

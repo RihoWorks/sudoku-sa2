@@ -474,11 +474,12 @@ the solution.
 
 ## 8. Open questions and current work
 
-- **Running now (step 40): is it really the variance?** On 40 fresh hard boards, with equal
-  budgets of 64, 96 and 128 anchors, `var_low` is compared with the mean, the maximum, the zero
-  frequency, the fractionality of a single LP point (the classic partial-RLT choice) and chance.
-  If the mean or the zero frequency does as well, the honest description is "near-zero
-  candidates", not "low variance".
+- **Step 40: is it really the variance?** On 30 fresh hard boards with equal budgets, every
+  value-based ordering proved all 30 at 96 anchors, so the pre-registered metric hit a ceiling.
+  At 64 anchors they separate: the mean and the zero frequency prove 3/30 (chance level), the
+  variance 13/30, and the **maximum over the 128 points** and `lowvar_mid` 20/30, twice as
+  fast. The single-point fractionality used by classic partial RLT was worse than chance at
+  96 anchors (16/30 vs 20–23). A confirmatory test with 64 anchors as the primary metric is next.
 - **Next (step 41): make the solution counts verifiable outside the solver.** Export COUNT
   certificates for the standalone verifier, test the lifted-support explanation on #284−45, add a
   time limit to the certification phase, and start from a single scout solution.
