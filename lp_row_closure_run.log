@@ -1,0 +1,48 @@
+{
+ "summary": {
+  "closed_hmatched": {
+   "jobs": 30,
+   "sufficient": 0,
+   "integral": 0,
+   "errors": 0,
+   "mean_removed_s": 0.6132137824385658,
+   "mean_removed_h": 0.0833685429907425,
+   "mean_all_s": 0.3645183913403012,
+   "mean_all_h": 0.08387266610189607
+  },
+  "open_hmatched": {
+   "jobs": 30,
+   "sufficient": 2,
+   "integral": 4,
+   "errors": 0,
+   "mean_removed_s": 0.10590519172816534,
+   "mean_removed_h": 0.08420567659541325,
+   "mean_all_s": 0.3645183913403012,
+   "mean_all_h": 0.08387266610189606
+  },
+  "stable_smatched": {
+   "jobs": 30,
+   "sufficient": 0,
+   "integral": 0,
+   "errors": 0,
+   "mean_removed_s": 0.3762734750401872,
+   "mean_removed_h": 0.06642562805390992,
+   "mean_all_s": 0.3645183913403012,
+   "mean_all_h": 0.08387266610189607
+  },
+  "uncertain_smatched": {
+   "jobs": 30,
+   "sufficient": 15,
+   "integral": 17,
+   "errors": 0,
+   "mean_removed_s": 0.3562747795322679,
+   "mean_removed_h": 0.1032292570965795,
+   "mean_all_s": 0.3645183913403012,
+   "mean_all_h": 0.08387266610189606
+  }
+ },
+ "verdict": {
+  "H1": false,
+  "H2": true
+ }
+}
