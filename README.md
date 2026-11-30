@@ -56,7 +56,7 @@ Estonian, the language of the collaboration.
 | Does the degree-2 lift (SA-2) pin it down? | **Yes, on every unique 9 × 9 board tried** (~220, incl. 55 that needed the full machinery). |
 | Can we prove it, not just observe it numerically? | **Yes**: exact rational duals, checked by a standalone verifier. 100+ proof packages. |
 | Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
-| How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**. |
+| How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`, steps 40–40b). |
 | How fast? | 25–200 s per hard board on one desktop core, including the proof. |
 | And boards with several solutions? | On 13 of 16 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching. |
 | What about boards with several solutions? | Ongoing (step 39): can SA-2 find *all* solutions and prove the count without branching? |
