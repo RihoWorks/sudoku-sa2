@@ -278,7 +278,7 @@ counts from a backtracking counter were used for comparison only):
 | All solutions found and the count proved exactly (2, 3, 4, 5 or 8 solutions) | **13** |
 | Count found and checked numerically, but not every certificate exact (#284−45, 8 solutions) | 1 |
 | Time limit or solver failure (#257−68, #219−59) | 2 |
-| Stopped unfinished after 6 h (#339−62) | 1 |
+| Stopped unfinished after 4.2 h, when we stopped the 6 h run (#339−62) | 1 |
 | **Wrong counts** | **0** |
 
 - **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
@@ -297,6 +297,9 @@ counts from a backtracking counter were used for comparison only):
   task of step 41.
 - **Cost.** Time is driven mainly by model size: 10–16 minutes at 96 anchors, 30–46 at 128 and
   3–5 hours at 192. The number of solutions comes second, since each facet is its own LP.
+  Late boards *looked* slower because the slow 192-anchor boards happened to come last in the
+  list. The slowest one (#197−0, 5.1 h) started first, in a fresh worker; workers did not slow
+  down with reuse.
 
 These certificates were checked in exact rational arithmetic during the run. They have not yet
 been exported for the standalone verifier the way the uniqueness proofs are. That is also on the

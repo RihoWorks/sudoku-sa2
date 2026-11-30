@@ -3621,3 +3621,55 @@ python -I -S verifier/check_verifier_tamper.py
 python experiments/lp_mechanism.py
 python experiments/lp_user_puzzle.py nasty
 ```
+
+## 2026-11-30 · Sammu 39 täiendus · Kas hilisemad lauad olid aeglasemad töötajate kulumise tõttu?
+
+**Hüpotees.** Kasutaja tähelepanek: sammus 39 lõppesid esimesed lauad umbes 10 minutiga, hilisemad aga tundidega. Kas töötajaprotsessid aeglustusid korduvkasutusel, näiteks mälu kogunemise tõttu, või olid hilisemad lauad lihtsalt raskemad? Viide: samm 39, tulemused commit'is `52bc916`.
+
+**Metoodika.**
+
+- Eraldi ajamõõtmisi sammude kaupa kirjetes ei ole. Seepärast taastasin töötajate ajakava:
+  - `ProcessPoolExecutor` võtab tööd esitamise järjekorras;
+  - järjekord tuleb funktsioonist `boards()`: kõigepealt Nasty, seejärel `BOARD_REMOVALS` laua numbri järgi;
+  - simulatsioonis on 5 töötajat ja iga töö kestus on kirjelt.
+- Taastatud lõpetamisjärjekord pidi kattuma failiga `lp_multi_solution_progress.log`.
+- Lisaks:
+  - otsisin koodist globaalseid vahemälusid (`lru_cache`, globaalsed muutujad);
+  - võtsin jooksu lõpus mõõdetud töötajate mälu (`tasklist`, 16:40).
+
+### Tulemused
+
+- Taastatud lõpetamisjärjekord kattus edenemislogiga kõigi 16 laua puhul.
+- **Kõige aeglasem laud, nr 197−0 (5,1 h, 192 ankrut, 8 lahendit), alustas kohe jooksu alguses värske töötajaga.**
+- **Korduvkasutatud töötaja ei aeglustunud.**
+  - Näide: töötaja 2 tegi järjest lauad 101−20, 284−4, 311−56, 318−34, 318−54 ja 343−68.
+  - Tema 96 ankru lauad kestsid 0,20 h ja 0,17 h. Värsketel töötajatel kestsid 96 ankru lauad 0,17–0,27 h.
+- **Kestus sõltus suurusest, mitte järjekorrast:**
+
+  | Suurus | Kestus |
+  | ---: | --- |
+  | 96 ankrut | 0,17–0,27 h |
+  | 128 ankrut | 0,51–0,77 h (284−45: 1,55 h) |
+  | 192 ankrut | 2,97–5,14 h |
+
+  192 ankrut vajanud lauad (343−42, 343−68, 371−28 ja ilmselt 339−62) olid numbrijärjestuse tõttu nimekirja lõpus. Seepärast nad ka algasid ja lõppesid hiljem.
+- **Mälu:** jooksu lõpus oli 4 vaba töötajat, igaüks 78–80 MB. Aktiivne töötaja (339−62, 192 ankru mudel) kasutas 677 MB. Mälu vabanes pärast iga tööd.
+- **Vahemälud:** koodis on ainult `paths`-i failiindeks, mis on väike ega kasva.
+- **Parandus:** nr 339−62 alustas 2,02 h pärast jooksu algust ja jooksis peatamiseni umbes 4,2 h. Varem ütlesin vestluses „umbes 6 h“, kuid 6 h 10 min oli kogu jooksu, mitte selle laua kestus. README on parandatud.
+
+### Interpretatsioon
+
+- Andmed ei näita töötajate kulumist ega mälu kogunemist. Hilisemate laudade pikem aeg tuleneb sellest, et nimekirja lõpus olid juhuslikult suured, 192 ankrut vajavad lauad.
+- Järeldus põhineb ajakava taastamisel ja ühel mälumõõtmisel. Eraldi LP-de aegu ei ole, sest neid ei salvestatud.
+
+### Otsused
+
+- Sammus 41 salvestatakse iga suuruse ja kontrolli aeg eraldi. Lisaks pannakse lauad järjekorda eeldatava raskuse järgi suurimast väiksemani, et pikad tööd ei jääks lõppu.
+
+### Lahtised küsimused
+
+- Kas 192 ankru LP-de aeg tuleb IPM-ist või tõendi range lõtvusega LP-st? Sammu 41 ajamõõtmised näitavad seda.
+
+### Reprodutseeritavus
+
+- Andmed on commit'is `52bc9165d4104829ae35c8b9dd75f6480321dd57`. Ajakava taastati mõne reaga Pythonis (5 töötajat, esitamise järjekord `boards()`, kestused failist `lp_multi_solution.jsonl`). Uusi LP-sid ei jooksutatud.
