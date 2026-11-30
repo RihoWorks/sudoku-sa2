@@ -1,0 +1,69 @@
+{
+  "search_date": "2026-11-30",
+  "repository_snapshot": "66bf842aabfc89526eebbcd307e9db72e241d43f",
+  "scope": "Targeted preliminary search of public scholarly literature and citation trails. No exhaustive database screening or priority determination.",
+  "searches": [
+    "Sudoku Sherali Adams degree 2 linear programming relaxation uniqueness",
+    "Sudoku exact cover set partitioning reformulation linearization pair variables",
+    "set partitioning partial RLT Sherali Adams fractional variable selection",
+    "RLT Sherali Adams sample LP optima covariance variance variable selection",
+    "random linear objectives polytope covariance normal cone vertex sampling",
+    "Sudoku all solutions enumeration linear programming polyhedral projection exact certificate"
+  ],
+  "sources": [
+    {
+      "id": "sherali-adams-1990",
+      "url": "https://doi.org/10.1137/0403036",
+      "comparison": "Original hierarchy. Product linearization and eventual recovery of the integer hull are established techniques."
+    },
+    {
+      "id": "sherali-lee-1996",
+      "url": "https://doi.org/10.1016/0166-218X(95)00060-5",
+      "full_text_copy": "https://www.academia.edu/68834357/Tighter_representations_for_set_partitioning_problems",
+      "sections": ["3", "5"],
+      "comparison": "The closest predecessor. The set partitioning lift covers the Sudoku exact-cover system. The paper also proposes partial lifting from variables fractional at a particular basic LP optimum and the constraints that contain them. This establishes prior art for the lift and selective construction. The paper's selection signal and purpose differ from the empirical low-variance score and root-level hull certification in this project."
+    },
+    {
+      "id": "balas-ceria-cornuejols-1993",
+      "url": "https://doi.org/10.1007/BF01581273",
+      "comparison": "Lift-and-project cuts can be generated from an individual split and targeted at the current fractional optimum."
+    },
+    {
+      "id": "bestuzheva-gleixner-achterberg-2024",
+      "url": "https://arxiv.org/abs/2211.13545",
+      "comparison": "Related selective RLT with efficient separation of cuts for bilinear terms. Its selection relies on signs and violations, with a different formulation and objective."
+    },
+    {
+      "id": "provan-2009",
+      "url": "https://doi.org/10.4169/193009709X460822",
+      "full_text_copy": "https://www.math.uci.edu/~brusso/provanAMM2009.pdf",
+      "comparison": "Sudoku assignment LP and uniqueness for a class of puzzles solved by a specified family of deductions. A precedent for exactness of the base LP on a class of puzzles."
+    },
+    {
+      "id": "dukes-nimegeers-2024",
+      "url": "https://arxiv.org/abs/2310.15279",
+      "comparison": "Spectral analysis of the base linear system and fractional completion of sufficiently large sparse Sudoku instances. Different from studying degree-two exactness on hard 9-by-9 boards."
+    },
+    {
+      "id": "williams-2026",
+      "url": "https://arxiv.org/html/2610.37411v1",
+      "sections": ["4.1", "4.4", "4.5", "4.6", "7.4"],
+      "comparison": "Sudoku completion and uniqueness certification by comparing MILP and CP-SAT. Includes exclusion solves and shows weaknesses of the raw natural cell-value relaxation. No Sudoku SA-2 experiments or low-variance anchor ordering were found in this preprint."
+    },
+    {
+      "id": "damle-sun-2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6393938/",
+      "comparison": "Random linear objectives already expose polytope vertices with probabilities governed by normal-cone angles. Their use here as a variance feature for RLT lifting is the relevant distinction."
+    },
+    {
+      "id": "gleixner-steffy-wolter-2016",
+      "url": "https://doi.org/10.1287/ijoc.2016.0692",
+      "comparison": "Exact rational LP via numerical computation and iterative refinement. A comparator for computational certification, with a different repair procedure."
+    },
+    {
+      "id": "avis-fukuda-1992",
+      "url": "https://doi.org/10.1007/BF02293050",
+      "comparison": "Classical exact polyhedral vertex and facet enumeration. The candidate contribution here is degree-two exactness on specific Sudoku instances, with independently checkable containment."
+    }
+  ]
+}
