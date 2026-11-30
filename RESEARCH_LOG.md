@@ -2939,3 +2939,97 @@ python lp_lowvar_study.py duals
 python lp_lowvar_study.py curve
 python lp_lowvar_study.py generalize
 ```
+
+## 2026-11-30 · 34 · Väikese dispersiooniga kahekordistamise ahel koos täpsete tõenditega
+
+**Commit'ide märkus.** Katse tehti öösel ja kasutaja palvel ilma commit'ideta. Eelregistreeringu räsid on failis `preregistration_hashes.txt`:
+
+- põhiregistreering kell 01:15:50 (`lp_lowvar_pipeline.py` räsi `970fbf43…`);
+- amendment 1 kell 01:34:34 (räsi `09aa685f…`).
+
+Mõlemad salvestati enne vastava etapi käivitamist. Enne põhiregistreeringut tehti üks proovijooks: laud nr 219 `var_low` järjestusega ja `top95` nr 1.
+
+**Hüpotees.** Sammus 33 oli piisavus ainult arvuline. Siin kontrollisime kogu ahelat koos täpsete tõenditega. [Kood](lp_lowvar_pipeline.py)
+
+1. Baasmudeli 128 Gaussi sihiga LP-punktist arvutatakse \(C_{ii}\) ja \(\mu\).
+2. Järjestus: `var_low` (väikseim dispersioon enne) või `lowvar_mid` (stabiilselt murdarvulised enne).
+3. Mudel kasvab 64 → 96 → 128 → kõik ankrud. Igal suurusel lahendatakse pime skautimis-LP. Kui punkt on täisarvuline, järgneb ühesus-LP leitud lahendiga.
+4. Kui väärkaal on kuni \(10^{-6}\), järgneb täpne duaal: kõigepealt ratsionaliseerimine, muidu range vahega duaal kasvava kastiga. Seejärel tulevad `verify_and_select`, pakett ja standardteegi kontrollija.
+
+Kogu aja hulka kuuluvad ka 128 punkti LP-d. Tööd jooksid 5 töötajaga ja muud samal ajal ei jooksnud.
+
+Eelregistreeritud hüpoteesid:
+
+- **H1.** `var_low` annab kõigil 30 sammu 16 eelarvelaual täpse tõendi, mille kontrollija vastu võtab.
+- **H2.** `var_low` tõestab vähemalt 25 lauda 30-st kuni 96 ankruga.
+- **H3.** Norvigi `hardest` (11) ja `top95` (95) kogus saab iga lahendamata jäänud laud pärast propagatsiooni ja tingimustamist täpse tõendi.
+- **H4.** Neist vähemalt 80% tõestatakse kuni 96 ankruga.
+
+**Amendment 1**, kirjutatud pärast Norvigi etappi. Norvigi kogudes jäi pärast eeltöötlust lahendamata ainult 2 lauda 106-st, seega oli see etapp nõrk test. Lisandus kaks raskemat kogu sammu 16 Tdoku failist `data.zip`, mille SHA-256 kattus sammu 16 eelregistreeringuga:
+
+- `forum_hardest_1905_11+` (liikme SHA-256 `56236eaf…`);
+- `magictour_top1465` (`ca0369f5…`).
+
+Kummastki valiti 30 lauda, `Random(34).sample`. Hüpoteesid:
+
+- **H5.** Iga lahendamata jäänud laud saab täpse tõendi.
+- **H6.** Neist vähemalt 80% tõestatakse kuni 96 ankruga.
+
+### Tulemused
+
+**30 eelarvelauda.** 60 tööd, vigu ei olnud, kestus 01:16–01:33. [Tulemused](lp_lowvar_pipeline_budget.json) · [Edenemine](lp_lowvar_pipeline_budget_progress.log)
+
+| Järjestus | Täpne tõend | 64 | 96 | 128 | Kogu aeg laua kohta | Tõendimudel |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `var_low` | **30 / 30** | 0 | 28 | 2 (nr 257, 343) | mediaan 74 s, 55–175 s | 20 568–29 932 rida |
+| `lowvar_mid` | **30 / 30** | **8** | 20 | 2 (nr 101, 371) | mediaan 74 s, 26–197 s | 14 564–29 932 rida |
+
+Lauad, mille `lowvar_mid` tõestas 64 ankruga: nr 33, 219, 221, 239, 284, 311, 318 ja 360. Kõik tõendid tulid range vahega meetodist, sest otse ratsionaliseerimine ei õnnestunud. Tõendi samm võttis mediaanina 32–35 s. LP-kutseid oli tüüpiliselt 132: 128 punkti, 2 skautimist ja 2 ühesus-LP-d. 22 pika tõendiga laual võttis `var_low` 55–173 s.
+
+- **H1 leidis kinnitust**: 30/30.
+- **H2 leidis kinnitust**: 28/30 kuni 96 ankruga.
+
+**Norvigi kogud.** 106 lauda, vigu ei olnud, kestus umbes 2 minutit. [Tulemused](lp_lowvar_pipeline_collections.json)
+
+- `top95`: 29 lahendas propagatsioon ja 66 tingimustamine;
+- `hardest`: 3 propagatsioon, 6 tingimustamine ja 2 ahel. Need kaks olid sammu 14 juba tuntud lauad nr 2 ja 6. Mõlemad tõestati 64 ankruga, umbes 22 s.
+- **H3 ja H4 leidsid formaalselt kinnitust**, kuid valim on ainult 2 lauda.
+
+**Tdoku kogud.** 60 lauda, vigu ei olnud, kestus umbes 4 minutit. [Tulemused](lp_lowvar_pipeline_tdoku.json)
+
+- `forum_hardest_1905_11+`: 7 lahendas tingimustamine, **23 tõestas ahel**, neist 7 64 ankruga ja 16 96 ankruga. Mediaan 56 s, maksimum 72 s. Tõendimudelid olid 14 304–22 508 rida.
+- `magictour_top1465`: 13 lahendas propagatsioon ja 17 tingimustamine.
+- **H5 leidis kinnitust** (23/23) ja **H6 leidis kinnitust** (100% kuni 96 ankruga).
+
+**Sõltumatud kontrollid.** Kõik 85 uut paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`): 60 eelarvelaualt, 2 Norvigi ja 23 Tdoku laualt. Kolmel paketil, ühel igast kogust, tehti ka sammu 15 negatiivsed kontrollid. Kõik olid PASS ja muudetud koopiad lükati tagasi 21 korral. [Kontrollija logi](lp_lowvar_pipeline_standalone.log) · [Negatiivsed kontrollid](lp_lowvar_pipeline_tamper.log)
+
+### Interpretatsioon
+
+- **Ahel tõestas kõik 55 lauda, mis jäid pärast eeltöötlust lahendamata**: 30 eelarvelauda, 2 Norvigi lauda ja 23 Tdoku `forum_hardest_1905_11+` lauda. Igal laual tuli täpne tõend, mille kontrollija vastu võttis. Kõik tõestati kuni 128 ankruga ja 53 neist kuni 96 ankruga. Trial-LP-sid ei kasutatud, ja tüüpiline laud nõudis 132 LP-d, enamik neist väikesed punkti-LP-d.
+- **Võrdlus varasemate meetoditega.** Lookahead ei lahendanud samm 16 30 eelarvelauda 1 200 s jooksul. Täismudeli tõend võttis neil 35–64 minutit (samm 29, 11 või 3 töötaja koormuse all). Uus ahel võttis 55–175 s 5 töötaja koormuse all. Täpselt võrreldavad need ajad ei ole, sest koormus oli erinev. Suurusjärgu vahe on siiski selge.
+- **`lowvar_mid` ja `var_low` on peaaegu võrdsed.** `lowvar_mid` jõuab sagedamini tõendini juba 64 ankru juures (8 lauda 30-st). Kogu aeg on mõlemal sama, mediaan 74 s.
+- **Ulatus.** Uued raskemad lauad on ainult ühest Tdoku kogust (23 lauda). Ülejäänud kogude lauad lahenesid eeltöötlusega. Seega ei tõesta tulemus, et SA-2 otsustab iga 9 × 9 Sudoku, kuid ühtki vastunäidet pole jätkuvalt leitud.
+
+### Otsused
+
+- Praktilise lahendaja ahelaks valime `var_low` või `lowvar_mid` järjestusega kahekordistamise, mis algab 64 ankrust, koos range vahega täpse tõendiga. See on hea alus käsurea prototüübile (kasutaja GitHub-i idee).
+- Lookahead ja trial-LP-d ei ole praktilise lahendaja jaoks enam vajalikud. Uurimusena on need endiselt väärtuslikud.
+
+### Lahtised küsimused
+
+- Kas üks või kaks vahepealset suurust (näiteks 80) vähendaksid aega veelgi?
+- Kas ahel tõestab ka laiema valimi raskeimast kogust, näiteks 200–500 lauda kogust `forum_hardest_1905_11+`?
+- Miks aitavad väikese dispersiooniga ankrud? Vt samm 33.
+
+### Reprodutseeritavus
+
+- **Commit'id:** `40d8976db64c1481ceddbc47d03d0640891cb649` (kood, tulemused, logid ja eelregistreeringu räsid). Eelregistreeringu räsid on failis `preregistration_hashes.txt`.
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Masin oli Intel i7-13700K, 5 töötajat. Tdoku andmed olid sammu 16 failis `data.zip`, mis asub Gitist väljas ajutises kaustas.
+- **Seemned:** Gaussi punktid 0–127, skautimine `Random(0)`, Tdoku valim `Random(34)`.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_lowvar_pipeline.py budget
+python lp_lowvar_pipeline.py collections
+python lp_lowvar_pipeline.py tdoku --zip <path to data.zip>
+```
