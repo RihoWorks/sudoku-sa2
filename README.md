@@ -484,6 +484,12 @@ the solution.
   `lowvar_mid` (stable *fractional* candidates first, then low variance) beat `var_low`
   24 vs 12 (paired 15/3, p = 0.004) and becomes the default ordering. The maximum ranking was
   better too (17–19) but missed the pre-registered significance bar, so step 40 had flattered it.
+- **Step 40c, does the variance waste anchors on tied pairs?** The base equations already fix
+  some relations between candidates: $x_a + x_b = 1$ (mostly two candidates left in a unit) or
+  $x_a = x_b$. Such partners have exactly equal variance, so `var_low` takes them side by side.
+  It did spend more of its 64 anchors on them than the maximum ranking (32 vs 8 boards, p < 0.001),
+  but boards it proved had *more* such anchors, not fewer (2.4 vs 1.0). The pairs are real but
+  do not explain the difference; dropping them is not the fix.
 - **Next (step 41): make the solution counts verifiable outside the solver.** Export COUNT
   certificates for the standalone verifier, test the lifted-support explanation on #284−45, add a
   time limit to the certification phase, and start from a single scout solution.
@@ -559,7 +565,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 | Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
-| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b) |
+| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b), `lp_anchor_relations.py` (40c) |
 | Multiple solutions (step 39) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |

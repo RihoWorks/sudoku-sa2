@@ -3887,3 +3887,101 @@ Otsustusreegel: kui H1 ja H3 kehtivad, saab vaikejärjestuseks `max_low`. Muidu 
 $env:PYTHONPATH = ".deps;."
 python experiments/lp_ordering_confirm.py --zip <tee>\data.zip
 ```
+
+## 2026-11-30 · 40c · Seotud kandidaadipaarid ja ankrueelarve
+
+**Hüpotees.** Kasutaja tõi Kryptos K4 kõrvaluuringust kaks ideed. Esiteks tasub otsida kandidaatidevahelisi seoseid, mis on määratud, kuigi kumbki kandidaat eraldi pole määratud. Teiseks võivad mõned ankrud olla teiste kaudu tuletatavad (K2 „neljas ankur“). Meie tõstmises lisab ankur `a` ainult read „`x_a` × grupi võrrand“. Seetõttu ei tee seos `x_a + x_b = 1` ankru `a` ridu ankru `b` ridade lineaarkombinatsiooniks ja liiasus jääb empiiriliseks küsimuseks ([kood](sudoku_lp/lp_experiment_adaptive_9x9.py)). Sellisel seosel on aga otsene mõju järjestustele: kui `x_a ± x_b` on baaspolütoobil konstantne, on `C_aa = C_bb` täpselt. Siis paneb `var_low` paari kõrvuti, `max_low` aga võtab komplementaarsest paarist ühe. Kontrollisime, kas `max_low` eelis sammudes 40 ja 40b tuleb osalt sellest, et `var_low` kulutab eelarvet seotud paaridele. Eelregistreering on commit'is `59a673c` ([kood](experiments/lp_anchor_relations.py)).
+
+- **Mõõdik W64:** mitu järjestuse esimesest 64 ankrust on konstantsed või seotud mõne varasema ankruga.
+- **H1 (eeldus):** W64(`var_low`) > W64(`max_low`), märgitest, p < 0,05.
+- **H2 (mehhanism):** laudadel, kus `var_low` tõestab 64 ankruga, on W64(`var_low`) väiksem kui teistel (Mann–Whitney, ühepoolne, p < 0,05).
+
+Otsustusreegel:
+
+- H1 ja H2 kehtivad → eelregistreerida järjestus, mis jätab seotud ankrud vahele (40d);
+- ainult H1 kehtib → paarid on olemas, kuid tulemust ei seleta; jätkata ankrute ablatsiooniga (40c (c));
+- H1 ei kehti → paaride seletus lükatakse ümber.
+
+**Metoodika.**
+
+- **Andmed:** sammu 40 30 ja sammu 40b 48 lahtist lauda, kokku 78, koos salvestatud tõendisuurustega. Uut valimit ega uusi tõendeid ei tehtud.
+- **Taastamine:** iga laua eeltöötlus, 128 baaspunkti ja järjestused arvutati uuesti nende sammude koodiga. Arvutatud diagnostika pidi võrduma salvestatuga.
+- **Seosed, täpselt:** grupivõrrandite 0/1 maatriksi `A` redutseeritud astmekuju arvutati ratsionaalarvudes ja sellest nullruumi baas `N`.
+  - `x_a − x_b` on konstantne ⇔ `N[a] = N[b]`.
+  - `x_a + x_b` on konstantne ⇔ `N[a] = −N[b]`.
+  - `x_a` on konstantne ⇔ `N[a] = 0`.
+  - Summaseos on „lokaalne“, kui `{a, b}` on ise grupp (üksuses on alles kaks kandidaati), muidu „tuletatud“.
+- **Suitsutest:** enne eelregistreeringut tehti valimist väljas, sammu 34 real 1814.
+  - Täpne ja numbriline aste olid mõlemad 153.
+  - Kõik 22 seost on reaväljas ja 128 punktil konstantsed.
+  - 600 juhuslikku sidumata paari reaväljas ei ole.
+
+### Tulemused
+
+[Tulemused](results/step40/lp_anchor_relations.json)
+
+- **Taastamine:** kõik 78 lauda taastati täpselt. Kahel laual (40: rida 48306, 40b: rida 9838) oli üks kandidaat, mille maksimum oli kuni \(10^{-6}\). Seal võivad olla ka seosed, mida see meetod ei näe.
+- **Seosed:**
+  - lokaalseid summaseoseid oli 1089, neid oli kõigil 78 laual;
+  - tuletatud summaseoseid oli 40, neid oli 16 laual;
+  - vaheseoseid `x_a = x_b` oli 443, neid oli 76 laual;
+  - konstantseid kandidaate polnud.
+  - Konstandid olid alati `sum = 1` või `diff = 0`.
+- **Keskmine W64 järjestuste kaupa:**
+
+  | Järjestus | W64 |
+  | --- | ---: |
+  | `fractional_single` | 5,3 |
+  | `lowvar_mid` | 3,2 |
+  | juhuslik | 1,6–1,7 |
+  | `var_low` | 1,45 |
+  | `max_low` (samm 40) | 1,23 |
+  | `mean_low`, `zero_frequency` | 0,7 |
+  | `max_low_t0..t2`, `max_var` (samm 40b) | 0,56–0,58 |
+
+- **H1 leidis kinnitust:** `var_low` kulutas seotud paaridele rohkem ankruid kui `max_low` 32 laual ja vähem 8 laual, p = 9·10⁻⁵.
+- **H2 lükati ümber, ja vastupidises suunas:**
+
+  | Järjestus | Laud tõestati 64 ankruga | Ei tõestatud | p („väiksem“) |
+  | --- | --- | --- | ---: |
+  | `var_low` | 2,44 (n = 25) | 0,98 (n = 53) | 0,99 |
+  | `lowvar_mid` | 3,75 | 2,50 | 0,98 |
+  | `max_low` | 1,16 | 0,50 | 0,99 |
+
+- **Kõrvalanalüüs (eelregistreerimata, uuriv):**
+  - W64(`var_low`) Spearman kandidaatide arvuga: −0,16.
+  - Laudadel, mille `var_low` tõestas, oli lokaalseid summaseoseid keskmiselt 15,6, teistel 13,2 (Mann–Whitney „suurem“ p = 0,02).
+  - `lowvar_mid` puhul seda vahet ei olnud (14,1 vs 13,8).
+- **Arvutusaeg:** umbes 4 minutit, üks protsess. Täpne algebra võttis laua kohta umbes 0,02 s.
+
+### Interpretatsioon
+
+- **Seotud paarid on olemas ja `var_low` võtab neid rohkem kui `max_low`.** Need on peamiselt kahe kandidaadiga üksused ja nende ahelad. Tuletatud, mittelokaalseid summaseoseid on harva (40 seost 78 laua peale).
+- **Paarid ei seleta `max_low` eelist.** Kui seotud ankrud oleksid raisatud eelarve, peaks neid tõestatud laudadel olema vähem. Kõigis kolmes järjestuses on neid aga rohkem. Ka parim järjestus `lowvar_mid` kulutab neile kõige rohkem (3,2). Seega ei ole „seotud ankrud on raisk“ tõene, vähemalt mitte selle mõõdiku järgi.
+- **Vastupidist suunda ei saa siiski lugeda põhjuseks.** Kõrvalanalüüs viitab segavale tegurile: rohkemate kahe kandidaadiga üksustega lauad näivad `var_low` jaoks kergemad olevat. Kas paaride mõlema liikme ankurdamine ise aitab, näiteks kahe kandidaadi juhtumi täieliku tükeldusena, jääb lahtiseks.
+- **Ulatus:** arvestati ainult paariseoseid kujul `x_a ± x_b = c`. Üldisemaid lineaarseid sõltuvusi ja ankrute ridade tegelikku liiasust tõstetud mudelis ei mõõdetud.
+
+### Otsused
+
+- Eelregistreeritud reegli järgi (H1 kehtib, H2 ei kehti) samm 40d jääb ära, s.t paaride vahelejätmisega järjestust ei katsetata. Andmed viitavad pigem sellele, et see teeks olukorra halvemaks.
+- Kasutaja idee 2 jätkub otse: ankrute ablatsioon (40c (c)). Olemasolevatest 64 ankru tõenditest eemaldatakse ankruid ahnelt ja vaadatakse, milline on minimaalne piisav hulk ja millised ankrud osutuvad liiaseks. Tegemist on LP-tööga, seega eraldi eelregistreering.
+
+### Lahtised küsimused
+
+- Kas seotud paari mõlema liikme ankurdamine aitab tõendit (paari tükeldus) või on see ainult laua struktuuri tunnus? Kontrollida saab ablatsiooniga.
+- Milline osa 64 ankrust on tõendi jaoks tegelikult vajalik ja kas see on seletatav algebraliselt?
+- Kas lokaalsete summaseoste arv ennustab vajalikku ankrute arvu (kasutaja punkt 4)? Kõrvalanalüüsi p = 0,02 on uuriv ja vajab kinnitamist uutel laudadel.
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `59a673cabb77705786364a5d815822877a4dfa04`: eelregistreering ja kood;
+  - `cc9ded44058f7b82db0c8ac3a628024e1a25cc6d`: tulemused.
+- **Keskkond:** sama mis sammus 40. Paralleelselt muud ei jooksnud.
+- **Seemned:** sammude 40 ja 40b seemned, baaspunktid `default_rng(0..127)`. Uut juhuslikkust ei ole.
+- **Kõrvalanalüüs:** tehti tulemuste JSON-ist mõne reaga Pythonis (`scipy.stats.mannwhitneyu`).
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_anchor_relations.py
+```
