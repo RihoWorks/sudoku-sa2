@@ -1,0 +1,40 @@
+{
+ "summary": {
+  "full": {
+   "jobs": 30,
+   "sufficient": 30,
+   "errors": 0
+  },
+  "drop_stable": {
+   "jobs": 30,
+   "sufficient": 0,
+   "errors": 0
+  },
+  "drop_uncertain": {
+   "jobs": 30,
+   "sufficient": 14,
+   "errors": 0
+  },
+  "drop_random_0": {
+   "jobs": 30,
+   "sufficient": 3,
+   "errors": 0
+  },
+  "drop_random_1": {
+   "jobs": 30,
+   "sufficient": 2,
+   "errors": 0
+  },
+  "drop_random_2": {
+   "jobs": 30,
+   "sufficient": 3,
+   "errors": 0
+  }
+ },
+ "median_time_ratio_drop_stable_vs_full": null,
+ "verdict": {
+  "H1": false,
+  "H2": false,
+  "H3": false
+ }
+}
