@@ -1,0 +1,30 @@
+Verified 301 propagation eliminations, 1 conditional eliminations, and the exact 22120 × 16550 LP proof.
+forum1106_196_pipeline_var_low_96_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Completion is not a Sudoku solution
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 271 propagation eliminations, 2 conditional eliminations, and the exact 21732 × 17575 LP proof.
+forum_hardest_1905_11+_10147_pipeline_var_low_96_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 316 propagation eliminations, 5 conditional eliminations, and the exact 14304 × 10261 LP proof.
+hardest_2_pipeline_var_low_64_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
