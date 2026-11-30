@@ -1,0 +1,5 @@
+1/17 nasty_minus_top_left_7 RuntimeError: LP status 4: (HiGHS Status 4: Solve error) count=None ref=5 403s
+2/17 forum1106_187_minus_64 COUNT(3) proved count=3 ref=3 618s
+3/17 forum1106_101_minus_20 RuntimeError: LP status 4: (HiGHS Status 4: Solve error) count=None ref=2 897s
+4/17 forum1106_218_minus_41 RuntimeError: LP status 4: (HiGHS Status 4: Solve error) count=None ref=4 495s
+5/17 forum1106_284_minus_4 COUNT(4) proved count=4 ref=4 641s

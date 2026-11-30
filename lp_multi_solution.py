@@ -14,7 +14,7 @@ Boards (17, each with 2-8 solutions by the reference count):
 Per board: propagation and LP conditioning (sound: they only remove candidates that lie in no
 solution), then var_low doubling (128 base-model points, seeds 0-127) over sizes 64, 96, 128, 192
 and all anchors. At each size P is the projection of the SA-2 model onto the candidates.
-  1. Sampling: 16 Gaussian-objective LPs (seeds 0-15, HiGHS IPM with crossover, i.e. vertices).
+  1. Sampling: 16 Gaussian-objective LPs (seeds 0-15; integer since amendment 1, HiGHS IPM with crossover, i.e. vertices).
      Integral vertices are solutions and form S; distinct fractional vertices are recorded. The
      rank of the centred sample (tolerance 1e-6) is recorded as a diagnostic only.
      A fractional vertex shows P != conv(S) for every S: the method moves to the next size.
@@ -46,6 +46,16 @@ facets, the sample rank versus |S| - 1, the fractional vertices met at smaller s
 Limits stated in advance: the preprocessing eliminations are computed by trusted code and not
 exported as certificates here; the exact checks cover the SA-2 step only.
 
+Amendment 1 (written after the first 5 of 17 boards had finished, before a rerun of all 17): 3 of
+the 5 boards stopped with "HiGHS Status 4: Solve error" in the Gaussian sample LPs at 96 or 128
+anchors (IPM with crossover; integer-cost LPs never failed in steps 31-34, and step 24b saw a
+similar failure with non-integer costs). Two boards finished: #187-64 COUNT(3) and #284-4 COUNT(4),
+both proved exactly. The run was stopped. Changes: the sample costs are rint(1000 * Gaussian)
+(same seeds 0-15), and any LP that ends in a solver error is solved again by HiGHS dual simplex
+(recorded per size). Everything else, including H1-H3, is unchanged; all 17 boards are rerun.
+The first run is kept as lp_multi_solution_run1*. Check before the rerun: the unique Nasty board again
+gave COUNT(1) proved at 96 anchors (279 s, no fallback needed).
+
 Checks before registration (no experiment board was run): a toy instance of hull_checks (triangle
 and segment) and the unique Nasty board, which gave COUNT(1) proved at 96 anchors in 503 s with 32
 samples per size; the sample count was then lowered to 16 and the board limit set to 5400 s.
@@ -67,6 +77,7 @@ from time import perf_counter  # noqa: E402
 
 import numpy as np  # noqa: E402
 from scipy.linalg import qr  # noqa: E402
+from scipy.optimize import linprog  # noqa: E402
 
 from lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_doubling import lp  # noqa: E402
@@ -301,6 +312,19 @@ def preprocess(givens_text):
     return givens, domains
 
 
+def solve(cost, model, record):
+    """Amendment 1: HiGHS IPM with crossover; on a solver error, the same LP by HiGHS dual simplex."""
+    try:
+        return lp(cost, model)
+    except RuntimeError as error:
+        record.setdefault("ipm_errors", []).append(str(error))
+        result = linprog(cost, A_eq=model[0], b_eq=model[1], method="highs-ds", options={"time_limit": 3600})
+        if result.status != 0:
+            raise RuntimeError(f"Simplex fallback failed too: {result.message}") from error
+        record["simplex_fallbacks"] = record.get("simplex_fallbacks", 0) + 1
+        return result
+
+
 def run_size(rows, order, k, started, out):
     n = len(rows.candidates)
     model = rows.assemble(keys_for(rows, order[:k]))
@@ -309,8 +333,9 @@ def run_size(rows, order, k, started, out):
     solutions, fractional = {}, set()
     samples = []
     for seed in range(SAMPLES):
-        cost = np.concatenate((np.random.default_rng(seed).standard_normal(n), np.zeros(len(pairs))))
-        x = lp(cost, model).x[:n]
+        gauss = np.rint(1000 * np.random.default_rng(seed).standard_normal(n))  # amendment 1: integer costs
+        cost = np.concatenate((gauss, np.zeros(len(pairs))))
+        x = solve(cost, model, record).x[:n]
         record["lp_calls"] += 1
         samples.append(x)
         r = np.round(x)
@@ -334,7 +359,7 @@ def run_size(rows, order, k, started, out):
         violated = None
         for cost_c, beta, kind in checks:
             cost = np.concatenate((np.array(cost_c, dtype=float), np.zeros(len(pairs))))
-            result = lp(cost, model)
+            result = solve(cost, model, record)
             record["lp_calls"] += 1
             if result.fun < beta - TOL * max(1, np.abs(cost_c).max()):
                 violated = (kind, result.x[:n])
