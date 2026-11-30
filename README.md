@@ -479,7 +479,11 @@ the solution.
   At 64 anchors they separate: the mean and the zero frequency prove 3/30 (chance level), the
   variance 13/30, and the **maximum over the 128 points** and `lowvar_mid` 20/30, twice as
   fast. The single-point fractionality used by classic partial RLT was worse than chance at
-  96 anchors (16/30 vs 20–23). A confirmatory test with 64 anchors as the primary metric is next.
+  96 anchors (16/30 vs 20–23).
+- **Step 40b, the confirmatory test** (48 new boards, 64 anchors as the primary metric):
+  `lowvar_mid` (stable *fractional* candidates first, then low variance) beat `var_low`
+  24 vs 12 (paired 15/3, p = 0.004) and becomes the default ordering. The maximum ranking was
+  better too (17–19) but missed the pre-registered significance bar, so step 40 had flattered it.
 - **Next (step 41): make the solution counts verifiable outside the solver.** Export COUNT
   certificates for the standalone verifier, test the lifted-support explanation on #284−45, add a
   time limit to the certification phase, and start from a single scout solution.
@@ -555,7 +559,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 | Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
-| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40) |
+| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b) |
 | Multiple solutions (step 39) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |

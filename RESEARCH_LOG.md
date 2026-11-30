@@ -3791,3 +3791,99 @@ Otsustusreegel: kui H1 ja H2 mõlemad ebaõnnestuvad, piisab lihtsamast signaali
 $env:PYTHONPATH = ".deps;."
 python experiments/lp_ordering_compare.py --zip <tee>\data.zip
 ```
+
+## 2026-11-30 · 40b · Kinnitav katse 64 ankru juures: `max_low`, `lowvar_mid` ja `var_low`
+
+**Hüpotees.** Sammu 40 põhimõõdik jäi lae vastu. Kõrvalmõõdik P64 viitas sellele, et `max_low` ja `lowvar_mid` on `var_low`-st paremad: mõlemad 20/30 vs 13/30, paarides 8 võitu ja 1 kaotus. Kasutaja valis järgmiseks kinnitava katse, kus P64 on põhimõõdik. Eelregistreering on commit'is `371576c` ([kood](experiments/lp_ordering_confirm.py)). Kontrollisime, kas tulemus kordub uuel valimil, kui `var_low`-ga võrreldakse paariviisiliselt, kasutades täpset ühepoolset märgitesti (p < 0,05):
+
+- **H1:** `max_low_t0` on parem;
+- **H2:** `lowvar_mid` on parem;
+- **H3:** `max_low` kõigi kolme viigimurdmisega (t0, t1, t2) on parem;
+- **H4:** `max_var` (maksimum, viigid dispersiooni järgi) on parem.
+
+Otsustusreegel: kui H1 ja H3 kehtivad, saab vaikejärjestuseks `max_low`. Muidu jäävad `var_low` ja `lowvar_mid`.
+
+**Metoodika.**
+
+- **Valim:** 60 uut `forum_hardest_1905_11+` lauda.
+  - Read valiti `Random(41)` abil. Ridu, mida kasutasid samm 34 ja samm 40, ei kasutatud. Kattuvus mõlemaga on 0.
+  - Eeltöötlus oli sama mis sammus 34.
+- **Baaspunktid:** samad 128 punkti nagu sammudes 33–40.
+- **Järjestused:** `var_low`, `lowvar_mid`, `max_low_t0..t2` (viigid `default_rng(1000..1002)`), `max_var` ja `random_0`.
+- **Tõend:** sammu 40 `prove()` funktsioon muutmata kujul, suurused 64 ja 96.
+- **Jooks:** 5 töötajat.
+- **Suitsutest:** enne eelregistreeringut tehti valimist väljas, sammu 40 real 3890. See kordas sammu 40 tulemust. Paketid kustutati.
+- **Kõrvaline koormus:** umbes 20:20-st kuni jooksu lõpuni (21:03) jooksis masinas kasutaja mäng (Worms). See mõjutas ainult aegu. Kõik LP-d jäid kaugele alla 3600 s piiri ja tõendid kontrolliti täpselt.
+
+### Tulemused
+
+[Tulemused](results/step40/lp_ordering_confirm.json) · [Edenemine](results/step40/lp_ordering_confirm_progress.log)
+
+- **Valim:** 60 lauast 12 lahendas eeltöötlus (tingimustamine) ja 48 läks võrdlusse. Vigu oli 0.
+- **Paketid:** valmis 320 paketti, igaüks läbis jooksu ajal kontrolli.
+- **Tõendita etapid:** igas etapis, kus väärkaal oli kuni \(10^{-6}\), leiti täpne tõend.
+- **Arvutusaeg:** 6,6 protsessoritundi.
+
+| Järjestus | P64 (48-st) | P96 | Paaris vs `var_low` (võidud / kaotused) | p (ühepoolne) |
+| --- | ---: | ---: | --- | ---: |
+| `lowvar_mid` | **24** | 48 | **15 / 3** | **0,004** |
+| `max_low_t2` | 19 | 48 | 9 / 2 | 0,033 |
+| `max_low_t0` | 18 | 47 | 8 / 2 | 0,055 |
+| `max_var` | 18 | 48 | 8 / 2 | 0,055 |
+| `max_low_t1` | 17 | 48 | 7 / 2 | 0,090 |
+| `var_low` | 12 | 48 | – | – |
+| `random_0` | 2 | 33 | – | – |
+
+- **Hüpoteesid:**
+  - **H2 leidis kinnitust** (p = 0,004).
+  - **H1 lükati ümber** (p = 0,055).
+  - **H3 lükati ümber**: t1 korral p = 0,090.
+  - **H4 lükati ümber** (p = 0,055).
+- **Kirjeldavad tulemused:**
+  - `max_low_t0` vs `lowvar_mid`: 4 võitu, 10 kaotust.
+  - Viigimurdmine ei muutnud `max_low` esimest 64 ankrut: t0 ja t1 ankruhulkade Jaccardi mediaan oli 1,0.
+  - Ühelgi laual ei olnud kandidaati, mille maksimum oleks kuni \(10^{-6}\). Võrdsed maksimumid on kõrgematel väärtustel.
+  - Jaccard 64 ankru juures `var_low`-ga: `max_low` 0,62, `lowvar_mid` 0,27, juhuslik 0,16.
+- **Ajad:** mediaanaeg järjestuse kohta oli 79–91 s, sammus 40 oli see 30–122 s. Ajad ei ole võrreldavad, sest osa jooksust toimus kõrvalise koormuse all ja valim oli erinev.
+
+### Interpretatsioon
+
+- **`lowvar_mid` on `var_low`-st usaldusväärselt parem.** Seda näitab nüüd kolm sõltumatut valimit:
+  - samm 33: 64 juures 5/5 laual parem või võrdne;
+  - samm 40: 20 vs 13;
+  - samm 40b: 24 vs 12, p = 0,004.
+
+  `lowvar_mid` valib kõigepealt väikese dispersiooniga kandidaadid, mille keskmine on 0,1 ja 0,9 vahel. Selle ankrute hulk kattub `var_low`-ga vähe (Jaccard 0,27), kuid täiendab seda. Sammu 33 algne kasutaja mõte, et kõige huvitavamad on stabiilselt murdarvulised kandidaadid, sai sellega kinnitust.
+- **`max_low` eelis on tõenäoliselt olemas, kuid väiksem kui sammus 40 paistis.** Kõik neli `max` varianti olid suunalt paremad (17–19 vs 12), kuid kolm neljast jäi p = 0,05 piirist üle. Sammu 40 tulemus oli osaliselt valimi juhus (regressioon keskmisele). Pärast ühe hüpoteesi kinnitamist ma eeltingimusi ei muuda.
+- **Viigimurdmine ei seleta `max_low`-d**, sest esimesed 64 ankrut ei sõltunud sellest.
+- **Ulatus:** üks kogu (`forum_hardest_1905_11+`), üks skautimisseeme ja 9 × 9 lauad.
+
+### Otsused
+
+- Eelregistreeritud reegli järgi jääb `max_low` vaikejärjestuseks võtmata.
+- Toru vaikejärjestuseks saab `lowvar_mid` (H2 kinnitus koos sammudega 33 ja 40). `var_low` jääb võrdluseks, sest sellega on tõestatud kõik varasemad tulemused.
+- README-s kirjeldatakse valikureeglit edaspidi nii: „väike dispersioon ja stabiilselt murdarvulised kandidaadid ees“.
+
+### Lahtised küsimused
+
+- Kas `lowvar_mid` ja `max_low` kombinatsioon (stabiilselt murdarvulised kandidaadid ees, seejärel väikseim maksimum) on veel parem? Seda tuleks katsetada eraldi eelregistreeringuga.
+- Miks aitavad stabiilselt murdarvulised ankrud? Sammu 35 rollijaotuse järgi on väikese dispersiooniga ankrud piirajad. Murdarvulised ankrud võivad olla kohad, kus tõend vajab laiendamist (M2).
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `371576c929fe5af780a3a8bc12cd39dba5858432`: eelregistreering ja kood;
+  - `8e052d1de7fd214b08e1d4a0c95fc92f5b65504c`: tulemused.
+- **Paketid:** kaust `certificates/forum_sample/step40b/`, Gitist väljas.
+- **Keskkond:** sama mis sammus 40. Alates umbes 20:20-st jooksis paralleelselt mäng.
+- **Seemned:**
+  - valim `Random(41)`, välja jäeti sammude 34 ja 40 valimid;
+  - baaspunktid `default_rng(0..127)`;
+  - viigid `default_rng(1000..1002)`;
+  - juhuslik järjestus `default_rng(0)`;
+  - skautimine `Random(0)`.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_ordering_confirm.py --zip <tee>\data.zip
+```
