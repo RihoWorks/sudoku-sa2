@@ -96,6 +96,8 @@ def job(task):
     source, record = task
     started = perf_counter()
     out = {"source": source, "line": record["line"]}
+    # prove() below narrows step40.SIZES in this worker; step 40's diagnostics need all three sizes.
+    step40.SIZES = (64, 96, 128)
     try:
         domains = rel.domains_for(record["givens"])
         rows = step40.Rows.from_domains(domains)
