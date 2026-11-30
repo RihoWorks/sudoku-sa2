@@ -66,19 +66,19 @@ Estonian, the language of the collaboration.
 
 ### 2.1 Sudoku as a 0/1 linear system
 
-Use one variable per **candidate**, a (cell, digit) pair: \(x_{c,d} \in \{0, 1\}\). Sudoku has
+Use one variable per **candidate**, a (cell, digit) pair: $x_{c,d} \in \{0, 1\}$. Sudoku has
 four families of "exactly one" constraints, 324 equations in all:
 
 - every cell holds exactly one digit;
 - every digit appears exactly once in each row, column and box.
 
-Each is a linear equation \(\sum_{i \in g} x_i = 1\) over a **group** \(g\) of candidates. A
+Each is a linear equation $\sum_{i \in g} x_i = 1$ over a **group** $g$ of candidates. A
 Sudoku solution is exactly a 0/1 vector satisfying all 324 equations.
 
-The **LP relaxation** replaces \(x \in \{0,1\}\) with \(x \ge 0\). If the relaxation has only
+The **LP relaxation** replaces $x \in \{0,1\}$ with $x \ge 0$. If the relaxation has only
 one feasible point, that point is the solution and no search is needed.
 
-To test that, we use the known (or self-found) solution \(x^*\) and solve
+To test that, we use the known (or self-found) solution $x^*$ and solve
 
 $$
 \min \; \sum_i (x^*_i - 1)\, x_i \quad\text{s.t.}\quad Ax = b,\; x \ge 0 .
@@ -89,44 +89,44 @@ the *wrong mass*. If it is 0, the relaxation is decided.
 
 ### 2.2 The degree-2 Sherali–Adams lift
 
-Multiply every group equation by a single candidate variable \(x_a\), called the **anchor**, and
-introduce pair variables \(x_{ai} \approx x_a x_i\):
+Multiply every group equation by a single candidate variable $x_a$, called the **anchor**, and
+introduce pair variables $x_{ai} \approx x_a x_i$:
 
 $$
 \sum_{i \in g,\; i \text{ compatible with } a} x_{ai} \;=\; x_a \qquad \text{for every anchor } a \text{ and group } g \not\ni a .
 $$
 
-Here \(i\) is compatible with \(a\) when the two share no group; incompatible pairs are 0 in
-every solution. Every true solution, with \(x_{ai} = x_a x_i\), satisfies these **product rows**,
+Here $i$ is compatible with $a$ when the two share no group; incompatible pairs are 0 in
+every solution. Every true solution, with $x_{ai} = x_a x_i$, satisfies these **product rows**,
 so the lift is still a relaxation, but a much tighter one. With every candidate as an anchor this
 is exactly the degree-2 level of the Sherali–Adams hierarchy. For a hard 9 × 9 board that means
 about 230 candidates, 25 000 pair columns and 50 000 rows.
 
-Intuition: the product row says *"if \(a\) were true, the group \(g\) would still need a value
-compatible with \(a\)"*. Chained together, such rows express the forcing chains human solvers use,
+Intuition: the product row says *"if $a$ were true, the group $g$ would still need a value
+compatible with $a$"*. Chained together, such rows express the forcing chains human solvers use,
 but all at once and fractionally.
 
 ### 2.3 Exact certificates
 
 A numerical LP saying "wrong mass = 0.0000000002" is not a proof. LP duality gives one: if there
-is a vector \(y\) with
+is a vector $y$ with
 
 $$
 A^\top y \le c, \qquad b^\top y = 0,
 $$
 
-then \(c \cdot x \ge 0\) for every feasible \(x\). Because \(c \cdot x = -(\text{wrong mass})\),
+then $c \cdot x \ge 0$ for every feasible $x$. Because $c \cdot x = -(\text{wrong mass})$,
 every wrong candidate must be 0.
 
-We compute such a \(y\) in **exact rational arithmetic**:
+We compute such a $y$ in **exact rational arithmetic**:
 
 1. **Strict complementarity (Goldman–Tucker).** We look for a dual that is tight exactly on the
-   support \(T\) of the lifted solution and *strictly* slack everywhere else. We solve
-   \(\max \delta\) subject to \(A_T^\top y = c_T\), \(A_N^\top y + \delta \le c_N\) and
-   \(|y| \le \text{box}\). The box escalates \(10^4 \to 10^6 \to 10^8\).
-2. Round \(y\) to a dyadic grid. The slack \(\delta > 0\) absorbs the rounding error on the loose
+   support $T$ of the lifted solution and *strictly* slack everywhere else. We solve
+   $\max \delta$ subject to $A_T^\top y = c_T$, $A_N^\top y + \delta \le c_N$ and
+   $\lvert y\rvert \le \text{box}$. The box escalates $10^4 \to 10^6 \to 10^8$.
+2. Round $y$ to a dyadic grid. The slack $\delta > 0$ absorbs the rounding error on the loose
    side.
-3. **Repair the tight side exactly** with a rational solve on a nonsingular \(|T| \times |T|\)
+3. **Repair the tight side exactly** with a rational solve on a nonsingular $\lvert T\rvert \times \lvert T\rvert$
    block, chosen by LU pivoting.
 4. Check everything with integers.
 
@@ -143,8 +143,8 @@ Before the lift we run two sound eliminations:
 
 - **Strong propagation**: singles plus a bipartite-matching rule. Its result is certified by a
   dual of the plain LP.
-- **LP conditioning**: if the plain LP cannot reach \(x_a = 1\), candidate \(a\) lies in no
-  solution. In the lift, this forces \(x_a = 0\) and every pair containing \(a\) to 0 as well.
+- **LP conditioning**: if the plain LP cannot reach $x_a = 1$, candidate $a$ lies in no
+  solution. In the lift, this forces $x_a = 0$ and every pair containing $a$ to 0 as well.
 
 Each elimination carries its own small dual in the certificate package.
 
@@ -211,7 +211,7 @@ Each elimination carries its own small dual in the certificate package.
 ### Act V: The variance clue (steps 30b–38)
 
 - **Covariance.** Sample 128 random-objective LPs on the cheap *plain* relaxation and compute each
-  candidate's variance \(C_{ii}\). The sample turned out to be low-dimensional: participation
+  candidate's variance $C_{ii}$. The sample turned out to be low-dimensional: participation
   ratio ≈ 16, against ≈ 27 for a matched null model.
 - **Step 31a.** We tried the anchors with the *highest* variance first, reasoning that the most
   uncertain candidates were the most informative. This **failed on 5/5 boards**, while a random
@@ -327,7 +327,7 @@ registered before it was run.
 ### Process mistakes we made and fixed
 
 - **Time limits classified as "no strict dual".** A time-out was briefly read as an impossible
-  case. A box-limited \(\delta = 0\) is now "inconclusive", never a counterexample (Codex review
+  case. A box-limited $\delta = 0$ is now "inconclusive", never a counterexample (Codex review
   fix).
 - **Resume logic** treated interrupted jobs as finished. Fixed with
   [`lp_resume.py`](lp_resume.py).
@@ -344,9 +344,9 @@ registered before it was run.
 Steps 35–38 opened up the proofs.
 
 - **Role split (step 35, all 22 full-lift proofs).** A product row
-  \(\sum_i x_{ai} = x_a\) can enter a proof in two ways:
-  - **as a cap**, \(\sum_i x_{ai} \le x_a\): an almost-excluded \(a\) forces its pairs to be small;
-  - **as an expansion**: \(x_a\) is written as a sum of its pairs and refuted through them.
+  $\sum_i x_{ai} = x_a$ can enter a proof in two ways:
+  - **as a cap**, $\sum_i x_{ai} \le x_a$: an almost-excluded $a$ forces its pairs to be small;
+  - **as an expansion**: $x_a$ is written as a sum of its pairs and refuted through them.
 
   The total dual mass is split almost exactly 50/50 between the two roles on every board. **Who**
   plays which role is not random: low-variance anchors are predominantly **caps**, and
@@ -377,12 +377,12 @@ the solution.
 - **Running now (step 39): multiple solutions without branching.** A real solver must also handle
   boards with several solutions. Can SA-2 *find all of them and prove the count* with no discrete
   branching? The plan:
-  1. Random-objective LPs find vertices of the relaxation \(P\); integral vertices are solutions.
-  2. Prove \(P \subseteq \operatorname{conv}(S)\) in the right order:
+  1. Random-objective LPs find vertices of the relaxation $P$; integral vertices are solutions.
+  2. Prove $P \subseteq \operatorname{conv}(S)$ in the right order:
      - (a) support;
-     - (b) **affine hull first**: every equation of \(\operatorname{aff}(S)\) not implied by the
+     - (b) **affine hull first**: every equation of $\operatorname{aff}(S)$ not implied by the
        Sudoku equations, both directions;
-     - (c) facets of \(\operatorname{conv}(S)\) inside \(\operatorname{aff}(S)\).
+     - (c) facets of $\operatorname{conv}(S)$ inside $\operatorname{aff}(S)$.
   3. Give every check an exact certificate, with the strict-complementarity method generalised to
      optimal *faces*.
 
