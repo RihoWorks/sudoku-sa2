@@ -3488,3 +3488,68 @@ Kava pakkus kasutaja kirjanduse eelotsingu põhjal. Minu kommentaarid on kirjas 
 - **45 · Teised hulgapartitsioneerimise ülesanded.**
 - **Täistekstid:** täistekstide allalaadimiseks küsitakse luba eraldi, koos failinime, allika ja suurusega.
 - **Allikad:** Sherali ja Adams (1998); Sherali, Lee ja Kim (2005); Sherali ja Lee (1996); Avis ja Fukuda (1992); Emiris jt (kumera katte oraakliga konstrueerimine); Sherali, Smith ja Adams (2000). Viited on [registris](docs/related_work_sources.json).
+
+## 2026-11-30 · Repo korrastus, 1. osa: andmed, tulemused ja tõendid eraldi kaustadesse
+
+**Hüpotees.** Kõik ~270 faili asusid juurkaustas. Kas saame andmed, tulemused ja tõendipaketid eraldi kaustadesse tõsta nii, et ükski senine tulemus ega tõend ei muutu ja kõik skriptid töötavad edasi? Tegu on infrastruktuurisammuga, mitte uurimiskatsega. Kasutaja palus korrastust pärast sammu 39 jooksu.
+
+**Metoodika.**
+
+- **Uus paigutus.**
+  - `data/`: sisendlauad ja 9 × 9 kontrollvalim.
+  - `results/stepNN/`: katsete väljundid.
+    - Iga fail läks selle sammu kausta, mis teda logis esimesena mainib. Logist puuduvad seotud failid (`*.jsonl`, `*_progress.log`, `*_run.log`, voorude `*.npz`) läksid põhifailiga samasse kausta.
+    - `lp_lowvar_points_*.npz` kuuluvad sammu 33 alla.
+  - `results/audit/`: auditi failid.
+  - `certificates/`: Gitis jälgitavad tõendipaketid. Genereeritud foorumipaketid liikusid kausta `certificates/forum_sample/`, mis jääb Gitist välja.
+  - `docs/`: `ADAPTIVE_CERTIFICATE.md`, `related_work_sources.json` ja `preregistration_hashes.txt`.
+  - Failinimed ei muutunud.
+  - Kood (`*.py`) jäi selles osas juurkausta.
+- **Teed.** [paths.py](paths.py) funktsioon `artifact(nimi)` leiab faili nime järgi.
+  - Nimi peab olema üheselt määratud, vastasel juhul tekib viga.
+  - Uued, veel olemata failid lähevad kausta `results/unsorted/`, mis on Gitist väljas.
+  - Skriptides asendati `ROOT / "nimi"`, `Path(__file__).with_name(...)` ja käsurea `--output`/`--source` tüüp funktsiooniga `artifact`.
+  - Iseseisvad kontrollijad ei impordi projektist midagi, ka mitte `paths.py`-d. Nende vaikimisi teed on kirjutatud otse.
+- **Lingid.** README, logi ja `docs/ADAPTIVE_CERTIFICATE.md` Markdowni lingid suunati uutesse asukohtadesse. Kontrollskript leidis 0 katkist linki.
+  - Varasemate sissekannete tekst ja käsud jäid muutmata. Need kirjeldavad toonast paigutust (vt reprodutseeritavus).
+- **Kontrollid.**
+  1. Iga moodul imporditi.
+  2. Kõik paketid kontrolliti iseseisva kontrollijaga ja jooksutati võltsimistest.
+  3. Kerged korduskatsed: `lp_mechanism.py` (samm 35) ja Nasty tõestus (samm 37) samade sisenditega.
+
+### Tulemused
+
+- 203 faili tõsteti `git mv` abil. Git tuvastas 202 faili ümbernimetamise 100% sarnasusega. Ainsana muutus `ADAPTIVE_CERTIFICATE.md`, kus muudeti ainult lingid ja käskude failiteed.
+- Kõik moodulid importisid. Erand on kaks käsurea argumentidega proovi (`lp_full_sa2_l1_probe.py`, `lp_full_sa2_rank_probe.py`), mis käivitavad koodi juba importimisel ja nõuavad laua numbrit. Need käitusid samamoodi ka enne muudatust.
+- **Tõendid:** 139/139 paketti läbisid iseseisva kontrolli: 4 jälgitavat paketti kaustas `certificates/` ja 135 paketti kaustas `certificates/forum_sample/`. Vaikimisi pakett läbis kontrolli eraldi. Võltsimistest lükkas tagasi iga moonutuse.
+- **Korduskatsed:**
+  - `lp_mechanism.py` andis 15 sekundiga baidi täpsusega sama faili `lp_mechanism.json`.
+  - Nasty tõestuse tulemus oli ajamõõtmisi arvestamata identne: `var_low` tõestas 96 ankru juures (132 LP-d), `lowvar_mid` 64 ankru juures (131 LP-d), mõlemal täpne tõend. Tulemusfaili üle ei kirjutatud, võrdlus tehti mälus.
+
+### Interpretatsioon
+
+- Korrastus ei muutnud ühtegi tulemust ega tõendit. Kontrollitud korduskatsed andsid samad väljundid.
+- Pikki katseid (näiteks samm 39) uuesti ei jooksutatud. Nende puhul kinnitab korrektsust ainult importimine ja teekaart. See on teadlik piirang.
+
+### Otsused
+
+- Uued katsed (alates sammust 40) kirjutavad väljundid otse kausta `paths.step_dir(N)`.
+- 2. osas tõstetakse kood kaustadesse `sudoku_lp/`, `verifier/` ja `experiments/`.
+
+### Lahtised küsimused
+
+- Kas varasemate sammude käsud tuleks README-s koondada ühte uude reprodutseerimise tabelisse? Praegu kehtivad need toonase paigutuse kohta.
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `8b98407cd2fce3e1bab356eaed0b8e51ce6010f5`: korrastus.
+  - Viimane commit vana paigutusega on `827b225`. Varasemate sissekannete käsud kehtivad selle või varasema commit'i peal. Uue paigutuse korral leiab samad failid nime järgi funktsiooniga `paths.artifact`.
+- **Keskkond:** Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Uusi juhuseemneid ei kasutatud.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python -I -S verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
+python -I -S check_verifier_tamper.py
+python lp_mechanism.py
+```
