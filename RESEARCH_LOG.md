@@ -3033,3 +3033,69 @@ python lp_lowvar_pipeline.py budget
 python lp_lowvar_pipeline.py collections
 python lp_lowvar_pipeline.py tdoku --zip <path to data.zip>
 ```
+
+## 2026-11-30 · 35 · Miks väikese dispersiooniga ankrud aitavad: rollid olemasolevates tõendites
+
+**Hüpotees.** Sammud 32–33 näitasid, et väikese dispersiooniga ankrud kannavad tõendis suurt duaalmassi, aga mitte miks. Kontrollisime kahte konkureerivat mehhanismi. Uusi LP-sid ei lahendatud: kasutasime ainult olemasolevaid täpseid tõendeid. Eelregistreering on commit'is `9ade4e2` ([kood](lp_mechanism.py)).
+
+Ankru rida \((a, g)\) on \(-x_a + \sum_{i \in g} x_{ai} = 0\). Tõendis \(c\cdot x - y^\top(Ax-b) \ge 0\) on real kaks võimalikku rolli:
+
+- **\(y > 0\), mehhanism M2 (enesevälistus):** \(x_a\) avaldatakse oma paaride kaudu, ja \(a\) välistatakse paaride välistamisega. See vastab tingimustamisele \(a\) peal.
+- **\(y < 0\), mehhanism M1 (sammude 32–33 hüpotees):** kasutatakse ülempiiri \(\sum_i x_{ai} \le x_a\). Peaaegu välistatud \(a\) korral piirab see paarimuutujaid tugevalt.
+
+Iga ankru kohta arvutati positiivne mass \(P_a\), negatiivne mass \(N_a\), kogumass \(m_a = P_a + N_a\) ja negatiivne osa \(n_a = N_a/m_a\). M2 teiseks testiks kasutati LP-vaba propagatsioonisondi: seati \(x_a = 1\), rakendati nakked ja peidetud singlid ning loendati eemaldatud kandidaadid (\(\text{reach}_a\)).
+
+Eelregistreeritud hüpoteesid 22 täismudeli tõendil (samm 29), ainult valede kandidaatide ankrutel:
+
+- **H1.** \(\rho(m_a, C_{ii}) < 0\) vähemalt 15 laual 22-st. Kontrollib, et seos pole lihtsalt „vale vs õige kandidaat“.
+- **H2.** Sama osakorrelatsioonina, kus lahtri domeeni suurus on arvesse võetud.
+- **H3.** Kahepoolne: kui \(\rho(n_a, C_{ii}) < 0\) vähemalt 15/22 laual, toetab see M1-te; kui \(> 0\), toetab M2-te.
+- **H4.** \(\text{reach}_a\) ennustab massi paremini kui \(C_{ii}\) vähemalt 15/22 laual. See oleks odavam järjestuse alus.
+
+Replikatsioon oli kirjeldav: laua nr 196 83 ankruga rühmahõre tõend (samm 31b) ja eelarvelaudade 60 ahela tõendit (samm 34). Ette fikseeritud hoiatus: duaal ei ole unikaalne, seega teeme järeldusi ainult siis, kui eri tõenditüübid on kooskõlas.
+
+### Tulemused
+
+[Tulemused](lp_mechanism.json). Arvutus võttis umbes minuti, üks protsess.
+
+| Mõõdik, 22 täismudeli tõendit, valed ankrud | Vahemik (mediaan) | Laudu suunas |
+| --- | --- | ---: |
+| \(\rho(m_a, C_{ii})\) | −0,63 … −0,38 (−0,53) | **22 / 22** negatiivne |
+| osakorrelatsioon domeeni suuruse arvestamisega | −0,64 … −0,41 (−0,54) | **22 / 22** negatiivne |
+| \(\rho(n_a, C_{ii})\) | −0,83 … −0,61 (−0,74) | **22 / 22** negatiivne |
+| \(\rho(m_a, \text{reach}_a)\) | 0,04 … 0,25 (0,16) | 0 / 22 parem kui \(C_{ii}\) |
+
+- **H1, H2 ja H3 (M1) leidsid kinnitust kõigil 22 laual. H4 lükati ümber.**
+- Kogu ankrumassist on negatiivne osa igal laual 0,50. See on struktuurne: iga positiivne rida koormab paarimuutujaid ja need tuleb katta partneri negatiivse reaga. Seega ei muutu märkide kogusumma, vaid see, **kes kumba rolli täidab**. Väikese dispersiooniga ankrud on valdavalt piirajad (\(y<0\)), suure dispersiooniga ankrud valdavalt avaldajad (\(y>0\)).
+- Baasridade osa duaalmassist oli 0,5%.
+- Valede ankrute massi mediaan oli veidi suurem kui õigetel (umbes 0,62 vs 0,56 miljonit; absoluutväärtused tulenevad kastist ja pole tähenduslikud).
+- Propagatsioonisond ei leidnud ühtegi vastuolu, nagu eeldatud: LP-tingimustamine oli need kandidaadid juba eemaldanud. \(\text{reach}_a\) korreleerub tugevalt \(C_{ii}\)-ga (−0,62 … −0,41), aga massiga nõrgalt.
+- **Replikatsioon.** Rühmahõre tõend (nr 196, 68 valet ankrut): \(\rho(n_a, C_{ii}) = -0{,}28\), \(\rho(m_a, C_{ii}) = -0{,}43\). Ahela tõendid: \(\rho(n_a, C_{ii}) < 0\) 56 paketil 60-st (mediaan −0,35); erandid olid 4 `lowvar_mid` paketti (nr 205, 239, 318, 33). \(\rho(m_a, C_{ii}) < 0\) 47/60. Ahela ankruhulgad on juba väikese dispersiooni järgi valitud, seega on seal \(C_{ii}\) vahemik kitsas.
+
+### Interpretatsioon
+
+- **Mehhanism M1 sobib andmetega, M2 mitte.** Tõend kasutab peaaegu välistatud kandidaatide ridu peamiselt ülempiirina \(\sum_i x_{ai} \le x_a\): need ankrud „maksavad“ paarimuutujate eest. Ebakindlad, suure dispersiooniga kandidaadid avaldatakse paaride kaudu ja välistatakse nende kaudu. Lühidalt: ebakindlaid kandidaate tõestatakse vääraks, kasutades kindlate kandidaatide paaride piiranguid. Ilma väikese dispersiooniga ankruteta puuduvad need piirid, mis seletab sammu 32 \(C_{ii}\) kõrge järjestuse ebaõnnestumist.
+- Seos ei ole valede ja õigete kandidaatide ega domeeni suuruse segav mõju.
+- Propagatsioon ei asenda \(C_{ii}\)-d. Minu varasem oletus, et M2 kaudu saaks 128 punkti-LP asemel tasuta järjestuse, ei leidnud kinnitust.
+- **Ulatus.** Tegemist on rollide jaotusega konkreetsetes duaalides, mitte põhjusliku tõestusega. Kolm erinevat tõenditüüpi (range vahega täismudel, rühmahõre, ahela alamhulgad) näitavad sama suunda, kuid ükski neist ei ole „kanooniline“ duaal. Põhjuslik test oleks ablatsioon: eemaldada väikese dispersiooniga ankrutelt ainult üks reatüüp. See nõuab LP-sid.
+
+### Otsused
+
+- Sammude 32–33 lahtine küsimus „miks“ on vastatud mehhanismi tasemel: väikese dispersiooniga ankrud on paaride ülempiirid.
+- Propagatsioonipõhist järjestust ei arendata.
+
+### Lahtised küsimused
+
+- Kas tõend vajab väikese dispersiooniga ankrutelt kõiki gruppe või ainult neid, kus partneriks on suure dispersiooniga kandidaadid? Kui viimast, saaks ridu ka ankru sees valida ja mudelit veel vähendada.
+- Kas vahepealne suurus (näiteks 80) annaks ahelas kiiruse?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `9ade4e2ab424bf68b49de9f32ab9226197ecfd9f` (eelregistreering ja kood), `b81dd97c3318af4ba7d4cce563715eea0bf307f0` (tulemused).
+- **Andmed:** tõendipaketid kaustas `certificates_forum_sample/` (Gitist väljas, sammud 29, 31b, 34) ja baasmudeli punktid `lp_lowvar_points_*.npz` (samm 33, Gaussi seemned 0–127).
+- **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1. Juhuarve ei kasutatud.
+
+```powershell
+$env:PYTHONPATH = ".deps"
+python lp_mechanism.py
+```
