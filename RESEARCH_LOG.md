@@ -3553,3 +3553,71 @@ python -I -S verify_adaptive_certificate.py certificates/forum_sample/user_nasty
 python -I -S check_verifier_tamper.py
 python lp_mechanism.py
 ```
+
+## 2026-11-30 · Repo korrastus, 2. osa: kood kaustadesse `sudoku_lp/`, `verifier/` ja `experiments/`
+
+**Hüpotees.** Kas pärast 1. osa saab ka koodi juurkaustast välja tõsta nii, et tulemused ja tõendid jäävad samaks? Tegu on infrastruktuurisammuga, mitte uurimiskatsega.
+
+**Metoodika.**
+
+- **Paigutus.**
+  - `sudoku_lp/`: paketina sõltuvuste suhtes suletud ühine tuum, s.t ükski tuumamoodul ei impordi katseid. Tuumas on 13 moodulit:
+    - kandidaadimudel (`lp_experiment*`, `lp_experiment_adaptive_9x9`, `lp_benchmark_external`);
+    - eeltöötlus (`lp_experiment_rules_9x9`, `lp_experiment_quadratic_9x9`);
+    - ankrute read (`lp_anchor_lookahead_experiment`, `analyze_adaptive_structure`);
+    - täpsed duaalid (`lp_strict_dual`, `diagnose_adaptive_duals`);
+    - tõendi eksport (`export_adaptive_certificate`);
+    - `lp_resume` ja `paths`.
+  - `verifier/`: standardteegi kontrollija ja võltsimistest, mis töötavad endiselt käsuga `python -I -S`.
+  - `experiments/`: ülejäänud 51 skripti.
+- **Erinevus kokkulepitud kavast.** Kavas olid `sudoku_lp` moodulid nimetatud sisu järgi (model, preprocessing, …). Jätsin moodulite nimed samaks, sest need on ühtlasi sammude 2–13 katseskriptid ja logi viitab neile nende nimedega. Ümbernimetamine oleks katkestanud seose logiga ja muutnud koodi, mis taasesitab varasemaid tulemusi.
+- **Importimine.**
+  - Tuumamooduleid imporditakse kujul `sudoku_lp.<moodul>`.
+  - Kontrollijat imporditakse kujul `verifier.verify_adaptive_certificate`. Erand on võltsimistest, mis impordib kontrollija oma kaustast, et töötada käsuga `-I`.
+  - Katsed impordivad teineteist endiselt nime järgi. Skripti kaust on `sys.path`-is esimene ja protsessikogumi töötajad saavad sama tee.
+  - `paths.ROOT` ja teised `__file__` põhised teed nihutati ühe kausta võrra sügavamale.
+  - Käivitus toimub juurkaustast: `$env:PYTHONPATH = ".deps;."`.
+- **Kontrollid.**
+  - Iga moodul imporditi oma kaustast.
+  - Kõik paketid kontrolliti kontrollijaga uuest asukohast ja jooksutati võltsimistest.
+  - `lp_mechanism.py` jooksutati uuesti.
+  - Nasty tõestus tehti `ProcessPoolExecutor`-i kaudu, et kontrollida töö serialiseerimist uues paigutuses.
+  - README, logi ja `docs/ADAPTIVE_CERTIFICATE.md` lingid ja käsud uuendati ning kontrolliti katkiste linkide suhtes.
+
+### Tulemused
+
+- **Liigutatud failid:** 66 faili 13 + 2 + 51 kaupa. Git tuvastas kõik ümbernimetamisena. 62 failis muutusid ainult impordiread või `__file__` teed.
+- **Importimine:** kõik moodulid importisid. Erand on samad kaks käsurea argumentidega proovi kui 1. osas. Neil on sama `IndexError`.
+  - Leiti ja parandati üks import, millele järgnes kommentaar ja mida automaatne asendus ei tabanud (`lp_vector_prefilter.py`).
+- **Tõendid:** 139/139 paketti läbisid kontrolli. Vaikimisi pakett läbis kontrolli eraldi. Võltsimistest lükkas tagasi kõik 28 moonutust ja võttis vastu muutmata paketid.
+- **Korduskatsed:**
+  - `lp_mechanism.json` oli baidi täpsusega sama.
+  - Nasty tulemus oli protsessikogumi kaudu ajamõõtmisi arvestamata identne: `var_low` 96 ankru juures 132 LP-ga, `lowvar_mid` 64 ankru juures 131 LP-ga, mõlemal täpne tõend.
+- **Lingid:** katkisi linke oli 0. Uuendati README-s 16, logis 77 ja `docs/ADAPTIVE_CERTIFICATE.md`-s 4 linki.
+
+### Interpretatsioon
+
+- Kood ja andmed on nüüd eraldatud ning tulemused ja tõendid ei muutunud.
+- Pikki mitme töötajaga jookse (näiteks samm 39) uuesti ei tehtud. Protsessikogumi toimimine on kontrollitud Nasty peal.
+
+### Otsused
+
+- Uued sammud kirjutatakse kausta `experiments/` ja nende väljundid kausta `paths.step_dir(N)`.
+- Logi uutes sissekannetes kasutatakse käske kujul `python experiments/<skript>.py`.
+
+### Lahtised küsimused
+
+- Kas tuumamoodulitele tasub hiljem anda sisulised nimed, nii et vanad nimed jääksid ühilduvusmoodulitena alles? Seda tasub teha alles siis, kui tuumakood stabiliseerub, näiteks pärast sammu 41.
+
+### Reprodutseeritavus
+
+- **Commit:** `9ffee67549f2a26ef496d931c3af12de7b310304` (2. osa). 1. osa on commit'ides `8b98407` ja `e1c9b45`.
+- **Keskkond:** Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Uusi juhuseemneid ei kasutatud.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
+python -I -S verifier/check_verifier_tamper.py
+python experiments/lp_mechanism.py
+python experiments/lp_user_puzzle.py nasty
+```
