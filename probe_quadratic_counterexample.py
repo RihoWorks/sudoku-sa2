@@ -1,5 +1,6 @@
 """Look for an exact fractional point by pinning one false candidate."""
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -49,7 +50,7 @@ def probe(dataset, line, limit):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--time-limit", type=float, default=15)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     args = parser.parse_args()
     if args.time_limit <= 0:
         parser.error("Time limit must be positive")

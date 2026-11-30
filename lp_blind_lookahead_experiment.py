@@ -17,6 +17,7 @@ Pre-registered before the first full run (step 14 of RESEARCH_LOG.md):
   conditional zeros, where step 08 found no degree-two decision within the time limit.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -247,7 +248,7 @@ def exploratory_boards():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("set", choices=("main", "exploratory"))
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--only", help="dataset:line for a smoke test")
     parser.add_argument("--seeds", type=int, nargs="*")
     args = parser.parse_args()

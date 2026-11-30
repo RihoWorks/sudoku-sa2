@@ -1,5 +1,6 @@
 """Certify a conditional-test stall by lifting each candidate to one in the base LP."""
 
+from paths import artifact, artifact_glob
 from fractions import Fraction
 import json
 
@@ -46,11 +47,11 @@ def verify_stall(case):
 def main():
     cases = []
     for dataset in ("hardest", "forum"):
-        report = json.loads((ROOT / f"lp_external_{dataset}.json").read_text(encoding="utf-8"))
+        report = json.loads(artifact(f"lp_external_{dataset}.json").read_text(encoding="utf-8"))
         cases.extend(case for case in report["results"] if case["open_after_conditioning"])
     stalls = [verify_stall(case) for case in cases]
     certified = []
-    for path in sorted(ROOT.glob("lp_external_*_reduced.json")):
+    for path in sorted(artifact_glob("lp_external_*_reduced.json")):
         case = json.loads(path.read_text(encoding="utf-8"))["results"][0]
         if "exact_zero_dual_nonzeros" in case["lift"]:
             certified.append(verify_saved_dual(case))

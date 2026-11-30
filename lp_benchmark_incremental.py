@@ -1,5 +1,6 @@
 """Replay one recorded adaptive trajectory with and without a simplex basis."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from functools import partial
 import json
@@ -19,7 +20,7 @@ from lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows
 from lp_experiment_rules_9x9 import stronger_domains
 
 
-PROOF = ROOT / "lp_adaptive_blind.json"
+PROOF = artifact("lp_adaptive_blind.json")
 INT_EMPTY = np.array([], dtype=np.int32)
 FLOAT_EMPTY = np.array([], dtype=float)
 
@@ -128,7 +129,7 @@ def scaled_prefix():
     anchors = sorted(range(len(cost)), key=lambda index: -fractionality[index])[:24]
     trajectory = [{"phase": "scout", "anchor_indices": anchors[index:index + 8]} for index in (0, 8, 16)]
     trajectory.append({"phase": "scout"})
-    reference = (ROOT / "scaled_16x16_reference.txt").read_text().split()
+    reference = artifact("scaled_16x16_reference.txt").read_text().split()
     return rows, {"scout_seed": 0, "solution": "".join(SYMBOLS[int(digit) - 1] for digit in reference),
                   "rounds": trajectory}
 
@@ -136,7 +137,7 @@ def scaled_prefix():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--repeats", type=int, default=5)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     parser.add_argument("--size", type=int, choices=(9, 16), default=9)
     parser.add_argument("--limit", type=float, default=15.0)
     args = parser.parse_args()

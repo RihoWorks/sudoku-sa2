@@ -84,7 +84,7 @@ def verify(puzzle):
 
 
 def main():
-    report = json.loads(Path(__file__).with_name("lp_results_9x9.json").read_text(encoding="utf-8"))
+    report = json.loads((Path(__file__).resolve().parent / "results" / "step03" / "lp_results_9x9.json").read_text(encoding="utf-8"))
     for puzzle in report["puzzles"]:
         verify(puzzle)
     print(f"Verified exact covers, recorded witnesses and full-LP bounds for {len(report['puzzles'])} puzzles.")

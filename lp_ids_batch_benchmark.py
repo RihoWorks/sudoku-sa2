@@ -17,6 +17,7 @@ The warm trials now retry once from scratch when HiGHS reports a status other th
 limit (added after the step 24b ids_mix error; no effect on choices when the warm solve succeeds).
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -62,7 +63,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []

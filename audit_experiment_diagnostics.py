@@ -1,5 +1,6 @@
 """Reproduce numerical and benchmark audit checks without changing source results."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from collections import Counter
 from contextlib import redirect_stdout
@@ -111,7 +112,7 @@ def vector_metrics():
 
 
 def resume_diagnostics():
-    path = ROOT / "lp_full_sa2_exact.jsonl"
+    path = artifact("lp_full_sa2_exact.jsonl")
     original = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     timed_out = {item["line"] for item in original if item["slack_lp"]["status"] == "Time limit reached"}
     finished = {item["line"] for item in original}
@@ -123,7 +124,7 @@ def resume_diagnostics():
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     args = parser.parse_args()
     files = sorted(ROOT.glob("*.py"))
     for path in files:

@@ -19,6 +19,7 @@ H_a2: the same holds for R2.
 Model sizes and solve times are reported; times are measured under parallel load.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -93,7 +94,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     tasks = [(d, l, dom, ref, name) for d, l, dom, ref in boards() for name in REPRESENTATIONS]
     partial = args.output.with_suffix(".jsonl")

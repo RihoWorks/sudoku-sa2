@@ -26,6 +26,7 @@ Decision: a metric is promising if its median Spearman is >= 0.5, above that of 
 top-8 recall is >= 80% of the non-flat states.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -57,7 +58,7 @@ METRICS = ("M0_baseline", "M1_width1", "M2_mean_width", "M3_half_width8", "M4_ra
 def states():
     sources = board_rows()
     chosen = []
-    for board in map(json.loads, (ROOT / "lp_score_record.jsonl").read_text(encoding="utf-8").splitlines()):
+    for board in map(json.loads, artifact("lp_score_record.jsonl").read_text(encoding="utf-8").splitlines()):
         sequence = [r["added_index"] for r in board["rounds"] if r.get("added_index") is not None]
         scout = [r for r in board["rounds"] if r["trials"] and r["phase"] == "scout"]
         for q in (0.25, 0.5, 0.75):
@@ -154,7 +155,7 @@ def evaluate(results):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--only", type=int, help="run one state index (smoke test)")
     args = parser.parse_args()
     chosen = list(enumerate(states()))

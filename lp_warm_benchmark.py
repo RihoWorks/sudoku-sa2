@@ -10,6 +10,7 @@ Pre-registered before the first full run (step 17 of RESEARCH_LOG.md):
 * Cold and warm runs alternate board by board in a single process with no other experiment running.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -24,14 +25,14 @@ def trajectory(result):
 
 
 def archived(name):
-    report = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    report = json.loads(artifact(name).read_text(encoding="utf-8"))
     return {(case["dataset"], case["line"], r["seed"]): r for case in report["cases"] for r in case["runs"]
             if r["selector"] == "lookahead"}
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     main_archive = archived("lp_blind_lookahead_main.json")
     hard_archive = archived("lp_blind_lookahead_exploratory.json")

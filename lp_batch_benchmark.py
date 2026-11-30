@@ -29,6 +29,7 @@ an error instead of stopping the run, and results are appended to a JSONL file a
 a restart resumes. Hypotheses, variants, sets and budgets are unchanged.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -60,7 +61,7 @@ def boards():
         yield "A", dataset, line, domains, tuple(reference), range(5)
     for dataset, line, domains, reference in exploratory_boards():
         yield "B", dataset, line, domains, tuple(reference), (0,)
-    records = {r["number"]: r for r in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines())}
+    records = {r["number"]: r for r in map(json.loads, artifact("lp_forum_sweep.jsonl").read_text().splitlines())}
     for number in BUDGET_BOARDS:
         record = records[number]
         if record["outcome"] != "unresolved_budget":
@@ -95,7 +96,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     done = []

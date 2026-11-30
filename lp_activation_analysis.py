@@ -31,6 +31,7 @@ D(a|S) = F(S+a) - F(S) and D(a|S+b). An interaction is D(a|S) <= 1e-7 < D(a|S+b)
 H2: at least 50% of the sampled move-based activations are interactions under F_c or F_w.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -77,7 +78,7 @@ def houses(cell):
 def events():
     """Yield one record per (board, round pair) with S, b and the zero-gain anchors."""
     sources = board_rows()
-    for board in map(json.loads, (ROOT / "lp_score_record.jsonl").read_text(encoding="utf-8").splitlines()):
+    for board in map(json.loads, artifact("lp_score_record.jsonl").read_text(encoding="utf-8").splitlines()):
         domains, reference = sources[board["dataset"], board["line"]]
         scored = [r for r in board["rounds"] if r["trials"]]
         sequence = [r["added_index"] for r in board["rounds"] if r.get("added_index") is not None]
@@ -239,8 +240,8 @@ def summarize(results):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("part", choices=("a", "b", "b-summary"))
-    parser.add_argument("--input", type=Path, help="part B sample for b-summary")
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--input", type=artifact, help="part B sample for b-summary")
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     if args.part == "b-summary":
         stored = json.loads(args.input.read_text(encoding="utf-8"))

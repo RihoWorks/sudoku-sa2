@@ -1,5 +1,6 @@
 """Try the pair-variable lift and certify its projections by conditional LPs."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
@@ -15,7 +16,7 @@ from lp_experiment_9x9 import CONSTRAINT_COUNT, build_matrix, candidate_label, p
 from lp_experiment_rules_9x9 import BASELINE, decode
 
 
-CONTROLS = Path(__file__).with_name("representation_controls_9x9.json")
+CONTROLS = artifact("representation_controls_9x9.json")
 PILOT = (12, 42, 28)
 DIRECT_LIMIT_SECONDS = 20
 

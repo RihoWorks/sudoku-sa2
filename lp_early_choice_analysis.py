@@ -5,6 +5,7 @@ analysis after the pre-registration and before any result was seen; it is descri
 restart estimate is a preliminary simulation from the seeds arm, not a run of a restart algorithm.
 """
 
+from paths import artifact
 import json
 from itertools import combinations
 from pathlib import Path
@@ -39,7 +40,7 @@ def restart_estimate(times, budget, cutoffs):
 
 
 def main():
-    data = json.loads((ROOT / "lp_early_choice.json").read_text(encoding="utf-8"))
+    data = json.loads(artifact("lp_early_choice.json").read_text(encoding="utf-8"))
     runs = [r for r in data["results"] if "error" not in r]
     errors = [r for r in data["results"] if "error" in r]
     arms = {}
@@ -81,7 +82,7 @@ def main():
         "overlap": overlap,
         "restart_estimate_seeds_arm": restart_estimate(times, data["budget"], (100, 150, 200, 300, 400, 600, 900, 1200)),
     }
-    (ROOT / "lp_early_choice_analysis.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
+    artifact("lp_early_choice_analysis.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
                                                         newline="\n")
     print(json.dumps(report, indent=1))
 

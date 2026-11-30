@@ -10,6 +10,7 @@ profile in lp_lookahead_profile.json:
   warm trials with the screen.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -26,7 +27,7 @@ def screened_total(result):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     main_archive = archived("lp_blind_lookahead_main.json")
     hard_archive = archived("lp_blind_lookahead_exploratory.json")

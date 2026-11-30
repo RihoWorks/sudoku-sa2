@@ -1,5 +1,6 @@
 """Measure degree-two Sudoku LPs on published 9×9 and 16×16 boards."""
 
+from paths import artifact
 from argparse import SUPPRESS, ArgumentParser
 from fractions import Fraction
 from functools import partial
@@ -58,7 +59,7 @@ def peak_memory():
 
 
 def board_lines(dataset):
-    lines = (ROOT / DATA[dataset]).read_text(encoding="utf-8").splitlines()
+    lines = artifact(DATA[dataset]).read_text(encoding="utf-8").splitlines()
     if dataset == "scaled16":
         return ["".join(line for line in lines if not line.startswith("#"))]
     return lines
@@ -123,7 +124,7 @@ def measure_case(dataset, number, limit, method, conditioning_only, witness_feas
             raise RuntimeError(f"Expected one exact completion on {dataset} #{number}")
         solution = found[0]
     else:
-        solution = tuple(int(value) - 1 for value in (ROOT / "scaled_16x16_reference.txt").read_text().split())
+        solution = tuple(int(value) - 1 for value in artifact("scaled_16x16_reference.txt").read_text().split())
     if (len(solution) != len(givens) or any(value >= 0 and solution[cell] != value for cell, value in enumerate(givens))
             or any({solution[cell] for cell in unit} != set(digits) for unit in units)):
         raise RuntimeError(f"Invalid reference solution on {dataset} #{number}")

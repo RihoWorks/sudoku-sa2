@@ -36,7 +36,7 @@ def count_unique_puzzles(grids):
 
 
 def main():
-    report_path = Path(__file__).with_name("lp_results.json")
+    report_path = Path(__file__).resolve().parent / "results" / "step02" / "lp_results.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))["unique_puzzles"]
     expected = {int(clues): counts["unique"] for clues, counts in report["by_clue_count"].items()}
     actual = count_unique_puzzles(complete_grids())

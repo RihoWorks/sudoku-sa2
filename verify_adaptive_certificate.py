@@ -145,4 +145,4 @@ def verify(path):
 
 
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("adaptive_certificate.json"))
+    verify(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "certificates" / "adaptive_certificate.json")

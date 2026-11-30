@@ -1,5 +1,6 @@
 """Measure exact Sudoku proof supports against matched row samples."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -31,7 +32,7 @@ METRICS = ("pair_count", "same_unit_share", "same_digit_share", "mean_conflict_n
 
 
 def load(name):
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    return json.loads(artifact(name).read_text(encoding="utf-8"))
 
 
 def proof_keys(rows, proof):
@@ -252,7 +253,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=int, default=100)
     parser.add_argument("--transfer", action="store_true")
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     args = parser.parse_args()
     if args.samples < 1:
         parser.error("At least one null sample is required")

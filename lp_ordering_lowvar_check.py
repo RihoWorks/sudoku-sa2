@@ -5,6 +5,7 @@ lowest-variance candidates (same 128 base-model points) the first 128 anchors co
 whether the set was sufficient.
 """
 
+from paths import artifact
 import json
 from random import Random
 
@@ -16,7 +17,7 @@ from lp_experiment_adaptive_9x9 import ROOT
 
 def main():
     solve = {(r["line"], r["ordering"]): r for r in
-             json.loads((ROOT / "lp_ordering_diagnostic_solve.json").read_text(encoding="utf-8"))["results"]}
+             json.loads(artifact("lp_ordering_diagnostic_solve.json").read_text(encoding="utf-8"))["results"]}
     out = []
     for board in BOARDS:
         rows, _ = board_rows(board)
@@ -33,7 +34,7 @@ def main():
     summary = {"sufficient_mean": float(np.mean(ok)), "insufficient_mean": float(np.mean(bad)),
                "insufficient_without_variance": [r for r in out if not r["sufficient"] and r["ordering"] != "variance"]}
     print(summary)
-    (ROOT / "lp_ordering_lowvar_check.json").write_text(json.dumps({"note": __doc__.strip(), "sets": out,
+    artifact("lp_ordering_lowvar_check.json").write_text(json.dumps({"note": __doc__.strip(), "sets": out,
                                                                     "summary": summary}, indent=1) + "\n",
                                                         encoding="utf-8", newline="\n")
 

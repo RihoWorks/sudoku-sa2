@@ -6,6 +6,7 @@ a screen: fix x and the current pair values y*, and ask whether the anchor's new
 alone can satisfy its product rows. A feasible screen proves the move is exactly zero.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -65,12 +66,12 @@ def timed_trial(mover, anchor):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
-    proofs = json.loads((ROOT / "lp_blind_lookahead_proofs.json").read_text(encoding="utf-8"))["proofs"]
+    proofs = json.loads(artifact("lp_blind_lookahead_proofs.json").read_text(encoding="utf-8"))["proofs"]
     report = []
     for entry in proofs:
-        source = json.loads((ROOT / LOOKAHEAD_SOURCES[entry["dataset"], entry["line"]]).read_text(encoding="utf-8"))
+        source = json.loads(artifact(LOOKAHEAD_SOURCES[entry["dataset"], entry["line"]]).read_text(encoding="utf-8"))
         rows = Rows.from_domains([{int(d) - 1 for d in x}
                                   for x in source["results"][0]["lift"]["domains_after_certified_zeros"]])
         by_label = {candidate_label(*c): i for i, c in enumerate(rows.candidates)}

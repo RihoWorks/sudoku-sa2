@@ -1,3 +1,4 @@
+from paths import artifact
 import json
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 from lp_resume import load as resume_load, latest as resume_latest  # noqa: E402
 
 key = lambda r: r["board"]
-results = resume_latest(resume_load(ROOT / "lp_multi_solution.jsonl", key, lambda r: True)[0], key)
+results = resume_latest(resume_load(artifact("lp_multi_solution.jsonl"), key, lambda r: True)[0], key)
 hull = [r for r in results if r.get("count") is not None and r["count"] == r.get("reference_count")]
 exact = [r for r in results if r.get("exact")]
 wrong = [r["board"] for r in results if r.get("exact") and r["count"] != r.get("reference_count")]
@@ -16,7 +17,7 @@ report = {"boards": len(results), "planned_boards": 17,
           "hull_with_reference_count": len(hull), "exact": len(exact), "proved_count_differs": wrong,
           "verdict": {"H1": len(hull) >= 12, "H2": len(exact) >= 10, "H3": not wrong},
           "results": results}
-(ROOT / "lp_multi_solution.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+artifact("lp_multi_solution.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
 print({k: report[k] for k in ("boards", "hull_with_reference_count", "exact", "proved_count_differs", "verdict")})
 for r in results:
     last = r["sizes"][-1]

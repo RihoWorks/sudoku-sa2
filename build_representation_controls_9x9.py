@@ -1,5 +1,6 @@
 """Freeze the same puzzle inputs and domains for future representation experiments."""
 
+from paths import artifact
 import json
 
 from lp_experiment import propagate
@@ -7,7 +8,7 @@ from lp_experiment_9x9 import DIGITS, PEERS, UNITS, analyze_puzzle
 from lp_experiment_rules_9x9 import BASELINE, STAGES, decode, removed_candidates, stronger_domains
 
 
-RULES_REPORT = BASELINE.with_name("lp_results_rules_9x9.json")
+RULES_REPORT = artifact("lp_results_rules_9x9.json")
 LP_POSITIVE_CONTROL = 12
 
 

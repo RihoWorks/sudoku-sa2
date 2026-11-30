@@ -8,6 +8,7 @@ an exact proof for the board. From the saved full-lift dual, take the anchors of
 HiGHS simplex, and rationalize, check, package and verify its dual as in steps 25-26.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -88,8 +89,8 @@ def job(number):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path("lp_full_sa2_check.json"))
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source", type=artifact, default=artifact("lp_full_sa2_check.json"))
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--boards", type=int, nargs="*")
     args = parser.parse_args()
     if args.boards:

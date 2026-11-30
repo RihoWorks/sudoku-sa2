@@ -9,6 +9,7 @@ doubling with an exact strict-slack certificate that is exported and verified. O
 only when no heavy job is running.
 """
 
+from paths import artifact
 import json
 import sys
 
@@ -19,7 +20,7 @@ PUZZLES = {
     "nasty": "7....9.5..1.....3...23..7....45...7.8.....2.......64...9..1.....8..6......54....7",
     "nasty_minus_top_left_7": ".....9.5..1.....3...23..7....45...7.8.....2.......64...9..1.....8..6......54....7",
 }
-OUTPUT = ROOT / "lp_user_puzzle.json"
+OUTPUT = artifact("lp_user_puzzle.json")
 
 
 def main():

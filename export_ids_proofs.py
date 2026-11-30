@@ -10,6 +10,7 @@ checks it with exact fractions, packages it in the step 10 format and checks the
 standard-library verifier (python -I -S verify_adaptive_certificate.py works on the same files).
 """
 
+from paths import FORUM_PACKAGES, artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -28,7 +29,7 @@ from lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible
 from lp_experiment_rules_9x9 import decode
 from verify_adaptive_certificate import verify
 
-PACKAGE_DIR = ROOT / "certificates_forum_sample"
+PACKAGE_DIR = FORUM_PACKAGES
 
 
 def main():
@@ -36,8 +37,8 @@ def main():
     parser.add_argument("--source", default="lp_ids_benchmark.json", help="benchmark results with anchor sequences")
     parser.add_argument("--output", default="lp_ids_proofs.json")
     args = parser.parse_args()
-    sweep = {r["number"]: r for r in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines())}
-    runs = json.loads((ROOT / args.source).read_text(encoding="utf-8"))["results"]
+    sweep = {r["number"]: r for r in map(json.loads, artifact("lp_forum_sweep.jsonl").read_text().splitlines())}
+    runs = json.loads(artifact(args.source).read_text(encoding="utf-8"))["results"]
     PACKAGE_DIR.mkdir(exist_ok=True)
     proofs = []
     for run in runs:
@@ -79,7 +80,7 @@ def main():
                        "rows": matrix.shape[0], "pair_variables": len(pairs), "method": method,
                        "nonzero_dual_rows": len(certificate), "verified_support_rows": len(support),
                        "package": f"{stem}_certificate.json", "solution": record["solution"], "zero_dual": certificate})
-    (ROOT / args.output).write_text(json.dumps({"proofs": proofs}, indent=1) + "\n", encoding="utf-8",
+    artifact(args.output).write_text(json.dumps({"proofs": proofs}, indent=1) + "\n", encoding="utf-8",
                                              newline="\n")
     for p in proofs:
         print(p["board"], p["variant"], len(p["anchors"]), "anchors", p["method"], p["nonzero_dual_rows"], "dual rows")

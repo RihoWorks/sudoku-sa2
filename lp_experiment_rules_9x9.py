@@ -1,5 +1,6 @@
 """Compare LP deductions after stronger rules on the same 40 9×9 puzzles."""
 
+from paths import artifact
 from functools import cache
 from itertools import product
 import json
@@ -12,7 +13,7 @@ from lp_experiment_9x9 import (
 )
 
 
-BASELINE = Path(__file__).with_name("lp_results_9x9.json")
+BASELINE = artifact("lp_results_9x9.json")
 STAGES = ("locked_candidates", "locked_candidates_and_unit_matching")
 
 def overlapping_units(boxes, lines):

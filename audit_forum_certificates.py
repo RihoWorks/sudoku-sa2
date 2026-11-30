@@ -1,5 +1,6 @@
 """Recheck which sampled boards the archived exact certificates cover."""
 
+from paths import FORUM_PACKAGES, artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -82,7 +83,7 @@ def verify_package(package, board):
 
 
 def recover_board_62(board):
-    report = json.loads((ROOT / "lp_ids_batch_benchmark.json").read_text(encoding="utf-8"))
+    report = json.loads(artifact("lp_ids_batch_benchmark.json").read_text(encoding="utf-8"))
     run, = [item for item in report["results"] if item["line"] == 62 and item["group"] == "C" and item["exact_dual"]]
     anchors = [label for batch in run["sequence"] for label in batch]
     require(len(anchors) == len(set(anchors)) == run["anchors"], "Board 62's archived anchor sequence is inconsistent")
@@ -111,13 +112,13 @@ def recover_board_62(board):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     args = parser.parse_args()
     sample = {int(number): givens for number, givens in
-              (line.split() for line in (ROOT / "tdoku_forum_1106_sample50.txt").read_text().splitlines())}
+              (line.split() for line in artifact("tdoku_forum_1106_sample50.txt").read_text().splitlines())}
     expected = sorted(Random(20261128).sample(range(4, 376), 50))
     require(sorted(sample) == expected and len(set(sample.values())) == 50, "Sample membership differs")
-    records = [json.loads(line) for line in (ROOT / "lp_forum_sweep.jsonl").read_text(encoding="utf-8").splitlines()]
+    records = [json.loads(line) for line in artifact("lp_forum_sweep.jsonl").read_text(encoding="utf-8").splitlines()]
     require(sorted(record["number"] for record in records) == expected, "Sweep results do not cover the sample once")
     audit = []
     for board in sorted(records, key=lambda item: item["number"]):
@@ -134,7 +135,7 @@ def main():
         else:
             require(board["outcome"] == "unresolved_budget", f"Unexpected full-lift board: {number}")
             suffix, kind = "_fullstrict", "full_lift"
-        package = ROOT / "certificates_forum_sample" / f"forum1106_{number}{suffix}_certificate.json"
+        package = FORUM_PACKAGES / f"forum1106_{number}{suffix}_certificate.json"
         if number == 62 and not package.exists():
             audit.append({"board": number, "type": kind, "reconstructed": recover_board_62(board)})
         else:

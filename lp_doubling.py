@@ -26,6 +26,7 @@ H2: on at least one long-proof board some ordering reaches an exact proof at <= 
 Reference times (other steps, other load): lookahead (step 26) and full lift (steps 27, 29).
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -164,7 +165,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     key, complete = lambda r: (r["line"], r["ordering"]), lambda r: "error" not in r

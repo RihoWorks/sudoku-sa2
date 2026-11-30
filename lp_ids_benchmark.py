@@ -20,6 +20,7 @@ H3: on C, ids reaches an exact proof or a zero wrong mass on more boards than ba
 The same three statements are reported for ids_mix without a separate hypothesis.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -64,7 +65,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []

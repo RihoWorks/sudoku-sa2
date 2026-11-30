@@ -21,6 +21,7 @@ Restarts are evaluated descriptively from the same runs: for a cutoff T, the exp
 restarting with a fresh seed after T seconds, estimated from the seeds arm's time distribution.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -47,7 +48,7 @@ NO_LIMIT = 1e9
 
 
 def board(number=BOARD):
-    record = {r["number"]: r for r in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines())}[number]
+    record = {r["number"]: r for r in map(json.loads, artifact("lp_forum_sweep.jsonl").read_text().splitlines())}[number]
     domains = [{int(d) - 1 for d in domain} for domain in record["domains_after_certified_zeros"]]
     return Rows.from_domains(domains), tuple(decode(record["solution"]))
 
@@ -85,7 +86,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     done = [json.loads(x) for x in partial.read_text(encoding="utf-8").splitlines()] if partial.exists() else []

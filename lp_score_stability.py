@@ -35,6 +35,7 @@ Simulations follow the recorded trajectory; once a strategy would choose differe
 rounds are not observed. This limitation is reported, not corrected.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -58,7 +59,7 @@ from lp_warm_benchmark import archived, trajectory  # noqa: E402
 CHECKPOINTS = (10, 50, 200)
 LIMIT = 48
 NO_LIMIT = 1e9
-RECORD = ROOT / "lp_score_record.jsonl"
+RECORD = artifact("lp_score_record.jsonl")
 
 
 def record_job(task):
@@ -230,7 +231,7 @@ def analyze(output):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("record", "analyze"))
-    parser.add_argument("--output", type=Path, default=ROOT / "lp_score_stability.json")
+    parser.add_argument("--output", type=artifact, default=artifact("lp_score_stability.json"))
     args = parser.parse_args()
     record() if args.mode == "record" else analyze(args.output)
 

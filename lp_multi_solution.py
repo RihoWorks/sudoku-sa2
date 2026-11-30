@@ -61,6 +61,7 @@ and segment) and the unique Nasty board, which gave COUNT(1) proved at 96 anchor
 samples per size; the sample count was then lowered to 16 and the board limit set to 5400 s.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -99,9 +100,9 @@ SAMPLES = 16
 TOL = 1e-6
 BOARD_TIME = 5400
 WORKERS = 5
-OUTPUT = ROOT / "lp_multi_solution.json"
-PARTIAL = ROOT / "lp_multi_solution.jsonl"
-PROGRESS = ROOT / "lp_multi_solution_progress.log"
+OUTPUT = artifact("lp_multi_solution.json")
+PARTIAL = artifact("lp_multi_solution.jsonl")
+PROGRESS = artifact("lp_multi_solution_progress.log")
 
 
 def boards():

@@ -414,7 +414,7 @@ Prove the "Nasty" Sudoku and verify the certificate:
 
 ```powershell
 python lp_user_puzzle.py nasty
-python -I -S verify_adaptive_certificate.py certificates_forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
+python -I -S verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
 ```
 
 Run the pipeline on the 30 budget boards (5 workers, about 15 minutes):
@@ -426,8 +426,8 @@ python lp_lowvar_pipeline.py budget
 The verifier needs nothing but the standard library. `-I -S` isolates it from site packages and
 from the project directory on purpose.
 
-Certificate packages are written to `certificates_forum_sample/`, which is git-ignored because
-it is large. Every package can be regenerated from the commands in the research log.
+Certificate packages are written to `certificates/forum_sample/`, which is git-ignored because
+it is large (about 360 MB). Every package can be regenerated from the commands in the research log.
 
 ---
 
@@ -435,16 +435,19 @@ it is large. Every package can be regenerated from the commands in the research 
 
 | Area | Files |
 | --- | --- |
-| Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](preregistration_hashes.txt) |
+| Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt) |
 | Model building | [`lp_experiment_adaptive_9x9.py`](lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](lp_anchor_lookahead_experiment.py) (`keys_for`) |
 | Preprocessing | [`lp_experiment_rules_9x9.py`](lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](lp_experiment_quadratic_9x9.py) (LP conditioning) |
-| Exact certificates | [`lp_strict_dual.py`](lp_strict_dual.py), [`export_adaptive_certificate.py`](export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verify_adaptive_certificate.py), [`check_verifier_tamper.py`](check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](ADAPTIVE_CERTIFICATE.md) |
+| Exact certificates | [`lp_strict_dual.py`](lp_strict_dual.py), [`export_adaptive_certificate.py`](export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verify_adaptive_certificate.py), [`check_verifier_tamper.py`](check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |
 | Final pipeline | [`lp_lowvar_pipeline.py`](lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
 | Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py` |
 | Multiple solutions (step 39) | [`lp_multi_solution.py`](lp_multi_solution.py) |
-| Results | `*.json` (summaries), `*.jsonl` (incremental per-job records), `*_progress.log` |
+| Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
+| Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
+| Proof packages | [`certificates/`](certificates) (tracked examples); `certificates/forum_sample/` (generated, git-ignored) |
+| Paths | [`paths.py`](paths.py): scripts name artifacts by file name and `artifact()` finds them |
 
 ---
 

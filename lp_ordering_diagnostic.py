@@ -30,6 +30,7 @@ Stratified versus random sufficiency rates are reported descriptively.
 Part 2 uses 10 workers and runs alone; its outcome (sufficiency) does not depend on wall time.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -55,8 +56,8 @@ BOARDS = (219, 274, 343, 196, 218)
 POINTS = 128
 SIZE = 128
 WORKERS = 10
-STATS = ROOT / "lp_ordering_diagnostic_stats.json"
-SOLVE = ROOT / "lp_ordering_diagnostic_solve.json"
+STATS = artifact("lp_ordering_diagnostic_stats.json")
+SOLVE = artifact("lp_ordering_diagnostic_solve.json")
 
 
 def board_rows(board):

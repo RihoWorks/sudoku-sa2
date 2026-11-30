@@ -15,6 +15,7 @@ the top-5 subspaces of points 0-15 and 16-31.
 The full lift itself has a single feasible x (step 29), so its covariance is zero and not measured.
 """
 
+from paths import artifact
 import json
 from pathlib import Path
 
@@ -45,7 +46,7 @@ def top_subspace(points, k=5):
 
 
 def main():
-    runs = json.loads((ROOT / "lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
+    runs = json.loads(artifact("lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
     report = {"note": __doc__.strip(), "boards": []}
     for board in BOARDS:
         run = next(r for r in runs if r["line"] == board and r["variant"] == "ids")
@@ -77,7 +78,7 @@ def main():
             print(board, k, {key: (round(v, 3) if isinstance(v, float) else v) for key, v in state.items()
                              if key != "eigenvalues_top10"}, flush=True)
         report["boards"].append(entry)
-    (ROOT / "lp_covariance_dimension.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
+    artifact("lp_covariance_dimension.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
                                                        newline="\n")
 
 

@@ -5,6 +5,7 @@ Without arguments this writes the step 10 package for Tdoku 1106 #1 (seed 0). Wi
 ``verify_adaptive_certificate.py`` can check each one from the givens onward.
 """
 
+from paths import CERTIFICATES, artifact
 from argparse import ArgumentParser
 import json
 
@@ -33,7 +34,7 @@ def write_matrix(path, matrix):
             stream.write(f"{row + 1} {column + 1} {int(value)}\n")
 
 
-def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name, folder=ROOT):
+def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name, folder=CERTIFICATES):
     givens = {cell: digit for cell, digit in enumerate(decode(source["givens"])) if digit >= 0}
     initial = [{givens[cell]} if cell in givens else set(DIGITS) for cell in range(81)]
     singles = propagate(givens, units=UNITS, peers=PEERS, digits=DIGITS)
@@ -83,17 +84,17 @@ def main():
     args = parser.parse_args()
     if not args.lookahead:
         source = json.loads(REFERENCE.read_text(encoding="utf-8"))["results"][0]
-        proof = json.loads((ROOT / "lp_adaptive_blind.json").read_text(encoding="utf-8"))["result"]
+        proof = json.loads(artifact("lp_adaptive_blind.json").read_text(encoding="utf-8"))["result"]
         labels = [label for step in proof["rounds"] for label in step.get("added_anchors", [])]
         export(source, labels, proof["solution"], proof["zero_dual"], certificate_name="adaptive_certificate.json",
                matrix_name="adaptive_certificate.mtx", base_name="adaptive_base_matrix.mtx")
         return
-    proofs = json.loads((ROOT / "lp_blind_lookahead_proofs.json").read_text(encoding="utf-8"))["proofs"]
+    proofs = json.loads(artifact("lp_blind_lookahead_proofs.json").read_text(encoding="utf-8"))["proofs"]
     for entry in proofs:
         if not entry["exact_certificate"]:
             raise RuntimeError(f"No exact proof for {entry['dataset']} #{entry['line']}")
         stem = f"lookahead_{entry['dataset']}_{entry['line']}"
-        source = json.loads((ROOT / LOOKAHEAD_SOURCES[entry["dataset"], entry["line"]]).read_text(encoding="utf-8"))
+        source = json.loads(artifact(LOOKAHEAD_SOURCES[entry["dataset"], entry["line"]]).read_text(encoding="utf-8"))
         export(source["results"][0], entry["anchors"], entry["solution"], entry["zero_dual"],
                certificate_name=f"{stem}_certificate.json", matrix_name=f"{stem}_certificate.mtx",
                base_name=f"{stem}_base_matrix.mtx")

@@ -4,6 +4,7 @@ Reads lp_portfolio_benchmark.json (the 24 boards) and, for context only, the C-s
 three variants from steps 19, 24b and 25. A run counts at budget b when it ended within b seconds.
 """
 
+from paths import artifact
 import json
 from pathlib import Path
 
@@ -25,14 +26,14 @@ def c_set():
     runs = []
     for name, keep in (("lp_ids_benchmark.json", {"ids"}), ("lp_batch_benchmark.json", {"batch2"}),
                        ("lp_ids_batch_benchmark.json", {"ids_batch2"})):
-        for r in json.loads((ROOT / name).read_text(encoding="utf-8"))["results"]:
+        for r in json.loads(artifact(name).read_text(encoding="utf-8"))["results"]:
             if r["group"] == "C" and r.get("variant") in keep and "error" not in r:
                 runs.append(r)
     return runs
 
 
 def main():
-    data = json.loads((ROOT / "lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
+    data = json.loads(artifact("lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
     errors = [r for r in data if "error" in r]
     runs = [r for r in data if "error" not in r]
     full, equal = summarise(runs, 1200), summarise(runs, 400)
@@ -50,7 +51,7 @@ def main():
                               for v in VARIANTS},
         "c_set_context": {"at_1200": summarise(c_set(), 1200), "at_400": summarise(c_set(), 400)},
     }
-    (ROOT / "lp_portfolio_analysis.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+    artifact("lp_portfolio_analysis.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
     for key in ("H1_ids_proves_at_least_4", "H2_union_beats_ids_by_2", "H3_equal_cost_portfolio_at_least_ids"):
         print(key, report[key])
     print(json.dumps({"1200": full, "400": equal}, indent=1))

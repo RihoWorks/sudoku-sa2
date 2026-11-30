@@ -20,6 +20,7 @@ H2: every board of H1 yields an exact rational dual that the standard-library ve
 Jobs run in 11 single-threaded processes; each finished board is appended to a JSONL file.
 """
 
+from paths import FORUM_PACKAGES, artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -50,11 +51,11 @@ PROVED = (33, 62, 88, 219, 239, 274, 311, 343)
 ZERO = 1e-6
 TIME_LIMIT = 3600
 WORKERS = 11
-PACKAGE_DIR = ROOT / "certificates_forum_sample"
+PACKAGE_DIR = FORUM_PACKAGES
 
 
 def records():
-    return {r["number"]: r for r in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines())}
+    return {r["number"]: r for r in map(json.loads, artifact("lp_forum_sweep.jsonl").read_text().splitlines())}
 
 
 def boards():
@@ -125,7 +126,7 @@ def job(number):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     PACKAGE_DIR.mkdir(exist_ok=True)
     partial = args.output.with_suffix(".jsonl")

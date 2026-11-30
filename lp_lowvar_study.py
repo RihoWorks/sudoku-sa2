@@ -42,6 +42,7 @@ H5: lowvar_mid is sufficient at 96 anchors on >= 7 of 9 new boards.
 H6: lowvar_mid at 96 is sufficient on at least as many new boards as var_low at 96.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -78,7 +79,7 @@ WORKERS = 10
 
 
 def point_cache(board):
-    path = ROOT / f"lp_lowvar_points_{board}.npz"
+    path = artifact(f"lp_lowvar_points_{board}.npz")
     if path.exists():
         return np.load(path)["points"]
     rows, _ = board_rows(board)
@@ -124,7 +125,7 @@ def meanvar():
                               "lowest40_mu_range": [float(mu[low40].min()), float(mu[low40].max())],
                               "spearman_var_vs_mu_one_minus_mu": float(spearmanr(var, mu * (1 - mu))[0])}
         print(board, report[str(board)], flush=True)
-    (ROOT / "lp_lowvar_meanvar.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+    artifact("lp_lowvar_meanvar.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def duals():
@@ -150,15 +151,15 @@ def duals():
     var = points.var(axis=0)
     for name, path in [(f"round{r}", f"lp_group_sparse_dual_196_round{r}.npz") for r in range(3)] + \
                       [(f"round{r}", f"lp_group_sparse_dual_196_cont_round{r}.npz") for r in range(3, 6)]:
-        if (ROOT / path).exists():
-            t = np.load(ROOT / path)["t"]
+        if artifact(path).exists():
+            t = np.load(artifact(path))["t"]
             report["group_sparse_196"][name] = {"spearman_t_var": float(spearmanr(t, var)[0]),
                                                 "chosen": int((t > 1e-6).sum()),
                                                 "mean_var_percentile_of_chosen": float(np.mean([(var < var[a]).mean()
                                                                                                for a in np.flatnonzero(t > 1e-6)]))}
     print("group sparse", report["group_sparse_196"], flush=True)
-    proofs = json.loads((ROOT / "lp_portfolio_proofs.json").read_text())["proofs"] + \
-        json.loads((ROOT / "lp_ids_proofs.json").read_text())["proofs"]
+    proofs = json.loads(artifact("lp_portfolio_proofs.json").read_text())["proofs"] + \
+        json.loads(artifact("lp_ids_proofs.json").read_text())["proofs"]
     for proof in proofs:
         rows, _ = board_rows(proof["board"])
         pts = point_cache(proof["board"])
@@ -170,7 +171,7 @@ def duals():
     print("sparse", report["sparse_proofs"], flush=True)
     full = report["full_lift"].values()
     report["H3_negative_on_at_least_15_of_22"] = sum(v["spearman_mass_var"] < 0 for v in full) >= 15
-    (ROOT / "lp_lowvar_duals.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+    artifact("lp_lowvar_duals.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def model_job(task):
@@ -230,13 +231,13 @@ def main():
     elif args.stage == "curve":
         # Largest models first so the long jobs do not end up last.
         tasks = [(b, n, k, True) for k in sorted(SIZES, reverse=True) for b in CURVE_BOARDS for n in CURVE_ORDERINGS]
-        run_models(tasks, ROOT / "lp_lowvar_curve.json")
+        run_models(tasks, artifact("lp_lowvar_curve.json"))
     else:
         tasks = [(b, n, 128, False) for b in NEW_BOARDS for n in NEW_ORDERINGS]
         # Amendment 1 (after the curve stage, before this stage): lowvar_mid and var_low also at 96.
         tasks += [(b, "lowvar_mid", k, False) for b in NEW_BOARDS for k in (96, 128)]
         tasks += [(b, "var_low", 96, False) for b in NEW_BOARDS]
-        run_models(tasks, ROOT / "lp_lowvar_generalize.json")
+        run_models(tasks, artifact("lp_lowvar_generalize.json"))
 
 
 if __name__ == "__main__":

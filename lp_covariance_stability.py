@@ -14,6 +14,7 @@ Isotropic Gaussian samples of the same shape give the null for every quantity.
 Descriptive only; no thresholds.
 """
 
+from paths import artifact
 import json
 
 import numpy as np
@@ -63,7 +64,7 @@ def points_for(model, size, seeds):
 
 
 def main():
-    runs = json.loads((ROOT / "lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
+    runs = json.loads(artifact("lp_portfolio_benchmark.json").read_text(encoding="utf-8"))["results"]
     report = {"note": __doc__.strip(), "states": []}
     for board, steps in STATES.items():
         run = next(r for r in runs if r["line"] == board and r["variant"] == "ids")
@@ -88,7 +89,7 @@ def main():
                       "var_rho %.2f top20 %d" % (o["variance_spearman"], o["variance_top20_overlap"]),
                       "| null angles", [round(x) for x in z["principal_angles_deg"]],
                       "s_rho %.2f" % z["score_spearman"], flush=True)
-    (ROOT / "lp_covariance_stability.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
+    artifact("lp_covariance_stability.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
                                                        newline="\n")
 
 

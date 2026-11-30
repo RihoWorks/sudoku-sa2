@@ -88,7 +88,7 @@ def run(package):
 
 
 def main():
-    packages = [Path(arg) for arg in sys.argv[1:]] or sorted(Path(__file__).parent.glob("*certificate.json"))
+    packages = [Path(arg) for arg in sys.argv[1:]] or sorted((Path(__file__).resolve().parent / "certificates").glob("*certificate.json"))
     failures = 0
     for package in packages:
         ok, outcomes = run(package)

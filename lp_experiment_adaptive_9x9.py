@@ -1,5 +1,6 @@
 """Audit a saved dual and build selected degree-two rows on demand."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import dataclass
@@ -20,7 +21,7 @@ from lp_experiment_quadratic_9x9 import build_quadratic_lift, candidate_list
 from lp_experiment_rules_9x9 import decode
 
 
-REFERENCE = ROOT / "lp_external_forum_line1_reduced.json"
+REFERENCE = artifact("lp_external_forum_line1_reduced.json")
 
 
 @dataclass

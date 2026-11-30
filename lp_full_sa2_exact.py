@@ -27,6 +27,7 @@ Boards that hit the time limit are rerun afterwards with --workers 3 --time-limi
 separate output file; nothing else changes.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -98,7 +99,7 @@ def job(number, time_limit=TIME_LIMIT):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--boards", type=int, nargs="*")
     parser.add_argument("--workers", type=int, default=WORKERS)
     parser.add_argument("--time-limit", type=float, default=TIME_LIMIT)

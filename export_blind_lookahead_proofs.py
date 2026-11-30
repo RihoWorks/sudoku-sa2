@@ -6,6 +6,7 @@ rationalizes the dual. If plain rationalization fails it tries the l1 dual recov
 Every exported certificate is checked with exact fractions before it is written.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -26,8 +27,8 @@ from lp_experiment_rules_9x9 import decode
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=Path("lp_blind_lookahead_exploratory.json"))
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--results", type=artifact, default=artifact("lp_blind_lookahead_exploratory.json"))
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     report = load(args.results.name)
     exported = []

@@ -21,6 +21,7 @@ H3 (equal cost): the portfolio with 400 s per variant (1200 s in total) proves a
 Wall times are measured under 14-way load and are noisy; simplex iterations are reported too.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -47,7 +48,7 @@ NO_LIMIT = 1e9
 
 
 def boards():
-    records = [json.loads(x) for x in (ROOT / "lp_forum_sweep.jsonl").read_text().splitlines()]
+    records = [json.loads(x) for x in artifact("lp_forum_sweep.jsonl").read_text().splitlines()]
     chosen = sorted(r["number"] for r in records if r["outcome"] == "unresolved_budget" and r["number"] not in C_BOARDS)
     if len(chosen) != 24:
         raise RuntimeError(f"Expected 24 boards, found {len(chosen)}")
@@ -82,7 +83,7 @@ def job(task):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     partial = args.output.with_suffix(".jsonl")
     key, complete = lambda r: (r["line"], r["variant"]), lambda r: "error" not in r

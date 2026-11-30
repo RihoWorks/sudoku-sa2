@@ -1,5 +1,6 @@
 """Recheck the two seed runs whose numerical duals did not give a proof."""
 
+from paths import artifact
 from argparse import ArgumentParser
 from fractions import Fraction
 import json
@@ -65,7 +66,7 @@ def recover(matrix, rhs, cost, original_dual, rank_one):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=int, choices=(2, 3))
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     parser.add_argument("--proof-output", type=Path)
     args = parser.parse_args()
     source = json.loads(REFERENCE.read_text(encoding="utf-8"))["results"][0]

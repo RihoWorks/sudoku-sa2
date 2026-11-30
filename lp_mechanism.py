@@ -45,6 +45,7 @@ Caveat fixed in advance: the dual certificate is not unique. Strict-slack certif
 choice (maximal slack in a box); conclusions are only drawn when the replication sets agree.
 """
 
+from paths import FORUM_PACKAGES, artifact
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -58,10 +59,10 @@ from lp_ordering_diagnostic import board_rows  # noqa: E402
 from verify_adaptive_certificate import check_preprocessing, groups_for  # noqa: E402
 
 ROOT = Path(__file__).parent
-PACKAGES = ROOT / "certificates_forum_sample"
+PACKAGES = FORUM_PACKAGES
 FULL_BOARDS = (11, 97, 101, 103, 141, 162, 177, 187, 196, 197, 203, 205, 214, 218, 221, 251, 257, 284, 318,
                339, 360, 371)
-OUTPUT = ROOT / "lp_mechanism.json"
+OUTPUT = artifact("lp_mechanism.json")
 
 
 def units():
@@ -116,7 +117,7 @@ def package_stats(path, board):
     rows, _ = board_rows(board)
     if [tuple(c) for c in rows.candidates] != candidates:
         raise RuntimeError(f"{path.name}: candidate order differs from board_rows")
-    points = np.load(ROOT / f"lp_lowvar_points_{board}.npz")["points"]
+    points = np.load(artifact(f"lp_lowvar_points_{board}.npz"))["points"]
     mu, var = points.mean(axis=0), points.var(axis=0)
     solution = [int(d) - 1 for d in proof["solution"]]
     size = len(candidates)
@@ -197,7 +198,7 @@ def main():
     report["group_sparse_196"] = summarize(s, False)
     for path in sorted(PACKAGES.glob("forum1106_*_pipeline_*_certificate.json")):
         board = int(path.name.split("_")[1])
-        if not (ROOT / f"lp_lowvar_points_{board}.npz").exists():
+        if not artifact(f"lp_lowvar_points_{board}.npz").exists():
             continue
         report["pipeline"][path.name] = summarize(package_stats(path, board), False)
         print("pipeline", path.name, flush=True)

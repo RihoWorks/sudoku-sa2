@@ -35,6 +35,7 @@ Runs as one tracked background job, 5 workers, nothing else heavy at the same ti
 appended to lp_row_ablation.jsonl as they finish; a rerun resumes.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
@@ -55,13 +56,13 @@ BOARDS = (11, 33, 62, 88, 97, 101, 103, 141, 162, 177, 187, 196, 197, 203, 205, 
           257, 274, 284, 311, 318, 339, 343, 360, 371)
 VARIANTS = ("full", "drop_stable", "drop_uncertain", "drop_random_0", "drop_random_1", "drop_random_2")
 WORKERS = 5
-OUTPUT = ROOT / "lp_row_ablation.json"
-PARTIAL = ROOT / "lp_row_ablation.jsonl"
-PROGRESS = ROOT / "lp_row_ablation_progress.log"
+OUTPUT = artifact("lp_row_ablation.json")
+PARTIAL = artifact("lp_row_ablation.jsonl")
+PROGRESS = artifact("lp_row_ablation_progress.log")
 
 
 def proved_sizes():
-    results = json.loads((ROOT / "lp_lowvar_pipeline_budget.json").read_text())["results"]
+    results = json.loads(artifact("lp_lowvar_pipeline_budget.json").read_text())["results"]
     return {r["line"]: r["proved_at"] for r in results if r["ordering"] == "var_low"}
 
 
@@ -101,7 +102,7 @@ def job(task):
         record = records()[board]
         rows = Rows.from_domains([{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]])
         reference = decode(record["solution"])
-        var = np.load(ROOT / f"lp_lowvar_points_{board}.npz")["points"].var(axis=0)
+        var = np.load(artifact(f"lp_lowvar_points_{board}.npz"))["points"].var(axis=0)
         keys, removed = variant_keys(rows, var, size, variant)
         model = rows.assemble(keys)
         n = len(rows.candidates)
@@ -136,7 +137,7 @@ def main():
         for board in boards:
             record = records()[board]
             rows = Rows.from_domains([{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]])
-            var = np.load(ROOT / f"lp_lowvar_points_{board}.npz")["points"].var(axis=0)
+            var = np.load(artifact(f"lp_lowvar_points_{board}.npz"))["points"].var(axis=0)
             for variant in args.variants:
                 keys, removed = variant_keys(rows, var, sizes[board], variant)
                 print(board, sizes[board], variant, len(keys), removed, flush=True)

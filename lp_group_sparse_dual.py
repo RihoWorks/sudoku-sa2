@@ -29,6 +29,7 @@ reweighting continues from the round-2 weights for rounds 3-5 (--continue-from, 
 exact upper bound on the number of anchors a proof of #196 needs.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -119,7 +120,7 @@ def check_subset(rows, solution, anchors):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=int, default=196)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--time-limit", type=float, default=7200)
     parser.add_argument("--continue-from", type=Path, help="round npz whose t gives the next weights")
     parser.add_argument("--first-round", type=int, default=0)

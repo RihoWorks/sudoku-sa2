@@ -15,6 +15,7 @@ Pre-registered before the first run (step 13 of RESEARCH_LOG.md):
 * H2: some blind feature has mean holdout rho >= 0.5 and beats fractionality on holdout.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -219,7 +220,7 @@ def top_recall(states, feature, k=8):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     parser.add_argument("--only", help="dataset:line for a smoke test")
     args = parser.parse_args()
     cases = []

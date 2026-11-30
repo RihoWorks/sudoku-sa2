@@ -34,6 +34,7 @@ H3: kNN puts the round's best anchor into its top 20 more often than the priorit
 Only if H1 and H2 hold is a live run with the pre-filter worth trying.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -58,8 +59,8 @@ _lookahead_module.TIME_LIMIT = 1e9  # never let a slow validation LP abort the r
 NO_LIMIT = 1e9
 FEATURES = ("x", "fractionality", "row_violation", "min_capacity_slack", "cell_size", "unit_size_1", "unit_size_2",
             "unit_size_3", "max_mate_x", "fractional_mates", "selected_mates")
-RECORD = ROOT / "lp_score_record.jsonl"
-FEATURE_FILE = ROOT / "lp_vector_prefilter_features.npz"
+RECORD = artifact("lp_score_record.jsonl")
+FEATURE_FILE = artifact("lp_vector_prefilter_features.npz")
 K_NEIGHBOURS = 50
 USEFUL = 0.5
 FLAT = 1e-7
@@ -237,7 +238,7 @@ def analyze(output):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("features", "analyze"))
-    parser.add_argument("--output", type=lambda p: ROOT / p, default="lp_vector_prefilter.json")
+    parser.add_argument("--output", type=artifact, default="lp_vector_prefilter.json")
     args = parser.parse_args()
     features() if args.stage == "features" else analyze(args.output)
 

@@ -24,6 +24,7 @@ from the start of its pipeline. A board whose lookahead stops on that budget is 
 H1 is unchanged, so an ``unresolved_budget`` board counts against it.
 """
 
+from paths import FORUM_PACKAGES, artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -64,8 +65,8 @@ EXCLUDED = (1, 2, 3)
 ANCHOR_LIMIT = 48
 BOARD_BUDGET = 1200
 WORKERS = 14
-SAMPLE_FILE = ROOT / "tdoku_forum_1106_sample50.txt"
-PACKAGE_DIR = ROOT / "certificates_forum_sample"
+SAMPLE_FILE = artifact("tdoku_forum_1106_sample50.txt")
+PACKAGE_DIR = FORUM_PACKAGES
 
 
 def make_sample(zip_path):
@@ -193,8 +194,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
     sub.add_parser("sample").add_argument("zip", type=Path)
-    sub.add_parser("run").add_argument("--output", type=Path, default=ROOT / "lp_forum_sweep.jsonl")
-    sub.add_parser("package").add_argument("--output", type=Path, default=ROOT / "lp_forum_sweep.jsonl")
+    sub.add_parser("run").add_argument("--output", type=artifact, default=artifact("lp_forum_sweep.jsonl"))
+    sub.add_parser("package").add_argument("--output", type=artifact, default=artifact("lp_forum_sweep.jsonl"))
     sub.add_parser("one").add_argument("number", type=int)
     args = parser.parse_args()
     if args.mode == "sample":

@@ -4,6 +4,7 @@ Same features, labels, leave-one-board-out kNN and baselines as lp_vector_prefil
 only the list of k differs. Run after the pre-registered analysis was seen.
 """
 
+from paths import artifact
 import json
 
 import numpy as np
@@ -49,7 +50,7 @@ def main():
         mask = [scope == "all" or g == scope for g in groups]
         report[scope] = {name: {k: float(np.mean([h for h, keep in zip(v[k], mask) if keep])) for k in KS}
                          for name, v in hits.items()}
-    (ROOT / "lp_vector_prefilter_curve.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
+    artifact("lp_vector_prefilter_curve.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
                                                          newline="\n")
     print(json.dumps(report, indent=1))
 

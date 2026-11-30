@@ -37,6 +37,7 @@ Stage "tdoku": two harder collections from the step 16 Tdoku data.zip (zip SHA-2
   H6: >= 80% of those are proved at <= 96 anchors.
 """
 
+from paths import artifact
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -239,15 +240,15 @@ def main():
             lines = [line.strip() for line in data.decode("ascii").splitlines() if line.strip() and not line.startswith("#")]
             picks = sorted(Random(34).sample(range(len(lines)), 30))
             tasks += [(name, i + 1, lines[i][:81], "var_low") for i in picks]
-        run(tasks, collection_job, ROOT / "lp_lowvar_pipeline_tdoku.json")
+        run(tasks, collection_job, artifact("lp_lowvar_pipeline_tdoku.json"))
         return
     if args.stage == "budget":
         tasks = [(b, k) for k in ("var_low", "lowvar_mid") for b in BUDGET_BOARDS]
-        run(tasks, budget_job, ROOT / "lp_lowvar_pipeline_budget.json")
+        run(tasks, budget_job, artifact("lp_lowvar_pipeline_budget.json"))
     else:
         tasks = [(name, i + 1, line.strip(), "var_low") for name, path in COLLECTIONS.items()
-                 for i, line in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines()) if line.strip()]
-        run(tasks, collection_job, ROOT / "lp_lowvar_pipeline_collections.json")
+                 for i, line in enumerate(artifact(path).read_text(encoding="utf-8").splitlines()) if line.strip()]
+        run(tasks, collection_job, artifact("lp_lowvar_pipeline_collections.json"))
 
 
 if __name__ == "__main__":

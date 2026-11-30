@@ -34,6 +34,7 @@ Decisions:
 Part A is descriptive.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
@@ -86,7 +87,7 @@ def certificates():
         order = [index[label] for label in entry["anchors"]]
         yield (f"lookahead_{entry['dataset']}{entry['line']}", (entry["dataset"], entry["line"]), rows_l,
                keys_for(rows_l, order), entry["zero_dual"], order)
-    for record in map(json.loads, (ROOT / "lp_forum_sweep.jsonl").read_text(encoding="utf-8").splitlines()):
+    for record in map(json.loads, artifact("lp_forum_sweep.jsonl").read_text(encoding="utf-8").splitlines()):
         if record["outcome"] != "lookahead_proof":
             continue
         rows_f = Rows.from_domains([{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]])
@@ -184,7 +185,7 @@ def part_b():
                         b3[target][n].append(value)
     b4 = {n: {"rho": [], "top8": []} for n in names}
     for index, state in enumerate(utility_states()):
-        record_file = ROOT / "lp_utility_metrics.jsonl"
+        record_file = artifact("lp_utility_metrics.jsonl")
         stored = next(r for r in map(json.loads, record_file.read_text(encoding="utf-8").splitlines()) if r["index"] == index)
         rows = Rows.from_domains(state["domains"])
         rng = Random(0)
@@ -212,7 +213,7 @@ def part_b():
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("part", choices=("a", "b"))
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=artifact, required=True)
     args = parser.parse_args()
     report = part_a() if args.part == "a" else part_b()
     args.output.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")

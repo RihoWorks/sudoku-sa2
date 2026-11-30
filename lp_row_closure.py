@@ -31,6 +31,7 @@ matching check), and pair-column counts.
 One tracked background job, 5 workers, nothing else heavy at the same time; JSONL resume.
 """
 
+from paths import artifact
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
@@ -51,15 +52,15 @@ from lp_row_ablation import BOARDS, partners, proved_sizes
 VARIANTS = ("closed_hmatched", "open_hmatched", "stable_smatched", "uncertain_smatched")
 WORKERS = 5
 STRATA = 10
-OUTPUT = ROOT / "lp_row_closure.json"
-PARTIAL = ROOT / "lp_row_closure.jsonl"
-PROGRESS = ROOT / "lp_row_closure_progress.log"
+OUTPUT = artifact("lp_row_closure.json")
+PARTIAL = artifact("lp_row_closure.jsonl")
+PROGRESS = artifact("lp_row_closure_progress.log")
 
 
 def board_model(board):
     record = records()[board]
     rows = Rows.from_domains([{int(d) - 1 for d in x} for x in record["domains_after_certified_zeros"]])
-    var = np.load(ROOT / f"lp_lowvar_points_{board}.npz")["points"].var(axis=0)
+    var = np.load(artifact(f"lp_lowvar_points_{board}.npz"))["points"].var(axis=0)
     return rows, var, decode(record["solution"])
 
 

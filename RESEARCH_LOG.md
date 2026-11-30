@@ -50,7 +50,7 @@ Valisime ka 100 erinevat lahendamatut lauda, 25 iga etteantud lahtrite arvu koht
 - **Loenduse sõltumatu kontroll.** Loendused klappisid iga etteantud lahtrite arvu kohta. Vahemikus 0–3 oli ühe lahendiga ülesandeid null.
 - **Otsene LP-kontroll.** Kõigis 26 jooksus jäi valede kandidaatide maksimaalne kogukaal arvutustolerantsi piires nulli. Pärast propagatsiooni eraldi LP-lahendamist vajanud ühe lahendiga laudu oli null.
 - **Lahendamatud kontrollülesanded.** Mõlemad meetodid tuvastasid vastuolu kõigil 100 laual.
-- **Murdarvuline kontrollpunkt.** Laual `.... / .... / .1.. / 2..1` on 12 diskreetset lahendit. Leidsime LP võrrandeid ja etteantud väärtusi rahuldava murdarvulise punkti. Punkti kõik 16 lahtrivektorit ja loendused etteantud lahtrite arvu kaupa on raportis. [Tulemused ja kontrollpunkt](lp_results.json)
+- **Murdarvuline kontrollpunkt.** Laual `.... / .... / .1.. / 2..1` on 12 diskreetset lahendit. Leidsime LP võrrandeid ja etteantud väärtusi rahuldava murdarvulise punkti. Punkti kõik 16 lahtrivektorit ja loendused etteantud lahtrite arvu kaupa on raportis. [Tulemused ja kontrollpunkt](results/step02/lp_results.json)
 
 ### Interpretatsioon
 
@@ -71,7 +71,7 @@ Kas 9 × 9 ühe lahendiga ülesannetel, kus üksikkandidaatide reeglid peatuvad,
 - **Katse Git-commit** `e6e83b0ce914ee2ad7069907d6a6bfdd2cf730ab`. Commit sisaldab katsekoodi, salvestatud raportit, sõltuvuste versioone ja sõltumatut loenduskontrolli.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy LP-lahendaja `method="highs"`. [Sõltuvused](requirements.txt)
 - **Juhuarvuseemned** `0` lahendamatute laudade valimile ja `1` murdarvulise kontrollpunkti otsingule. Ammendav loendus ja 26 otsest LP-kontrolli on deterministlikud.
-- **Artefaktid** [Katse lähtekood](lp_experiment.py) · [Loenduskontroll](verify_unique_counts.py) · [Salvestatud raport](lp_results.json)
+- **Artefaktid** [Katse lähtekood](lp_experiment.py) · [Loenduskontroll](verify_unique_counts.py) · [Salvestatud raport](results/step02/lp_results.json)
 
 Giti algseisu kontrollimisel kordasime katset. Uuesti genereeritud JSON kattus salvestatud raportiga ning loenduskontroll kinnitas kõik arvud etteantud lahtrite arvu kaupa.
 
@@ -112,7 +112,7 @@ Vähemalt mõnel ühe lahendiga 9 × 9 laual, kus lahtri ainus kandidaat ja süm
 | Murdarvulise punktiga ülesandeid | 21 | 0 |
 | Katse LP-lahendamisi | 668 | 10 |
 
-Ülesandel 44 jättis propagatsioon lahti 54 lahtrit. LP välistas kõik 148 alles jäänud valet kandidaati ja määras kogu laua. Ülesandel 42 jättis propagatsioon lahti 20 lahtrit. LP ei välistanud ühtegi lisakandidaati ning salvestatud murdarvulise punkti kogukaal valedel kandidaatidel oli 21/2. Ülesannete numbrid tähistavad genereerimiskorda. [Raport koos kõigi laudade, lahendite, välistuste ja murdarvuliste punktidega](lp_results_9x9.json)
+Ülesandel 44 jättis propagatsioon lahti 54 lahtrit. LP välistas kõik 148 alles jäänud valet kandidaati ja määras kogu laua. Ülesandel 42 jättis propagatsioon lahti 20 lahtrit. LP ei välistanud ühtegi lisakandidaati ning salvestatud murdarvulise punkti kogukaal valedel kandidaatidel oli 21/2. Ülesannete numbrid tähistavad genereerimiskorda. [Raport koos kõigi laudade, lahendite, välistuste ja murdarvuliste punktidega](results/step03/lp_results_9x9.json)
 
 ### Interpretatsioon
 
@@ -134,7 +134,7 @@ Säilitame need 40 lauda korduvkasutatava kontrollvalimina ja 42. ning 44. gener
 - **Katse Git-commit** `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Juhuarvuseeme** `291128` täislaudade ja kustutamisjärjekorra jaoks.
-- **Artefaktid** [Katsekood](lp_experiment_9x9.py) · [Salvestatud raport](lp_results_9x9.json) · [Sõltumatu ühesuse ja algse LP kontroll](verify_lp_9x9.py)
+- **Artefaktid** [Katsekood](lp_experiment_9x9.py) · [Salvestatud raport](results/step03/lp_results_9x9.json) · [Sõltumatu ühesuse ja algse LP kontroll](verify_lp_9x9.py)
 
 Korduskäivitus andis sama raporti. Ühine propagatsioonifunktsioon andis ka 4 × 4 katses varasemaga identse JSON-raporti ning sõltumatu 4 × 4 loenduskontroll läbis.
 
@@ -170,7 +170,7 @@ Pärast lukustatud kandidaatide välistamist ja rea-, veeru- ning plokisisest t�
 | Laudu, kus LP määras vähemalt ühe lisalahtri | 20 | 14 | 3 |
 | Laudu, kus LP viis reeglite järel lõpuni | 9 | 7 | 1 |
 
-Tugevaima propagatsiooni järel jäi alles 181 ehk 12,8% varasematest 1 419 LP lisavälistusest. Ülesandel 12 välistas LP veel 94 kandidaati ja määras viimased 49 lahtrit. Ülesannetel 24 ja 46 määras LP vastavalt 5 ja 1 lisalahtrit. Ülesanne 44, mille eelmises katses viis lõpuni LP, lahenes seekord täielikult diskreetsete reeglitega. Ülesandel 42 ei andnud kumbki uus reeglitase ega LP lisavälistusi. Kümnel kontrollülesandel määrasid kõik lahtrid juba üksikkandidaatide reeglid. [Raport koos kandidaatide loenditega laua ja reeglitaseme kaupa](lp_results_rules_9x9.json)
+Tugevaima propagatsiooni järel jäi alles 181 ehk 12,8% varasematest 1 419 LP lisavälistusest. Ülesandel 12 välistas LP veel 94 kandidaati ja määras viimased 49 lahtrit. Ülesannetel 24 ja 46 määras LP vastavalt 5 ja 1 lisalahtrit. Ülesanne 44, mille eelmises katses viis lõpuni LP, lahenes seekord täielikult diskreetsete reeglitega. Ülesandel 42 ei andnud kumbki uus reeglitase ega LP lisavälistusi. Kümnel kontrollülesandel määrasid kõik lahtrid juba üksikkandidaatide reeglid. [Raport koos kandidaatide loenditega laua ja reeglitaseme kaupa](results/step04/lp_results_rules_9x9.json)
 
 ### Interpretatsioon
 
@@ -192,7 +192,7 @@ Järgmises jõudluskatses kasutame võrdlusbaasina tugevaimat siin kontrollitud 
 - **Katse Git-commit** `eb0b806250b2eaa9acb7202ed4e36304f812e905`. Lähtevalim on commit’is `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Juhuarvuseeme** `291128` pärineb sammu 03 valimist. Siin uusi laudu ei genereeritud ning reeglid ja kontrollid töötasid deterministlikult.
-- **Artefaktid** [Katsekood](lp_experiment_rules_9x9.py) · [Sisse loetud lähteraport](lp_results_9x9.json) · [Katseraport](lp_results_rules_9x9.json) · [Reeglite kontroll](verify_lp_rules_9x9.py)
+- **Artefaktid** [Katsekood](lp_experiment_rules_9x9.py) · [Sisse loetud lähteraport](results/step03/lp_results_9x9.json) · [Katseraport](results/step04/lp_results_rules_9x9.json) · [Reeglite kontroll](verify_lp_rules_9x9.py)
 
 Kordusjooks andis sama raporti. Ühise propagatsioonifunktsiooni muudatuse järel kattusid nii varasem 4 × 4 kui ka varasem 9 × 9 raport salvestatud raportitega.
 
@@ -220,7 +220,7 @@ Valisime sammu 04 põhivalimist kõik 20 lauda, kus tugevaima propagatsiooni jä
 | Tugev propagatsioon peatus ja LP ei välistanud midagi | 12 | 10, 13, 18, 23, 28, 30, 31, 32, 40, 42, 47, 51 |
 | Positiivne LP-kontroll | 1 | 12 |
 
-Kaheteistkümne lahendamata kontrollülesande puhul jäi lahti 20–49 lahtrit. Positiivsel kontrollülesandel 12 jäi lahti 49 lahtrit ja LP välistas kõik 94 valekandidaati, määrates kõik 49 lahtrit. Korduseksport andis identse faili. [Fikseeritud kontrollvalim ja kandidaatide algseisud](representation_controls_9x9.json)
+Kaheteistkümne lahendamata kontrollülesande puhul jäi lahti 20–49 lahtrit. Positiivsel kontrollülesandel 12 jäi lahti 49 lahtrit ja LP välistas kõik 94 valekandidaati, määrates kõik 49 lahtrit. Korduseksport andis identse faili. [Fikseeritud kontrollvalim ja kandidaatide algseisud](data/representation_controls_9x9.json)
 
 ### Interpretatsioon
 
@@ -240,7 +240,7 @@ Uurimistöö põhifookus on matemaatilisel representatsioonil. Täpne diskreetne
 
 - **Kontrollvalimi Git-commit** `52a8facb24381b46ea8cb964cdfdd56fb66e421d`. Lähteraportid pärinevad commit’idest `24bf87b8b2ae8457f34136e53c9478d6c9ea8af5` ja `eb0b806250b2eaa9acb7202ed4e36304f812e905`.
 - **Keskkond ja juhuarvuseeme** Python 3.12, NumPy 2.5.5, SciPy 1.18.1. Seeme `291128` kuulub algsele valimile. Eksport ei kasuta uut juhuslikkust. [Sõltuvused](requirements.txt)
-- **Artefaktid** [Ekspordiskript koos kontrollidega](build_representation_controls_9x9.py) · [Kontrollvalim](representation_controls_9x9.json)
+- **Artefaktid** [Ekspordiskript koos kontrollidega](build_representation_controls_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -271,7 +271,7 @@ Kandidaadipaaride muutujatega LP välistab vähemalt ühe tavalises LP-s võimal
 
 Kolmel laual piisas ühest tõendusringist ning üheksal kulus kaks. Näiteks laual 42 oli kandidaadi `r1c7=5` kaal varem salvestatud murdarvulises punktis \(1/2\). Tavalise LP täpne ülempiir jäi samuti \(1/2\) juurde. Lisasuhetest järeldus, et positiivne kaal eeldaks sama kandidaadi kaaluga 1 lubatud punkti. Seetõttu muutus kandidaadi ülempiir ruutmudelis nulliks.
 
-Ülesanne 12 säilitas positiivse kontrolli tulemuse. Ruutmudel määras kõik 49 lahtrit, mis olid määratavad ka tavalise LP-ga. Kõik 13 otsest LP-jooksu andsid arvutustolerantsi piires nulli erinevatesse kandidaatidesse pandud suurimaks kogukaaluks. Kõigil 13 laual kattus tuletatud lahend täpse katte lahendiga. Koos positiivse kontrolliga tehti 1 588 väiksema mudeli LP-päringut. Otsestes mudelites oli 42–154 lahtiste lahtrite kandidaadimuutujat, 781–11 136 paarimuutujat ja 3 272–29 764 mittetühja võrrandit. [Raport koos täpsete piiride ja välistatud koordinaatidega](lp_results_quadratic_9x9.json)
+Ülesanne 12 säilitas positiivse kontrolli tulemuse. Ruutmudel määras kõik 49 lahtrit, mis olid määratavad ka tavalise LP-ga. Kõik 13 otsest LP-jooksu andsid arvutustolerantsi piires nulli erinevatesse kandidaatidesse pandud suurimaks kogukaaluks. Kõigil 13 laual kattus tuletatud lahend täpse katte lahendiga. Koos positiivse kontrolliga tehti 1 588 väiksema mudeli LP-päringut. Otsestes mudelites oli 42–154 lahtiste lahtrite kandidaadimuutujat, 781–11 136 paarimuutujat ja 3 272–29 764 mittetühja võrrandit. [Raport koos täpsete piiride ja välistatud koordinaatidega](results/step06/lp_results_quadratic_9x9.json)
 
 ### Interpretatsioon
 
@@ -293,7 +293,7 @@ Säilitame otsese ruutmudeli ja väiksemate LP-de kaudu saadud täpsed välistus
 
 - **Katse Git-commit** `88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1`. Fikseeritud sisend pärineb commit’ist `52a8facb24381b46ea8cb964cdfdd56fb66e421d`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Uut juhuslikkust ei kasutatud. Algse kontrollvalimi seeme on `291128`. [Sõltuvused](requirements.txt)
-- **Artefaktid** [Katsekood ja tõendite kontroll](lp_experiment_quadratic_9x9.py) · [Kontrollvalim](representation_controls_9x9.json) · [Katseraport](lp_results_quadratic_9x9.json)
+- **Artefaktid** [Katsekood ja tõendite kontroll](lp_experiment_quadratic_9x9.py) · [Kontrollvalim](data/representation_controls_9x9.json) · [Katseraport](results/step06/lp_results_quadratic_9x9.json)
 
 Korduskäivitus andis sama raporti. Valik `--pilot` piirab käivituse laudadega 12, 42 ja 28.
 
@@ -357,9 +357,9 @@ Otsese võrdluse iga laud jooksis eraldi Pythoni protsessis. Ajad on ühekordse 
 | Tdoku 1106 nr 1 | 28 | 58 | 212 |
 | Tdoku 1106 nr 2 | 6 | 58 | 236 |
 
-**Tdoku 1106 nr 1 eristab kahte meetodit täpselt.** Pärast 28 kandidaadi välistamist suudab tingimuslik kontroll veel iga allesjäänud kandidaadi jaoks eraldi leida tavalise LP punkti kaaluga 1. Ühine astme 2 mudel sunnib samas kogu kaalu korrektsele täislahendile. Kontrollisime nulloptimumi täpse duaaltõendiga ja binaarse lahendi täpse lubatavusega. Duaaltõendi korduskontroll loeb salvestatud 1 885 mittenullist ratsionaalset kordajat ning kontrollib kõiki duaali veerupiiranguid ja sihifunktsiooni väärtust. Pärast tõestatud nullide eemaldamist lahendas HiGHS selle mudeli ühes jooksus ligikaudu 0,22 sekundiga. [Tdoku nr 1 koos salvestatud tõendiga](lp_external_forum_line1_reduced.json)
+**Tdoku 1106 nr 1 eristab kahte meetodit täpselt.** Pärast 28 kandidaadi välistamist suudab tingimuslik kontroll veel iga allesjäänud kandidaadi jaoks eraldi leida tavalise LP punkti kaaluga 1. Ühine astme 2 mudel sunnib samas kogu kaalu korrektsele täislahendile. Kontrollisime nulloptimumi täpse duaaltõendiga ja binaarse lahendi täpse lubatavusega. Duaaltõendi korduskontroll loeb salvestatud 1 885 mittenullist ratsionaalset kordajat ning kontrollib kõiki duaali veerupiiranguid ja sihifunktsiooni väärtust. Pärast tõestatud nullide eemaldamist lahendas HiGHS selle mudeli ühes jooksus ligikaudu 0,22 sekundiga. [Tdoku nr 1 koos salvestatud tõendiga](results/step08/lp_external_forum_line1_reduced.json)
 
-**Täismudeli matemaatilist vastunäidet ei kinnitanud.** Norvigi `hardest` nr 2 vähendatud täismudeli valede kandidaatide suurim arvuline kogukaal oli umbes \(1{,}8\times10^{-9}\). Täpse nullpiiri ega täpse murdarvulise punkti taastamine ei õnnestunud. Norvigi nr 6 ja Tdoku 1106 nr 2 otsesed mudelid jõudsid ajapiirini ka pärast tõendatud nullide eemaldamist. Pikem Norvigi nr 6 algmudeli jooks jõudis samuti 75 sekundi ajapiirini. [Norvig nr 2](lp_external_hardest_line2_reduced.json) · [Norvig nr 6, pikem jooks](lp_external_hardest_line6_extended.json) · [Tdoku nr 2](lp_external_forum_line2_reduced.json)
+**Täismudeli matemaatilist vastunäidet ei kinnitanud.** Norvigi `hardest` nr 2 vähendatud täismudeli valede kandidaatide suurim arvuline kogukaal oli umbes \(1{,}8\times10^{-9}\). Täpse nullpiiri ega täpse murdarvulise punkti taastamine ei õnnestunud. Norvigi nr 6 ja Tdoku 1106 nr 2 otsesed mudelid jõudsid ajapiirini ka pärast tõendatud nullide eemaldamist. Pikem Norvigi nr 6 algmudeli jooks jõudis samuti 75 sekundi ajapiirini. [Norvig nr 2](results/step08/lp_external_hardest_line2_reduced.json) · [Norvig nr 6, pikem jooks](results/step08/lp_external_hardest_line6_extended.json) · [Tdoku nr 2](results/step08/lp_external_forum_line2_reduced.json)
 
 16 × 16 laual jäi pärast tugevat propagatsiooni lahti 148 lahtrit. Tingimuslikud LP-d välistasid nelja ringiga 132, 211, 203 ja 11 kandidaati, kokku **557**. Kõik 148 lahtrit said kindla väärtuse ning saadud laud kattus avaldatud lahendiga. Astme 2 lubatavuse ja nende täpsete välistuste koosmõju tõendab selle mudeli lahendi ühesust. Otsene suur LP jõudis 20 sekundi piirini.
 
@@ -373,7 +373,7 @@ Otsese võrdluse iga laud jooksis eraldi Pythoni protsessis. Ajad on ühekordse 
 | Otsese mudeli lahendusaeg | 0,19 s | 20,29 s ja ajapiir |
 | Otsese mudeli protsessi mälutipp | 147,3 MiB | 735,9 MiB |
 
-16 × 16 otsese LP CSR-puhvrid võtsid 28,6 MiB. Protsessi töökomplekti tipp oli sellest suurem, sest see hõlmab ka mudeli koostamist, lahendajat ja varasemaid samme. [9 × 9 mõõtmised](lp_external_hardest.json) · [16 × 16 mõõtmised](lp_external_scaled16.json) · [Täpselt kontrollitud tingimuslikud seisakud](lp_external_conditional_stalls.json)
+16 × 16 otsese LP CSR-puhvrid võtsid 28,6 MiB. Protsessi töökomplekti tipp oli sellest suurem, sest see hõlmab ka mudeli koostamist, lahendajat ja varasemaid samme. [9 × 9 mõõtmised](results/step08/lp_external_hardest.json) · [16 × 16 mõõtmised](results/step08/lp_external_scaled16.json) · [Täpselt kontrollitud tingimuslikud seisakud](results/step08/lp_external_conditional_stalls.json)
 
 ### Interpretatsioon
 
@@ -392,7 +392,7 @@ Kuidas leida ühe lahendiga laual ratsionaalne paarimuutujate tunnistaja, millel
 - **Katse Git-commit** `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. Salvestatud raportites on platvormi andmed ja iga arvulise jooksu ajapiir. Raportis olevad ajad ja protsessi mälutipud sõltuvad käivituskeskkonnast.
 - **Valik ja seemned** Põhikatse järjekord oli allikate failijärjekord. Tdoku 1106 esimesed kolm kirjet pärinevad commit’i `af426180dc53aef89b82868e7b3fdfcf42165654` failist `data.zip`. Katsekood ei kasuta juhuslikkust.
-- **Artefaktid** [Mõõtekood](lp_benchmark_external.py) · [Tingimuslike seisakute ja salvestatud duaaltõendi kontroll](verify_conditional_stalls.py) · [Norvig top95 tulemused](lp_external_top95.json) · [Norvig hardest tulemused](lp_external_hardest.json) · [Tdoku tulemused](lp_external_forum.json) · [16 × 16 tulemused](lp_external_scaled16.json)
+- **Artefaktid** [Mõõtekood](lp_benchmark_external.py) · [Tingimuslike seisakute ja salvestatud duaaltõendi kontroll](verify_conditional_stalls.py) · [Norvig top95 tulemused](results/step08/lp_external_top95.json) · [Norvig hardest tulemused](results/step08/lp_external_hardest.json) · [Tdoku tulemused](results/step08/lp_external_forum.json) · [16 × 16 tulemused](results/step08/lp_external_scaled16.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -435,11 +435,11 @@ Duaaltõend annab väiksema mudeli, sest nullkordajaga võrrandite eemaldamine s
 | Dünaamiline, referentsiga | 7 528 | 5 984 | 94,9 MiB | 2,93 s |
 | Dünaamiline, etteantud vastuseta ja seemnega 0 | 5 704 | 4 583 | 90,9 MiB | 1,89 s |
 
-Varasema tõendi alammudelis on alles 36 algset summavõrrandit ja 1 849 korrutisvõrrandit 195 kandidaadi kohta. Täpse duaali ranged veerupiirid sunnivad 1 304 selles mudelis esinevat paarimuutujat nulli. Raport loetleb kasutatud algsete piirangute numbrid, paaride mõlemad kandidaadid ja ranged nullid. Algsete piirangute numbrid on nullist indekseeritud. Esimesed 81 on lahtrid ning ülejäänud järjestuvad rea-, veeru- ja plokirühma ning sümboli järgi. [Varasema tõendi audit ja paaride loend](lp_adaptive_audit.json)
+Varasema tõendi alammudelis on alles 36 algset summavõrrandit ja 1 849 korrutisvõrrandit 195 kandidaadi kohta. Täpse duaali ranged veerupiirid sunnivad 1 304 selles mudelis esinevat paarimuutujat nulli. Raport loetleb kasutatud algsete piirangute numbrid, paaride mõlemad kandidaadid ja ranged nullid. Algsete piirangute numbrid on nullist indekseeritud. Esimesed 81 on lahtrid ning ülejäänud järjestuvad rea-, veeru- ja plokirühma ning sümboli järgi. [Varasema tõendi audit ja paaride loend](results/step09/lp_adaptive_audit.json)
 
-Ilma etteantud vastuseta jooks leidis täieliku laua 24 valitud kandidaadi järel. Täiendav LP andis samade võrranditega täpse ühesustõendi. Võrreldes täismudeliga lõi jooks **78,5% vähem paarimuutujaid**. Salvestatud 1 326 mittenullist duaalkordajast piisas omakorda alammudeli jaoks, milles oli vaid **1 742 paarimuutujat**. Kontrollija valideeris nii dünaamilise mudeli kui ka sellest eraldatud väiksema tõendi täpsete murdudega ilma LP-lahendajat käivitamata. [Ilma etteantud vastuseta jooks ja tõend](lp_adaptive_blind.json) · [Tõendi kontroll](lp_adaptive_verified_blind.json)
+Ilma etteantud vastuseta jooks leidis täieliku laua 24 valitud kandidaadi järel. Täiendav LP andis samade võrranditega täpse ühesustõendi. Võrreldes täismudeliga lõi jooks **78,5% vähem paarimuutujaid**. Salvestatud 1 326 mittenullist duaalkordajast piisas omakorda alammudeli jaoks, milles oli vaid **1 742 paarimuutujat**. Kontrollija valideeris nii dünaamilise mudeli kui ka sellest eraldatud väiksema tõendi täpsete murdudega ilma LP-lahendajat käivitamata. [Ilma etteantud vastuseta jooks ja tõend](results/step09/lp_adaptive_blind.json) · [Tõendi kontroll](results/step09/lp_adaptive_verified_blind.json)
 
-Kõigi viie seemnega leiti korrektne täislaud. Täpne alammudeli ühesustõend saadi kolmel seemnel viiest. Seemnete 2 ja 3 korduskatses jäi HiGHS-i arvuline valede kandidaatide kogukaal alla \(2\times10^{-12}\), kuid täpset duaaltõendit ei taastunud. Seemne 0 jooksus ja referentsiga võrdlusjooksus ei leidnud lihtne partnerikaalu test ühtki rikkuvat kandidaati. Neil jooksudel määras valiku seega kandidaadi kaal 0,5 lähedal. [Seemnete võrdlus](lp_adaptive_seed_check.json) · [Referentsiga jooks](lp_adaptive_guided.json) · [Täismudeli mõõtmine](lp_adaptive_full.json)
+Kõigi viie seemnega leiti korrektne täislaud. Täpne alammudeli ühesustõend saadi kolmel seemnel viiest. Seemnete 2 ja 3 korduskatses jäi HiGHS-i arvuline valede kandidaatide kogukaal alla \(2\times10^{-12}\), kuid täpset duaaltõendit ei taastunud. Seemne 0 jooksus ja referentsiga võrdlusjooksus ei leidnud lihtne partnerikaalu test ühtki rikkuvat kandidaati. Neil jooksudel määras valiku seega kandidaadi kaal 0,5 lähedal. [Seemnete võrdlus](results/step09/lp_adaptive_seed_check.json) · [Referentsiga jooks](results/step09/lp_adaptive_guided.json) · [Täismudeli mõõtmine](results/step09/lp_adaptive_full.json)
 
 ### Interpretatsioon
 
@@ -459,10 +459,10 @@ Säilitame automaatselt leitud võrrandite järjekorra ja täpse duaaltõendi ko
 
 ### Reprodutseeritavus
 
-- **Katse Git-commit** `198d534f387cbe608bb5632ba0366eb949875d62`. Fikseeritud kandidaadid ja varasem tõend pärinevad sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. [Lähtejuht](lp_external_forum_line1_reduced.json)
+- **Katse Git-commit** `198d534f387cbe608bb5632ba0366eb949875d62`. Fikseeritud kandidaadid ja varasem tõend pärinevad sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. [Lähtejuht](results/step08/lp_external_forum_line1_reduced.json)
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS. [Sõltuvused](requirements.txt)
 - **Seemned** Käivitasime etteantud vastuseta variandi seemnetega 0–4. Salvestatud ja ilma LP-lahendajata kontrollitav tõend on seemnelt 0. Selle korduskäivitus andis sama kandidaatide järjekorra, lahendi ja duaaltõendi.
-- **Kood ja tõendid** [Katsekood](lp_experiment_adaptive_9x9.py) · [Seemne 0 tõend](lp_adaptive_blind.json) · [Kontrolli väljund](lp_adaptive_verified_blind.json)
+- **Kood ja tõendid** [Katsekood](lp_experiment_adaptive_9x9.py) · [Seemne 0 tõend](results/step09/lp_adaptive_blind.json) · [Kontrolli väljund](results/step09/lp_adaptive_verified_blind.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -486,7 +486,7 @@ Sama adaptiivse LP-voorude jada puhul võib simplex’i baasi säilitamine vähe
 - **16 × 16 koormusproov.** Võtsime sama 94 etteantud väärtusega laua nagu sammus 08 pärast tugevat propagatsiooni. Esimese LP põhjal valisime ette fikseeritud kolm kaheksa ankruga plokki ja proovisime samu nelja solveriseadistust. See oli ühe jooksuga algusjada mõõtmine neljasekundilise solveri kogueelarvega.
 - **Graafipõhine valik.** Võrdlesime Tdoku nr 1 laual sama juhuseemnega 0. Uus skoor korrutas kandidaadi murdarvulisuse temaga kokkusobimatute kandidaatide murdarvulisuse summaga. Täpse tõendi alamhulka kontrollisime ilma LP-d uuesti lahendamata.
 - **Duaali taastamine.** Seemnete 2 ja 3 lõppmudelitel kontrollisime nimetajapiire 10 000, 100 000 ja 1 000 000, loendades täpselt rikutud veeruvõrratusi. Seejärel otsisime sama mudeli jaoks uut nullväärtusega duaali, mis minimeerib kordajate absoluutväärtuste summat. Otsing piirdus algse arvulise duaali mittenulliste ridadega (lävi \(10^{-8}\)). Vajaduse korral lisasime võrdustena ka teadaolevad pingul veerud, mis vastavad täisarvulise lahendi positiivsetele koordinaatidele.
-- **Tõendipakett.** Eksportisime algse 324 × 553 maatriksi ja lõpliku 5 704 × 4 795 hõreda täisarvulise maatriksi Matrix Marketi kujul ning JSON-is koostamise indeksid, parema poole, sihivektori ja ratsionaalsed duaalkordajad. Lisasime algsete etteantud numbrite pealt tõendi 290 propagatsioonivälistuse kohta ja eraldi tõendid 28 tingimusliku välistuse kohta. Standardteegi kontrollija taastab Sudoku piirangud eraldi ning kontrollib kõiki tõendeid täpsete murdudega. [Andmevorming ja koostamisreeglid](ADAPTIVE_CERTIFICATE.md)
+- **Tõendipakett.** Eksportisime algse 324 × 553 maatriksi ja lõpliku 5 704 × 4 795 hõreda täisarvulise maatriksi Matrix Marketi kujul ning JSON-is koostamise indeksid, parema poole, sihivektori ja ratsionaalsed duaalkordajad. Lisasime algsete etteantud numbrite pealt tõendi 290 propagatsioonivälistuse kohta ja eraldi tõendid 28 tingimusliku välistuse kohta. Standardteegi kontrollija taastab Sudoku piirangud eraldi ning kontrollib kõiki tõendeid täpsete murdudega. [Andmevorming ja koostamisreeglid](docs/ADAPTIVE_CERTIFICATE.md)
 
 ### Tulemused
 
@@ -497,11 +497,11 @@ Sama adaptiivse LP-voorude jada puhul võib simplex’i baasi säilitamine vähe
 | Külm, eeltöötlusega | 21 762 | 1,56 s |
 | Soe, eeltöötluse seade sees | 11 303 | 1,74 s |
 
-Soojal jooksjal oli pärast esimest vooru igas voorus kehtiv baas. Eeltöötluseta võrdluses hoidis see kokku 44,1% iteratsioonidest ja umbes 7% koguaega. Ajaliselt parim oli siin külm jooks eeltöötlusega. 16 × 16 algusjada teises LP-s, kus oli 5 495 paariveergu, kulus soojal eeltöötluse seadistusel 2,82 s ning külmal eeltöötlusega variandil 0,84 s. Kõik neli varianti jõudsid kolmandas LP-s (10 964 paari) nelja sekundi kogueelarveni. [9 × 9 mõõtmised](lp_incremental_benchmark.json) · [16 × 16 algusjada](lp_incremental_16x16_prefix.json)
+Soojal jooksjal oli pärast esimest vooru igas voorus kehtiv baas. Eeltöötluseta võrdluses hoidis see kokku 44,1% iteratsioonidest ja umbes 7% koguaega. Ajaliselt parim oli siin külm jooks eeltöötlusega. 16 × 16 algusjada teises LP-s, kus oli 5 495 paariveergu, kulus soojal eeltöötluse seadistusel 2,82 s ning külmal eeltöötlusega variandil 0,84 s. Kõik neli varianti jõudsid kolmandas LP-s (10 964 paari) nelja sekundi kogueelarveni. [9 × 9 mõõtmised](results/step10/lp_incremental_benchmark.json) · [16 × 16 algusjada](results/step10/lp_incremental_16x16_prefix.json)
 
-Graafiskoor vajas lahendi ja täpse tõendi leidmiseks 32 ankrut ning 5 978 paariveergu. Varasem murdarvulisuse skoor vajas 24 ankrut ja 4 583 paariveergu. Samas oli graafivariandi lõplik täpne tõend väiksem. Sellele piisas 1 079 võrrandist ja 1 384 paariveerust. Võrreldes täismudeliga on see umbes 2,2% võrranditest ja 6,5% paariveergudest. [Graafivariandi käik ja duaaltõend](lp_adaptive_graph_pilot.json)
+Graafiskoor vajas lahendi ja täpse tõendi leidmiseks 32 ankrut ning 5 978 paariveergu. Varasem murdarvulisuse skoor vajas 24 ankrut ja 4 583 paariveergu. Samas oli graafivariandi lõplik täpne tõend väiksem. Sellele piisas 1 079 võrrandist ja 1 384 paariveerust. Võrreldes täismudeliga on see umbes 2,2% võrranditest ja 6,5% paariveergudest. [Graafivariandi käik ja duaaltõend](results/step10/lp_adaptive_graph_pilot.json)
 
-Seemnete 2 ja 3 algsed duaalkordajad andsid täpseteks murdudeks teisendamisel rikutud veeruvõrratusi. Seemnel 3 leidis eraldi \(\ell_1\)-minimeerimine **täpse 3 058 mittenullise kordajaga tõendi samale mudelile**. Seemnel 2 jäi suurima nimetajapiiriga taaste järel 17 rikutud võrratust. Suurim rikkumine oli umbes \(4{,}1\times10^{-11}\) ja jäi alles ka teadaolevate pingul veergude lisamisel. Seemne 2 alammudeli ühesus jäi täpselt kinnitamata. [Seemne 2 diagnostika](lp_dual_diagnostic_2.json) · [Seemne 3 diagnostika](lp_dual_diagnostic_3.json) · [Seemne 3 taastatud tõend](lp_seed3_recovered_proof.json)
+Seemnete 2 ja 3 algsed duaalkordajad andsid täpseteks murdudeks teisendamisel rikutud veeruvõrratusi. Seemnel 3 leidis eraldi \(\ell_1\)-minimeerimine **täpse 3 058 mittenullise kordajaga tõendi samale mudelile**. Seemnel 2 jäi suurima nimetajapiiriga taaste järel 17 rikutud võrratust. Suurim rikkumine oli umbes \(4{,}1\times10^{-11}\) ja jäi alles ka teadaolevate pingul veergude lisamisel. Seemne 2 alammudeli ühesus jäi täpselt kinnitamata. [Seemne 2 diagnostika](results/step10/lp_dual_diagnostic_2.json) · [Seemne 3 diagnostika](results/step10/lp_dual_diagnostic_3.json) · [Seemne 3 taastatud tõend](results/step10/lp_seed3_recovered_proof.json)
 
 **Kasutaja teatatud sõltumatu kontroll.** Kasutaja enda kood rekonstrueeris sammu 09 jaoks 212 kandidaati, 24 ankrut, 5 704 võrrandit ja kõik paariseosed. See kinnitas 1 326 salvestatud duaalkordajat, duaalse nullobjektiivi, kõik duaalsed võrratused ja 1 742 paariveeruga tõendi alamhulga. Kasutaja teatel kinnitas eraldi MRV-tagurdusotsing 30 074 sõlmega ka algse Sudoku ühesust ja sai sama täislahendi. Kasutaja kontroll ei kasutanud meie kontrollifunktsiooni ega LP-lahendajat. Eraldi läbis uus maatriksipakett meie standardteegi kontrolli, sealhulgas kõik 318 enne paarimudelit tehtud välistust.
 
@@ -522,7 +522,7 @@ Kas järgmise LP puhul saab jooksvalt valida baasi säilitamise või eeltöötlu
 - **Katse Git-commit** `55937083fd12d62155d6d9de47282d6d39b0431a`. Salvestatud viie vooru algne jada pärineb commit’ist `198d534f387cbe608bb5632ba0366eb949875d62`.
 - **Keskkond** Python 3.12 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja eraldi HiGHS `highspy` 1.16.0. Kontrollipaketi käivitamiseks piisab Pythoni standardteegist. [Mõõtmise sõltuvused](requirements-incremental.txt)
 - **Seemned ja piirid** 9 × 9 replay kasutab varem salvestatud seemet 0 ja viit kordust. 16 × 16 valik kasutab seemet 0, üht kordust ja nelja sekundi solverieelarvet. Duaali taaste kontrollib varem ebaõnnestunud seemneid 2 ja 3. Graafikatse kasutab seemet 0 ning sama ploki- ja ankrupiiri nagu varasem valik.
-- **Artefaktid** [Maatriksite ja tõendi kirjeldus](ADAPTIVE_CERTIFICATE.md) · [Baasi taaskasutuse kood](lp_benchmark_incremental.py) · [Duaali taastamise kood](diagnose_adaptive_duals.py)
+- **Artefaktid** [Maatriksite ja tõendi kirjeldus](docs/ADAPTIVE_CERTIFICATE.md) · [Baasi taaskasutuse kood](lp_benchmark_incremental.py) · [Duaali taastamise kood](diagnose_adaptive_duals.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -544,11 +544,11 @@ Täpsed duaaltõendid kasutavad mõne kandidaatide paari muutujat sagedamini mõ
 
 ### Metoodika
 
-- **Tõendid.** Analüüsisime sammu 08 Tdoku 1106 nr 1 täismudeli tõendit ning nelja adaptiivset tõendit sammudest 09 ja 10. Lisavõrdluseks valisime Norvigi `hardest` lauad 3, 7, 8, 10 ja 11. Neil oli pärast tugevat propagatsiooni tavalises LP-s veel valekaalu, kuid samm 08 kinnitas lahendi ühesuse astme 2 mudelis. Nende viie laua täismudelite duaaltõendid arvutasime uuesti ja kontrollisime täpsete murdudega. [Norvigi andmekogu taust](https://www.norvig.com/sudoku.html) · [Varasem sõltumatu katse](lp_external_hardest.json)
+- **Tõendid.** Analüüsisime sammu 08 Tdoku 1106 nr 1 täismudeli tõendit ning nelja adaptiivset tõendit sammudest 09 ja 10. Lisavõrdluseks valisime Norvigi `hardest` lauad 3, 7, 8, 10 ja 11. Neil oli pärast tugevat propagatsiooni tavalises LP-s veel valekaalu, kuid samm 08 kinnitas lahendi ühesuse astme 2 mudelis. Nende viie laua täismudelite duaaltõendid arvutasime uuesti ja kontrollisime täpsete murdudega. [Norvigi andmekogu taust](https://www.norvig.com/sudoku.html) · [Varasem sõltumatu katse](results/step08/lp_external_hardest.json)
 - **Graaf.** Võtsime ainult võrrandid, mille duaalkordaja on mittenulline. Paarimuutuja esineb mõlema ankru juures, kui see esineb vähemalt ühes allesjäänud võrrandis kummagi kandidaadi ankruga. Need paarid moodustavad ankrute vahelise graafi. Mõõtsime nende paaride arvu, osakaalu, suurimat siduskomponenti, laua geomeetrilist lähedust ja ühiste konfliktinaabrite Jaccardi sarnasust.
 - **Nullmudel.** Võtsime iga tõendi enda lähtemudelist 200 juhuvalimit ilma tagasipanekuta. Võrdlesime nii sama arvu paarivõrrandeid kui ka rangemat kontrolli, mis säilitas iga ankru kohta lahtri-, rea-, veeru- ja plokivõrrandite arvu iga paariveergude arvuga rea kohta. Paaridega seotud tunnustes algsed summavõrrandid ei osale. Eri tõendite kattuvust hinnates võtsime sobitatud juhuvalimite paaridest lisaks juhusliku alamvalimi, et eri tõendite paaride koguarvud täpselt ühtiksid.
 - **Ülekanne.** Käivitasime viiel Norvigi laual senise kandidaadi murdarvulisuse järgi valiva adaptiivse meetodi. Kasutasime kõigil sama seemet 0, kaheksast ankrust koosnevaid plokke ja kuni 32 ankrut. Ühtegi uut skoori nende laudade põhjal ei kohandanud. Lahendit ei antud sisendiks. Võrdlesime saadud lahendit varem kontrollitud täislahendiga ja valideerisime salvestatud duaaltõendid täpselt.
-- **Vastunäide.** Kontrollisime Norvigi `hardest` nr 6 ja Tdoku 1106 nr 2 diskreetse lahendi ühesust uuesti. Pärast varem kasutatud tingimuslikke välistusi valisime tavalise LP punktist suurima kaaluga vale kandidaadi. Otsisime astme 2 mudelis lubatud punkti, kus selle kandidaadi kaal oleks vähemalt \(1/16\). HiGHS-i ajapiir oli 15 sekundit laua kohta. [Vastunäite proovi andmed](lp_structure_counterexample_probe.json)
+- **Vastunäide.** Kontrollisime Norvigi `hardest` nr 6 ja Tdoku 1106 nr 2 diskreetse lahendi ühesust uuesti. Pärast varem kasutatud tingimuslikke välistusi valisime tavalise LP punktist suurima kaaluga vale kandidaadi. Otsisime astme 2 mudelis lubatud punkti, kus selle kandidaadi kaal oleks vähemalt \(1/16\). HiGHS-i ajapiir oli 15 sekundit laua kohta. [Vastunäite proovi andmed](results/step11/lp_structure_counterexample_probe.json)
 
 ### Tulemused
 
@@ -560,7 +560,7 @@ Täpsed duaaltõendid kasutavad mõne kandidaatide paari muutujat sagedamini mõ
 | Sama Sudoku üksust jagavate lahtrite paaride osakaal | Üle 95. protsentiili 5 tõendil 10-st |
 | Suurim mõlemapoolsete paaride siduskomponent | Kattis kõik kasutatud ankrud kõigil 10 tõendil. Üle nullmudeli 95. protsentiili 8 tõendil 10-st. |
 
-Seemne 0 Tdoku tõendis kasutasid mõlemad ankrud 101 paari, sobitatud juhuvalimis keskmiselt 68,9. Norvigi nr 11 täismudeli tõendis olid vastavad arvud 585 ja 102,9. Tdoku eri tõendite konkreetsed paariloendid kattusid vähe, Jaccardi sarnasused jäid vahemikku 0,036–0,159. Kui kontrollis võrdsustasime ka tõendite paariloendite kogusuuruse, oli tegelik kattuvus üle 95. protsentiili viiel võrdlusel kümnest. Ükski võrdlus ei jäänud alla 5. protsentiili. [Struktuurimõõdikud ja kattuvused](lp_structure_results.json)
+Seemne 0 Tdoku tõendis kasutasid mõlemad ankrud 101 paari, sobitatud juhuvalimis keskmiselt 68,9. Norvigi nr 11 täismudeli tõendis olid vastavad arvud 585 ja 102,9. Tdoku eri tõendite konkreetsed paariloendid kattusid vähe, Jaccardi sarnasused jäid vahemikku 0,036–0,159. Kui kontrollis võrdsustasime ka tõendite paariloendite kogusuuruse, oli tegelik kattuvus üle 95. protsentiili viiel võrdlusel kümnest. Ükski võrdlus ei jäänud alla 5. protsentiili. [Struktuurimõõdikud ja kattuvused](results/step11/lp_structure_results.json)
 
 | Norvigi `hardest` laud | Täismudeli paare | Adaptiivselt loodud paare | Täpse tõendi paarid | Osakaal täismudelist |
 | --- | ---: | ---: | ---: | ---: |
@@ -595,7 +595,7 @@ Säilitame mõlema ankru kasutuse ja ühiste konfliktinaabrite arvu kandidaatset
 - **Katse Git-commit** `38122fdfdedb944566247b6ad9c790e7445f3b52`.
 - **Keskkond** Python 3.12.14 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS. [Sõltuvused](requirements.txt)
 - **Seemned** Juhuvalimite seeme `291129`, igas kontrollis 200 valimit. Ülekandekatse sihifunktsiooni seeme `0`.
-- **Artefaktid** [Struktuurikatse kood](analyze_adaptive_structure.py) · [Struktuuritulemused ja täpsed duaaltõendid](lp_structure_results.json) · [Vastunäite proovi kood](probe_quadratic_counterexample.py) · [Vastunäite proovi tulemused](lp_structure_counterexample_probe.json)
+- **Artefaktid** [Struktuurikatse kood](analyze_adaptive_structure.py) · [Struktuuritulemused ja täpsed duaaltõendid](results/step11/lp_structure_results.json) · [Vastunäite proovi kood](probe_quadratic_counterexample.py) · [Vastunäite proovi tulemused](results/step11/lp_structure_counterexample_probe.json)
 
 Struktuurikatse kordusjooks andis sama JSON-i. Vastunäite proovi kontrollisime salvestatud staatuste põhjal. Ajapiiriga LP-jooksude käitumine võib erinevas arvutuskeskkonnas muutuda.
 
@@ -613,7 +613,7 @@ Sammu 11 täpsetes tõendites kasutati sama paarimuutujat sageli mõlema ankru v
 
 ### Metoodika
 
-- **Lauad.** Tdoku 1106 nr 1 algas sammu 08 fikseeritud seisust pärast 28 tingimuslikku välistust. Ülekandevalimi moodustasid Norvigi `top95` read 4, 5, 7, 8 ja 9. Need on faili esimesed viis lauda, kus pärast sammu 04 tugevat propagatsiooni jäi lahtisi lahtreid. Lahtisi lahtreid oli neil vastavalt 43, 49, 58, 56 ja 58. Nende laudade algseis oli tugeva propagatsiooni järel ilma tingimuslike välistusteta. Sammu 08 tingimuslikud LP-d lahendasid kõik viis lõpuni, seega on need lauad eelmise katse rasketest juhtudest kergemad. [Lähteandmed](lp_external_top95.json)
+- **Lauad.** Tdoku 1106 nr 1 algas sammu 08 fikseeritud seisust pärast 28 tingimuslikku välistust. Ülekandevalimi moodustasid Norvigi `top95` read 4, 5, 7, 8 ja 9. Need on faili esimesed viis lauda, kus pärast sammu 04 tugevat propagatsiooni jäi lahtisi lahtreid. Lahtisi lahtreid oli neil vastavalt 43, 49, 58, 56 ja 58. Nende laudade algseis oli tugeva propagatsiooni järel ilma tingimuslike välistusteta. Sammu 08 tingimuslikud LP-d lahendasid kõik viis lõpuni, seega on need lauad eelmise katse rasketest juhtudest kergemad. [Lähteandmed](results/step08/lp_external_top95.json)
 - **Võrreldavad valikureeglid.** Kõik variandid kasutasid sammu 09 etteantud vastuseta töövoogu: seeme 0, kaheksast ankrust koosnevad plokid, kuni 32 ankrut ja sama mahtuvusrikkumise eelistus. Referentslahendit kasutati ainult järelkontrolliks.
   1. **`fractionality`** on sammu 09 reegel. See järjestab kandidaate jooksvas LP-punktis väärtuse \(\min(x_a,1-x_a)\) järgi.
   2. **`network`** valib ploki ahnelt. Iga juba valitud ankur \(a\) annab igale temaga kokkusobivale kandidaadile \(b\) kaalu \(4x_a(1-x_a)\,J(N_a,N_b)\). Siin on \(N\) kandidaadi konfliktinaabrite hulk ja \(J\) Jaccardi sarnasus. Järgmiseks valitakse suurima kaalusummaga kandidaat ning tema enda lingid lisatakse summasse.
@@ -640,7 +640,7 @@ F tähistab `fractionality`, N `network` ja H `network_hybrid`. ✗ tähistab jo
 - **Raisatud ankrud.** `network` valis 152 ankrust 62, mille LP-kaal oli valikuhetkel juba 0 või 1. `network_hybrid` ja `fractionality` ei valinud selliseid kordagi.
 - **Mõlemapoolsed paarid.** `network` suurendas lõplikes tõendites mõlema ankru juures esinevate paaride arvu: nr 5 puhul 3 → 77, nr 9 puhul 0 → 59 ja nr 7 puhul 5 → 18. Samal ajal vajasid need jooksud rohkem ankruid.
 
-Kaks järjestikust käivitust kinnitatud sõltuvustega andsid baidi täpsusega sama JSON-i. Sama JSON-i andis ka eraldi käivitus süsteemse NumPy 2.4.6 ja SciPy 1.18.0-ga. Commit'imata töökaustas oli enne seda varasem raport, milles `network_hybrid` jooksud puudusid. See asendati ega jõudnud Giti. [Katseraport koos voorude, valitud ankrute ja duaaltõenditega](lp_anchor_network_results.json)
+Kaks järjestikust käivitust kinnitatud sõltuvustega andsid baidi täpsusega sama JSON-i. Sama JSON-i andis ka eraldi käivitus süsteemse NumPy 2.4.6 ja SciPy 1.18.0-ga. Commit'imata töökaustas oli enne seda varasem raport, milles `network_hybrid` jooksud puudusid. See asendati ega jõudnud Giti. [Katseraport koos voorude, valitud ankrute ja duaaltõenditega](results/step12/lp_anchor_network_results.json)
 
 ### Interpretatsioon
 
@@ -663,7 +663,7 @@ Jätame adaptiivse meetodi vaikevalikuks `fractionality`. Mõlemad võrgustikure
 - **Katse Git-commit** `8d7a98b31cf2cbeb1eccdbaa2871f7b71377656c`. Tdoku lähteseis pärineb sammust 08, commit `599b13c135ceae4d8ed39c9a67c5c6a960a4d000`. Struktuurimõõdikud pärinevad sammu 11 commit'ist `38122fdfdedb944566247b6ad9c790e7445f3b52`.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`, mis vastab failile [requirements.txt](requirements.txt). Kontrolliks kasutatud NumPy 2.4.6 ja SciPy 1.18.0 andsid identse raporti. Kogu jooks kestis umbes 14 sekundit.
 - **Seemned** Sihifunktsiooni seeme `0`. Plokk 8 ja ankrupiir 32 on skriptis fikseeritud.
-- **Artefaktid** [Katsekood](lp_anchor_network_experiment.py) · [Valikureeglid adaptiivses meetodis](lp_experiment_adaptive_9x9.py) · [Katseraport](lp_anchor_network_results.json)
+- **Artefaktid** [Katsekood](lp_anchor_network_experiment.py) · [Valikureeglid adaptiivses meetodis](lp_experiment_adaptive_9x9.py) · [Katseraport](results/step12/lp_anchor_network_results.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -723,7 +723,7 @@ Kõik 18 jooksu jõudsid korrektse lahendi ja täpselt kontrollitud ühesustõen
 - **Parim ankur esimese kaheksa hulgas.** Murdarvulisuse järgi esimese kaheksa hulgas oli mõni parim ankur treeningvalimis neljas olekus kuuest ja hoidevalimis kõigis kolmes olekus.
 - **Aeg.** Oraakel tegi iga valimata ankru jaoks kaks LP-d. Tdoku nr 1 puhul kulus sellele 43 s ja murdarvulisuse reeglile, mis vajas 31 vooru suuremate mudelitega, 41 s. Teistel laudadel kulus oraaklile 0,7–11,7 s.
 
-Korduskäivitus andis peale ajamõõtmiste identse JSON-i. Täiskäivitus kestis umbes 100 sekundit. [Katseraport koos kõigi olekute, ankrute mõjude ja tunnustega](lp_anchor_lookahead_results.json)
+Korduskäivitus andis peale ajamõõtmiste identse JSON-i. Täiskäivitus kestis umbes 100 sekundit. [Katseraport koos kõigi olekute, ankrute mõjude ja tunnustega](results/step13/lp_anchor_lookahead_results.json)
 
 ### Interpretatsioon
 
@@ -751,7 +751,7 @@ Ankrute valik on endiselt väärt uurimissuund, sest ahne oraakli ja senise reeg
 - **Eelregistreeritud katsekood** on commit'is `910d2cbb249a839cc4cc6a7064b0abf2712dc824`. Tulemused on commit'is `e3831ff502a285d723c73831d980c2dabf8b9bf9`. Lähtelauad pärinevad sammudest 08 ja 12.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. [Sõltuvused](requirements.txt)
 - **Seemned ja piirid** Uut juhuslikkust ei kasutatud. Kõik reeglid lisavad ühe ankru vooru kohta, ankrute ülempiir on 32 ja ühe LP ajapiir 15 sekundit. Viigid lahendatakse deterministlikult.
-- **Artefaktid** [Katsekood](lp_anchor_lookahead_experiment.py) · [Katseraport](lp_anchor_lookahead_results.json)
+- **Artefaktid** [Katsekood](lp_anchor_lookahead_experiment.py) · [Katseraport](results/step13/lp_anchor_lookahead_results.json)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -812,9 +812,9 @@ Uurivaks osaks võtsime Norvigi `hardest` nr 2 ja 6 ning Tdoku 1106 nr 2. Nende 
 | Tdoku 1106 nr 2 | 32✗ | **13, täpne tõend** | 32✗ | 2 848 / 26 352 (10,8%) |
 
 - **Rasked lauad.** Täielik `lookahead` leidis kõigil kolmel laual õige lahendi 13–16 ankruga. Iga jooks kestis 116–195 s ja tegi umbes 3 000 LP-d. `fractionality` ja `lookahead_top16` ei leidnud 32 ankruga lahendit üheski jooksus.
-- **Eksporditud tõendid.** Norvigi nr 6 ja Tdoku nr 2 ratsionaliseeritud HiGHS-i duaalid olid täpsed, vastavalt 1 473 ja 1 239 mittenullise kordajaga. Norvigi nr 2 puhul jäi valede kandidaatide kaal nulliks, kuid kõigi kolme nimetajapiiri korral oli rikutud 94–187 duaalset veerutingimust. Sammu 10 \(\ell_1\)-taastamine leidis 1 572 toerea pealt täpse 1 436 kordajaga tõendi, millel rikutud tingimusi polnud. Eksport kestis kolm sekundit. [Tõendid ja diagnostika](lp_blind_lookahead_proofs.json)
+- **Eksporditud tõendid.** Norvigi nr 6 ja Tdoku nr 2 ratsionaliseeritud HiGHS-i duaalid olid täpsed, vastavalt 1 473 ja 1 239 mittenullise kordajaga. Norvigi nr 2 puhul jäi valede kandidaatide kaal nulliks, kuid kõigi kolme nimetajapiiri korral oli rikutud 94–187 duaalset veerutingimust. Sammu 10 \(\ell_1\)-taastamine leidis 1 572 toerea pealt täpse 1 436 kordajaga tõendi, millel rikutud tingimusi polnud. Eksport kestis kolm sekundit. [Tõendid ja diagnostika](results/step14/lp_blind_lookahead_proofs.json)
 
-[Põhivalimi raport](lp_blind_lookahead_main.json) · [Uuriva osa raport](lp_blind_lookahead_exploratory.json)
+[Põhivalimi raport](results/step14/lp_blind_lookahead_main.json) · [Uuriva osa raport](results/step14/lp_blind_lookahead_exploratory.json)
 
 ### Interpretatsioon
 
@@ -887,7 +887,7 @@ Sammu 14 kolme raske laua tõendid kehtivad ka siis, kui neid kontrollib projekt
 - **Tagasilükkamise põhjused** vastasid muudatustele. Muudetud duaali puhul oli põhjus rikutud veeruvõrratus. Muudetud lahendi puhul ei olnud lahend kehtiv: kas number polnud lubatud domeenis või polnud laud korrektne Sudoku. Muudetud sihivektori ja maatriksi puhul ei klappinud need Sudoku võrranditest arvutatuga. Muudetud eeltöötluse puhul oli põhjus propagatsiooni või tingimusliku tõendi rike.
 - **Aeg.** Kõigi kolme raske paketi eksport kestis umbes 6 sekundit. Kõik 32 kontrollijooksu kokku (4 paketti × 8 koopiat) võtsid mõne sekundi.
 
-[Paketi kirjeldus](ADAPTIVE_CERTIFICATE.md) · [Norvig nr 2](lookahead_norvig_hardest_2_certificate.json) · [Norvig nr 6](lookahead_norvig_hardest_6_certificate.json) · [Tdoku nr 2](lookahead_tdoku_1106_2_certificate.json)
+[Paketi kirjeldus](docs/ADAPTIVE_CERTIFICATE.md) · [Norvig nr 2](certificates/lookahead_norvig_hardest_2_certificate.json) · [Norvig nr 6](certificates/lookahead_norvig_hardest_6_certificate.json) · [Tdoku nr 2](certificates/lookahead_tdoku_1106_2_certificate.json)
 
 ### Interpretatsioon
 
@@ -965,7 +965,7 @@ Eelregistreeritud hüpotees **H1**: iga valimi laud lõpeb klassis `propagation`
 - **Laua suurus.** Eelarve otsa saanud laudadel oli lahtisi kandidaate 223–255 ja tõendiga laudadel 200–253. Lahtiste lahtrite arvu poolest need kaks rühma ei erinenud.
 - **Aeg.** Kaks pikimat tõendijooksu kestsid 927 ja 931 sekundit. Eelarve otsa saanud laudadel kestis üks voor lõpuks umbes minuti, sest igas voorus hinnati umbes 230 ankrut järjest suurema mudeliga. Kogu paralleelne jooks kestis umbes 60 minutit.
 
-[Laudade tulemused koos ankrute, domeenide ja duaalidega](lp_forum_sweep.jsonl) · [Edenemise logi](lp_forum_sweep_progress.log) · [Valim](tdoku_forum_1106_sample50.txt)
+[Laudade tulemused koos ankrute, domeenide ja duaalidega](results/step16/lp_forum_sweep.jsonl) · [Edenemise logi](results/step16/lp_forum_sweep_progress.log) · [Valim](data/tdoku_forum_1106_sample50.txt)
 
 ### Interpretatsioon
 
@@ -1024,7 +1024,7 @@ Enne täiskäivitust fikseerisime commit'is `dda37f072cc8221c82a48393b05accf517b
   Iga trial lisab ühe ankru read ja uued paariveerud, lahendab dual simplex'iga salvestatud optimaalsest baasist, kustutab lisatud read ja veerud ning taastab baasi. Seaded olid `presolve=off`, ühe lõimega simplex ja HiGHS `highspy` 1.16.0. [HiGHS-i juhend mudeli muutmise ja baasi kohta](https://github.com/ERGO-Code/HiGHS/blob/master/docs/src/guide/further.md)
 - **Liides.** `run(..., warm=True)` kasutab sooja versiooni. Vaikeväärtusega `warm=False` andis `run()` sammu 14 tulemuse muutmata. Kontroll tehti `top95` nr 4 seemne 0 peal enne eelregistreerimist.
 - **Eelkontroll.** Tdoku 1106 nr 2 olekus, kus oli neli ankrut, võrdlesime iga seitsmenda kandidaadi sooja ja külma väärtust. Suurim erinevus oli \(7\times10^{-15}\) ja soe versioon oli umbes neli korda kiirem.
-- **Esimene katse ja parandus.** Esimene täiskäivitus läbis põhivalimi, kuid peatus esimesel raskel laual veaga `Time limit reached`. HiGHS mõõdab `time_limit` väärtust ühe `Highs` objekti kumulatiivse tööaja suhtes. Kui ühe vooru trial-LP-d olid kokku kulutanud 15 sekundit, peatus iga järgmine trial. Parandus commit'is `ac10c1ade313e75450b169584b6131f84d041ce8` nihutab ajapiiri enne iga lahendust edasi, nii et see kehtib taas iga lahenduse kohta eraldi. Seejärel käivitasime kogu katse uuesti. [Esimese katse logi](lp_warm_benchmark_attempt1.log)
+- **Esimene katse ja parandus.** Esimene täiskäivitus läbis põhivalimi, kuid peatus esimesel raskel laual veaga `Time limit reached`. HiGHS mõõdab `time_limit` väärtust ühe `Highs` objekti kumulatiivse tööaja suhtes. Kui ühe vooru trial-LP-d olid kokku kulutanud 15 sekundit, peatus iga järgmine trial. Parandus commit'is `ac10c1ade313e75450b169584b6131f84d041ce8` nihutab ajapiiri enne iga lahendust edasi, nii et see kehtib taas iga lahenduse kohta eraldi. Seejärel käivitasime kogu katse uuesti. [Esimese katse logi](results/step17/lp_warm_benchmark_attempt1.log)
 
 ### Tulemused
 
@@ -1041,7 +1041,7 @@ Enne täiskäivitust fikseerisime commit'is `dda37f072cc8221c82a48393b05accf517b
 - **LP-de arv.** Soe versioon lahendas iga vooru alguses ühe või kaks lisa-LP-d baasmudelite laadimiseks. Näiteks Norvigi nr 2 puhul oli neid kokku 3 098, külmal versioonil 3 082.
 - **Aegade võrreldavus.** Uuesti tehtud külmad jooksud olid sammu 14 omadest aeglasemad, Norvigi nr 2 puhul 291 s vs 195 s. Põhivalimi kiirendus on arvutatud sammu 14 arhiivi aegade suhtes ja on seetõttu vähem kindel kui raskete laudade samas protsessis mõõdetud suhe.
 
-[Katseraport](lp_warm_benchmark.json) · [Edenemise logi](lp_warm_benchmark_progress.log)
+[Katseraport](results/step17/lp_warm_benchmark.json) · [Edenemise logi](results/step17/lp_warm_benchmark_progress.log)
 
 ### Interpretatsioon
 
@@ -1104,7 +1104,7 @@ Pärast uurivat profiili fikseerisime enne täiskäivitust commit'is `b8c0ae2234
 - **Simplex võtab peaaegu kogu aja.** Rea koostamine, lisamine ja baasi taastamine võtsid kokku umbes 0,2–0,3 s oleku kohta.
 - **Eelsõel oli korrektne.** See ei märkinud üheski olekus nulliks ühtegi ankrut, mille trial-LP mõju oli ümardatult positiivne. Samas leidis see 8–100% tegelikest nullmõjudest ja kulutas oleku kohta 0,5–1,2 s.
 
-**Täiskatse.** [Katseraport](lp_screen_benchmark.json) · [Edenemise logi](lp_screen_benchmark_progress.log)
+**Täiskatse.** [Katseraport](results/step18/lp_screen_benchmark.json) · [Edenemise logi](results/step18/lp_screen_benchmark_progress.log)
 
 | Laud | Soe | Soe + eelsõel | Kiirendus | Vahele jäetud trial-LP-d | LP-sid, soe → eelsõelaga |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1144,7 +1144,7 @@ Samme 17 ja 18 kokku võttes ei vähenda aega märkimisväärselt ei soe käivit
   - `693a948ecd538e349ff97f6177184916566a6299`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja katse töötas ühes protsessis. Ajad sõltuvad masinast ja koormusest. Sammus 17 kestis Norvigi nr 2 soe jooks 184 s, siin 237 s.
 - **Seemned** Põhivalimis skautimisseemned 0–4, rasketel laudadel seeme 0.
-- **Artefaktid** [Profiili kood](profile_lookahead_trials.py) · [Profiil](lp_lookahead_profile.json) · [Eelsõel ja soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_screen_benchmark.py)
+- **Artefaktid** [Profiili kood](profile_lookahead_trials.py) · [Profiil](results/step18/lp_lookahead_profile.json) · [Eelsõel ja soe teostus](lp_lookahead_warm.py) · [Katsekood](lp_screen_benchmark.py)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1187,7 +1187,7 @@ Enne eelregistreerimist tegime ühe koodikontrolli: Tdoku 1106 nr 1, seeme 0.
   - **C (uuriv):** sammu 16 kuus väikseima numbriga eelarvelauda (11, 33, 62, 88, 97 ja 101), seeme 0, eelarve 1 200 s.
 
   Kõik 156 tööd jooksid 14 ühelõimelises protsessis. Peamine kulumõõt on simplex'i iteratsioonide arv. Seinakellaajad on mõõdetud koormuse all ja seetõttu müraga.
-- **Esimene katse katkes.** Ühe sooja trial-LP lahendamine ületas 14-kordse koormuse all sammust 14 päritud 15-sekundilise ajapiiri. Kood käsitles seda kriitilise veana ja peatas kogu benchmark'i. Kuna tulemused kirjutati faili alles lõpus, läks kaotsi umbes 40 minutit arvutust. Alles jäid vaid neli C-valimi kokkuvõtterida. A- ja B-valimi tulemusi selleks hetkeks ei nähtud. [Esimese katse logi](lp_batch_benchmark_attempt1.log)
+- **Esimene katse katkes.** Ühe sooja trial-LP lahendamine ületas 14-kordse koormuse all sammust 14 päritud 15-sekundilise ajapiiri. Kood käsitles seda kriitilise veana ja peatas kogu benchmark'i. Kuna tulemused kirjutati faili alles lõpus, läks kaotsi umbes 40 minutit arvutust. Alles jäid vaid neli C-valimi kokkuvõtterida. A- ja B-valimi tulemusi selleks hetkeks ei nähtud. [Esimese katse logi](results/step19/lp_batch_benchmark_attempt1.log)
 - **Muudatus 1** on commit'ides `3863127f3d37f5cdd5f2075fc6f8ba3bc72e6026` ja `65545236b196d44c42b1deaf84fa258e8f4b891d`:
   - LP ajapiir on 120 s;
   - ühe töö viga salvestatakse tulemusena ja ülejäänud tööd jätkuvad;
@@ -1233,7 +1233,7 @@ Enne eelregistreerimist tegime ühe koodikontrolli: Tdoku 1106 nr 1, seeme 0.
 | batch4 | 1 (nr 33) | 0 | 4 | 1 (nr 88, diagnostika) |
 | adaptive | 1 (nr 62) | 1 (nr 33) | 4 | 0 |
 
-[Katseraport](lp_batch_benchmark.json) · [Tulemused töö kaupa](lp_batch_benchmark.jsonl) · [Edenemise logi](lp_batch_benchmark_progress.log)
+[Katseraport](results/step19/lp_batch_benchmark.json) · [Tulemused töö kaupa](results/step19/lp_batch_benchmark.jsonl) · [Edenemise logi](results/step19/lp_batch_benchmark_progress.log)
 
 ### Interpretatsioon
 
@@ -1326,7 +1326,7 @@ Enne salvestusjooksu fikseerisime commit'is `42ae82d3f64e34aefa4d49c97928f71693f
 
 Parima ankru eelmise vooru koha mediaan oli 14, kvartiilid 3 ja 58. Positiivse mõjuga trial-LP-dest oli 50 iteratsiooni järel alampiir nullist suurem vaid **6,7%-l** (9 390 trial-LP-st).
 
-[Salvestatud skoorid](lp_score_record.jsonl) · [Analüüs](lp_score_stability.json)
+[Salvestatud skoorid](results/step20/lp_score_record.jsonl) · [Analüüs](results/step20/lp_score_stability.json)
 
 ### Interpretatsioon
 
@@ -1407,7 +1407,7 @@ Commit'is `07d429f62d2a47e926e22c8325332d111fb8a214` fikseerisime kaks hüpotees
 
 ### Tulemused
 
-**A-osa.** [Tulemused](lp_activation_part_a.json)
+**A-osa.** [Tulemused](results/step21/lp_activation_part_a.json)
 
 | Tunnus | Aktiveerunud | Nullmudeli keskmine (95% vahemik) | Erinevus |
 | --- | ---: | ---: | --- |
@@ -1429,7 +1429,7 @@ Commit'is `07d429f62d2a47e926e22c8325332d111fb8a214` fikseerisime kaks hüpotees
 
 Paaride arvu juures on oluline segaja. Kõigi nullmõjuga ankrute keskmine oli 9,3, aktiveerunute oma 13,4. Põhjus on selles, et hilisemates voorudes on nii rohkem valitud ankruid kui ka rohkem aktiveerumisi. Vooru sees permuteeriv nullmudel kõrvaldab selle mõju ja jätab järele vaid väikese vastupidise erinevuse.
 
-**B-osa.** [Parandatud kokkuvõte](lp_activation_part_b.json) · [Algne väljund](lp_activation_part_b_raw.json)
+**B-osa.** [Parandatud kokkuvõte](results/step21/lp_activation_part_b.json) · [Algne väljund](results/step21/lp_activation_part_b_raw.json)
 
 | Juhud, 300 + 300 | \(F_c\): 0 → + | \(F_w\): 0 → 0 | \(F_w\): 0 → + | \(F_w\): + → + | \(F_w\): + → 0 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -1473,7 +1473,7 @@ Edasi ei kuhja me uusi ennustajaid. Esmalt mõtleme ümber, mida ankru kasulikku
   - `2531a8069d6e6f1d905827b47a4a521701ab4344`: A-osa, B-osa algne väljund, märgiparandus ja parandatud kokkuvõte.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja SciPy HiGHS kaustast `.deps`. B-osas kasutati 14 töötajat.
 - **Seemned** Permutatsioonid ja valim seemnega 291130, skautimissiht seemnega 0.
-- **Artefaktid** [Analüüsikood](lp_activation_analysis.py) · [Lähteandmed](lp_score_record.jsonl)
+- **Artefaktid** [Analüüsikood](lp_activation_analysis.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
 
 ```powershell
 python lp_activation_analysis.py a --output lp_activation_part_a.json
@@ -1536,7 +1536,7 @@ Neljas olekus 27-st ei olnud ühelgi ankrul positiivset \(\Delta F_w\)-d. Need o
 | M4 kandidaatide vahemikud | 0,00 | 0,00–0,19 | 9% | ei |
 | M5 punktide hajuvus | 0,16 | 0,08–0,28 | 26% | ei |
 
-[Kokkuvõte](lp_utility_metrics.json) · [Kõik ankrud ja mõõdikud oleku kaupa](lp_utility_metrics.jsonl)
+[Kokkuvõte](results/step22/lp_utility_metrics.json) · [Kõik ankrud ja mõõdikud oleku kaupa](results/step22/lp_utility_metrics.jsonl)
 
 ### Interpretatsioon
 
@@ -1572,7 +1572,7 @@ Järgmise sammuna kaalume kahte suunda:
   - `53288b29e85a03b2799f1e47c0661ed03ff356ab`: tulemused.
 - **Keskkond** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps`. Masin oli Intel i7-13700K ja kasutusel 14 töötajat. Kogu jooks kestis umbes 37 minutit.
 - **Seemned** Suunad ja kandidaadid seemnega \(291131+\text{oleku indeks}\). Olekud pärinevad sammu 20 skautimisseemnega 0 trajektooridelt.
-- **Artefaktid** [Katsekood](lp_utility_metrics.py) · [Lähteandmed](lp_score_record.jsonl)
+- **Artefaktid** [Katsekood](lp_utility_metrics.py) · [Lähteandmed](results/step20/lp_score_record.jsonl)
 
 ```powershell
 python -m pip install -r requirements-incremental.txt
@@ -1614,7 +1614,7 @@ Commit'is `2ff1210e8f30e890b9cf9c8c88c6de767d3f8746` fikseerisime kaks hüpotees
 
 ### Tulemused
 
-**A-osa.** [Tulemused](lp_dual_structure_a.json)
+**A-osa.** [Tulemused](results/step23/lp_dual_structure_a.json)
 
 | Tugiridade osakaal / mudeli ridade osakaal | Mediaan | Vahemik | Tõendeid, kus suhe on üle 1 |
 | --- | ---: | --- | ---: |
@@ -1629,7 +1629,7 @@ Commit'is `2ff1210e8f30e890b9cf9c8c88c6de767d3f8746` fikseerisime kaks hüpotees
 - **Kordajate märgid.** Negatiivseid kordajaid oli kõigis tõendites 51–58%.
 - **Tdoku nr 1 viie tõendi tugiankrute kattuvus** jäi Jaccardi sarnasuse järgi vahemikku **0,06–0,25**.
 
-**B-osa.** [Tulemused](lp_dual_structure_b.json)
+**B-osa.** [Tulemused](results/step23/lp_dual_structure_b.json)
 
 | Tunnus | B3 AUC tõendiankrute ennustamisel (257 olekut) | B4 Spearman \(\Delta F_w\)-ga (23 olekut) | B4 top-8 tabavus |
 | --- | ---: | ---: | ---: |
@@ -1701,7 +1701,7 @@ Kasutaja pakkus kaks suunda: 24a vähendab mudelit ja 24b muudab skautimise siht
 
 Baasread jäid alati alles. \(R_1\) ja \(R_2\) on \(R_0\) lõdvendused, seega võib nende valede kandidaatide kaal ainult kasvada. Laudu oli üheksa: Tdoku 1106 nr 1 ja nr 2, Norvig `hardest` nr 2, 3, 6, 7, 8, 10 ja 11. LP ajapiir oli 600 s ja töötajaid 14. Kontrolliks: \(R_0\) ridade arv Tdoku nr 1 puhul oli 48 568, täpselt sama mis sammu 09 täismudelis.
 
-**Tulemused.** [Tulemused](lp_constraint_kinds.json)
+**Tulemused.** [Tulemused](results/step24/lp_constraint_kinds.json)
 
 | Laud | \(R_0\) read · kaal · aeg | \(R_1\) read · kaal · aeg | \(R_2\) read · kaal |
 | --- | --- | --- | --- |
@@ -1751,7 +1751,7 @@ Enne käivitust tegime ainult ühe koodiraja kontrolli `top95` nr 4 peal.
   Kokku oli 117 tööd 14 töötajal.
 - **Käivitusviga.** Käivitasin jooksu esmalt tavalise käsu sees `&`-ga, nii et rakendus seda ei jälginud. Kasutaja märkas, et jooksu pole näha. Protsess töötas siiski ja seda ei katkestatud. Lisasin jälgitava ooteülesande, mis lõppes koos lõpliku tulemuste failiga.
 
-**Tulemused.** [Tulemused](lp_ids_benchmark.json) · [Edenemise logi](lp_ids_benchmark_progress.log)
+**Tulemused.** [Tulemused](results/step24/lp_ids_benchmark.json) · [Edenemise logi](results/step24/lp_ids_benchmark_progress.log)
 
 | Valim | baseline ankruid · tõendeid | `ids` ankruid · tõendeid | `ids_mix` ankruid · tõendeid | Tasased voorud b / ids / mix |
 | --- | --- | --- | --- | --- |
@@ -1829,7 +1829,7 @@ Skript koostas iga lõppmudeli ainult ankrujada põhjal, lahendas ühesus-LP ja 
 
 Kõigi nelja tõendi HiGHS-i duaal ratsionaliseerus otse. Kontrollija kinnitas ka propagatsiooni välistused: 287 välistust laual nr 33 ja 285 laual nr 88. Tingimuslikke välistusi neil laudadel ei olnud. Sammu 15 negatiivsed kontrollid lükkasid laudade nr 33 ja 88 `ids` pakettide puhul tagasi kõik muudetud koopiad.
 
-**Laud nr 88 on seega sõltumatult kinnitatud uus juht, kus astme 2 relaksatsioon otsustab raske Sudoku ühesuse.** Sammudes 16 ja 19 seda lauda lahendada ei õnnestunud. [Tõendid](lp_ids_proofs.json) · [Teostus](export_ids_proofs.py)
+**Laud nr 88 on seega sõltumatult kinnitatud uus juht, kus astme 2 relaksatsioon otsustab raske Sudoku ühesuse.** Sammudes 16 ja 19 seda lauda lahendada ei õnnestunud. [Tõendid](results/step25/lp_ids_proofs.json) · [Teostus](export_ids_proofs.py)
 
 ### 25b · Insenerivõlg
 
@@ -1849,7 +1849,7 @@ Uuesti käivitasime ainult neljanda lahtri `ids_batch2`: `scout_mode="ids"` ja `
 - **H2.** A+B peale vajab see kõige rohkem nii palju simplex'i iteratsioone kui `batch2` (5,67 miljonit) ja kui `ids` (6,63 miljonit).
 - **H3.** Täpne tõend kõigis 33 A+B jooksus.
 
-**Tulemused.** Kõik 39 tööd lõppesid vigadeta. [Tulemused](lp_ids_batch_benchmark.json) · [Edenemise logi](lp_ids_batch_benchmark_progress.log)
+**Tulemused.** Kõik 39 tööd lõppesid vigadeta. [Tulemused](results/step25/lp_ids_batch_benchmark.json) · [Edenemise logi](results/step25/lp_ids_batch_benchmark_progress.log)
 
 | Lahter | A+B iteratsioonid | A+B tõendid | B ankrud | C ankrud | C otsustatud | Otsustatud C-lauad |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -1924,7 +1924,7 @@ Põhimõõdik on täpne ratsionaalne null-duaal („tõestatud“). Teisene mõ�
 - **Lühem eelarve:** jooksu trajektoor sõltub eelarvest ainult peatumisaja kaudu. Seetõttu loeti 400 s tulemus samast jooksust: kas jooks lõppes 400 s jooksul.
 - **Tõendid:** duaal salvestati jooksu ajal. Paketid ehitati siiski uuesti ankrujada põhjal sammu 25 skriptiga, sest sooja mudeli reajärjestus erineb kokkupandud mudeli omast. Skript sai parameetrid `--source` ja `--output`. Vaikimisi käivitus andis sammu 25 faili `lp_ids_proofs.json` baidi haaval sama tulemuse.
 
-**Tulemused.** Kõik 72 tööd lõppesid vigadeta. Kestus oli 1 h 43 min, kell 10:01–11:44. [Tulemused](lp_portfolio_benchmark.json) · [Analüüs](lp_portfolio_analysis.json) · [Edenemise logi](lp_portfolio_benchmark_progress.log)
+**Tulemused.** Kõik 72 tööd lõppesid vigadeta. Kestus oli 1 h 43 min, kell 10:01–11:44. [Tulemused](results/step26/lp_portfolio_benchmark.json) · [Analüüs](results/step26/lp_portfolio_analysis.json) · [Edenemise logi](results/step26/lp_portfolio_benchmark_progress.log)
 
 | Laud | Variant | Aeg | Ankruid | Paarimuutujaid | Iteratsioone | Tulemus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -1947,7 +1947,7 @@ Põhimõõdik on täpne ratsionaalne null-duaal („tõestatud“). Teisene mõ�
 - **H2 leidis kinnitust:** ühend tõestas 5 lauda, `ids` üksi 2.
 - **H3 leidis sellel valimil kinnitust:** võrdse kuluga portfell tõestas 3 lauda, `ids` üksi 2. See oli vastupidine meie C-valimi põhjal tehtud ootusele.
 
-Standardteegi kontrollija kinnitas kõik viis tõendit, ka isoleeritud käivitusega `python -I -S`. Sammu 15 negatiivsed kontrollid lükkasid kõigi viie paketi kõik muudetud koopiad tagasi (PASS). Kõik duaalid ratsionaliseerusid HiGHS-i lahendist otse. [Tõendid](lp_portfolio_proofs.json)
+Standardteegi kontrollija kinnitas kõik viis tõendit, ka isoleeritud käivitusega `python -I -S`. Sammu 15 negatiivsed kontrollid lükkasid kõigi viie paketi kõik muudetud koopiad tagasi (PASS). Kõik duaalid ratsionaliseerusid HiGHS-i lahendist otse. [Tõendid](results/step26/lp_portfolio_proofs.json)
 
 Keskmine ankrute arv oli `ids` puhul 24,3, `ids_batch2` puhul 29,2 ja `batch2` puhul 29,8. Kokku tegid variandid vastavalt 88,3, 72,3 ja 66,1 miljonit simplex'i iteratsiooni. Kuna peaaegu kõik jooksud lõppesid eelarve tõttu, näitavad need arvud pigem läbilaskevõimet kui tõhusust.
 
@@ -2066,12 +2066,12 @@ Kontrollisime kahte eri küsimust. Samm 27a uurib **piisavust**: kas lahendamata
 - **Lahendaja:** HiGHS-i sisepunktimeetod koos crossover'iga, ajapiir 3 600 s laua kohta, 11 ühelõimelist töötajat. Ujukomalahend ja duaal salvestati enne täpse aritmeetika etappi.
 - **Täpne etapp:** duaal ratsionaliseeriti otse. Kui see ei õnnestunud, kasutati sammu 10 ℓ1-taastamist.
 
-**Tulemused.** Kõik 22 lauda lahendati, ajapiiri ei saabunud ühelgi. LP aeg oli 104–1 557 s ja kogu jooks kestis 12:12–12:44. [Tulemused](lp_full_sa2_check.json) · [Edenemise logi](lp_full_sa2_check_progress.log)
+**Tulemused.** Kõik 22 lauda lahendati, ajapiiri ei saabunud ühelgi. LP aeg oli 104–1 557 s ja kogu jooks kestis 12:12–12:44. [Tulemused](results/step27/lp_full_sa2_check.json) · [Edenemise logi](results/step27/lp_full_sa2_check_progress.log)
 
 - **Suurim väärkaal** oli kõigil laudadel vahemikus −1,7·10⁻⁸ … +8,2·10⁻⁸. Suurim väärtus, 8,2·10⁻⁸, oli laual nr 371. **H1 kehtib arvuliselt.** Ka C-valimi lauad nr 11, 97 ja 101, mida ükski otsinguvariant ei lahendanud, said arvulise nulli. Vastunäite kandidaati ei leitud.
 - **Täpset duaali ei saadud ühelgi laual (0/22). H2 lükati ümber.** Täpse aritmeetika etapp lõppes igal laual umbes 33 sekundiga ilma tõendita.
 
-**Uurivad sondid laual nr 196.** Need tehti pärast esimeste tulemuste nägemist ja ei olnud eelregistreeritud. [Sondid](lp_full_sa2_probes.json)
+**Uurivad sondid laual nr 196.** Need tehti pärast esimeste tulemuste nägemist ja ei olnud eelregistreeritud. [Sondid](results/step27/lp_full_sa2_probes.json)
 
 | Sond | Tulemus |
 | --- | --- |
@@ -2110,7 +2110,7 @@ Lõplike ankruhulkade kattuvus (Jaccard) lisati analüüsi kasutaja soovil pära
 - **Seaded:** soe käivitus, ankrupiir 48, LP ajapiiri ei olnud, 1 200 s eelarve jooksu kohta, 14 töötajat. Funktsioonil `run()` on nüüd parameeter `prefix`, mille vaikeväärtus on tühi. Seeme 0 kordas sammu 26 jooksu: 13 ankrut ja 87 s.
 - **Ajamõõtmiste segaja:** 27b esimese umbes 8 minuti jooksul töötas samal ajal üks 27a ℓ1-sondi protsess.
 
-**Tulemused.** Kõik 30 tööd lõppesid vigadeta, kestus 12:44–13:09. [Tulemused](lp_early_choice.json) · [Analüüs](lp_early_choice_analysis.json)
+**Tulemused.** Kõik 30 tööd lõppesid vigadeta, kestus 12:44–13:09. [Tulemused](results/step27/lp_early_choice.json) · [Analüüs](results/step27/lp_early_choice_analysis.json)
 
 | Haru | Tõendeid | Ebaõnnestunud | Tõendi ankrud | Tõendi aeg |
 | --- | ---: | --- | --- | --- |
@@ -2206,7 +2206,7 @@ Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka 
 - **Võrdlused:** sammu 09 prioriteet, mis on sama järjestus, mida kasutas sammus 14 ebaõnnestunud `lookahead_top16`, ja juhusliku top-k oodatav recall.
 - **Amendment 1**, enne ühegi tunnuse või tulemuse nägemist: esimene jooks katkes, sest eelarvelaua viimane voor võib katkeda trial-LP-de keskel ja siis puudub valitud ankur. Sellised voorud jäeti välja. Laua tasemel tekkinud viga salvestatakse nüüd tulemusena, mitte ei katkesta jooksu. Commit `fa98df2f5fe52bc4014e21314670f909fa7fa742`.
 
-**Tulemused.** Analüüsiti 122 vooru. 67 nullmõjuga vooru jäeti välja, samuti katkenud ja ühesusfaasi voorud. Keskmiselt oli vooru kandidaatidest kasulikud **3,8%**, ehk umbes 9 ankrut 230-st. [Tulemused](lp_vector_prefilter.json) · [Tunnused](lp_vector_prefilter_features.npz)
+**Tulemused.** Analüüsiti 122 vooru. 67 nullmõjuga vooru jäeti välja, samuti katkenud ja ühesusfaasi voorud. Keskmiselt oli vooru kandidaatidest kasulikud **3,8%**, ehk umbes 9 ankrut 230-st. [Tulemused](results/step28/lp_vector_prefilter.json) · [Tunnused](results/step28/lp_vector_prefilter_features.npz)
 
 | recall | kNN | prioriteet | juhuslik |
 | --- | ---: | ---: | ---: |
@@ -2220,7 +2220,7 @@ Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka 
 - **H2 lükati ümber:** 0,61 jäi kaugele alla 0,90.
 - **H3 leidis kinnitust:** 0,18 > 0,13.
 
-**Eelregistreerimata uuriv lisa:** recall suurema k korral. [Kõverad](lp_vector_prefilter_curve.json) · [Kood](lp_vector_prefilter_curve.py)
+**Eelregistreerimata uuriv lisa:** recall suurema k korral. [Kõverad](results/step28/lp_vector_prefilter_curve.json) · [Kood](lp_vector_prefilter_curve.py)
 
 | k | 30 | 40 | 60 | 80 | 120 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -2256,7 +2256,7 @@ Eelsõela tasub päris jooksus proovida ainult siis, kui kehtivad nii H1 kui ka 
   - `30b94a7afa48926a067bd5d41249fb31a190c4fc`: tunnused, tulemused ja uurivad kõverad.
 - **Keskkond:** Python 3.12.10 Windowsis, NumPy 2.5.5, SciPy 1.18.1 ja `highspy` 1.16.0 kaustast `.deps` (`PYTHONPATH=.deps`). Tunnuste arvutamine võttis 9 protsessiga mõne minuti, analüüs mõne sekundi.
 - **Seemned:** kirje skautimisseeme 0. Analüüs juhuslikkust ei kasuta.
-- **Artefaktid:** [Katsekood](lp_vector_prefilter.py) · [Sammu 20 kirje](lp_score_record.jsonl)
+- **Artefaktid:** [Katsekood](lp_vector_prefilter.py) · [Sammu 20 kirje](results/step20/lp_score_record.jsonl)
 
 ```powershell
 $env:PYTHONPATH = ".deps"
@@ -2298,7 +2298,7 @@ Selle asemel ehitasime täpse tõendi ise. Kui tõstetud lahend \(x^*\) on täis
 - Klassifikatsioon parandati: vastunäite kandidaadiks loetakse ainult koondunud LP.
 - Ajapiirini jõudnud lauad käivitati hiljem uuesti eraldi väljundfaili: 3 töötajat, ajapiir 10 800 s.
 
-**Tulemused.** [Esimene jooks](lp_full_sa2_exact.json) · [Kordusjooks](lp_full_sa2_exact_rerun.json) · [Edenemine 1](lp_full_sa2_exact_progress.log) · [Edenemine 2](lp_full_sa2_exact_rerun_progress.log)
+**Tulemused.** [Esimene jooks](results/step29/lp_full_sa2_exact.json) · [Kordusjooks](results/step29/lp_full_sa2_exact_rerun.json) · [Edenemine 1](results/step29/lp_full_sa2_exact_progress.log) · [Edenemine 2](results/step29/lp_full_sa2_exact_rerun_progress.log)
 
 | Jooks | Lauad | Tõestatud | Ajapiir | Viga |
 | --- | ---: | ---: | ---: | ---: |
@@ -2311,7 +2311,7 @@ Selle asemel ehitasime täpse tõendi ise. Kui tõstetud lahend \(x^*\) on täis
 - **Tõendi nimetajad** olid kõigil laudadel 10-kohalised.
 - **Laua kogukestus** oli 11 töötaja koormuse all 2 065–3 199 s, kordusjooksus 3 töötajaga 2 487–3 825 s.
 
-**Sõltumatud kontrollid.** Kõik 22 paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`) ja sammu 15 negatiivsed kontrollid. Kõik 22 olid PASS ning muudetud koopiad lükati tagasi kokku 145 korral. Mudelid olid 47 492–59 396 võrrandit ja 23 655–31 008 veergu. [Kontrollija logi](lp_full_sa2_exact_standalone.log) · [Negatiivsed kontrollid](lp_full_sa2_exact_tamper.log)
+**Sõltumatud kontrollid.** Kõik 22 paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`) ja sammu 15 negatiivsed kontrollid. Kõik 22 olid PASS ning muudetud koopiad lükati tagasi kokku 145 korral. Mudelid olid 47 492–59 396 võrrandit ja 23 655–31 008 veergu. [Kontrollija logi](results/step29/lp_full_sa2_exact_standalone.log) · [Negatiivsed kontrollid](results/step29/lp_full_sa2_exact_tamper.log)
 
 **Interpretatsioon.**
 
@@ -2368,11 +2368,11 @@ See on ankrute arvu kumer asendaja. Baasridu ei karistatud. Lahendaja oli HiGHS-
 - iga vooru \(y\) ja \(t\) salvestatakse kohe;
 - voor 0 tehti uuesti.
 
-Esimese katse 36 minutit läksid kaduma. [Esimese katse logi](lp_group_sparse_dual_196_attempt1.log)
+Esimese katse 36 minutit läksid kaduma. [Esimese katse logi](results/step30/lp_group_sparse_dual_196_attempt1.log)
 
 Teel tuli parandada ka üks viga: bashi heredoc muutis `\n` päris reavahetuseks ja skript ei kompileerunud. See parandati enne commit'i.
 
-**Tulemused.** [Tulemused](lp_group_sparse_dual_196.json) · [Edenemine](lp_group_sparse_dual_196_progress.log)
+**Tulemused.** [Tulemused](results/step30/lp_group_sparse_dual_196.json) · [Edenemine](results/step30/lp_group_sparse_dual_196_progress.log)
 
 | Voor | Ankruid \(t_a > 10^{-6}\) | \(t_a > 0{,}1\) | \(t_a > 1\) | LP aeg |
 | --- | ---: | ---: | ---: | ---: |
@@ -2394,7 +2394,7 @@ Kordusjooksu voor 0 kordas esimese katse tulemust, 220 ankrut. **H1 lükati ümb
 
 **Küsimus**, kirja pandud enne jooksu (commit `b8a20da`): kas vahepealsete relaksatsioonide määramatus on koondunud vähestesse suundadesse ja kas see erineb lühikese tõendiga laua nr 219 ning tõenäoliselt pika tõendiga laua nr 196 vahel?
 
-**Metoodika.** Mõlemal laual järgiti sammu 26 `ids`-jooksu ankrujada. Pärast 0, 5, 10, 15 ja 20 ankrut lahendati mudel 32 juhusliku Gaussi sihifunktsiooniga. Isotroopse müra null-mudel oli 32 Gaussi punkti samas ruumis. [Kood](lp_covariance_dimension.py) · [Tulemused](lp_covariance_dimension.json)
+**Metoodika.** Mõlemal laual järgiti sammu 26 `ids`-jooksu ankrujada. Pärast 0, 5, 10, 15 ja 20 ankrut lahendati mudel 32 juhusliku Gaussi sihifunktsiooniga. Isotroopse müra null-mudel oli 32 Gaussi punkti samas ruumis. [Kood](lp_covariance_dimension.py) · [Tulemused](results/step30/lp_covariance_dimension.json)
 
 **Tulemused.**
 
@@ -2410,7 +2410,7 @@ Laual nr 196 langes koguvariatsioon 20 ankru jooksul 11,9-lt 9,7-le.
 
 ### 30c · Kovariatsiooni stabiilsus valimi suuruse järgi (kirjeldav)
 
-**Küsimus**, kirja pandud enne jooksu (commit `9fa1397`): millised kovariatsioonist tuletatud suurused stabiliseeruvad valimi kasvades? Kasutaja tegi ettepaneku mõõta eraldi omavektoreid, alamruumi, kandidaatide skoore ja spektrit. Võrdlesime kahte sõltumatut valimit suurusega n = 16, 32, 64 ja 128. Olekud olid laual nr 219 pärast 0, 5 ja 10 ankrut ning laual nr 196 pärast 0, 10 ja 20 ankrut. Võrdluseks oli isotroopne null-mudel. [Kood](lp_covariance_stability.py) · [Tulemused](lp_covariance_stability.json)
+**Küsimus**, kirja pandud enne jooksu (commit `9fa1397`): millised kovariatsioonist tuletatud suurused stabiliseeruvad valimi kasvades? Kasutaja tegi ettepaneku mõõta eraldi omavektoreid, alamruumi, kandidaatide skoore ja spektrit. Võrdlesime kahte sõltumatut valimit suurusega n = 16, 32, 64 ja 128. Olekud olid laual nr 219 pärast 0, 5 ja 10 ankrut ning laual nr 196 pärast 0, 10 ja 20 ankrut. Võrdluseks oli isotroopne null-mudel. [Kood](lp_covariance_stability.py) · [Tulemused](results/step30/lp_covariance_stability.json)
 
 **Tulemused** (vahemikud olekute üle):
 
@@ -2567,10 +2567,10 @@ Cholesky järjestust ehitatakse ainult siis, kui seletus a leiab kinnitust ning 
 
 **Tulemused.**
 
-- Forum1106 valimis tõendasime täpselt **50/50 laua ühesuse**. Viis lauda sulgusid tingimusliku eliminatsiooniga, 15 said esimese läbimise hõreda tõendi, kaheksa järelkatse hõreda tõendi ja 22 täismudeli tõendi. Nr 62 originaaljooksul säilis 24 ankru järjestus, kuid duaalkordajaid ei salvestatud. Fikseeritud mudeli lahendamisel saime 1470 nullist erinevat kordajat. Uus tõend läbis eraldiseisva kontrolli ning kordajad on [auditi aruandes](audit_forum_certificates.json). Nelja varasema juurkaustas oleva tõendipaketi kontroll läbis samuti.
+- Forum1106 valimis tõendasime täpselt **50/50 laua ühesuse**. Viis lauda sulgusid tingimusliku eliminatsiooniga, 15 said esimese läbimise hõreda tõendi, kaheksa järelkatse hõreda tõendi ja 22 täismudeli tõendi. Nr 62 originaaljooksul säilis 24 ankru järjestus, kuid duaalkordajaid ei salvestatud. Fikseeritud mudeli lahendamisel saime 1470 nullist erinevat kordajat. Uus tõend läbis eraldiseisva kontrolli ning kordajad on [auditi aruandes](results/audit/audit_forum_certificates.json). Nelja varasema juurkaustas oleva tõendipaketi kontroll läbis samuti.
 - Sammu 06 kordus andis salvestatuga identse JSON-i. Kõik 12 varem lahendamata kontroll-lauda määrati täielikult, lisandus 754 kandidaatide välistust ja fikseerus 430 lahtrit. Varased kontrollid kinnitasid 4 × 4 loenduse 13 579 680 üheselt lahenduva vihjekomplekti kohta, 40 baaskatse lauda ning reeglite kontrolli 810 ühikus. Salvestatud 102 242 skautimisvahepunkti hulgas ei olnud ühtegi duaalsihi väärtust, mis oleks lõppoptimumi ületanud üle 1e−7.
 - Sammu 29 `no_strict_dual` võib tekkida duaali kordajate vahemiku ±10 000 tõttu ka siis, kui piiranguta mudelil on range duaal olemas. Väikeses analüütiliselt lahenduvas kontroll-LP-s saime selle kordajapiiriga vaheks 0 ning piiriga ±20 000 vaheks 1. Esialgse JSONL-i kõik kümme tolleaegse `no_strict_dual` märgisega kirjet olid ajapiiriga. See varasem staatuseviga on sammus 29 dokumenteeritud. Kümne ajapiiriga laua kordamine samasse väljundisse jätaks jätkamisloogika tõttu kõik kümme käivitamata. Arhiivis tehti kordus eraldi väljundisse ja täpsed tõendid läbisid auditi.
-- Sammu 20 järjestusanalüüsis arvestati kuut pooleli jäänud vooru, mille puhul kogu kandidaatide hulka polnud hinnatud. Lõpetatud voorudega muutus S1 top-20 range tabamus 54/117 → 54/111 ja S2 top-10 tabamus viigipiiri arvestades 27/128 → 26/122. Sammu 20 otsus kaheastmelist filtrit mitte jätkata püsib. Sammu 28 kNN top-80 leidis vähemalt ühe kasuliku kandidaadi 91,8% voorudest ja hõlmas voorude aritmeetilise keskmisena 51,0% kõigist kasulikest kandidaatidest. Suurema `k` kõvera skript jätab korduskontrolli `valid` filtri rakendamata. Selle artefakti kõik lauad olid kehtivad. [Arvutusaruanne](audit_experiment_diagnostics.json)
+- Sammu 20 järjestusanalüüsis arvestati kuut pooleli jäänud vooru, mille puhul kogu kandidaatide hulka polnud hinnatud. Lõpetatud voorudega muutus S1 top-20 range tabamus 54/117 → 54/111 ja S2 top-10 tabamus viigipiiri arvestades 27/128 → 26/122. Sammu 20 otsus kaheastmelist filtrit mitte jätkata püsib. Sammu 28 kNN top-80 leidis vähemalt ühe kasuliku kandidaadi 91,8% voorudest ja hõlmas voorude aritmeetilise keskmisena 51,0% kõigist kasulikest kandidaatidest. Suurema `k` kõvera skript jätab korduskontrolli `valid` filtri rakendamata. Selle artefakti kõik lauad olid kehtivad. [Arvutusaruanne](results/audit/audit_experiment_diagnostics.json)
 
 **Interpretatsioon.** Täieliku õiguspärase lahendi teostatavus tõendab lahendi olemasolu. Täpselt lubatav duaal piirab valede kandidaatide kogukaalu nulliga ning tõendab ühesust, sest iga teine Sudokut rahuldav lahend annaks teostatava tõste positiivse väärkaaluga. See järeldus kehtib auditeeritud laudade puhul. Nullilise arvulise jäägi, ajapiiri ja piiratud duaalioptimumi põhjal jääb küsimus lahtiseks. Audit ei mõõtnud jõudlust uuesti ega tõesta 9 × 9 üldist piisavust.
 
@@ -2608,7 +2608,7 @@ Mõlemad katsed eelregistreeriti commit'is `e7bdaa2f09262fd822861e184eeb7dee8341
 - **H1.** Vähemalt kahel lühikese tõendiga laual jõuab \(C_{ii}\) täpse tõendini kuni 128 ankruga ja kiiremini kui juhuslik järjestus ja prioriteet.
 - **H2.** Vähemalt ühel pika tõendiga laual jõuab mõni järjestus täpse tõendini kuni 128 ankruga.
 
-[Kood](lp_doubling.py) · [Tulemused](lp_doubling.json) · [Edenemine](lp_doubling_progress.log)
+[Kood](lp_doubling.py) · [Tulemused](results/step31/lp_doubling.json) · [Edenemine](results/step31/lp_doubling_progress.log)
 
 **Kaks disainiviga, mis avastati jooksu ajal ja mida eelregistreeringust ei parandatud:**
 
@@ -2648,7 +2648,7 @@ Mõlemad katsed eelregistreeriti commit'is `e7bdaa2f09262fd822861e184eeb7dee8341
 
 ### 31b · Ümberkaalumise jätk laual nr 196
 
-**Metoodika.** Sammu 30a ümberkaalumist jätkati kasutaja palvel vooru 2 kaaludest, voorud 3–5, koos viimase hulga täpse kontrolliga olenemata selle suurusest. Amendment 2 sammu 30a skriptile, sama commit `e7bdaa2`. [Tulemused](lp_group_sparse_dual_196_cont.json) · [Edenemine](lp_group_sparse_dual_196_cont_progress.log)
+**Metoodika.** Sammu 30a ümberkaalumist jätkati kasutaja palvel vooru 2 kaaludest, voorud 3–5, koos viimase hulga täpse kontrolliga olenemata selle suurusest. Amendment 2 sammu 30a skriptile, sama commit `e7bdaa2`. [Tulemused](results/step31/lp_group_sparse_dual_196_cont.json) · [Edenemine](results/step31/lp_group_sparse_dual_196_cont_progress.log)
 
 **Tulemused.**
 
@@ -2701,7 +2701,7 @@ python -I -S verify_adaptive_certificate.py certificates_forum_sample\forum1106_
 
 **Lahtised küsimused.** Väikseima piisava hulga suurus ja 83 ankruni viinud valiku üldistatavus teistele laudadele.
 
-**Reprodutseeritavus.** Katsetulemuste commit `629f857c617c2b972c7ad558e96e4de24e1fe9c1`. Python 3.12.14, ainult standardteek ja olemasolev tõendipakett. Kontrollis juhuslikkust ei kasutatud. Kõrvutuse allikad [Forum1106](lp_forum_sweep.jsonl) ja [sammu 31b tulemused](lp_group_sparse_dual_196_cont.json).
+**Reprodutseeritavus.** Katsetulemuste commit `629f857c617c2b972c7ad558e96e4de24e1fe9c1`. Python 3.12.14, ainult standardteek ja olemasolev tõendipakett. Kontrollis juhuslikkust ei kasutatud. Kõrvutuse allikad [Forum1106](results/step16/lp_forum_sweep.jsonl) ja [sammu 31b tulemused](results/step31/lp_group_sparse_dual_196_cont.json).
 
 ```powershell
 python -I -S -B verify_adaptive_certificate.py certificates_forum_sample\forum1106_196_groupsparse83_certificate.json
@@ -2718,7 +2718,7 @@ Codex vaatas koodi üle ja leidis neli probleemi. Kontrollisime kõiki nelja koo
 
    Vabade muutujatega LP ei sobinud lahenduseks, sest crossover'ita sisepunktimeetod andis samale mudelile vastuse „lubamatu“. **Parandus:** `strict_slack_dual_robust` suurendab kasti järjest (\(10^4\), \(10^6\), \(10^8\)). Kui ka suurim kast ei anna positiivset \(\delta\)-t, märgitakse tulemus kujul `inconclusive_at_bound`, mitte vastunäitena. Täpse sammu ümardusnimetaja väheneb nüüd automaatselt, et suuremad \(y\) väärtused ei tekitaks int64 ületäitumist. Kõigil 22 sammu 29 laual oli \(\delta \approx 1\), seega nende tulemused ei muutu.
 2. **Korduskäivitus sama väljundiga jättis ajapiiriga tööd vahele.** Neli skripti lugesid JSONL-faili iga kirje lõpetatuks, ka vea ja ajapiiri. Sammus 29 kasutasime kordusjooksuks eraldi väljundit, nii et tulemusi see ei mõjutanud. **Parandus:** uus abimoodul `lp_resume.py`. Iga skript määrab ise, millal töö on lõpetatud, lõpetamata töid käivitatakse uuesti ja lõppväljundisse jääb iga võtme viimane kirje. Kontroll sammu 29 esimese jooksu peal: 12 tõestatud lauda jäetakse vahele ja 10 ajapiiriga lauda käivitatakse uuesti.
-3. **Sammu 20 analüüs luges sisse 6 katkenud vooru.** Kirjes oli trial-LP-dega voore 195, neist 6 katkesid eelarve tõttu enne ankru valimist. Sama vea parandasime sammu 28 jaoks täiendusega, kuid sammu 20 analüüsi see ei jõudnud. **Parandus:** `scored_rounds` jätab need voorud välja. Uus analüüs on failis [lp_score_stability_corrected.json](lp_score_stability_corrected.json); algne fail jääb alles. Näited muutustest:
+3. **Sammu 20 analüüs luges sisse 6 katkenud vooru.** Kirjes oli trial-LP-dega voore 195, neist 6 katkesid eelarve tõttu enne ankru valimist. Sama vea parandasime sammu 28 jaoks täiendusega, kuid sammu 20 analüüsi see ei jõudnud. **Parandus:** `scored_rounds` jätab need voorud välja. Uus analüüs on failis [lp_score_stability_corrected.json](results/step20/lp_score_stability_corrected.json); algne fail jääb alles. Näited muutustest:
    - S1 top-20 range tabamus 46,2% → 48,6%;
    - S2 (m = 10) range tabamus 19,5% → 20,5%;
    - Q1 mediaan 0,608 → 0,598.
@@ -2746,7 +2746,7 @@ Lisaks märkisime juba sammus 31, et nulli lävi \(10^{-9}\) oli failis `lp_doub
 - juhuslik, seemned 0–4;
 - kihistatud juhuslik, seemned 0–2: lahtreid läbitakse juhuslikus tsüklis.
 
-1. osas arvutati iga järjestuse esimese 128 ankru statistika. 2. osas lahendati 128 ankru mudeli skautimis-LP ja, kui punkt oli täisarvuline, ka ühesus-LP. **Piisav** tähendab täisarvulist punkti ja väärkaalu kuni \(10^{-6}\). 2. osa jooksis üksi, 10 töötajaga, kokku 55 tööd ja vigu ei olnud. [Kood](lp_ordering_diagnostic.py) · [1. osa](lp_ordering_diagnostic_stats.json) · [2. osa](lp_ordering_diagnostic_solve.json)
+1. osas arvutati iga järjestuse esimese 128 ankru statistika. 2. osas lahendati 128 ankru mudeli skautimis-LP ja, kui punkt oli täisarvuline, ka ühesus-LP. **Piisav** tähendab täisarvulist punkti ja väärkaalu kuni \(10^{-6}\). 2. osa jooksis üksi, 10 töötajaga, kokku 55 tööd ja vigu ei olnud. [Kood](lp_ordering_diagnostic.py) · [1. osa](results/step32/lp_ordering_diagnostic_stats.json) · [2. osa](results/step32/lp_ordering_diagnostic_solve.json)
 
 **Tulemused, 1. osa** (vahemikud üle viie laua):
 
@@ -2784,7 +2784,7 @@ Ebaõnnestumised väljaspool \(C_{ii}\) kõrget järjestust:
 
 **Korrelatsioon ja piisavus**, kirjeldav analüüs kõigil 55 hulgal: kui \(C_{ii}\) kõrge järjestus välja jätta, on ebaõnnestunud hulkade keskmine \(\lvert\text{corr}\rvert\) 0,115 ja piisavate oma 0,117. **Korrelatsioon ei ennusta piisavust.**
 
-**Eelregistreerimata uuriv lisa.** Kontrollisime, mitu laua 40 väikseima dispersiooniga kandidaadist on igas hulgas. [Kood](lp_ordering_lowvar_check.py) · [Tulemused](lp_ordering_lowvar_check.json)
+**Eelregistreerimata uuriv lisa.** Kontrollisime, mitu laua 40 väikseima dispersiooniga kandidaadist on igas hulgas. [Kood](lp_ordering_lowvar_check.py) · [Tulemused](results/step32/lp_ordering_lowvar_check.json)
 
 - \(C_{ii}\) kõrge: **0** 40-st igal laual;
 - \(C_{ii}\) madal: 40;
@@ -2853,20 +2853,20 @@ Iga mudeli juures lahendati pime skautimis-LP seemnega 0. Tugevuse diagnostikaks
 
 ### Tulemused
 
-**Keskmine ja dispersioon** ([lp_lowvar_meanvar.json](lp_lowvar_meanvar.json)):
+**Keskmine ja dispersioon** ([lp_lowvar_meanvar.json](results/step33/lp_lowvar_meanvar.json)):
 
 - Baasmudelis ei ole ühtegi kandidaati, mille \(\mu > 0{,}9\). Rühm „üks“ on tühi, seega `lowvar_one` = `var_low`.
 - 40 väikseima dispersiooniga kandidaati olid laudadel nr 219, 274 ja 343 kõik rühmas „null“. Laudadel nr 196 ja 218 oli neid rühmas „null“ 34 ja 25.
 - \(C_{ii}\) ja \(\mu(1-\mu)\) Spearmani korrelatsioon oli 0,75–0,88.
 - Madal dispersioon tähendab baasrelaksatsioonis seega peamiselt „peaaegu alati 0“.
 
-**Duaalikaalud** ([lp_lowvar_duals.json](lp_lowvar_duals.json)):
+**Duaalikaalud** ([lp_lowvar_duals.json](results/step33/lp_lowvar_duals.json)):
 
 - **H3 leidis kinnitust kõigil 22 laual.** Ankru duaalmassi \(\sum\lvert y_r\rvert\) ja \(C_{ii}\) Spearmani korrelatsioon oli −0,41 … −0,67. Korrelatsioon \(\mu\)-ga oli nõrgem: −0,21 … −0,46. Täismudeli tõend kasutab seega rohkem väikese dispersiooniga ankruid.
 - **Rühmahõre duaal laual nr 196:** \(t_a\) ja \(C_{ii}\) Spearmani korrelatsioon oli voorudes 0–5 −0,39 … −0,50. Valitud ankrute keskmine dispersioonipersentiil langes ümberkaalumise käigus 0,49-lt 0,36-le.
 - **Lookahead'i hõredad tõendid** (9 tükki) seda nihet ei näita: kasutatud ankrute keskmine persentiil oli 0,40–0,59. Lookahead valib ankruid teistsuguse kriteeriumi järgi.
 
-**Tugevuskõverad, 5 lauda.** 180 tööd, vigu ei olnud. [Tulemused](lp_lowvar_curve.json)
+**Tugevuskõverad, 5 lauda.** 180 tööd, vigu ei olnud. [Tulemused](results/step33/lp_lowvar_curve.json)
 
 Esimene piisav suurus:
 
@@ -2884,7 +2884,7 @@ Esimene piisav suurus:
 - **H1 lükati ümber.** 32 ja 64 ankru juures ei olnud `var_low` järjekindlalt parem. Näiteks laual nr 219 oli 64 juures `var_low` 53,7 ja `var_high` 52,8. Eelis tekib alles 96 ankru juures.
 - **H2 leidis kinnitust 5/5 laual.** 64 ankru juures oli `lowvar_mid` väärkaal 0,0 / 48,6 / 44,7 / 44,7 / 45,3, `lowvar_zero` ja `lowvar_one` oma 53,7 / 54,9–55,0 / 51,0–51,6 / 47,8 / 47,8.
 
-**Üldistus, 9 uut lauda.** 63 tööd, vigu ei olnud. [Tulemused](lp_lowvar_generalize.json)
+**Üldistus, 9 uut lauda.** 63 tööd, vigu ei olnud. [Tulemused](results/step33/lp_lowvar_generalize.json)
 
 | Järjestus ja suurus | Piisav |
 | --- | ---: |
@@ -2977,7 +2977,7 @@ Kummastki valiti 30 lauda, `Random(34).sample`. Hüpoteesid:
 
 ### Tulemused
 
-**30 eelarvelauda.** 60 tööd, vigu ei olnud, kestus 01:16–01:33. [Tulemused](lp_lowvar_pipeline_budget.json) · [Edenemine](lp_lowvar_pipeline_budget_progress.log)
+**30 eelarvelauda.** 60 tööd, vigu ei olnud, kestus 01:16–01:33. [Tulemused](results/step34/lp_lowvar_pipeline_budget.json) · [Edenemine](results/step34/lp_lowvar_pipeline_budget_progress.log)
 
 | Järjestus | Täpne tõend | 64 | 96 | 128 | Kogu aeg laua kohta | Tõendimudel |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -2989,19 +2989,19 @@ Lauad, mille `lowvar_mid` tõestas 64 ankruga: nr 33, 219, 221, 239, 284, 311, 3
 - **H1 leidis kinnitust**: 30/30.
 - **H2 leidis kinnitust**: 28/30 kuni 96 ankruga.
 
-**Norvigi kogud.** 106 lauda, vigu ei olnud, kestus umbes 2 minutit. [Tulemused](lp_lowvar_pipeline_collections.json)
+**Norvigi kogud.** 106 lauda, vigu ei olnud, kestus umbes 2 minutit. [Tulemused](results/step34/lp_lowvar_pipeline_collections.json)
 
 - `top95`: 29 lahendas propagatsioon ja 66 tingimustamine;
 - `hardest`: 3 propagatsioon, 6 tingimustamine ja 2 ahel. Need kaks olid sammu 14 juba tuntud lauad nr 2 ja 6. Mõlemad tõestati 64 ankruga, umbes 22 s.
 - **H3 ja H4 leidsid formaalselt kinnitust**, kuid valim on ainult 2 lauda.
 
-**Tdoku kogud.** 60 lauda, vigu ei olnud, kestus umbes 4 minutit. [Tulemused](lp_lowvar_pipeline_tdoku.json)
+**Tdoku kogud.** 60 lauda, vigu ei olnud, kestus umbes 4 minutit. [Tulemused](results/step34/lp_lowvar_pipeline_tdoku.json)
 
 - `forum_hardest_1905_11+`: 7 lahendas tingimustamine, **23 tõestas ahel**, neist 7 64 ankruga ja 16 96 ankruga. Mediaan 56 s, maksimum 72 s. Tõendimudelid olid 14 304–22 508 rida.
 - `magictour_top1465`: 13 lahendas propagatsioon ja 17 tingimustamine.
 - **H5 leidis kinnitust** (23/23) ja **H6 leidis kinnitust** (100% kuni 96 ankruga).
 
-**Sõltumatud kontrollid.** Kõik 85 uut paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`): 60 eelarvelaualt, 2 Norvigi ja 23 Tdoku laualt. Kolmel paketil, ühel igast kogust, tehti ka sammu 15 negatiivsed kontrollid. Kõik olid PASS ja muudetud koopiad lükati tagasi 21 korral. [Kontrollija logi](lp_lowvar_pipeline_standalone.log) · [Negatiivsed kontrollid](lp_lowvar_pipeline_tamper.log)
+**Sõltumatud kontrollid.** Kõik 85 uut paketti läbisid isoleeritud standardteegi kontrollija (`python -I -S`): 60 eelarvelaualt, 2 Norvigi ja 23 Tdoku laualt. Kolmel paketil, ühel igast kogust, tehti ka sammu 15 negatiivsed kontrollid. Kõik olid PASS ja muudetud koopiad lükati tagasi 21 korral. [Kontrollija logi](results/step34/lp_lowvar_pipeline_standalone.log) · [Negatiivsed kontrollid](results/step34/lp_lowvar_pipeline_tamper.log)
 
 ### Interpretatsioon
 
@@ -3056,7 +3056,7 @@ Replikatsioon oli kirjeldav: laua nr 196 83 ankruga rühmahõre tõend (samm 31b
 
 ### Tulemused
 
-[Tulemused](lp_mechanism.json). Arvutus võttis umbes minuti, üks protsess.
+[Tulemused](results/step35/lp_mechanism.json). Arvutus võttis umbes minuti, üks protsess.
 
 | Mõõdik, 22 täismudeli tõendit, valed ankrud | Vahemik (mediaan) | Laudu suunas |
 | --- | --- | ---: |
@@ -3123,7 +3123,7 @@ python lp_mechanism.py
 
 ### Tulemused
 
-[Tulemused](lp_row_ablation.json) · [Edenemine](lp_row_ablation_progress.log)
+[Tulemused](results/step36/lp_row_ablation.json) · [Edenemine](results/step36/lp_row_ablation_progress.log)
 
 | Variant | Täisarvuline punkt | Piisav | Veerge (mediaan) | Aeg (mediaan) |
 | --- | ---: | ---: | ---: | ---: |
@@ -3182,7 +3182,7 @@ python lp_row_ablation.py
 
 ### Tulemused
 
-[Tulemused](lp_user_puzzle.json) · [Logi](lp_user_puzzle.log) · [Isoleeritud kontroll](lp_user_puzzle_standalone.log)
+[Tulemused](results/step37/lp_user_puzzle.json) · [Logi](results/step37/lp_user_puzzle.log) · [Isoleeritud kontroll](results/step37/lp_user_puzzle_standalone.log)
 
 - **Ühesus.** Lahendusi otsiv loendur leidis täpselt ühe lahendi: `743829156518647932962351748624598371879134265351276489496715823287963514135482697`.
 - **Eeltöötlus.** Propagatsioon eemaldas 301 kandidaati ja tingimustamine veel 3. Lahtiseks jäi 59 lahtrit ja 227 kandidaati.
@@ -3240,7 +3240,7 @@ python lp_user_puzzle.py
 
 ### Tulemused
 
-[Tulemused](lp_row_closure.json) · [Edenemine](lp_row_closure_progress.log)
+[Tulemused](results/step38/lp_row_closure.json) · [Edenemine](results/step38/lp_row_closure_progress.log)
 
 | Variant | Eemaldatud ridade keskmine \(s\) | Eemaldatud ridade keskmine \(h\) | Täisarvuline | Piisav |
 | --- | ---: | ---: | ---: | ---: |
@@ -3317,7 +3317,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 - **Kõige lähem eelkäija on Sherali ja Lee (1996).** Sudoku kandidaadimudel on hulgapartitsioneerimise ülesanne \(Ax=\mathbf{1},\ x\in\{0,1\}^n\). Artikli §3 spetsialiseerib RLT samale ülesandeklassile, sealhulgas ühisest võrrandist tulenevatele nullkorrutistele. §5 soovitab osalist tõstet suure mudeli vältimiseks. Valikusignaal on ühes baasmudeli optimaalses tipupunktis murdarvuliseks jäänud muutujad ja eesmärk see punkt välistada. Projekti `var_low` järjestab kandidaadid 128 juhusliku sihifunktsiooniga LP optimumidest mõõdetud dispersiooni järgi, väikseim enne. Selle konkreetse valikureegli eelkäijat otsing ei leidnud. Ka hilisem RLT lõigete genereerimine kasutab sageli parajasti nähtava punkti rikkumisi. [Sherali ja Lee 1996](https://doi.org/10.1016/0166-218X(95)00060-5) · [Balas, Ceria ja Cornuéjols 1993](https://doi.org/10.1007/BF01581273) · [Bestuzheva, Gleixner ja Achterberg 2024](https://arxiv.org/abs/2211.13545)
 - **Sudoku LP ja ühesus on varasem uurimissuund.** Provan (2009) tõestab teatud reeglitega lahenduvate laudade puhul baasmudeli ühesuse. Dukes ja Nimegeers (2024) uurivad baasmudeli spektrit ja suuremate hõredate Sudoku ülesannete murdarvulist täiendamist. Williams (2026, eeltrükk) võrdleb lahendi leidmist ja ühesuse tõendamist MILP-i ja CP-SAT-iga. Läbivaadatud tööd ei anna projektiga kattuvat raske 9 × 9 valimi SA-2 täpsuse eksperimenti. Algne SA-hierarhia ja täpse ratsionaalse LP lahendamise põhimõtted on varasemad. [Provan 2009](https://doi.org/10.4169/193009709X460822) · [Dukes ja Nimegeers 2024](https://arxiv.org/abs/2310.15279) · [Williams 2026](https://arxiv.org/html/2610.37411v1) · [Sherali ja Adams 1990](https://doi.org/10.1137/0403036) · [Gleixner, Steffy ja Wolter 2016](https://doi.org/10.1287/ijoc.2016.0692)
-- **Dispersioonisignaali eristus.** Juhuslike lineaarsete sihtide kaudu tippude leidmine on tuntud. Isotroopse Gaussi korral kaalub valim tippe nende normaalkoonuste nurkade järgi. Meie skoor eelistab kandidaate, mis neis optimumides vähe muutuvad. Sammu 33 järgi on need sageli nullilähedased ning dispersioon ja \(\mu(1-\mu)\) olid viiel uuritud laual korrelatsioonis 0,75–0,88. Sammus 34 said 55 lauda täpse tõendi kuni 128 ankruga, neist 23 olid eeltöötluse järel lahtised lauad teisest Tdoku kogust. Kaks järjestust andsid algsel 30 eelarvelaual mõlemad 30/30. 85 paketti sisaldavad sama laua kordusi eri järjestustega. [Damle ja Sun 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6393938/) · [Sammu 33 artefakt](lp_lowvar_meanvar.json) · [Sammu 34 kontrollilogi](lp_lowvar_pipeline_standalone.log)
+- **Dispersioonisignaali eristus.** Juhuslike lineaarsete sihtide kaudu tippude leidmine on tuntud. Isotroopse Gaussi korral kaalub valim tippe nende normaalkoonuste nurkade järgi. Meie skoor eelistab kandidaate, mis neis optimumides vähe muutuvad. Sammu 33 järgi on need sageli nullilähedased ning dispersioon ja \(\mu(1-\mu)\) olid viiel uuritud laual korrelatsioonis 0,75–0,88. Sammus 34 said 55 lauda täpse tõendi kuni 128 ankruga, neist 23 olid eeltöötluse järel lahtised lauad teisest Tdoku kogust. Kaks järjestust andsid algsel 30 eelarvelaual mõlemad 30/30. 85 paketti sisaldavad sama laua kordusi eri järjestustega. [Damle ja Sun 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6393938/) · [Sammu 33 artefakt](results/step33/lp_lowvar_meanvar.json) · [Sammu 34 kontrollilogi](results/step34/lp_lowvar_pipeline_standalone.log)
 - **Mitme lahendi puhul on kumera katte kontroll standardne polüeedrigeomeetria.** Uudsuse kandidaat on empiiriline leid, et konkreetsetel mitme lahendiga Sudoku laudadel võib juba osalise või täieliku SA-2 kandidaadiprojektsioon olla täpselt lahendite kumer kate. Sammu 39 vahearuandes oli vaatamise hetkel 8/17 lõpetatud lauda, kõigil jooksu järgi täpsed kontrollid. Praegune aruanne talletab duaali diagnostika ega talleta duaalkordajaid korduskontrolliks. Eeltöötluse eemaldamised vajavad samuti koos väljundiga kontrollitavaid tõendeid. Samm 39 oli pooleli ja selle lõpptulemust selles sissekandes ei hinnatud. [Avis ja Fukuda 1992](https://doi.org/10.1007/BF02293050) · [Sammu 39 kood](lp_multi_solution.py)
 
 **Interpretatsioon.** Kõige paremini piiritletud võimalik panus on mitme juhusliku baasmudeli optimumi põhjal arvutatud madala dispersiooni kasutamine osalise RLT ankrute valikuks koos kontrollitava täpsuse mõõtmisega. Hõreda tõste idee ise on otseselt kaetud varasema tööga. Üksikutel laudadel tõestatud täpsus on kinnitav eksperimentaalne tulemus. Universaalne 9 × 9 väide ja meetodi ülekantavus teistele hulgapartitsioneerimise ülesannetele on lahtised. Sammu 38 ablatsioon toetab stabiilsete partneritega ridade rolli uuritud mudelites. Tõendi täpsem mehhanism vajab eraldi kontrolli.
@@ -3326,7 +3326,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 **Lahtised küsimused.** Võrrelda samal fikseeritud uuel valimil ja võrdse ankrueelarvega `var_low` järjestust ühe baasmudeli tipu murdarvulisuse, juhusliku valiku ning üksnes keskmise \(\mu\) järgi järjestamisega. Hoida tõendi õnnestumine ja aeg eraldi mõõdikutena. Laiendada viiteotsingut varasemate hulgapartitsioneerimise tööde järgnevatele tsitaatidele. Kontrollida sammu 39 lõplike tõendite taasesitatavust väljaspool lahendajat.
 
-**Reprodutseeritavus.** Võrdluse lähtekoodi seis `66bf842aabfc89526eebbcd307e9db72e241d43f`. Märksõnade, allikate ja võrdluste [register](related_work_sources.json) on commit’is `a276415f60030e5ee9edb99886a53fa547cbae81`. Uusi LP-sid ei käivitatud ning käivituskäske, paketiversioone ja uusi juhuseemneid eelotsingul polnud.
+**Reprodutseeritavus.** Võrdluse lähtekoodi seis `66bf842aabfc89526eebbcd307e9db72e241d43f`. Märksõnade, allikate ja võrdluste [register](docs/related_work_sources.json) on commit’is `a276415f60030e5ee9edb99886a53fa547cbae81`. Uusi LP-sid ei käivitatud ning käivituskäske, paketiversioone ja uusi juhuseemneid eelotsingul polnud.
 
 ## 2026-11-30 · 39 · Mitme lahendiga lauad: kõigi lahendite leidmine ja arvu tõestamine ilma hargnemiseta
 
@@ -3369,7 +3369,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 ### Tulemused
 
-[Tulemused](lp_multi_solution.json) · [Edenemine](lp_multi_solution_progress.log)
+[Tulemused](results/step39/lp_multi_solution.json) · [Edenemine](results/step39/lp_multi_solution_progress.log)
 
 | Laud | Tulemus | Arv / võrdlus | Ankrud | dim aff(S) | Jääkvõrrandid | Tahud | Täpsed tõendid | Aeg (s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -3487,4 +3487,4 @@ Kava pakkus kasutaja kirjanduse eelotsingu põhjal. Minu kommentaarid on kirjas 
 - **44 · Redutseerimise tingimused** (Sherali, Smith ja Adams 2000).
 - **45 · Teised hulgapartitsioneerimise ülesanded.**
 - **Täistekstid:** täistekstide allalaadimiseks küsitakse luba eraldi, koos failinime, allika ja suurusega.
-- **Allikad:** Sherali ja Adams (1998); Sherali, Lee ja Kim (2005); Sherali ja Lee (1996); Avis ja Fukuda (1992); Emiris jt (kumera katte oraakliga konstrueerimine); Sherali, Smith ja Adams (2000). Viited on [registris](related_work_sources.json).
+- **Allikad:** Sherali ja Adams (1998); Sherali, Lee ja Kim (2005); Sherali ja Lee (1996); Avis ja Fukuda (1992); Emiris jt (kumera katte oraakliga konstrueerimine); Sherali, Smith ja Adams (2000). Viited on [registris](docs/related_work_sources.json).

@@ -1,4 +1,5 @@
 /.deps/
 /.venv/
 __pycache__/
-/certificates_forum_sample/
+/certificates/forum_sample/
+/results/unsorted/

@@ -1,5 +1,6 @@
 """Paired test of choosing fractional candidates or extending the selected network."""
 
+from paths import artifact
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -54,7 +55,7 @@ def run_case(dataset, line, domains, source):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=artifact)
     args = parser.parse_args()
     source = load(REFERENCE.name)["results"][0]
     frozen = [{int(digit) - 1 for digit in domain} for domain in source["lift"]["domains_after_certified_zeros"]]
