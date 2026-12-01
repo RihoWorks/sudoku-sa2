@@ -1,0 +1,256 @@
+== forum1106_101_minus_20_count_certificate.json
+Verified 288 propagation eliminations, 0 conditional eliminations, 3 exact 30448 × 23068 LP checks: exactly 2 solutions (simplex).
+forum1106_101_minus_20_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_187_minus_64_count_certificate.json
+Verified 286 propagation eliminations, 1 conditional eliminations, 4 exact 22508 × 18003 LP checks: exactly 3 solutions (simplex).
+forum1106_187_minus_64_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Base dual violates a column bound
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_197_minus_0_count_certificate.json
+Verified 290 propagation eliminations, 0 conditional eliminations, 9 exact 45552 × 28303 LP checks: exactly 8 solutions (6-dimensional polytope with 8 facets).
+forum1106_197_minus_0_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No inequality certifies the facet through solutions [1, 3, 4, 5, 6, 7]
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4, 5, 6]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_218_minus_41_count_certificate.json
+Verified 305 propagation eliminations, 2 conditional eliminations, 5 exact 22508 × 16977 LP checks: exactly 4 solutions (simplex).
+forum1106_218_minus_41_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_257_minus_68_count_certificate.json
+Verified 267 propagation eliminations, 0 conditional eliminations, 5 exact 45552 × 32437 LP checks: exactly 4 solutions (simplex).
+forum1106_257_minus_68_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_284_minus_45_count_certificate.json
+Verified 295 propagation eliminations, 0 conditional eliminations, 15 exact 29416 × 20949 LP checks: exactly 8 solutions (simplex).
+forum1106_284_minus_45_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4, 5, 6, 7]
+  drop_affine_side: rejected: Equalities on P do not cut out the affine hull of the solutions
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_284_minus_4_count_certificate.json
+Verified 298 propagation eliminations, 0 conditional eliminations, 5 exact 22120 × 16917 LP checks: exactly 4 solutions (simplex).
+forum1106_284_minus_4_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_311_minus_56_count_certificate.json
+Verified 295 propagation eliminations, 0 conditional eliminations, 3 exact 22508 × 18024 LP checks: exactly 2 solutions (simplex).
+forum1106_311_minus_56_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_318_minus_34_count_certificate.json
+Verified 285 propagation eliminations, 0 conditional eliminations, 4 exact 29932 × 22263 LP checks: exactly 3 solutions (simplex).
+forum1106_318_minus_34_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_318_minus_54_count_certificate.json
+Verified 287 propagation eliminations, 0 conditional eliminations, 8 exact 29932 × 22028 LP checks: exactly 5 solutions (simplex).
+forum1106_318_minus_54_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4]
+  drop_affine_side: rejected: Equalities on P do not cut out the affine hull of the solutions
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_339_minus_62_count_certificate.json
+Verified 278 propagation eliminations, 0 conditional eliminations, 11 exact 43236 × 29784 LP checks: exactly 6 solutions (simplex).
+forum1106_339_minus_62_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4, 5]
+  drop_affine_side: rejected: Equalities on P do not cut out the affine hull of the solutions
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_343_minus_42_count_certificate.json
+Verified 267 propagation eliminations, 0 conditional eliminations, 4 exact 44780 × 30747 LP checks: exactly 3 solutions (simplex).
+forum1106_343_minus_42_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_343_minus_68_count_certificate.json
+Verified 273 propagation eliminations, 1 conditional eliminations, 6 exact 44780 × 29501 LP checks: exactly 5 solutions (simplex).
+forum1106_343_minus_68_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_371_minus_28_count_certificate.json
+Verified 274 propagation eliminations, 0 conditional eliminations, 6 exact 44780 × 30941 LP checks: exactly 5 solutions (simplex).
+forum1106_371_minus_28_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== forum1106_97_minus_37_count_certificate.json
+Verified 296 propagation eliminations, 2 conditional eliminations, 5 exact 29932 × 21722 LP checks: exactly 4 solutions (simplex).
+forum1106_97_minus_37_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: Equalities on P do not cut out the affine hull of the solutions
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Completion is not a Sudoku solution
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Base dual violates a column bound
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
+== nasty_minus_top_left_7_count_certificate.json
+Verified 296 propagation eliminations, 0 conditional eliminations, 6 exact 22896 × 18028 LP checks: exactly 5 solutions (simplex).
+nasty_minus_top_left_7_count_certificate.json: PASS
+  unchanged: accepted
+  bump_check_dual: rejected: Check dual violates a column bound
+  raise_check_bound: rejected: Check dual bound too weak
+  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: rejected: Solutions are missing or repeated
+  swap_count_solution: rejected: Invalid completion
+  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4]
+  drop_affine_side: not applicable
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0
