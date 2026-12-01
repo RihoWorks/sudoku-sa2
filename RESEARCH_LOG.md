@@ -4728,3 +4728,92 @@ Eelregistreering on commit'is `559cdee`. Hüpoteesid ja võrdlusalus on skripti 
 - Kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python lp_multi_solution_lowvar_mid.py`. Lõpetatud JSONL-i korral arvutab sama käsk ainult aruande uuesti.
 - Paketid `certificates/forum_sample/count/<laud>_lowvar_mid_count_*` on Gitist väljas.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned 0–15 valimi sihifunktsioonidele ja 0–127 baaspunktidele.
+
+## 2026-12-01 · 42c · Tingimuslikud välistused tõstetud LP sisse: ümardust pole enam vaja
+
+### Hüpotees
+
+Eelregistreering on commit'is `f827656`. Hüpoteesid on skripti [`lifted_conditioning.py`](experiments/lifted_conditioning.py) docstringis ja räsid failis `docs/preregistration_hashes.txt`.
+
+**Taust: väline audit (2026-12-01).** Tingimuslik läbimine tõendab põhi-LP-s \(x_t\le u<1\) ja eemaldab kandidaadi \(t\), kuna \(x_t\in\{0,1\}\). See on täisarvuline ümardus (Chvátal–Gomory samm). Maatriks \(M\) koostatakse seejärel kitsendatud domeenidel. Seega kontrollis kontrollija ahelat „põhi-LP + ümardus + tõstetud LP ⇒ arv“, mitte seda, et tõstetud LP üksi otsustab.
+
+**Konditsioneerimise lemma (paberil).** Olgu \(z\) täis-SA-2 punkt, milles \(x_t>0\).
+- Vektor \(w=y_{t,\cdot}/x_t\) rahuldab kõiki grupivõrrandeid, sest \(t\) ankrureast tuleb \(\sum_{i\in g}y_{t,i}=x_t\).
+- \(w\ge 0\), \(w_t=1\) ja varem välistatud kandidaatidel on \(w\) null.
+- Seega on \(w\) ringi põhi-LP punkt, mille koordinaat \(t\) on 1. See on vastuolus piiriga \(u<1\).
+- Duaali \(y\) kaudu otse: \((1+\sum y)\,x_t\le 0\) ehk \(x_t=0\).
+
+Lemma kehtib igas tõstetud LP-s, mis sisaldab \(t\) ankruridu kõigi gruppide üle.
+
+- **H1 (peamine).** Kõik 9 tingimuslike välistustega lauda saavad tõstetud paketi, mille kontrollija võtab vastu viiteloendusega. Tõstetud paketis on tugevad domeenid, tühjad tingimuslikud läbimised ja lisaankrud iga sihi jaoks.
+- **H2.** Iga rakendatav võltsing iga tõstetud paketi peal lükatakse tagasi.
+- **Kirjeldav, suunda ei registreeritud:** kontrollvariant ilma sihtridadeta. Kas sihtread olid vajalikud?
+
+### Metoodika
+
+- **Lauad.** Kõik eksporditud paketid, milles on tingimuslikke välistusi (mõõdetud pakettidest enne eelregistreeringut):
+  - 5 vormingu 1 paketti: adaptive, geometry_20 ja kolm lookahead-paketti;
+  - 4 COUNT-lauda 41e `lowvar_mid` pakettidest: #187−64, #218−41, #343−68, #97−37.
+- Ülejäänud 13 COUNT-laual tingimuslikke välistusi **ei ole**. Nende paketid tõendavad juba ilma ümarduseta.
+- **Tõstetud mudel.**
+  - Domeenid: tugeva propagatsiooni omad. Tugev duaal jääb samaks, sest see on puhas LP-argument.
+  - Ankrud: paketi ankrud pluss iga tingimuslik siht.
+  - Kontrollid: `hull_checks` (unikaalsetel laudadel COUNT(1) ehk üks tugikontroll).
+  - Täpsed duaalid nagu 42a eksportijas.
+  - Vorming 2, `"conditional_passes": []`.
+- **Kontrollija** on 42b oma ja muutmata. Tühjade läbimiste korral ehitab ta \(M\) tugevatel domeenidel, nii et ahelas pole ühtki ümardust.
+- **Kontrollvariant:** samad ankrud ilma sihtideta. Võltsingud tehti `check_verifier_tamper.py` abil.
+- 5 töötajat. Suitsutest: Nasty COUNT(1) 96 ankruga ja 3 sihiga, katsevälises kaustas. Tõstetud ja kontrollvariant läbisid mõlemad.
+
+### Tulemused
+
+| Laud | Sihte | Ankrud | Read × veerud | Kontrollvariant |
+| --- | ---: | ---: | --- | --- |
+| adaptive (Tdoku 1106 nr 1) | 28 | 24 → 52 | 12 088 × 10 785 | ✗ |
+| geometry_20 (sama laud) | 28 | 20 → 48 | 11 176 × 10 062 | ✗ |
+| Norvig `hardest` nr 2 | 5 | 16 → 21 | 4 844 × 4 039 | ✗ |
+| Norvig `hardest` nr 6 | 8 | 15 → 23 | 5 380 × 4 656 | ✗ |
+| Tdoku 1106 nr 2 | 6 | 13 → 19 | 4 564 × 4 446 | ✗ |
+| #187−64, COUNT(3) | 1 | 64 → 65 | 15 316 × 13 333 | ✔ |
+| #218−41, COUNT(4) | 2 | 96 → 98 | 22 972 × 17 451 | ✔ |
+| #343−68, COUNT(5) | 1 | 96 → 97 | 22 740 × 19 521 | ✔ |
+| #97−37, COUNT(4) | 2 | 128 → 130 | 30 396 × 22 217 | ✔ |
+
+- **H1 leidis kinnitust.** Kontrollija võttis vastu kõik 9 tõstetud paketti viiteloendusega, väljund „0 conditional eliminations“. Kõik duaalid tulid tõstetud toelt ja sisepunkti tuge ei vajatud. Kontroll võttis 0,2–2,6 s.
+- **H2 leidis kinnitust.** Kõik rakendatavad võltsingud lükati tagasi ja muutmata koopiad läbisid.
+- **Kontrollvariant:**
+  - 4 COUNT-laual (64–128 ankrut) õnnestus ka ilma sihtridadeta. Seal ei teinud ümardus tegelikult tööd.
+  - Kõigil 5 vormingu 1 paketil kontrollvariant ebaõnnestus: duaali LP oli `Infeasible`.
+  - Järelanalüüs, mida ei eelregistreeritud ([`lifted_conditioning_control_bound.py`](experiments/lifted_conditioning_control_bound.py)): ilma sihtridadeta lubab kontroll-LP valedel kandidaatidel kogukaalu **43,6–52,5**. Sihtide suurim kaal optimumis on 0,05–0,57. Need mudelid olid kaugel tihedast. Ümardus tegi neis päriselt tööd ja sihtide ankrureadad asendavad selle täielikult.
+- Viis vormingu 1 tõstetud paketti on kokku 4,3 MB ja asuvad kaustas `certificates/lifted/` (Gitis). Neli COUNT-paketti on kaustas `certificates/forum_sample/count/*_lifted_*` (Gitist väljas).
+
+### Interpretatsioon
+
+- Auditi punkt 1 on nüüd lahendatud **masinkontrolliga**, mitte ainult sõnastusega. Kõigil 22 eksporditud laual on pakett, mille ahelas on ainult LP-duaalid:
+  - 13 COUNT-lauda ilma tingimuslike välistusteta;
+  - 9 tõstetud paketti.
+  Ahel on: tugev propagatsioon (põhi-LP duaal) ja üks hõre SA-2 tõste tugevatel domeenidel.
+- Väide on täpselt järgmine. **Hõre SA-2 relaksatsioon ankruhulgaga \(A\cup T\) tugeva propagatsiooni domeenidel** on lahenditega kooskõlas ja tõendab arvu. Selle read on tõelised SA-2 read, mis on rakendatud kõigile lahenditele.
+- Täis-SA-2 algsetel domeenidel tuleneb sellest paberargumendiga. Tugevalt välistatud kandidaadi \(e\) puhul annab \(e\) ankrurida \(a\) lahtri grupi üle \(y_{a,e}\le x_e=0\). Seda sammu ei ole eraldi masinkontrollitud.
+- Ülejäänud ~220 unikaalse laua kohta, mille paketid pole eksporditud, kehtib väide konditsioneerimise lemma kaudu paberil.
+- Kontrollvariant näitab, et sihtridade „hind“ on väike. Ankruid tuleb juurde 1–28, ridu kuni 2,2 korda rohkem ja need on endiselt väikesed LP-d. Seda tasub kasutada vaikimisi ekspordis.
+
+### Otsused
+
+- Tõstetud paketid on vormingu 1 laudade avaldatud põhitõendid. Vanad paketid jäävad alles ajaloo ja võrdluse jaoks.
+- README väide sõnastatakse täpselt nii, nagu interpretatsioonis kirjas: masinkontrollitud on hõre SA-2 tugevatel domeenidel, paberil on tugevate välistuste tõste ja eksportimata lauad.
+- Konditsioneerimise lemma lisatakse dokumenti `docs/ADAPTIVE_CERTIFICATE.md`.
+
+### Lahtised küsimused
+
+- **Kavandatud (pole tehtud):** täismasinkontroll algsetel domeenidel. Tugevalt välistatud kandidaatide paariveerud tuleb siis nulli suruda. Üks rida iga paari \((e, \text{ankru lahter})\) kohta, kokku kuni sadu ridu.
+- Kas eksportija vaikimisi variant peaks ankurdama sihid kohe (42c moodi)?
+
+### Reprodutseeritavus
+
+- Tulemuste commit `fd9bc56`, eelregistreering ja kood `f827656`.
+- Kaustast `experiments` (`PYTHONPATH="../.deps;.."`):
+  - `python lifted_conditioning.py`;
+  - järelanalüüs `python lifted_conditioning_control_bound.py`.
+- Kontroll: `python -I -S verifier/verify_adaptive_certificate.py certificates/lifted/adaptive_lifted_certificate.json`.
+- Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuslikkust pole: mudel on ankrute järgi deterministlik.
