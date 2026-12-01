@@ -3293,13 +3293,13 @@ The main question: **can we find all solutions and prove their number without a 
 
 **Method.** \(P\) is the relaxation projected onto the candidates and \(S\) is the set of solutions found.
 
-1. **Finding.** LPs with random objectives end at vertices. An integral vertex is a solution. When \(k\) solutions have been found, we search with an LP for a direction in which \(P\) sticks out of \(\operatorname{conv}(S_k)\). The result is either a new vertex or a certificate that there is no such direction.
-2. **Proving the number**, i.e. a proof that \(P \subseteq \operatorname{conv}(S)\). According to the user's clarification the order matters:
+1. **Finding.** LPs with random objectives end at vertices. An integral vertex is a solution. When \(k\) solutions have been found, we search with an LP for a direction in which \(P\) sticks out of \(\mathrm{conv}(S_k)\). The result is either a new vertex or a certificate that there is no such direction.
+2. **Proving the number**, i.e. a proof that \(P \subseteq \mathrm{conv}(S)\). According to the user's clarification the order matters:
    - (a) support: one LP proves that there is no weight outside the union of the solutions;
-   - (b) **affine hull**: for every equation of \(\operatorname{aff}(S)\), its maximum and minimum are proved, except the equations that follow from the group equations. Without this, \(P\) could stick out of \(\operatorname{aff}(S)\) in a direction the facet check does not see;
-   - (c) every facet within \(\operatorname{aff}(S)\), one LP per facet.
+   - (b) **affine hull**: for every equation of \(\mathrm{aff}(S)\), its maximum and minimum are proved, except the equations that follow from the group equations. Without this, \(P\) could stick out of \(\mathrm{aff}(S)\) in a direction the facet check does not see;
+   - (c) every facet within \(\mathrm{aff}(S)\), one LP per facet.
 
-   Every LP gets an exact dual. If \(P \subseteq \operatorname{conv}(S)\), every integral point of \(P\) is one of the elements of \(S\), so there are exactly \(|S|\) solutions.
+   Every LP gets an exact dual. If \(P \subseteq \mathrm{conv}(S)\), every integral point of \(P\) is one of the elements of \(S\), so there are exactly \(|S|\) solutions.
 3. **A fractional vertex** means only that restoring the convex hull with this model did not succeed. It does not mean that the number of solutions cannot be proved with SA-2 (the user's clarification). The set of integral points of \(P\) can still be exactly \(S\).
 4. **Covariance as a diagnostic** (not as a certificate). If there are 5 solutions:
    - a rank above four, when numerically reliable, points to extra degrees of freedom of the relaxation;
@@ -3332,9 +3332,9 @@ The main question: **can we find all solutions and prove their number without a 
 
 ## 2026-11-30 · 39 · Boards with several solutions: finding all solutions and proving their number without branching
 
-**Hypothesis.** Does the SA-2 projection onto the candidates \(P\) equal the convex hull of the solutions \(\operatorname{conv}(S)\) on boards with several solutions? If so, all solutions can be found from the vertices of LPs with random objectives. Their number can be proved with exact duals, without discrete branching. The pre-registration is in commit `316a2af` ([code](experiments/lp_multi_solution.py)), and the planned direction is written above.
+**Hypothesis.** Does the SA-2 projection onto the candidates \(P\) equal the convex hull of the solutions \(\mathrm{conv}(S)\) on boards with several solutions? If so, all solutions can be found from the vertices of LPs with random objectives. Their number can be proved with exact duals, without discrete branching. The pre-registration is in commit `316a2af` ([code](experiments/lp_multi_solution.py)), and the planned direction is written above.
 
-- **H1:** at least 12/17 boards reach, at some model size, the numerical equality \(P = \operatorname{conv}(S)\), where \(|S|\) is the reference count.
+- **H1:** at least 12/17 boards reach, at some model size, the numerical equality \(P = \mathrm{conv}(S)\), where \(|S|\) is the reference count.
 - **H2:** on at least 10/17 boards every final check gets an exact certificate.
 - **H3:** (control, no violation expected) no proved count differs from the reference count.
 
@@ -3351,8 +3351,8 @@ The main question: **can we find all solutions and prove their number without a 
   3. If all vertices are integral, new vertices are searched for in the outward directions of the convex hull. This is done up to 50 times.
   4. Then the checks are made in the order the user required:
      - (a) support;
-     - (b) the equations of \(\operatorname{aff}(S)\) that do not follow from the group equations, each through its min and max;
-     - (c) every facet of \(\operatorname{conv}(S)\) within \(\operatorname{aff}(S)\).
+     - (b) the equations of \(\mathrm{aff}(S)\) that do not follow from the group equations, each through its min and max;
+     - (c) every facet of \(\mathrm{conv}(S)\) within \(\mathrm{aff}(S)\).
 - **Certificate:** every check gets an exact face certificate.
   - The strict-slack dual is computed in the boxes 1e4 → 1e6 → 1e8.
   - The certificate is rounded and repaired exactly in rational numbers.
@@ -3361,7 +3361,7 @@ The main question: **can we find all solutions and prove their number without a 
 - **Parameters:** 5 workers, a board time limit of 5400 s (applies only in the finding phase), an LP time limit of 3600 s.
 - **Amendment 1** (`5b1bd26`):
   - In the first run HiGHS hit the error "Solve error" in the LPs with Gaussian objectives on 3 boards of 5.
-  - Therefore the objectives are now integral, \(\operatorname{rint}(1000\,g)\).
+  - Therefore the objectives are now integral, \(\mathrm{rint}(1000\,g)\).
   - On an IPM error dual simplex is used.
   - The files of the first run are kept under the names `lp_multi_solution_run1*`. All 17 boards were run again.
 - **Stopping:**
@@ -3398,7 +3398,7 @@ The main question: **can we find all solutions and prove their number without a 
   - 14 boards reached a numerical convex hull with the correct count;
   - **no count was wrong**.
 - **H1 was confirmed** (14 ≥ 12), **H2 was confirmed** (13 ≥ 10), **H3 was confirmed**. The unfinished board cannot change the outcome of H1 or H2.
-- **Proved dimensions:** on every proved board \(\dim \operatorname{aff}(S) = |S| - 1\) and the number of facets was \(|S|\). This means that the solutions found are affinely independent and \(\operatorname{conv}(S)\) is a simplex.
+- **Proved dimensions:** on every proved board \(\dim \mathrm{aff}(S) = |S| - 1\) and the number of facets was \(|S|\). This means that the solutions found are affinely independent and \(\mathrm{conv}(S)\) is a simplex.
   - Only board 318−54 had one residual equation that does not follow from the group equations. Its min and max got an exact certificate.
 - **No. 284−45:**
   - The board has 8 solutions, \(\dim = 7\), 3 residual equations and 8 facets. Only 4 facets of 8 got an exact certificate.
@@ -4404,7 +4404,7 @@ Experiment commit b4210ab85f2f45ec91e33efc56063be3c2f4b99f. Commands python -B d
 
 ### Hypothesis
 
-The pre-registration is in commit `ba0d726`. The certificate \(P=\operatorname{conv}(S)\) of the 16 multi-solution boards proved in steps 39 and 41 is exported as a standalone package. The extended standard-library checker concludes from the package itself that there are exactly \(k\) solutions.
+The pre-registration is in commit `ba0d726`. The certificate \(P=\mathrm{conv}(S)\) of the 16 multi-solution boards proved in steps 39 and 41 is exported as a standalone package. The extended standard-library checker concludes from the package itself that there are exactly \(k\) solutions.
 
 - **H1.** All 16 boards get a package, and the checker confirms the reference count for each.
 - **H2.** The tamper controls reject every changed copy, and the format 1 packages still pass the check.
@@ -4444,18 +4444,18 @@ The pre-registration is in commit `ba0d726`. The certificate \(P=\operatorname{c
 | 339−62 | 192 | 6 | 95 | 2 | 11 | 0 | 9,738 s | confirmed, 6.5 s |
 
 - **Check** ([output](results/step42/verify_count.txt)): 15/16 packages were confirmed with the reference count. On three boards (318−54, 339−62, 284−45) branch (b) with residual equations was used for the first time. The package of #284−45, where the dual of 11 checks is on the interior-point support, was confirmed too.
-- **#197−0 was rejected** with the error "Solutions are not affinely independent (only simplex hulls are supported)". The affine hull of the 8 solutions of this board is 6-dimensional, not 7-dimensional. \(\operatorname{conv}(S)\) is a 6-dimensional polytope with 8 vertices and 8 facets, not a simplex. The table of step 39 showed the same: dimension 6, 8 facets.
+- **#197−0 was rejected** with the error "Solutions are not affinely independent (only simplex hulls are supported)". The affine hull of the 8 solutions of this board is 6-dimensional, not 7-dimensional. \(\mathrm{conv}(S)\) is a 6-dimensional polytope with 8 vertices and 8 facets, not a simplex. The table of step 39 showed the same: dimension 6, 8 facets.
 - **Tampers** ([format 2](results/step42/tamper_count.txt), [format 1](results/step42/tamper_format1.txt)): on the 15 confirmed packages every one of the 142 applicable changed copies was rejected. Removing one side of an inequality (`drop_affine_side`) was applicable only on the three boards with residual equations and was rejected on each of them. The format 1 packages (including the demo `geometry_20`) passed the check, and all 35 of their tampers were rejected.
 
 **H1 was formally rejected (15/16). H2 was confirmed.**
 
-**Correction to the log of step 39.** In the results of step 39 I claimed that every proved board had \(\dim\operatorname{aff}(S)=|S|-1\) and that \(\operatorname{conv}(S)\) was a simplex. That was wrong: in the table of the same step #197−0 has dimension 6 and \(|S|=8\). The later summaries saying "all are simplices" are also wrong for this board. The COUNT(8) proof of step 39 itself stays valid, because it used the list of facets, not a simplex assumption. The completeness of that list came from floating-point computation, however, and has not been checked independently.
+**Correction to the log of step 39.** In the results of step 39 I claimed that every proved board had \(\dim\mathrm{aff}(S)=|S|-1\) and that \(\mathrm{conv}(S)\) was a simplex. That was wrong: in the table of the same step #197−0 has dimension 6 and \(|S|=8\). The later summaries saying "all are simplices" are also wrong for this board. The COUNT(8) proof of step 39 itself stays valid, because it used the list of facets, not a simplex assumption. The completeness of that list came from floating-point computation, however, and has not been checked independently.
 
 ### Interpretation
 
 The number of solutions of multi-solution boards is now checkable with only the Python standard library on 15 boards. The checker trusts no label and no LP solver. The exact duals are checked with fractions, and the hull argument is derived from the solutions themselves. The check takes 1–7 seconds, the export up to 3.5 hours.
 
-The rejection of #197−0 is a correct application of the pre-registered scope limit, not a wrong certificate. The package contains all 8 facets. What is missing is a checker argument proving that these facets, together with the affine hull, determine exactly \(\operatorname{conv}(S)\) when it is not a simplex.
+The rejection of #197−0 is a correct application of the pre-registered scope limit, not a wrong certificate. The package contains all 8 facets. What is missing is a checker argument proving that these facets, together with the affine hull, determine exactly \(\mathrm{conv}(S)\) when it is not a simplex.
 
 ### Decisions
 
@@ -4465,7 +4465,7 @@ The rejection of #197−0 is a correct application of the pre-registered scope l
 
 ### Open questions
 
-- **Planned step 42b (not started).** The checker finds all facets of \(\operatorname{conv}(S)\) exactly itself: the hyperplane in the affine hull of every affinely independent subset of \(\dim\) solutions is a facet if all solutions lie on one side of it. For every such facet the checker requires an inequality that is an equality on the solutions of the facet and strict on the others. The simplex case is a special case of this. For #197−0 there are \(\binom{8}{6}=28\) subsets.
+- **Planned step 42b (not started).** The checker finds all facets of \(\mathrm{conv}(S)\) exactly itself: the hyperplane in the affine hull of every affinely independent subset of \(\dim\) solutions is a facet if all solutions lie on one side of it. For every such facet the checker requires an inequality that is an equality on the solutions of the facet and strict on the others. The simplex case is a special case of this. For #197−0 there are \(\binom{8}{6}=28\) subsets.
 - #219−59 is still unproved.
 
 ### Reproducibility
@@ -4513,13 +4513,13 @@ Continues step 42a, where the checker rejected #197−0 because the convex hull 
 
 The pre-registration is in commit `37d9226` (hashes in the file `docs/preregistration_hashes.txt`).
 
-- **H1.** If the checker finds the facets of \(\operatorname{conv}(S)\) exactly itself, it confirms exactly 8 solutions and 8 facets for #197−0. The package and the export are not changed.
+- **H1.** If the checker finds the facets of \(\mathrm{conv}(S)\) exactly itself, it confirms exactly 8 solutions and 8 facets for #197−0. The package and the export are not changed.
 - **H2.** The other 15 packages and all format 1 packages still pass the check. Every applicable tamper is rejected on all 16 packages, including the removal of a facet for #197−0.
 
 ### Method
 
 - **Change of the checker** ([code](verifier/verify_adaptive_certificate.py), description in the file [ADAPTIVE_CERTIFICATE.md](docs/ADAPTIVE_CERTIFICATE.md)). The simplex condition was replaced by a general step:
-  - \(\operatorname{aff}(S)\) is mapped affinely onto \(\mathbb R^d\) using the pivot columns of the direction vectors;
+  - \(\mathrm{aff}(S)\) is mapped affinely onto \(\mathbb R^d\) using the pivot columns of the direction vectors;
   - every affinely independent subset of \(d\) solutions is examined;
   - the hyperplane of a subset is a facet if all solutions lie on one side of it.
   
@@ -4547,9 +4547,9 @@ The pre-registration is in commit `37d9226` (hashes in the file `docs/preregistr
 
 ### Interpretation
 
-#197−0 shows that the partial SA-2 projection can be exactly \(\operatorname{conv}(S)\) even when the hull is not a simplex. On this board 4 facets are not even simplicial (7 vertices in 6-dimensional space). The completeness of the facet list of the COUNT(8) proof of step 39 came from floating-point computation. Now it is checked exactly and independently.
+#197−0 shows that the partial SA-2 projection can be exactly \(\mathrm{conv}(S)\) even when the hull is not a simplex. On this board 4 facets are not even simplicial (7 vertices in 6-dimensional space). The completeness of the facet list of the COUNT(8) proof of step 39 came from floating-point computation. Now it is checked exactly and independently.
 
-Limit of the method: the number of subsets \(\binom{k}{d}\) grows quickly. Currently it is at most 28, but on boards with many solutions it may limit the checker's suitability. In addition the LP projection must be exactly \(\operatorname{conv}(S)\).
+Limit of the method: the number of subsets \(\binom{k}{d}\) grows quickly. Currently it is at most 28, but on boards with many solutions it may limit the checker's suitability. In addition the LP projection must be exactly \(\mathrm{conv}(S)\).
 
 ### Decisions
 

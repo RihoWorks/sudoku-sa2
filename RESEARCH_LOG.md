@@ -3291,13 +3291,13 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 **Meetod.** \(P\) on relaksatsioon projitseerituna kandidaatidele ja \(S\) on leitud lahendite hulk.
 
-1. **Leidmine.** Juhusliku sihiga LP-d lõpetavad tippudes. Täisarvuline tipp on lahend. Kui on leitud \(k\) lahendit, otsime LP-ga suunda, kus \(P\) ulatub \(\operatorname{conv}(S_k)\)-st välja. Tulemus on kas uus tipp või tõend, et sellist suunda ei ole.
-2. **Arvu tõestamine**, ehk tõestus, et \(P \subseteq \operatorname{conv}(S)\). Kasutaja täpsustuse järgi on järjekord oluline:
+1. **Leidmine.** Juhusliku sihiga LP-d lõpetavad tippudes. Täisarvuline tipp on lahend. Kui on leitud \(k\) lahendit, otsime LP-ga suunda, kus \(P\) ulatub \(\mathrm{conv}(S_k)\)-st välja. Tulemus on kas uus tipp või tõend, et sellist suunda ei ole.
+2. **Arvu tõestamine**, ehk tõestus, et \(P \subseteq \mathrm{conv}(S)\). Kasutaja täpsustuse järgi on järjekord oluline:
    - (a) tugi: üks LP tõestab, et lahendite ühendist väljaspool ei ole kaalu;
-   - (b) **afiinne kate**: iga \(\operatorname{aff}(S)\) võrrandi kohta tõestatakse maksimum ja miinimum, välja arvatud need võrrandid, mis tulenevad grupivõrranditest. Ilma selleta võiks \(P\) ulatuda \(\operatorname{aff}(S)\)-st välja suunas, mida tahkude kontroll ei näe;
-   - (c) iga tahk \(\operatorname{aff}(S)\) sees, üks LP tahu kohta.
+   - (b) **afiinne kate**: iga \(\mathrm{aff}(S)\) võrrandi kohta tõestatakse maksimum ja miinimum, välja arvatud need võrrandid, mis tulenevad grupivõrranditest. Ilma selleta võiks \(P\) ulatuda \(\mathrm{aff}(S)\)-st välja suunas, mida tahkude kontroll ei näe;
+   - (c) iga tahk \(\mathrm{aff}(S)\) sees, üks LP tahu kohta.
 
-   Iga LP saab täpse duaali. Kui \(P \subseteq \operatorname{conv}(S)\), on \(P\) iga täisarvuline punkt üks \(S\) elementidest, seega on lahendeid täpselt \(|S|\).
+   Iga LP saab täpse duaali. Kui \(P \subseteq \mathrm{conv}(S)\), on \(P\) iga täisarvuline punkt üks \(S\) elementidest, seega on lahendeid täpselt \(|S|\).
 3. **Murdarvuline tipp** tähendab ainult seda, et kumera katte taastamine selle mudeliga ei õnnestunud. See ei tähenda, et lahendite arvu ei saa SA-2 abil tõestada (kasutaja täpsustus). \(P\) täisarvuliste punktide hulk võib ikkagi olla täpselt \(S\).
 4. **Kovariatsioon diagnostikana** (mitte tõendina). Kui lahendeid on 5, siis:
    - astak üle nelja, kui see on arvuliselt usaldusväärne, viitab relaksatsiooni lisavabadustele;
@@ -3330,9 +3330,9 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 
 ## 2026-11-30 · 39 · Mitme lahendiga lauad: kõigi lahendite leidmine ja arvu tõestamine ilma hargnemiseta
 
-**Hüpotees.** Kas SA-2 projektsioon kandidaatidele \(P\) võrdub mitme lahendiga laudadel lahendite kumera kattega \(\operatorname{conv}(S)\)? Kui jah, saab kõik lahendid leida juhusliku sihiga LP-de tippudest. Nende arvu saab tõestada täpsete duaalidega, ilma diskreetse hargnemiseta. Eelregistreering on commit'is `316a2af` ([kood](experiments/lp_multi_solution.py)) ja kavandatud suund on kirjas eespool.
+**Hüpotees.** Kas SA-2 projektsioon kandidaatidele \(P\) võrdub mitme lahendiga laudadel lahendite kumera kattega \(\mathrm{conv}(S)\)? Kui jah, saab kõik lahendid leida juhusliku sihiga LP-de tippudest. Nende arvu saab tõestada täpsete duaalidega, ilma diskreetse hargnemiseta. Eelregistreering on commit'is `316a2af` ([kood](experiments/lp_multi_solution.py)) ja kavandatud suund on kirjas eespool.
 
-- **H1:** vähemalt 12/17 lauda jõuab mingil mudeli suurusel arvulise võrduseni \(P = \operatorname{conv}(S)\), kus \(|S|\) on võrdlusarv.
+- **H1:** vähemalt 12/17 lauda jõuab mingil mudeli suurusel arvulise võrduseni \(P = \mathrm{conv}(S)\), kus \(|S|\) on võrdlusarv.
 - **H2:** vähemalt 10/17 laual saab iga lõppkontroll täpse tõendi.
 - **H3:** (kontrollkatse, rikkumist ei oodata) ükski tõestatud arv ei erine võrdlusarvust.
 
@@ -3349,8 +3349,8 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
   3. Kui kõik tipud on täisarvulised, otsitakse uusi tippe kumera katte välissuundades. Seda tehakse kuni 50 korda.
   4. Seejärel kontrollitakse kasutaja nõutud järjekorras:
      - (a) tugi;
-     - (b) \(\operatorname{aff}(S)\) võrrandid, mis ei tulene grupivõrranditest, igaüks min ja max kaudu;
-     - (c) iga \(\operatorname{conv}(S)\) tahk \(\operatorname{aff}(S)\) sees.
+     - (b) \(\mathrm{aff}(S)\) võrrandid, mis ei tulene grupivõrranditest, igaüks min ja max kaudu;
+     - (c) iga \(\mathrm{conv}(S)\) tahk \(\mathrm{aff}(S)\) sees.
 - **Tõend:** iga kontroll saab täpse tahu tõendi.
   - Range lõtvusega duaal arvutatakse kastides 1e4 → 1e6 → 1e8.
   - Tõend ümardatakse ja parandatakse täpselt ratsionaalarvudes.
@@ -3359,7 +3359,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
 - **Parameetrid:** 5 töötajat, laua ajapiirang 5400 s (kehtib ainult leidmise faasis), LP ajapiirang 3600 s.
 - **Muudatus 1** (`5b1bd26`):
   - Esimeses jooksus tabas HiGHS-i viga „Solve error“ Gaussi sihtide LP-sid 3 laual 5-st.
-  - Seepärast on sihid nüüd täisarvulised, \(\operatorname{rint}(1000\,g)\).
+  - Seepärast on sihid nüüd täisarvulised, \(\mathrm{rint}(1000\,g)\).
   - IPM-i vea korral kasutatakse duaalset simpleksit.
   - Esimese jooksu failid on säilitatud nimedega `lp_multi_solution_run1*`. Kõik 17 lauda jooksutati uuesti.
 - **Peatamine:**
@@ -3396,7 +3396,7 @@ Põhiküsimus: **kas suudame kõik lahendid leida ja nende arvu tõestada ilma �
   - 14 lauda jõudis arvulise kumera katteni õige arvuga;
   - **ükski arv ei olnud vale**.
 - **H1 leidis kinnitust** (14 ≥ 12), **H2 leidis kinnitust** (13 ≥ 10), **H3 leidis kinnitust**. Lõpetamata laud ei saa H1 ega H2 tulemust muuta.
-- **Tõestatud dimensioonid:** igal tõestatud laual oli \(\dim \operatorname{aff}(S) = |S| - 1\) ja tahkude arv oli \(|S|\). See tähendab, et leitud lahendid on afiinselt sõltumatud ja \(\operatorname{conv}(S)\) on simpleks.
+- **Tõestatud dimensioonid:** igal tõestatud laual oli \(\dim \mathrm{aff}(S) = |S| - 1\) ja tahkude arv oli \(|S|\). See tähendab, et leitud lahendid on afiinselt sõltumatud ja \(\mathrm{conv}(S)\) on simpleks.
   - Ainsana oli laual 318−54 üks jääkvõrrand, mis ei tulene grupivõrranditest. Selle min ja max said täpse tõendi.
 - **Nr 284−45:**
   - Laual on 8 lahendit, \(\dim = 7\), 3 jääkvõrrandit ja 8 tahku. Täpse tõendi said ainult 4 tahku 8-st.
@@ -4402,7 +4402,7 @@ Katse commit b4210ab85f2f45ec91e33efc56063be3c2f4b99f. Käsud python -B demo/bui
 
 ### Hüpotees
 
-Eelregistreering on commit'is `ba0d726`. Sammudes 39 ja 41 tõestatud 16 mitme lahendiga laua tõend \(P=\operatorname{conv}(S)\) eksporditakse iseseisvaks paketiks. Laiendatud standardteegi kontrollija järeldab paketist ise, et lahendeid on täpselt \(k\).
+Eelregistreering on commit'is `ba0d726`. Sammudes 39 ja 41 tõestatud 16 mitme lahendiga laua tõend \(P=\mathrm{conv}(S)\) eksporditakse iseseisvaks paketiks. Laiendatud standardteegi kontrollija järeldab paketist ise, et lahendeid on täpselt \(k\).
 
 - **H1.** Kõik 16 lauda saavad paketi ja kontrollija kinnitab igaühe puhul võrdlusarvu.
 - **H2.** Võltsingukontrollid lükkavad tagasi iga muudetud koopia ja formaadi 1 paketid läbivad kontrolli endiselt.
@@ -4442,18 +4442,18 @@ Eelregistreering on commit'is `ba0d726`. Sammudes 39 ja 41 tõestatud 16 mitme l
 | 339−62 | 192 | 6 | 95 | 2 | 11 | 0 | 9 738 s | kinnitatud, 6,5 s |
 
 - **Kontroll** ([väljund](results/step42/verify_count.txt)): 15/16 paketti kinnitati võrdlusarvuga. Kolmel laual (318−54, 339−62, 284−45) kasutati esimest korda haru (b) koos jääkvõrranditega. #284−45 pakett, kus 11 kontrolli duaal on sisepunkti toel, kinnitati samuti.
-- **#197−0 lükati tagasi** veaga „Solutions are not affinely independent (only simplex hulls are supported)“. Selle laua 8 lahendi afiinne kate on 6-mõõtmeline, mitte 7-mõõtmeline. \(\operatorname{conv}(S)\) on 8 tipu ja 8 tahuga 6-mõõtmeline hulktahukas, mitte simpleks. Sammu 39 tabel näitas sama: dimensioon 6, 8 tahku.
+- **#197−0 lükati tagasi** veaga „Solutions are not affinely independent (only simplex hulls are supported)“. Selle laua 8 lahendi afiinne kate on 6-mõõtmeline, mitte 7-mõõtmeline. \(\mathrm{conv}(S)\) on 8 tipu ja 8 tahuga 6-mõõtmeline hulktahukas, mitte simpleks. Sammu 39 tabel näitas sama: dimensioon 6, 8 tahku.
 - **Võltsingud** ([formaat 2](results/step42/tamper_count.txt), [formaat 1](results/step42/tamper_format1.txt)): 15 kinnitatud paketil lükati tagasi kõik 142 rakendatavat muudetud koopiat. Ühe suuna võrratuse eemaldamine (`drop_affine_side`) oli rakendatav ainult kolmel jääkvõrranditega laual ja lükati igal neist tagasi. Formaadi 1 paketid (sh demo `geometry_20`) läbisid kontrolli ja kõik nende 35 võltsingut lükati tagasi.
 
 **H1 lükati formaalselt ümber (15/16). H2 leidis kinnitust.**
 
-**Parandus sammu 39 logile.** Sammu 39 tulemustes väitsin, et igal tõestatud laual oli \(\dim\operatorname{aff}(S)=|S|-1\) ja \(\operatorname{conv}(S)\) oli simpleks. See oli vale: sama sammu tabelis on #197−0 dimensioon 6 ja \(|S|=8\). Ka hilisemad kokkuvõtted, mille kohaselt „kõik on simpleksid“, on selle laua osas valed. Sammu 39 COUNT(8) tõestus ise jääb kehtima, sest see kasutas tahkude loendit, mitte simpleksi eeldust. Selle loendi täielikkus tuli aga ujukomaarvutusest ega ole iseseisvalt kontrollitud.
+**Parandus sammu 39 logile.** Sammu 39 tulemustes väitsin, et igal tõestatud laual oli \(\dim\mathrm{aff}(S)=|S|-1\) ja \(\mathrm{conv}(S)\) oli simpleks. See oli vale: sama sammu tabelis on #197−0 dimensioon 6 ja \(|S|=8\). Ka hilisemad kokkuvõtted, mille kohaselt „kõik on simpleksid“, on selle laua osas valed. Sammu 39 COUNT(8) tõestus ise jääb kehtima, sest see kasutas tahkude loendit, mitte simpleksi eeldust. Selle loendi täielikkus tuli aga ujukomaarvutusest ega ole iseseisvalt kontrollitud.
 
 ### Interpretatsioon
 
 Mitme lahendiga laudade lahendite arv on nüüd kontrollitav ainult Pythoni standardteegiga 15 laual. Kontrollija ei usalda ühtegi silti ega LP-lahendajat. Täpsed duaalid kontrollitakse murdarvudega ja katte argument järeldatakse lahenditest endist. Kontroll võtab 1–7 sekundit, eksport kuni 3,5 tundi.
 
-#197−0 tagasilükkamine on eelregistreeritud ulatuspiiri õige rakendamine, mitte vale tõend. Pakett sisaldab kõiki 8 tahku. Puudu on kontrollija argument, mis tõestaks, et need tahud koos afiinse kattega määravad täpselt \(\operatorname{conv}(S)\), kui see pole simpleks.
+#197−0 tagasilükkamine on eelregistreeritud ulatuspiiri õige rakendamine, mitte vale tõend. Pakett sisaldab kõiki 8 tahku. Puudu on kontrollija argument, mis tõestaks, et need tahud koos afiinse kattega määravad täpselt \(\mathrm{conv}(S)\), kui see pole simpleks.
 
 ### Otsused
 
@@ -4463,7 +4463,7 @@ Mitme lahendiga laudade lahendite arv on nüüd kontrollitav ainult Pythoni stan
 
 ### Lahtised küsimused
 
-- **Kavandatud samm 42b (mitte alustatud).** Kontrollija leiab ise täpselt kõik \(\operatorname{conv}(S)\) tahud: iga \(\dim\)-elemendilise afiinselt sõltumatu lahendite alamhulga hüpertasand afiinses kattes on tahk, kui kõik lahendid jäävad selle ühele poole. Iga sellise tahu jaoks nõuab kontrollija võrratust, mis on tahu lahenditel võrdus ja ülejäänutel range. Simpleksi juht on selle erijuht. #197−0 puhul on alamhulki \(\binom{8}{6}=28\).
+- **Kavandatud samm 42b (mitte alustatud).** Kontrollija leiab ise täpselt kõik \(\mathrm{conv}(S)\) tahud: iga \(\dim\)-elemendilise afiinselt sõltumatu lahendite alamhulga hüpertasand afiinses kattes on tahk, kui kõik lahendid jäävad selle ühele poole. Iga sellise tahu jaoks nõuab kontrollija võrratust, mis on tahu lahenditel võrdus ja ülejäänutel range. Simpleksi juht on selle erijuht. #197−0 puhul on alamhulki \(\binom{8}{6}=28\).
 - #219−59 jääb endiselt tõestamata.
 
 ### Reprodutseeritavus
@@ -4511,13 +4511,13 @@ Jätkab sammu 42a, kus kontrollija lükkas #197−0 tagasi, sest selle lahendite
 
 Eelregistreering on commit'is `37d9226` (räsid failis `docs/preregistration_hashes.txt`).
 
-- **H1.** Kui kontrollija leiab \(\operatorname{conv}(S)\) tahud ise täpselt, kinnitab ta #197−0 puhul täpselt 8 lahendit ja 8 tahku. Paketti ega eksporti ei muudeta.
+- **H1.** Kui kontrollija leiab \(\mathrm{conv}(S)\) tahud ise täpselt, kinnitab ta #197−0 puhul täpselt 8 lahendit ja 8 tahku. Paketti ega eksporti ei muudeta.
 - **H2.** Ülejäänud 15 paketti ja kõik formaadi 1 paketid läbivad kontrolli endiselt. Kõik rakendatavad võltsingud lükatakse tagasi kõigil 16 paketil, sh tahu eemaldamine #197−0 puhul.
 
 ### Metoodika
 
 - **Kontrollija muudatus** ([kood](verifier/verify_adaptive_certificate.py), kirjeldus failis [ADAPTIVE_CERTIFICATE.md](docs/ADAPTIVE_CERTIFICATE.md)). Simpleksi tingimus asendati üldise sammuga:
-  - \(\operatorname{aff}(S)\) kujutatakse afiinselt ruumi \(\mathbb R^d\) suunavektorite pöördveergude abil;
+  - \(\mathrm{aff}(S)\) kujutatakse afiinselt ruumi \(\mathbb R^d\) suunavektorite pöördveergude abil;
   - kõik \(d\)-elemendilised afiinselt sõltumatud lahendite alamhulgad vaadatakse läbi;
   - alamhulga hüpertasand on tahk, kui kõik lahendid jäävad selle ühele poole.
   
@@ -4545,9 +4545,9 @@ Eelregistreering on commit'is `37d9226` (räsid failis `docs/preregistration_has
 
 ### Interpretatsioon
 
-#197−0 näitab, et osaline SA-2 projektsioon võib olla täpselt \(\operatorname{conv}(S)\) ka siis, kui kate pole simpleks. Sel laual on 4 tahku isegi mittesimpleksilised (7 tippu 6-mõõtmelises ruumis). Sammu 39 COUNT(8) tõestuse tahkude loendi täielikkus tuli ujukomaarvutusest. Nüüd on see täpselt ja iseseisvalt kontrollitud.
+#197−0 näitab, et osaline SA-2 projektsioon võib olla täpselt \(\mathrm{conv}(S)\) ka siis, kui kate pole simpleks. Sel laual on 4 tahku isegi mittesimpleksilised (7 tippu 6-mõõtmelises ruumis). Sammu 39 COUNT(8) tõestuse tahkude loendi täielikkus tuli ujukomaarvutusest. Nüüd on see täpselt ja iseseisvalt kontrollitud.
 
-Meetodi piir: alamhulkade arv \(\binom{k}{d}\) kasvab kiiresti. Praegu on see kuni 28, aga suure lahendite arvuga laudadel võib see piirata kontrollija sobivust. Lisaks peab LP projektsioon olema täpselt \(\operatorname{conv}(S)\).
+Meetodi piir: alamhulkade arv \(\binom{k}{d}\) kasvab kiiresti. Praegu on see kuni 28, aga suure lahendite arvuga laudadel võib see piirata kontrollija sobivust. Lisaks peab LP projektsioon olema täpselt \(\mathrm{conv}(S)\).
 
 ### Otsused
 

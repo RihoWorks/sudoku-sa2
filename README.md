@@ -279,25 +279,25 @@ Sudoku solver cannot find one solution out of five?* So the new goal was to find
 solutions and **prove how many there are**, still without a single discrete branch.
 
 **The idea.** Let $P$ be the SA-2 relaxation projected onto the candidate variables and $S$ the
-set of solutions found. If $P = \operatorname{conv}(S)$, the relaxation is exactly the polytope of
-the solutions. Every integral point of $P$ is then a vertex of $\operatorname{conv}(S)$, i.e. one of
+set of solutions found. If $P = \mathrm{conv}(S)$, the relaxation is exactly the polytope of
+the solutions. Every integral point of $P$ is then a vertex of $\mathrm{conv}(S)$, i.e. one of
 the found solutions, so the board has **exactly $\lvert S\rvert$ solutions**. That is a statement about a
 polytope, and polytopes can be certified with LP duality.
 
 **Finding.** Random-objective LPs end at vertices (IPM with crossover). Integral vertices are
 solutions. Once $k$ solutions are known, we look for a direction in which $P$ sticks out of
-$\operatorname{conv}(S_k)$. Either a new vertex appears, or the check below certifies that there is
+$\mathrm{conv}(S_k)$. Either a new vertex appears, or the check below certifies that there is
 none.
 
 **Proving, in the order the collaborator insisted on:**
 
 1. **Support.** One LP shows that $P$ puts no weight outside the union of the solutions'
    candidates.
-2. **Affine hull first.** If $\operatorname{conv}(S)$ is lower-dimensional, checking its facets is
-   not enough, because $P$ could leave $\operatorname{aff}(S)$ in a direction no facet sees. So
-   every equation of $\operatorname{aff}(S)$ that does not already follow from the Sudoku equations
+2. **Affine hull first.** If $\mathrm{conv}(S)$ is lower-dimensional, checking its facets is
+   not enough, because $P$ could leave $\mathrm{aff}(S)$ in a direction no facet sees. So
+   every equation of $\mathrm{aff}(S)$ that does not already follow from the Sudoku equations
    is proved with a minimum and a maximum LP.
-3. **Facets.** One LP per facet of $\operatorname{conv}(S)$ inside $\operatorname{aff}(S)$.
+3. **Facets.** One LP per facet of $\mathrm{conv}(S)$ inside $\mathrm{aff}(S)$.
 
 Every check has the form "the maximum of $\ell^\top x$ over $P$ is $\beta$". It gets the same kind
 of exact certificate as the uniqueness proofs. Shifting the cost by $\beta$ times one group row
@@ -324,18 +324,18 @@ boards proved, and still 0 wrong counts.
 **Step 41d update.** #219−59 is proved too. Its step 41a failure did not reproduce: all 16
 96-anchor sample LPs of the old ordering solved in about 20 s each. With the `lowvar_mid` ordering
 the hull was reached at **64 anchors**, and COUNT(7) was exported and verified in **343 s** in all.
-That makes **17 of 17** boards proved. 15 of them have a simplex $\operatorname{conv}(S)$; #197−0 and
+That makes **17 of 17** boards proved. 15 of them have a simplex $\mathrm{conv}(S)$; #197−0 and
 #219−59 do not (see below).
 
 - **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
   solutions differ in 32 cells.
 - **Mostly simplices, not always.** On 15 of the 17 proved boards the solutions were affinely
-  independent: $\dim\operatorname{aff}(S) = \lvert S\rvert - 1$, and $\operatorname{conv}(S)$ is a **simplex**
+  independent: $\dim\mathrm{aff}(S) = \lvert S\rvert - 1$, and $\mathrm{conv}(S)$ is a **simplex**
   with $\lvert S\rvert$ facets. The exception is #197−0: its 8 solutions span only 6 dimensions, and
-  $\operatorname{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. #219−59 is the
+  $\mathrm{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. #219−59 is the
   second: 7 solutions in 4 dimensions, 6 facets. (Step 39 claimed
   every proved board was a simplex; its own table showed otherwise. Corrected in step 42a.) The
-  relaxation's polytope was exactly $\operatorname{conv}(S)$ in every case.
+  relaxation's polytope was exactly $\mathrm{conv}(S)$ in every case.
 - **#284−45 is the interesting failure.** It has 8 solutions, $\dim = 7$ and 3 extra affine
   equations. Only 4 of its 8 facets got an exact certificate; the support and affine checks
   found no strict-slack dual ($\delta = 0$ even with a $10^8$ box). Our untested explanation: the
@@ -355,11 +355,11 @@ That makes **17 of 17** boards proved. 15 of them have a simplex $\operatorname{
 
 **Step 42a: standalone COUNT certificates.** All 16 proofs were exported as format 2 packages
 (exact duals for the support, affine and facet inequalities; 90 s – 3.5 h each, about 162 MB in
-total, kept out of Git). The standard-library verifier derives $P \subseteq \operatorname{conv}(S)$
+total, kept out of Git). The standard-library verifier derives $P \subseteq \mathrm{conv}(S)$
 itself and needs 1–8 s per board. The step 42a verifier accepted **15 of 16** with the reference
 count, including #284−45 with its interior-point duals, and rejected #197−0, because it only
-handled simplex hulls. **Step 42b** let the verifier find every facet of $\operatorname{conv}(S)$
-itself in exact arithmetic (all $d$-subsets of the solutions in $\operatorname{aff}(S)$); it now
+handled simplex hulls. **Step 42b** let the verifier find every facet of $\mathrm{conv}(S)$
+itself in exact arithmetic (all $d$-subsets of the solutions in $\mathrm{aff}(S)$); it now
 accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets (and, after step 41d, also
 #219−59). All 151 applicable tampers
 were rejected, and the format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
@@ -598,7 +598,7 @@ the solution.
 - **Step 41: multi-solution boards.** See the step 41 update above: three more counts proved,
   and the support explanation for #284−45 confirmed.
 - **Steps 42a–42b: COUNT certificates for the standalone verifier.** All 16 exported and verified
-  with the standard library; the verifier enumerates the facets of $\operatorname{conv}(S)$ itself,
+  with the standard library; the verifier enumerates the facets of $\mathrm{conv}(S)$ itself,
   so the non-simplex #197−0 is covered too.
 - **Step 41d: #219−59.** The old solver failure did not reproduce; with `lowvar_mid` the board is
   COUNT(7) at 64 anchors in under 6 minutes, so all 17 multi-solution boards are proved and
