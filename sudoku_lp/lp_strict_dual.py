@@ -210,3 +210,62 @@ def exact_certificate(matrix, cost, support, y, denominator=2 ** 32):
     if worst_tight != 0 or (min_loose is not None and min_loose < 0):
         return None, diagnostics
     return [[r, str(v)] for r, v in sorted(dual.items())], diagnostics
+
+
+def independent_tight_columns(matrix, tight):
+    """A maximal linearly independent subset of the columns ``tight`` (pivoted QR of the Gram matrix)."""
+    from scipy.linalg import qr
+
+    sub = matrix[:, tight].tocsc()
+    gram = (sub.T @ sub).toarray().astype(float)
+    _, r, pivots = qr(gram, pivoting=True, mode="economic")
+    diagonal = np.abs(np.diag(r))
+    rank = int((diagonal > diagonal[0] * 1e-9).sum()) if len(diagonal) else 0
+    return np.sort(tight[pivots[:rank]])
+
+
+def zero_dual_certificate(marginals, matrix, rhs, cost, support=None, denominator=2 ** 32):
+    """Exact dual y with matrix^T y <= cost and rhs . y = 0, proving min cost . z = 0 over
+    {z >= 0 : matrix z = rhs}; returns (certificate as [[row, "p/q"], ...] or None, method).
+
+    First the rationalized solver marginals (exact_zero_dual, denominators up to 10^6). That is a
+    heuristic, so if it fails (external audit, 2026-12-01) the strict-slack dual on ``support``
+    (default: every column of zero cost, which holds every optimal point) is rounded to a dyadic
+    grid and corrected exactly on an independent subset of the support columns, as in the 42a
+    exporter. Both results are checked exactly here; None when both fail."""
+    from sudoku_lp.lp_benchmark_external import exact_zero_dual  # local: that module is heavy
+
+    certificate = exact_zero_dual(marginals, matrix, rhs, cost)
+    if certificate is not None:
+        return certificate, "rationalized"
+    cost = np.asarray(cost).astype(np.int64)
+    support = (cost == 0).astype(int) if support is None else np.asarray(support)
+    y, info = strict_slack_dual_robust(matrix, cost.astype(float), support, time_limit=3600)
+    if y is None or info["status"] != "Optimal" or info["delta"] <= 1e-9:
+        return None, "failed"
+    try:
+        tight = independent_tight_columns(matrix, np.flatnonzero(support))
+        transposed = matrix.T.tocsr()
+        column_count = int(np.diff(matrix.tocsc().indptr).max())
+        while float(np.abs(y).max()) * denominator * column_count >= 2.0 ** 62:
+            denominator //= 2
+        scaled = np.rint(y * denominator).astype(np.int64)
+        residual = cost[tight] * denominator - transposed[tight] @ scaled
+        chosen = choose_rows(matrix, tight)
+        correction = exact_solve(matrix[chosen][:, tight].T.tocsr(), [Fraction(int(v), denominator) for v in residual])
+    except RuntimeError:
+        return None, "failed"
+    dual = {int(r): Fraction(int(scaled[r]), denominator) for r in np.flatnonzero(scaled)}
+    for r, z in zip(chosen, correction):
+        dual[int(r)] = dual.get(int(r), Fraction(0)) + z
+    dual = {r: v for r, v in dual.items() if v}
+    common = lcm(*(v.denominator for v in dual.values())) if dual else 1
+    numerators = {r: v.numerator * (common // v.denominator) for r, v in dual.items()}
+    csc = matrix.tocsc()
+    for j in range(matrix.shape[1]):
+        start, end = csc.indptr[j], csc.indptr[j + 1]
+        if sum(int(v) * numerators.get(int(r), 0) for r, v in zip(csc.indices[start:end], csc.data[start:end])) > int(cost[j]) * common:
+            return None, "failed"
+    if sum(numerators.get(r, 0) * int(b) for r, b in enumerate(rhs)) != 0:
+        return None, "failed"
+    return [[r, str(v)] for r, v in sorted(dual.items())], "strict_slack"

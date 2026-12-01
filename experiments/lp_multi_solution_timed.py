@@ -87,9 +87,9 @@ def run_size(rows, order, k, started):
         cost = np.concatenate((gauss, np.zeros(len(pairs))))
         x = timed_solve(cost, model, record, "sample").x[:n]
         record["lp_calls"] += 1
-        r = np.round(x)
-        if np.allclose(x, r, atol=ms.TOL, rtol=0):
-            solutions[tuple(r.astype(int))] = True
+        r = ms.rounded_point(rows, x)  # group check added after the external audit
+        if r is not None:
+            solutions[tuple(r)] = True
         else:
             record.update(outcome="fractional_vertex_in_sample", sample_seed=seed, sampled_solutions=len(solutions))
             return record, None
@@ -107,8 +107,8 @@ def run_size(rows, order, k, started):
             record["lp_calls"] += 1
             if result.fun < beta - ms.TOL * max(1, np.abs(cost_c).max()):
                 x = result.x[:n]
-                r = np.round(x)
-                if np.allclose(x, r, atol=ms.TOL, rtol=0) and any(np.array_equal(r.astype(int), s) for s in S):
+                r = ms.rounded_point(rows, x)
+                if r is not None and any(np.array_equal(r, s) for s in S):
                     record["duplicate_vertices"] += 1  # noise: the vertex is already in S
                     continue
                 violated = (kind, x)
@@ -117,9 +117,9 @@ def run_size(rows, order, k, started):
             record.update(outcome="hull_numerical", solutions=len(S), **shape)
             return record, (model, S, checks)
         x = violated[1]
-        r = np.round(x)
-        if np.allclose(x, r, atol=ms.TOL, rtol=0):
-            S.append(r.astype(int))
+        r = ms.rounded_point(rows, x)
+        if r is not None:
+            S.append(r)
         else:
             record.update(outcome="fractional_vertex_in_check", check=violated[0], solutions=len(S))
             return record, None

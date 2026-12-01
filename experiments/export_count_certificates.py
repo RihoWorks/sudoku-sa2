@@ -17,16 +17,17 @@ What the package proves, and how the verifier argues (all arithmetic exact):
   3. The k listed solutions are distinct Sudoku completions of the givens.
   4. Each check i is an inequality c_i . x >= beta_i on the candidates with a dual y_i:
      M^T y_i <= (c_i, 0) column by column and b . y_i >= beta_i. Then c_i . x >= beta_i on P.
-  5. The verifier itself (not the package) derives P subset conv(S), for affinely independent S:
+  5. The verifier itself (not the package) derives P subset conv(S):
      (a) a support check (-1 outside U = union of the solution supports, beta 0) gives x = 0
          outside U;
-     (b) the group rows of M and the checks that hold in both directions (equalities), restricted
-         to U, must have rank |U| - (k - 1); with S affinely independent this system cuts out
-         exactly aff(S), so every x in P is x = sum lambda_j s_j with sum lambda_j = 1;
-     (c) for every solution s_i some check is tight on all other solutions and strict on s_i;
-         it gives lambda_i >= 0.
+     (b) with d = dim aff(S), the group rows of M and the checks that hold in both directions
+         (equalities), restricted to U, must have rank |U| - d; this system then cuts out exactly
+         aff(S);
+     (c) the verifier enumerates the facets of conv(S) itself (step 42b, exact arithmetic) and
+         needs, for every facet, a check that is tight exactly on the solutions of that facet.
      Hence P subset conv(S), and a 0/1 point of conv(S) of 0/1 vectors is one of them. So the
-     Sudoku has exactly k solutions. Boards whose conv(S) is not a simplex are rejected (scope).
+     Sudoku has exactly k solutions. (Updated after step 42b: the step 42a verifier only accepted
+     simplices, rank |U| - (k - 1); see docs/ADAPTIVE_CERTIFICATE.md.)
 The verifier never trusts the "kind" labels, the solution order or the check order.
 
 Method of the export (decided before the run):
@@ -82,13 +83,13 @@ from scipy.optimize import linprog  # noqa: E402
 import lp_multi_solution as ms  # noqa: E402
 from lp_lifted_support import SUPPORT_TOL, interior_point  # noqa: E402
 from sudoku_lp.export_adaptive_certificate import write_matrix  # noqa: E402
-from sudoku_lp.lp_benchmark_external import exact_zero_dual  # noqa: E402
 from sudoku_lp.lp_experiment import propagate  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, build_matrix, completions  # noqa: E402
 from sudoku_lp.lp_experiment_quadratic_9x9 import candidate_list, project_by_conditioning  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
-from sudoku_lp.lp_strict_dual import choose_rows, exact_solve, strict_slack_dual_robust  # noqa: E402
+from sudoku_lp.lp_strict_dual import (choose_rows, exact_solve, strict_slack_dual_robust,  # noqa: E402
+                                     zero_dual_certificate)
 from lp_user_puzzle import PUZZLES  # noqa: E402
 
 FOLDER = CERTIFICATES / "forum_sample" / "count"
@@ -122,7 +123,7 @@ def preprocessing_certificates(givens_text):
     result = linprog(objective, A_eq=ordinary, b_eq=ordinary_rhs, method="highs")
     if not result.success or abs(result.fun) > 1e-8:
         raise RuntimeError("Strong propagation does not have a zero LP bound")
-    strong_dual = exact_zero_dual(result.eqlin.marginals, ordinary, ordinary_rhs, objective)
+    strong_dual, _ = zero_dual_certificate(result.eqlin.marginals, ordinary, ordinary_rhs, objective)
     if strong_dual is None:
         raise RuntimeError("Could not reconstruct the exact strong propagation certificate")
     conditioning = []
@@ -237,6 +238,7 @@ def job(task, folder=FOLDER, ordering="var_low", stem=None):
             record["seconds"] = perf_counter() - t
             records.append(record)
             if dual is None:
+                out["check_records"] = records  # kept for diagnosis (added after step 41e)
                 raise RuntimeError(f"No exact dual for a {kind} check")
             exported.append({"kind": kind, "beta": int(beta),
                              "cost": [[j, int(v)] for j, v in enumerate(cost_c) if v],

@@ -1,15 +1,94 @@
-"""Verify the exported Sudoku proof with only the Python standard library."""
+"""Verify the exported Sudoku proof with only the Python standard library.
+
+Exit status: 0 VALID (the claim is proved), 1 INVALID (the package or its proof is malformed or
+wrong: every such case raises ValueError), 2 ERROR (an unexpected exception, i.e. a bug in this
+verifier; the package is then neither accepted nor rejected).
+"""
 
 from fractions import Fraction
 from itertools import combinations
 import json
 from pathlib import Path
+import re
 import sys
+import traceback
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+RATIONAL = re.compile(r"-?[0-9]+(/[0-9]+)?")
+
+
+def is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def int_list(value, size=None):
+    return isinstance(value, list) and (size is None or len(value) == size) and all(is_int(v) for v in value)
+
+
+def rational_text(text):
+    """An exact rational written as "p" or "p/q" with q > 0 (no floats, no zero denominator)."""
+    if not isinstance(text, str) or RATIONAL.fullmatch(text) is None:
+        return False
+    _, slash, denominator = text.partition("/")
+    return not slash or int(denominator) > 0
+
+
+def dual_entries(value):
+    """A sparse dual: [[row, "p/q"], ...] with integer rows."""
+    return isinstance(value, list) and all(
+        isinstance(entry, list) and len(entry) == 2 and is_int(entry[0]) and rational_text(entry[1])
+        for entry in value)
+
+
+def file_name(value):
+    return isinstance(value, str) and value != "" and Path(value).name == value and value not in (".", "..")
+
+
+def check_schema(proof):
+    """Every field the verifier reads must have the expected type, so that a malformed package is
+    rejected with ValueError before any arithmetic (and never crashes with another exception)."""
+    require(isinstance(proof, dict), "Package is not a JSON object")
+    version = proof.get("format_version")
+    require(is_int(version) and version in (1, 2), "Unsupported certificate format")
+    common = ["givens", "strong_domains", "strong_dual", "conditional_passes", "base_matrix", "matrix",
+              "projection_columns", "pair_columns", "rows", "rhs"]
+    extra = ["solution", "objective", "dual"] if version == 1 else ["claim", "solutions", "checks"]
+    missing = [key for key in common + extra if key not in proof]
+    require(not missing, f"Missing fields: {missing}")
+    require(isinstance(proof["givens"], str), "Invalid givens")
+    require(isinstance(proof["strong_domains"], list) and all(int_list(d) for d in proof["strong_domains"]),
+            "Invalid strong domains")
+    require(dual_entries(proof["strong_dual"]), "Invalid strong dual")
+    passes = proof["conditional_passes"]
+    require(isinstance(passes, list) and all(
+        isinstance(batch, list) and all(isinstance(step, dict) and int_list(step.get("candidate"), 2)
+                                        and dual_entries(step.get("dual")) for step in batch)
+        for batch in passes), "Invalid conditional passes")
+    require(file_name(proof["base_matrix"]) and file_name(proof["matrix"]), "Invalid matrix file name")
+    require(isinstance(proof["projection_columns"], list) and all(int_list(c, 2) for c in proof["projection_columns"]),
+            "Invalid projection columns")
+    require(isinstance(proof["pair_columns"], list) and all(int_list(c, 2) and c[0] < c[1] for c in proof["pair_columns"]),
+            "Invalid pair columns (each must be [a, b] with integers a < b)")
+    require(isinstance(proof["rows"], list) and all(
+        isinstance(row, list) and len(row) == 2 and (row[0] is None or is_int(row[0])) and is_int(row[1])
+        for row in proof["rows"]), "Invalid rows")
+    require(int_list(proof["rhs"]), "Invalid right-hand side")
+    if version == 1:
+        require(isinstance(proof["solution"], str), "Invalid solution")
+        require(int_list(proof["objective"]), "Invalid objective")
+        require(dual_entries(proof["dual"]), "Invalid lift dual")
+    else:
+        require(isinstance(proof["solutions"], list) and all(isinstance(s, str) for s in proof["solutions"]),
+                "Invalid solutions")
+        require(isinstance(proof["checks"], list) and all(
+            isinstance(c, dict) and is_int(c.get("beta")) and dual_entries(c.get("dual"))
+            and isinstance(c.get("cost"), list) and all(int_list(e, 2) for e in c["cost"])
+            for c in proof["checks"]), "Invalid checks")
 
 
 def groups_for(cell, digit):
@@ -65,6 +144,7 @@ def check_preprocessing(proof, base_path):
 
 
 def read_matrix(path):
+    require(path.is_file(), f"Matrix file {path.name} is missing")
     with path.open(encoding="ascii") as stream:
         require(stream.readline().strip() == "%%MatrixMarket matrix coordinate integer general", "Invalid matrix format")
         height, width, count = map(int, stream.readline().split())
@@ -264,7 +344,7 @@ def verify_count(proof, path, domains, propagated, conditioned):
 
 def verify(path):
     proof = json.loads(path.read_text(encoding="utf-8"))
-    require(proof["format_version"] in (1, 2), "Unsupported certificate format")
+    check_schema(proof)
     if proof["format_version"] == 2:
         domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
         verify_count(proof, path, domains, propagated, conditioned)
@@ -298,5 +378,20 @@ def verify(path):
     print(f"Verified {propagated} propagation eliminations, {conditioned} conditional eliminations, and the exact {height} × {width} LP proof.")
 
 
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "certificates" / "adaptive_certificate.json"
+    try:
+        verify(path)
+    except ValueError as error:
+        print(f"INVALID: {error}")
+        return 1
+    except Exception:  # not a verdict on the package: a verifier bug, reported as such
+        traceback.print_exc()
+        print("ERROR: the verifier failed unexpectedly; the package is neither accepted nor rejected")
+        return 2
+    print("VALID")
+    return 0
+
+
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "certificates" / "adaptive_certificate.json")
+    sys.exit(main())

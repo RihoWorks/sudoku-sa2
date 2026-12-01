@@ -458,6 +458,30 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 All 85 packages from step 34 pass the isolated standard-library verifier; tamper checks reject
 the corrupted copies.
 
+### What is exact and what is measured
+
+An external audit (December 2026) asked us to separate these clearly.
+
+- **Exact:** every certificate package. A package is accepted only if the standard-library
+  verifier checks all of its duals in exact arithmetic. That holds whatever machine produced it.
+- **Numerical only:** statements that a model is *not* exact at some size, such as "fractional
+  vertex at 64 anchors" or "#219−59 never reached the hull with `var_low`". They rest on a vertex
+  returned by IPM with crossover. We did not store exact witnesses for them; a tool for this exists
+  (`exact_witness`) but the multi-solution pipeline does not call it. So the anchor counts at which
+  a board is first proved are upper bounds that are certified. The failures at smaller sizes are
+  measurements. In step 39, #219−59 did not even end with a fractional vertex: its simplex
+  fallback hit the 3600 s limit.
+- **Machine-dependent:** LP time limits are wall-clock (15 s per LP in the look-ahead and adaptive
+  experiments, 3600 s for fallbacks, 5–6 h per board), and runs used 5 parallel workers. Rates,
+  anchor counts and "flat round" counts can therefore shift with hardware and load. 17 recorded LP
+  results in steps 8, 11 and 24 ended at a time limit. On an LP failure the look-ahead code stops
+  the whole run, while the adaptive code stops that board and records the status.
+- **Certified rates and the rationalization heuristic:** early steps built exact duals only by
+  rounding the solver's marginals to denominators up to $10^6$. If that failed, the board counted
+  as numerically solved but uncertified. The final pipeline (step 34 onwards) and the exporters
+  fall back to the strict-slack dual with an exact correction, which does not depend on that
+  heuristic.
+
 ---
 
 ## 6. What did not work, and why

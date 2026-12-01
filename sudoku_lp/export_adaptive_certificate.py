@@ -12,12 +12,12 @@ import json
 import numpy as np
 from scipy.optimize import linprog
 
-from sudoku_lp.lp_benchmark_external import exact_zero_dual
 from sudoku_lp.lp_experiment import propagate
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, build_matrix, candidate_label
 from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows, exact_feasible
 from sudoku_lp.lp_experiment_quadratic_9x9 import candidate_list, project_by_conditioning
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains
+from sudoku_lp.lp_strict_dual import zero_dual_certificate
 
 
 LOOKAHEAD_SOURCES = {("norvig_hardest", 2): "lp_external_hardest_line2_reduced.json",
@@ -46,7 +46,7 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
     result = linprog(objective, A_eq=ordinary, b_eq=ordinary_rhs, method="highs")
     if not result.success or abs(result.fun) > 1e-8:
         raise RuntimeError("Strong propagation does not have a zero LP bound")
-    strong_dual = exact_zero_dual(result.eqlin.marginals, ordinary, ordinary_rhs, objective)
+    strong_dual, _ = zero_dual_certificate(result.eqlin.marginals, ordinary, ordinary_rhs, objective)
     if strong_dual is None:
         raise RuntimeError("Could not reconstruct the exact strong propagation certificate")
     conditioning = []

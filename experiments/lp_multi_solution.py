@@ -326,6 +326,19 @@ def solve(cost, model, record):
         return result
 
 
+def rounded_point(rows, x):
+    """Integral rounding of an LP point, or None if fractional. A rounded point must satisfy every
+    group equation (each active cell/row/column/box holds exactly one candidate); this cheap check
+    was added after an external audit (before, only certify/export checked the solutions)."""
+    r = np.round(x)
+    if not np.allclose(x, r, atol=TOL, rtol=0):
+        return None
+    r = r.astype(int)
+    if any(sum(int(r[i]) for i in group) != 1 for group in rows.groups):
+        raise RuntimeError("Rounded LP point violates a group equation")
+    return r
+
+
 def run_size(rows, order, k, started, out):
     n = len(rows.candidates)
     model = rows.assemble(keys_for(rows, order[:k]))
@@ -339,9 +352,9 @@ def run_size(rows, order, k, started, out):
         x = solve(cost, model, record).x[:n]
         record["lp_calls"] += 1
         samples.append(x)
-        r = np.round(x)
-        if np.allclose(x, r, atol=TOL, rtol=0):
-            solutions[tuple(r.astype(int))] = True
+        r = rounded_point(rows, x)
+        if r is not None:
+            solutions[tuple(r)] = True
         else:
             fractional.add(tuple(np.round(x, 6)))
     pts = np.array(samples)
@@ -369,9 +382,9 @@ def run_size(rows, order, k, started, out):
             record.update(outcome="hull_numerical", solutions=len(S), **shape)
             return record, (model, S, checks)
         x = violated[1]
-        r = np.round(x)
-        if np.allclose(x, r, atol=TOL, rtol=0):
-            S.append(r.astype(int))
+        r = rounded_point(rows, x)
+        if r is not None:
+            S.append(r)
         else:
             record.update(outcome="fractional_vertex_in_check", check=violated[0], solutions=len(S))
             return record, None

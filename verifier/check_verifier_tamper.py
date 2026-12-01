@@ -1,7 +1,9 @@
 """Negative controls: the standard-library verifier must reject altered certificate packages.
 
-Each package is copied to a temporary folder, changed in one place, and verified again. The
-unaltered copy must pass and every altered copy must raise ValueError. Standard library only.
+Each package is copied to a temporary folder, changed in one place, and verified again. Three
+outcomes: VALID (accepted), INVALID (the verifier raised ValueError, i.e. rejected the package) and
+ERROR (any other exception: a verifier bug). The unaltered copy must be VALID and every altered copy
+INVALID; an ERROR is a failure even though nothing was accepted. Standard library only.
 """
 
 from fractions import Fraction
@@ -10,6 +12,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # works under python -I
 from verify_adaptive_certificate import verify  # noqa: E402
@@ -56,7 +59,28 @@ def flip_matrix_entry(folder, proof):
     path.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
 
 
-JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, bump_strong_dual, drop_conditional_dual)
+# Malformed input (external audit, 2026-12-01): these crashed with KeyError, ZeroDivisionError and
+# TypeError before the verifier validated the package schema.
+def unsorted_pair(proof):
+    proof["pair_columns"][0] = proof["pair_columns"][0][::-1]
+
+
+def zero_denominator_dual(proof):
+    proof["strong_dual"][0][1] = "1/0"
+
+
+def float_anchor(proof):
+    row = next(r for r in proof["rows"] if r[0] is not None)
+    row[0] = row[0] + 0.5
+
+
+def missing_field(proof):
+    del proof["rhs"]
+
+
+SCHEMA_TAMPERS = (unsorted_pair, zero_denominator_dual, float_anchor, missing_field)
+JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, bump_strong_dual,
+                drop_conditional_dual) + SCHEMA_TAMPERS
 
 
 # ---------- format 2 (COUNT) packages ----------
@@ -116,11 +140,18 @@ def applicable(name, proof):
         return len(proof["solutions"]) > 1
     if name == "drop_conditional_dual":
         return bool(proof["conditional_passes"])
+    if name == "unsorted_pair":
+        return bool(proof["pair_columns"])
+    if name == "zero_denominator_dual":
+        return bool(proof["strong_dual"])
+    if name == "float_anchor":
+        return any(r[0] is not None for r in proof["rows"])
     return True
 
 
 COUNT_TAMPERS = (bump_check_dual, raise_check_bound, drop_solution, repeat_solution, swap_count_solution,
-                 drop_support_check, drop_facet_check, drop_affine_side, bump_strong_dual, drop_conditional_dual)
+                 drop_support_check, drop_facet_check, drop_affine_side, bump_strong_dual,
+                 drop_conditional_dual) + SCHEMA_TAMPERS
 
 
 def run(package):
@@ -128,27 +159,31 @@ def run(package):
     files = [package.name, original["matrix"], original["base_matrix"]]
     outcomes = {}
     tampers = COUNT_TAMPERS if original["format_version"] == 2 else JSON_TAMPERS
-    for name in ("unchanged",) + tuple(t.__name__ for t in tampers) + ("flip_matrix_entry",):
+    for name in ("unchanged",) + tuple(t.__name__ for t in tampers) + ("flip_matrix_entry", "missing_matrix_file"):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             for item in files:
                 shutil.copy(package.with_name(item), folder / item)
             proof = json.loads(json.dumps(original))
-            if name not in ("unchanged", "flip_matrix_entry") and not applicable(name, proof):
+            if name not in ("unchanged", "flip_matrix_entry", "missing_matrix_file") and not applicable(name, proof):
                 outcomes[name] = "not applicable"
                 continue
             if name == "flip_matrix_entry":
                 flip_matrix_entry(folder, proof)
+            elif name == "missing_matrix_file":
+                (folder / proof["matrix"]).unlink()
             elif name != "unchanged":
                 globals()[name](proof)
             (folder / package.name).write_text(json.dumps(proof), encoding="utf-8")
             try:
                 verify(folder / package.name)
-                outcomes[name] = "accepted"
+                outcomes[name] = "VALID"
             except ValueError as error:
-                outcomes[name] = f"rejected: {error}"
-    ok = outcomes["unchanged"] == "accepted" and all(v.startswith(("rejected", "not applicable"))
-                                                     for k, v in outcomes.items() if k != "unchanged")
+                outcomes[name] = f"INVALID: {error}"
+            except Exception:  # a verifier bug, never counted as a rejection
+                outcomes[name] = "ERROR: " + traceback.format_exc().strip().splitlines()[-1]
+    ok = outcomes["unchanged"] == "VALID" and all(v.startswith(("INVALID", "not applicable"))
+                                                  for k, v in outcomes.items() if k != "unchanged")
     return ok, outcomes
 
 
