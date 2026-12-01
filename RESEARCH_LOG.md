@@ -4904,3 +4904,33 @@ See on infrastruktuurisamm, mitte katse. Kasutaja soovil on logi nüüd ka ingli
 - **Kontroll.** [`check_log_translation.py`](docs/check_log_translation.py) võrdleb faile sissekande kaupa: kuupäevad, alapealkirjade ja tabeliridade arv, räsid, lingid, koodiplokid ja arvude hulk. Esimesel jooksul leidis see 20 erinevust. Need olid kontrollija vormingureeglite puudused (LaTeX-i koma, hulgad, tuhandete eraldaja) ja neli kohta, kus tõlge lisas arvu (näiteks „degree-2“ sõnade „teise astme“ asemel). Need parandati, ja nüüd on erinevusi 0. Kontroll jookseb ka CI-s.
 - **Reegel.** AGENTS.md nõuab nüüd, et iga uus sissekanne läheb mõlemasse faili samas commit'is ja kontroll annab 0 erinevust.
 - **Reprodutseeritavus.** Commit `98c0c9f`. Repo juurest: `python docs/check_log_translation.py` (ainult standardteek).
+
+## 2026-12-01 · Pushieelne ülevaatus ja regressioonikontroll
+
+### Hüpotees
+
+Vigased tõendipaketid peavad andma INVALID-i ja õiged paketid peavad läbima. Täpne duaaliabi peab kontrollima ka üldise parema poole kordajaid. Samm 42c peab kasutama eelmise mudeli kontrollitud tõendeid.
+
+### Metoodika
+
+Rekonstrueerisime nõutud paariveerud ja lisasime nende puudumise kontrolli. Katsed hõlmasid vigast failinime, puuduvat paketti ja täielikult etteantud laudu mõlemas vormingus. Kiire duaali varulahendust sundisime sünteetilistel LP-del ning arhiivi adaptiivse laua eeltöötlusel. Võrdlesime sammu 42c väidete sõnastust mõlemas logis. Käivitasime uue COUNT-paketi ja tõstetud paketi ekspordi eraldi ajutistesse kaustadesse.
+
+### Tulemused
+
+Kõik 898 kohalikku paketti läbisid täpse kontrolli. Gitiga kaasas olnud 10 paketil lükati tagasi 130 rikutud koopiat ja ERROR-e oli 0. Mõlemad täisetteantud kontroll-lauad läbisid. Kolm duaali regressioonitesti läbisid. Arhiivilaua sunnitud strict-slack haru andis 324 ratsionaalset kordajat. Nasty COUNT(1) suitsutest läbis, samuti Norvigi #2 tõstetud uusekspordi kontroll ja rikketest. Kümne paketi CI sertifikaadikäsk töötas kohaliku Git Bashiga. Pyflakes, YAML-i kontroll ja eraldatud Windowsi koopia redigeeritav paigaldus läbisid.
+
+### Interpretatsioon
+
+Puuduv paariveerg oli varem ERROR-i allikas. Kiire duaalitee käsitles mitte-nullist parema poole väärtusi nagu ühtesid ning võis seetõttu muul kui 0/1 paremal poolel vale piiri tõendada. Tugeva duaali nullist erinevate kaalude valik võib jääda ebatäielikuks, kui vaikimisi nullkuluga veerud ei kirjelda optimaalse tahu tuge. Katses leidus sellisele mudelile täpne duaal etteantud õige toega. 42c ümardusvabadus puudutab täisarvulise välistuse sammu. Proovikordajate ratsionaliseerimine on lubatud, sest pakett kontrollitakse täpselt.
+
+### Otsused
+
+42c eksport kasutab kontrollitud lähtepaketi eeltöötluse tõendit ja sihte. Täpsustasime lemmast varasemate ringide induktsiooni ja vormingu tähendust mõlemas logis. CI leiab pakette Giti faililoendist ja proovib mõlemat eksporti.
+
+### Lahtised küsimused
+
+GitHub Actionsi majutatud jooks tuleb esimesel pushil kinnitada. Ülejäänud ingliskeelsete sissekannete sisuline audit jääb lahtiseks.
+
+### Reprodutseeritavus
+
+Katse commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Käivita python -m unittest discover -s tests, python -I -S verifier/check_verifier_tamper.py ja python docs/check_log_translation.py. Ekspordi käsud on failis .github/workflows/verify.yml. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Pyflakes 4.0.3 ja setuptools 77.0.3. Uusi juhuarvuseemneid ei lisatud.

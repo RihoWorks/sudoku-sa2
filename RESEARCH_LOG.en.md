@@ -4906,3 +4906,33 @@ This is an infrastructure step, not an experiment. At the user's request the log
 - **Check.** [`check_log_translation.py`](docs/check_log_translation.py) compares the files entry by entry: dates, the number of subheadings and table rows, hashes, links, code blocks and the multiset of numbers. On its first run it found 20 differences. They were gaps in the checker's formatting rules (LaTeX comma, sets, thousands separator) and four places where the translation added a number (for example "degree-2" instead of the words "teise astme"). These were fixed, and now there are 0 differences. The check also runs in CI.
 - **Rule.** AGENTS.md now requires every new entry to go into both files in the same commit, with the check giving 0 differences.
 - **Reproducibility.** Commit `98c0c9f`. From the repository root: `python docs/check_log_translation.py` (standard library only).
+
+## 2026-12-01 · Pre-push review and regression checks
+
+### Hypothesis
+
+Malformed proof packages should return INVALID and valid packages should pass. The exact dual helper must check the right-hand-side coefficients in general. Step 42c should use the verified proofs from the previous model.
+
+### Method
+
+We reconstructed the required pair columns and added a check for missing columns. Tests covered a malformed filename, a missing package and fully given boards in both formats. We forced the dual fallback on synthetic LPs and on the archived adaptive board's preprocessing problem. We compared the wording of the step 42c claims in both logs. We ran a new COUNT export and a lifted export in separate temporary directories.
+
+### Results
+
+All 898 local packages passed exact verification. Across the 10 tracked packages, 130 altered copies were rejected and 0 returned ERROR. Both fully given controls passed. Three dual regression tests passed. The forced strict-slack fallback on the archived board produced 324 rational multipliers. The Nasty COUNT(1) smoke test passed, as did verification and tamper checks on the rebuilt lifted Norvig #2 package. The CI certificate command for the ten packages ran in local Git Bash. Pyflakes, YAML validation and an editable install from an isolated Windows checkout passed.
+
+### Interpretation
+
+A missing pair column previously produced ERROR. The fast dual path treated nonzero right-hand-side entries as ones and could thus certify a false bound for a right-hand side other than 0/1. The strong-dual support heuristic can remain incomplete when the zero-cost columns do not describe the support of the optimal face. On a test model an exact dual was found with the correct support supplied. Rounding-free in 42c describes eliminating the integer inference step. Rational reconstruction of trial multipliers is allowed because the package is checked exactly.
+
+### Decisions
+
+The 42c exporter uses the verified source package's preprocessing proof and targets. We clarified the lemma's induction over earlier passes and the format terminology in both logs. CI finds packages through the Git index and exercises both exporters.
+
+### Open questions
+
+The hosted GitHub Actions run still needs confirmation on the first push. The remaining English entries have yet to receive a semantic audit.
+
+### Reproducibility
+
+Experiment commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Run python -m unittest discover -s tests, python -I -S verifier/check_verifier_tamper.py and python docs/check_log_translation.py. Export commands are in .github/workflows/verify.yml. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Pyflakes 4.0.3 and setuptools 77.0.3. No new random seeds were added.
