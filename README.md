@@ -1,5 +1,12 @@
 # Sudoku in Higher Dimensions: A Journey Beyond Backtracking
 
+Open [Sudoku labor](demo/index.html) locally to compare the archived LP and SA-2
+experiments on the same board. The demo also runs Sudoku propagation and a bounded
+backtracking comparison in your browser. Open `demo/index.html` directly or serve
+the repository with `python -m http.server 8000` and visit
+`http://localhost:8000/demo/`. To refresh the data from the repository's artifacts,
+run `python -B demo/build_data.py` from the repository root.
+
 It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
 into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
 representation do the same for a Sudoku, so that the solution simply *appears* without any

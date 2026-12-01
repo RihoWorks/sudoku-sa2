@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122626">
+  <title>Sudoku labor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a href="index.html" class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6"/><path d="M11 1v30M21 1v30M1 11h30M1 21h30"/><rect x="12" y="12" width="8" height="8" rx="1" class="mark"/></svg> Sudoku labor</a>
+      <a class="source-link" href="../RESEARCH_LOG.md">Uurimislogi <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>Millal lahend<br><em>muutub paratamatuks?</em></h1>
+        <p>Võrdle Sudoku reegleid, lineaarset relaksatsiooni ja SA-2 paarisseoseid samal laual.</p>
+      </div>
+      <div class="case-picker">
+        <label for="case-select">Katseülesanne</label>
+        <select id="case-select">
+          <option value="sa2">Raske laud · SA-2 tõend</option>
+          <option value="rules-12">49 lahtist lahtrit · baas-LP</option>
+          <option value="rules-1">Reeglitest piisab</option>
+          <option value="custom">Oma 9 × 9 laud</option>
+        </select>
+      </div>
+    </section>
+    <form class="custom panel" id="custom" hidden>
+      <label for="board-input">Sinu ülesanne</label>
+      <p>81 märki ühel või mitmel real. Tühi lahter on punkt või 0. Oma laual saad võrrelda reegleid ja tagurdusotsingut.</p>
+      <textarea id="board-input" spellcheck="false" autocomplete="off" rows="3" required></textarea>
+      <button class="primary" type="submit">Rakenda Sudoku reegleid</button>
+      <p id="input-error" role="alert"></p>
+    </form>
+
+    <div class="workspace" id="workspace">
+      <section class="panel board-panel" aria-labelledby="board-title">
+        <div class="panel-head">
+          <div><h2 id="board-title">Kandidaadilaud</h2><p id="board-subtitle"></p></div>
+          <label class="toggle"><input id="show-removals" type="checkbox" checked> Eelmise sammu välistused</label>
+        </div>
+        <div class="board-layout">
+          <div class="axis axis-columns" aria-hidden="true"></div>
+          <div class="axis axis-rows" aria-hidden="true"></div>
+          <div class="board" id="board" role="group" aria-label="Sudoku laud"></div>
+        </div>
+        <div class="legend">
+          <span><i class="swatch given"></i> Etteantud</span>
+          <span><i class="swatch fixed"></i> Määratud</span>
+          <span><i class="swatch removed"></i> Äsja välistatud</span>
+          <span id="anchor-legend" hidden><i class="swatch anchor"></i> Ankur</span>
+        </div>
+        <div class="cell-detail" id="cell-detail" aria-live="polite"></div>
+      </section>
+
+      <section class="panel stages-panel" aria-labelledby="stages-title">
+        <div class="panel-head">
+          <div><h2 id="stages-title">Meetodite võrdlus</h2><p>Kandidaatide arv igas etapis</p></div>
+        </div>
+        <div id="stages" class="stages" aria-label="Vali katse etapp"></div>
+        <div class="stage-info">
+          <p id="stage-origin" class="origin"></p>
+          <h3 id="stage-name"></h3>
+          <p id="stage-description"></p>
+          <dl class="metrics">
+            <div><dt>Lahtist lahtrit</dt><dd id="metric-open"></dd></div>
+            <div><dt>Kandidaati</dt><dd id="metric-total"></dd></div>
+            <div><dt>Äsja välistatud</dt><dd id="metric-drop"></dd></div>
+          </dl>
+        </div>
+        <div class="stage-nav">
+          <button type="button" class="quiet" id="prev">← Eelmine</button>
+          <button type="button" class="primary" id="next">Järgmine →</button>
+        </div>
+        <div class="search">
+          <button class="quiet" id="search" type="button">Võrdle tagurdusotsinguga</button>
+          <p id="search-result" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel proof-panel" id="proof" aria-labelledby="proof-title" hidden>
+      <div class="panel-head">
+        <div><h2 id="proof-title">Kui suur mudel tõendiks kulus?</h2>
+        <p>Vali ankruring ja vaata selle kandidaate laual. Iga ankur seob ühe kandidaadi teda sisaldavate korrutisterminitega.</p></div>
+        <a href="../certificates/adaptive_certificate.json" class="artifact-link">Sertifikaat ↗</a>
+      </div>
+      <div class="proof-layout">
+        <div>
+          <div class="foot-head">
+            <h3>Mudelite suurus</h3>
+            <div class="rounds" role="group" aria-label="Mõõdik">
+              <button type="button" id="pairs-metric" aria-pressed="true">Paarismuutujad</button>
+              <button type="button" id="rows-metric" aria-pressed="false">Võrrandid</button>
+            </div>
+          </div>
+          <div id="footprint"></div>
+          <p class="note" id="footnote"></p>
+        </div>
+        <div>
+          <h3>Ankrute lisamine</h3>
+          <div id="rounds" class="rounds"></div>
+          <p id="round-info" class="round-info"></p>
+          <div id="anchor-list" class="anchors"></div>
+        </div>
+      </div>
+    </section>
+    <footer><span id="sources"></span><span>9 × 9 Sudoku · katsete arhiiv</span></footer>
+  </main>
+</body>
+</html>
