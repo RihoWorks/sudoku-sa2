@@ -16,4 +16,4 @@ dependencies = ["numpy>=2", "scipy>=1.14", "highspy>=1.7"]
 Repository = "https://github.com/RihoWorks/sudoku-sa2"
 
 [tool.setuptools]
-packages = ["sudoku_lp"]
+packages = ["sudoku_lp", "verifier"]

@@ -4936,3 +4936,9 @@ The hosted GitHub Actions run still needs confirmation on the first push. The re
 ### Reproducibility
 
 Experiment commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Run python -m unittest discover -s tests, python -I -S verifier/check_verifier_tamper.py and python docs/check_log_translation.py. Export commands are in .github/workflows/verify.yml. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Pyflakes 4.0.3 and setuptools 77.0.3. No new random seeds were added.
+
+## 2026-12-01 · Repo · First CI run: `verifier` was missing from the installed packages
+
+- **Failure.** In the first GitHub Actions run the `export-smoke` job failed with `ModuleNotFoundError: No module named 'verifier'`. `pip install -e .` installed only the package `sudoku_lp`, but `lp_full_sa2_check.py` imports the checker. Locally the error was hidden by a `PYTHONPATH` that contains the repository root.
+- **Fix.** `pyproject.toml` now installs the packages `sudoku_lp` and `verifier`. Checked in a clean venv (`pip install -e . --no-deps --no-build-isolation`) with only `.deps` on `PYTHONPATH`: the unit tests, the Nasty COUNT(1) export with its check and the Norvig #2 lifted export passed.
+- Certificates and results are not affected. The repeated run on GitHub must be checked after the push.

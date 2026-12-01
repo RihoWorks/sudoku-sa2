@@ -4934,3 +4934,9 @@ GitHub Actionsi majutatud jooks tuleb esimesel pushil kinnitada. Ülejäänud in
 ### Reprodutseeritavus
 
 Katse commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Käivita python -m unittest discover -s tests, python -I -S verifier/check_verifier_tamper.py ja python docs/check_log_translation.py. Ekspordi käsud on failis .github/workflows/verify.yml. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Pyflakes 4.0.3 ja setuptools 77.0.3. Uusi juhuarvuseemneid ei lisatud.
+
+## 2026-12-01 · Repo · Esimene CI jooks: `verifier` puudus paigaldatud pakettide hulgast
+
+- **Viga.** GitHub Actionsi esimeses jooksus kukkus `export-smoke` töö veaga `ModuleNotFoundError: No module named 'verifier'`. `pip install -e .` paigaldas ainult paketi `sudoku_lp`, kuid `lp_full_sa2_check.py` impordib kontrollija. Kohapeal varjas viga `PYTHONPATH`, mis sisaldab repo juurkausta.
+- **Parandus.** `pyproject.toml` paigaldab nüüd paketid `sudoku_lp` ja `verifier`. Kontrolliti puhtas venv'is (`pip install -e . --no-deps --no-build-isolation`), kus `PYTHONPATH` sisaldas ainult `.deps`-i: ühiktestid, Nasty COUNT(1) eksport koos kontrolliga ja Norvigi #2 tõstetud eksport läbisid.
+- Tõendeid ega tulemusi see ei mõjuta. GitHubi korduv jooks tuleb pärast pushi üle vaadata.
