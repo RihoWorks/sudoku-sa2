@@ -4265,3 +4265,36 @@ python experiments/lp_multi_solution_timed.py
 $env:PYTHONPATH = ".deps;."
 python experiments/lp_lifted_support.py
 ```
+
+## 2026-12-01 · Demo · Sudoku labori kontroll kolmel arhiivilaual
+
+### Hüpotees
+
+Samal laual etappide vahetamine teeb nähtavaks, millal piisab Sudoku reeglitest, millal aitab baas-LP ja millal vajame paarisseoseid. Ankruringid ja mudelite suurused peaksid olema jälgitavad ka ilma lahendajat käivitamata.
+
+### Metoodika
+
+[Sudoku laboris](demo/index.html) arvutatakse üksikkandidaadid, lukustunud kandidaadid ja üksusesisesed täissobitused brauseris. Arhiivilaua tugevate reeglite kandidaatide maski kontrollitakse iga lahtri kaupa sammu 4 või sertifikaadi vastu. LP ja SA-2 tulemused tulevad katsete failidest. Andmeeksport käivitab [sõltumatu täpse kontrollija](verifier/verify_adaptive_certificate.py) ning loendab maatriksist uuesti duaali toetatud paariveerud. MRV-tagurdusotsing rakendab igas sõlmes üksikkandidaate, peatub teise lahendi juures ja võtab kuni 5000 sõlme.
+
+### Tulemused
+
+- Sammu 4 laud 12 jätab pärast tugevaid reegleid 49 lahtrit ja 175 kandidaati. Arhiivi baas-LP eemaldab 94 kandidaati ning fikseerib kõik lahtrid.
+- Sammu 4 laud 1 jõuab juba tugevate reeglitega 81 kandidaadini ehk ühe kandidaadini igas lahtris.
+- Tdoku 1106 laual 1 jääb pärast tugevaid reegleid lahti 58 lahtrit. Tingimusliku LP tõend eemaldab 28 kandidaati. Adaptiivne SA-2 fikseerib ülejäänud laua täpse duaaltõendiga. Täismudelis on 21 318 paarismuutujat, adaptiivses mudelis 4583 ja duaali toes 1742. Tõendis on 1326 nullist erineva kordajaga võrrandit.
+- Brauserikontroll läbis etappide vahetamise, ankruringide ja mudelimõõdiku valimise, klaviatuuriga lahtri valimise ning vigase ja tühja sisendlaua käitumise. Kontrolliti 1440 ja 390 piksli laiust vaadet.
+
+### Interpretatsioon
+
+Demo näitab konkreetsete katsete deduktsioone. Baas-LP tulemuste numbriline päritolu ja Tdoku täpne tõend on kasutajaliideses märgitud. Kasutaja enda laual töötavad reeglid ja MRV kohe brauseris. Sõlmede arv mõõdab konkreetse otsingu tööd. LP etappidel kasutame arhiivi tulemusi.
+
+### Otsused
+
+Valisime kohaliku staatilise lehe ja kolm arhiivinäidet, mis annavad eri meetoditele nähtavalt erinevad rollid. Demo kuvab iga etapi järel lahtrite ja kandidaatide arvu, mudeli suuruse ning ankrute asukohad.
+
+### Lahtised küsimused
+
+Kui kasutaja tahab näha LP-d ja SA-2 ka oma laual, on vaja valida, kuidas käivitada olemasolevad lahendajad ning edastada nende vahetulemused ja tõendid brauserisse.
+
+### Reprodutseeritavus
+
+Demo commit 29c7a32d83aaa64311584e82635213f6bd70c89e. Andmete taastamiseks käivita repo juures python -B demo/build_data.py (Python 3.12.10, standardteek). Seejärel ava demo/index.html Chrome'is. Kasutajaliidest kontrolliti Node 20.13.1 ja Playwrightiga. Demo arvutused ei kasuta juhuarve. Arhiivi adaptiivse jooksu seeme on 0.
