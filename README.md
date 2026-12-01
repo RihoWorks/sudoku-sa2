@@ -334,10 +334,12 @@ not (see below).
 **Step 42a: standalone COUNT certificates.** All 16 proofs were exported as format 2 packages
 (exact duals for the support, affine and facet inequalities; 90 s – 3.5 h each, about 162 MB in
 total, kept out of Git). The standard-library verifier derives $P \subseteq \operatorname{conv}(S)$
-itself and needs 1–7 s per board. It accepts **15 of 16** with the reference count, including
-#284−45 with its interior-point duals. It rejects #197−0, because the pre-registered verifier only
-handles simplex hulls. All 142 applicable tampers on the accepted packages were rejected, and the
-format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
+itself and needs 1–8 s per board. The step 42a verifier accepted **15 of 16** with the reference
+count, including #284−45 with its interior-point duals, and rejected #197−0, because it only
+handled simplex hulls. **Step 42b** let the verifier find every facet of $\operatorname{conv}(S)$
+itself in exact arithmetic (all $d$-subsets of the solutions in $\operatorname{aff}(S)$); it now
+accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets. All 151 applicable tampers
+were rejected, and the format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
 [`results/step42`](results/step42).
 
 ---
@@ -538,11 +540,11 @@ the solution.
   exact certificate (strict-slack dual status unknown) and are not counted as proved.
 - **Step 41: multi-solution boards.** See the step 41 update above: three more counts proved,
   and the support explanation for #284−45 confirmed.
-- **Step 42a: COUNT certificates for the standalone verifier.** 16 exported, 15 verified; #197−0
-  is not a simplex and is outside the verifier's current scope.
-- **Next:** let the verifier enumerate the facets of a non-simplex $\operatorname{conv}(S)$ exactly
-  (step 42b, for #197−0), make interior-point support the certifier's fallback, and look at why
-  #219−59 breaks the LP.
+- **Steps 42a–42b: COUNT certificates for the standalone verifier.** All 16 exported and verified
+  with the standard library; the verifier enumerates the facets of $\operatorname{conv}(S)$ itself,
+  so the non-simplex #197−0 is covered too.
+- **Next:** make interior-point support the certifier's fallback, and look at why #219−59 breaks
+  the LP.
 - Can every finite solution set be certified this way? #197−0 shows the relaxation can be exact on
   a non-simplex hull; how often the solutions are affinely independent is still open.
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
