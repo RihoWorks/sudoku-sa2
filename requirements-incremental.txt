@@ -1,2 +1,2 @@
+# Kept for the commands in RESEARCH_LOG.md; requirements.txt now pins highspy as well.
 -r requirements.txt
-highspy==1.16.0

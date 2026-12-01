@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sudoku-sa2"
+version = "0.1.0"
+description = "Adaptive Sparse Sherali–Adams Relaxation and Exact Solution Certification"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# Exact versions used in the research log are pinned in requirements.txt.
+dependencies = ["numpy>=2", "scipy>=1.14", "highspy>=1.7"]
+
+[project.urls]
+Repository = "https://github.com/RihoWorks/sudoku-sa2"
+
+[tool.setuptools]
+packages = ["sudoku_lp"]

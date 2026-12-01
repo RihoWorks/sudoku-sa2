@@ -66,7 +66,7 @@ python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/c
 python -I -S verifier/check_verifier_tamper.py certificates/forum_sample/count/forum1106_284_minus_45_count_certificate.json
 ```
 
-Kaust `certificates/forum_sample/` on Gitist välja jäetud (paketid on kokku umbes 162 MB), seega tuleb paketid kloonitud repos esmalt ise eksportida. Paketid tehakse käsuga `python experiments/export_count_certificates.py` (`PYTHONPATH=../.deps;..`, käivitatakse kaustast `experiments`). Võltsingukontrollid formaadile 2: duaali muutmine, \(\beta\) tõstmine, lahendi eemaldamine, kordamine või muutmine ning tugi-, tahu- või ühe suuna võrratuse eemaldamine.
+Kaust `certificates/forum_sample/` on Gitist välja jäetud (paketid on kokku umbes 162 MB), seega tuleb paketid kloonitud repos esmalt ise eksportida. Paketid tehakse käsuga `python experiments/export_count_certificates.py` (käivitatakse kaustast `experiments`; vt README jaotist 9 sõltuvuste ja `PYTHONPATH`-i kohta). Võltsingukontrollid formaadile 2: duaali muutmine, \(\beta\) tõstmine, lahendi eemaldamine, kordamine või muutmine ning tugi-, tahu- või ühe suuna võrratuse eemaldamine.
 
 <a id="conditioning-lemma"></a>
 ## Konditsioneerimise lemma ja ümardusvabad paketid (samm 42c)

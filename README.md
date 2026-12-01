@@ -54,7 +54,7 @@ both boards, from 0 to 24 or 0 to 96. Playback shows the measured projections.
 Where the same support value occurs at both ends of a range on the three-solution
 board, the tighter endpoint supplies a feasible point for every prefix in
 between. To regenerate the projections and the
-downloadable candidate-space points, install `requirements-incremental.txt`
+downloadable candidate-space points, install `requirements.txt`
 and run `python -B demo/build_geometry.py`.
 To verify the fractional witness at 19 anchors and the exact point at 20,
 run `python -B demo/certify_geometry_jump.py --verify-only`.
@@ -624,17 +624,32 @@ the solution.
 
 ## 9. Running it yourself
 
-Requirements: Python 3.12, NumPy, SciPy, and HiGHS via `highspy`. We used `highspy` 1.16.0
-installed into `.deps`.
+Requirements: Python 3.12, NumPy, SciPy and HiGHS via `highspy`. The exact versions of the
+research log are pinned in [`requirements.txt`](requirements.txt).
 
 ```powershell
-python -m pip install numpy scipy
-python -m pip install --target .deps highspy==1.16.0
+python -m pip install -r requirements.txt
+python -m pip install -e .
+```
+
+The editable install makes the `sudoku_lp` package importable everywhere, so no `PYTHONPATH` is
+needed. Experiments import each other by name; Python finds them because a script's own folder is
+always on the path, so run them as `python experiments/<name>.py` from the repository root or as
+`python <name>.py` inside `experiments/`.
+
+Without installing (as in the research log, with `highspy` in `.deps`), set `PYTHONPATH` instead.
+The separator is `;` on Windows and `:` on Linux and macOS:
+
+```powershell
 $env:PYTHONPATH = ".deps;."
 ```
 
-Run everything from the repository root. `PYTHONPATH` must contain `.deps` (HiGHS) and `.`
-(the `sudoku_lp` package); experiments import each other by name from their own folder.
+```bash
+export PYTHONPATH=".deps:."
+```
+
+The research log writes these commands in the Windows form, for example
+`PYTHONPATH="../.deps;.."` inside `experiments/`; on Linux and macOS replace `;` with `:`.
 
 Prove the "Nasty" Sudoku and verify the certificate:
 
@@ -653,7 +668,7 @@ The verifier needs nothing but the standard library. `-I -S` isolates it from si
 from the project directory on purpose.
 
 Certificate packages are written to `certificates/forum_sample/`, which is git-ignored because
-it is large (about 360 MB). Every package can be regenerated from the commands in the research log.
+it is large (about 2 GB). Every package can be regenerated from the commands in the research log.
 
 ---
 
