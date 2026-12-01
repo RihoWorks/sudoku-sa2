@@ -22,7 +22,7 @@ Iga `rows` element on `[anchor, group]`. Nullväärtusega `anchor` tähistab alg
 ## Mida kontrollitakse
 
 1. `strong_dual` tõendab, et 290 tugeva propagatsiooni eemaldatud kandidaadi kogukaal saab algses LP-s olla ainult null.
-2. `conditional_passes` tõendab 28 ülejäänud välistust. Iga tõend kontrollitakse selle ringi alguse domeenidel. Kui kandidaadi LP ülempiir on rangelt alla 1, sunnib tema paariveeru normaliseerimise argument paarimudelis kandidaadi nulli. Sümmeetria ja mittenegatiivsus sunnivad nulli ka kõik teda sisaldavad paarid, mis õigustab järgmise ringi kitsamaid domeene.
+2. `conditional_passes` tõendab 28 ülejäänud välistust. Iga tõend kontrollitakse selle ringi alguse domeenidel: duaal annab põhi-LP-s \(x_t\le u<1\). Kontrollija järeldab sellest \(x_t=0\) täisarvulisuse abil, st see samm on **ümardus**. Tõstetud LP-s kehtib sama järeldus ilma ümarduseta ainult siis, kui seal on \(t\) ankrureadad kõigi gruppide üle (vt [konditsioneerimise lemma](#conditioning-lemma)). Selle paketi \(M\) ei sisalda \(t\)-d; ümardusvaba versioon on [`certificates/lifted/adaptive_lifted_certificate.json`](../certificates/lifted/adaptive_lifted_certificate.json) (samm 42c).
 3. Lõpliku maatriksi \(M\) jaoks kontrollitakse, et Sudoku lahendist moodustatud binaarne punkt ja selle paarikorrutised rahuldavad võrrandit \(Mz=b\). Duaaltõendi puhul kontrollitakse \(M^\mathsf T y\le c\) ja \(b^\mathsf T y=0\). Siht \(c^\mathsf Tz\) on lahendist erinevate kandidaadikaalude summa vastandmärgiga. Kuna selle miinimum on täpselt null, peab nullis olema iga vale kandidaadi kaal ja iga lahtri ainus allesjäänud kaal on 1.
 
 ## Sammu 14 rasked lauad
@@ -67,3 +67,25 @@ python -I -S verifier/check_verifier_tamper.py certificates/forum_sample/count/f
 ```
 
 Kaust `certificates/forum_sample/` on Gitist välja jäetud (paketid on kokku umbes 162 MB), seega tuleb paketid kloonitud repos esmalt ise eksportida. Paketid tehakse käsuga `python experiments/export_count_certificates.py` (`PYTHONPATH=../.deps;..`, käivitatakse kaustast `experiments`). Võltsingukontrollid formaadile 2: duaali muutmine, \(\beta\) tõstmine, lahendi eemaldamine, kordamine või muutmine ning tugi-, tahu- või ühe suuna võrratuse eemaldamine.
+
+<a id="conditioning-lemma"></a>
+## Konditsioneerimise lemma ja ümardusvabad paketid (samm 42c)
+
+**Lemma.** Olgu tõstetud LP-s kõik põhi-LP grupivõrrandid ja kandidaadi \(t\) ankrureadad \(\sum_{i\in g} y_{t,i}=x_t\) kõigi gruppide \(g\) üle, kus \(t
+otin g\). Olgu \(z\ge 0\) selle LP punkt ja olgu ringi alguse põhi-LP duaal \(y\) selline, et \(\sum_{g
+i c} y_g\le -[c=t]\) iga veeru \(c\) korral ja \(\sum_g y_g>-1\). Siis \(x_t=0\).
+
+*Tõestus.* Vektori \(w=(y_{t,c})_c\) (kus \(w_t=x_t\) ja \(y_{t,c}=0\), kui \(c\) jagab \(t\)-ga gruppi) grupisummad on kõik \(x_t\). Seega \(\sum_g y_g x_t=\sum_c w_c\sum_{g
+i c}y_g\le -w_t=-x_t\), st \((1+\sum_g y_g)\,x_t\le 0\) ja \(x_t=0\). Varasemate ringide välistatud kandidaatidel on \(w\) null, sest nende enda ankrureadadest tuleb \(y_{e,t}\le x_e=0\). Seetõttu kehtib ringi duaal ka nendel veergudel. Lõpuks annab \(x_t=0\) koos \(t\) ankruridadega nulli igale \(t\)-d sisaldavale paariveerule. ∎
+
+Täis-SA-2-s on need read alati olemas, nii et iga tingimuslik välistus kehtib täis-SA-2-s ilma ümarduseta.
+
+**Ümardusvabad paketid.** Sammus 42c ehitati kõik tingimuslikke välistusi kasutanud paketid ümber nii, et \(M\) on tugeva propagatsiooni domeenidel ja iga tingimuslik siht on lisaankur. Paketis on `"conditional_passes": []` ja vorming 2 (`claim: "count"`, unikaalsetel laudadel `len(solutions) == 1`). Kontrollija ehitab siis \(M\) tugevatel domeenidel ja tõendusahelas on ainult LP-duaalid.
+
+```powershell
+python -I -S verifier/verify_adaptive_certificate.py certificates/lifted/adaptive_lifted_certificate.json
+python -I -S verifier/verify_adaptive_certificate.py certificates/lifted/lookahead_norvig_hardest_2_lifted_certificate.json
+python -I -S verifier/check_verifier_tamper.py certificates/lifted/adaptive_lifted_certificate.json
+```
+
+Tugevalt välistatud kandidaadid on veergudest välja jäetud. Põhi-LP duaal tõendab, et need on igas põhi-LP punktis nullid. Täis-SA-2-s on null ka nende paariveerud: kandidaadi \(e\) ankrurida ankru \(a\) lahtri grupi üle annab \(y_{a,e}\le x_e=0\). Seda viimast sammu kontrollija eraldi ei kontrolli; see on ainus paberil jääv osa väitest „täis-SA-2 otsustab“.

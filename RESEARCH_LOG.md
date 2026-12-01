@@ -4789,7 +4789,7 @@ Lemma kehtib igas tõstetud LP-s, mis sisaldab \(t\) ankruridu kõigi gruppide �
 
 ### Interpretatsioon
 
-- Auditi punkt 1 on nüüd lahendatud **masinkontrolliga**, mitte ainult sõnastusega. Kõigil 22 eksporditud laual on pakett, mille ahelas on ainult LP-duaalid:
+- Auditi punkt 1 on nüüd lahendatud **masinkontrolliga**, mitte ainult sõnastusega. Kõigil 21 eksporditud laual (22 paketti, sest adaptive ja geometry_20 on sama laud) on pakett, mille ahelas on ainult LP-duaalid:
   - 13 COUNT-lauda ilma tingimuslike välistusteta;
   - 9 tõstetud paketti.
   Ahel on: tugev propagatsioon (põhi-LP duaal) ja üks hõre SA-2 tõste tugevatel domeenidel.

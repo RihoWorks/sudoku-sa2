@@ -30,6 +30,14 @@ Estonian, the language of the collaboration.
 > found no counterexample among the boards we tried, and every claim about a specific board is
 > backed by a certificate. "Without search" means without combinatorial branching. The work is
 > done by linear programming, which is polynomial time but not cheap.
+>
+> **What exactly the verifier checks.** Every exported package is a chain of exact LP duals only:
+> strong propagation (a dual of the plain LP), then one sparse SA-2 lift on the resulting domains.
+> Earlier packages also used *LP conditioning*, which removes a candidate because the plain LP
+> bounds it below 1; strictly, that is an integer rounding step. Step 42c moved those eliminations
+> into the lift (the eliminated candidate gets its own anchor rows), so no rounding is left in any
+> checked chain. That full SA-2 on the original domains decides the same boards follows from a
+> short argument on paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 
 **Try it in the browser.** Open the [Sudoku lab](demo/index.html) locally to compare the archived LP and SA-2
 experiments on the same board. The demo also runs Sudoku propagation and a bounded
@@ -165,10 +173,15 @@ Before the lift we run two sound eliminations:
 
 - **Strong propagation**: singles plus a bipartite-matching rule. Its result is certified by a
   dual of the plain LP.
-- **LP conditioning**: if the plain LP cannot reach $x_a = 1$, candidate $a$ lies in no
-  solution. In the lift, this forces $x_a = 0$ and every pair containing $a$ to 0 as well.
+- **LP conditioning**: if the plain LP bounds $x_a \le u < 1$, candidate $a$ lies in no
+  solution. On its own this is a rounding step ($x_a$ is 0 or 1). In the lift it is not needed:
+  if $x_a > 0$, the row $y_{a,\cdot}/x_a$ satisfies the plain LP with coordinate $a$ equal to 1,
+  which the same dual rules out, so $x_a = 0$ and every pair containing $a$ is 0 as well. This
+  needs the anchor rows of $a$ in the lift.
 
-Each elimination carries its own small dual in the certificate package.
+Each elimination carries its own small dual in the certificate package. Since step 42c the
+published packages put the anchor rows of every conditioned candidate into the lift instead, so
+the verifier checks a chain of LP duals with no rounding at all.
 
 ---
 
@@ -350,6 +363,16 @@ accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets (and, aft
 #219−59). All 151 applicable tampers
 were rejected, and the format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
 [`results/step42`](results/step42).
+
+**Step 42c: no rounding in the checked chain.** An external audit pointed out that LP conditioning
+is an integer rounding step, so the packages proved "plain LP + rounding + lift", not "the lift
+decides". 13 of the 17 COUNT packages use no conditioning at all. For the other 9 packages (5
+unique-solution packages, 4 COUNT boards) the lift was rebuilt on the strong-propagation domains
+with every conditioned candidate as an extra anchor (1–28 extra anchors). The unchanged verifier
+accepts **all 9** with the reference count and rejects every tamper. Without those anchor rows
+the 4 COUNT boards still pass, but all 5 unique-solution packages fail: there the plain lift lets
+43–52 units of weight sit on wrong candidates, so the rounding was doing real work. The new
+packages are in [`certificates/lifted`](certificates/lifted).
 
 ---
 
@@ -556,8 +579,14 @@ the solution.
   COUNT(7) at 64 anchors in under 6 minutes, so all 17 multi-solution boards are proved and
   verified. The exporter already falls back to interior-point support when the lifted support is
   not enough.
-- **Next:** compare `lowvar_mid` with `var_low` on all 17 multi-solution boards (pre-registered),
-  then the planned steps on group anchors and projected SA-2 cuts.
+- **Step 41e: `lowvar_mid` vs `var_low` on all 17 multi-solution boards.** `lowvar_mid` reached
+  the hull with fewer anchors on 10 boards, `var_low` on 2, 5 ties (sign test p = 0.019); 192 → 96
+  anchors on four boards. On #284−45 and nasty−7 no exact dual was found for one facet check at
+  96 anchors, so those two count against it (their `var_low` packages remain the proofs).
+- **Step 42c: rounding-free packages.** See above: all 9 packages that used LP conditioning were
+  rebuilt with the conditioned candidates as anchors and verified.
+- **Next:** the exact-dual failures of step 41e, then the planned steps on group anchors and
+  projected SA-2 cuts.
 - Can every finite solution set be certified this way? #197−0 shows the relaxation can be exact on
   a non-simplex hull; how often the solutions are affinely independent is still open.
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
