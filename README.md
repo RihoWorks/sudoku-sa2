@@ -1,5 +1,7 @@
 # Sudoku in Higher Dimensions: A Journey Beyond Backtracking
 
+**sudoku-sa2** · Adaptive Sparse Sherali–Adams Relaxation and Exact Solution Certification
+
 It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
 into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
 representation do the same for a Sudoku, so that the solution simply *appears* without any
