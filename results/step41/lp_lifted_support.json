@@ -1,0 +1,935 @@
+{
+ "board": "forum1106_284_minus_45",
+ "anchors": 128,
+ "size_record": {
+  "anchors": 128,
+  "rows": 29416,
+  "columns": 20949,
+  "lp_calls": 32,
+  "sample_rank": 6,
+  "sampled_solutions": 7,
+  "sampled_fractional": 0,
+  "outcome": "hull_numerical",
+  "solutions": 8,
+  "union": 135,
+  "dimension": 7,
+  "residual_equations": 3,
+  "facets": 8
+ },
+ "hull_seconds": 896.5102570000163,
+ "solutions": 8,
+ "checks": [
+  {
+   "index": 0,
+   "kind": "support",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 0.0,
+    "min_slack": -1.4901161193847656e-08,
+    "equality_residual": 8.959323167800903e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -1.7603755164067894e-09,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04938712859410744,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04938712858675068,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04938712858675068,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.049387128584897785,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 0.9999999999999994,
+    "min_slack": 6.2956650697326495,
+    "equality_residual": 1.0118128557223827e-10,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 410.21467570000095
+  },
+  {
+   "index": 1,
+   "kind": "affine_min",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 0.0,
+    "min_slack": -1.862645149230957e-09,
+    "equality_residual": 9.736977517604828e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -3.5638159090467525e-14,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.02262488769985018,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.02262488769985018,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.02262488769983266,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.022624887699802528,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 1.8220011805683498,
+    "equality_residual": 1.0959411156363785e-10,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 597.3041825999971
+  },
+  {
+   "index": 2,
+   "kind": "affine_max",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 2.876954771983625e-21,
+    "min_slack": -4.656612873077393e-10,
+    "equality_residual": 9.760260581970215e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -3.56326079753444e-13,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.05366270136541759,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.05366270136130648,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.05366270135857113,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.05366270135857113,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 0.9999999999999978,
+    "min_slack": 8.046458777159842,
+    "equality_residual": 9.106315701501444e-11,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 598.9218872000056
+  },
+  {
+   "index": 3,
+   "kind": "affine_min",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 4.2092842410867204e-21,
+    "min_slack": -1.862645149230957e-09,
+    "equality_residual": 7.580965757369995e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": 2.498001805406602e-16,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.033743678477449066,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.033743678477446304,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.033743678477446304,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.033743678477438845,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 5.677867173102641,
+    "equality_residual": 7.344169716816396e-11,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 593.7777915000042
+  },
+  {
+   "index": 4,
+   "kind": "affine_max",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 0.0,
+    "min_slack": -9.313225746154785e-10,
+    "equality_residual": 5.736947059631348e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -1.1574075031717257e-14,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04082824876341099,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04082824876336969,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04082824876335581,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04082824876335581,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 7.5958873115725964,
+    "equality_residual": 1.2369127944111824e-10,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 582.1882744000177
+  },
+  {
+   "index": 5,
+   "kind": "affine_min",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 4.12446906524897e-21,
+    "min_slack": -9.313225746154785e-10,
+    "equality_residual": 7.59027898311615e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -1.7927587192545502e-10,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06426205149083611,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0642620514773922,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06426205147614622,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06426205146904267,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 0.9999999999999999,
+    "min_slack": 4.82916854316727,
+    "equality_residual": 8.43556335894391e-11,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 575.3425531999965
+  },
+  {
+   "index": 6,
+   "kind": "affine_max",
+   "face_solutions": 8,
+   "T": 3929,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 7.48783845354482e-22,
+    "min_slack": -1.862645149230957e-09,
+    "equality_residual": 1.2069940567016602e-06,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": 3.1917662957070547e-10,
+   "T_interior": 3933,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04112218936192401,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04112218934952466,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0411221893372192,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.04112218932871745,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 8.822611891443103,
+    "equality_residual": 1.1823431123048067e-10,
+    "bound": 10000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3925,
+    "tight": 3933,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 11
+   },
+   "outcome": "extended certificate",
+   "seconds": 594.2627999000251
+  },
+  {
+   "index": 7,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3865,
+   "outcome": "step 39 certificate holds",
+   "seconds": 110.76189379999414
+  },
+  {
+   "index": 8,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3881,
+   "step39_dual": {
+    "status": "Unknown",
+    "delta": 3.882342491071817e-21,
+    "min_slack": -9.313225746154785e-10,
+    "equality_residual": 6.48200511932373e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Unknown",
+   "interior_objective": 0.008492741958520724,
+   "T_interior": 3885,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0007366473541728216,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0007366473510150084,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0007366473510150084,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0007366473432007481,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 53194.28982949257,
+    "equality_residual": 6.407499313354492e-07,
+    "bound": 100000000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3878,
+    "tight": 3885,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 641.0863146999909
+  },
+  {
+   "index": 9,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3541,
+   "outcome": "step 39 certificate holds",
+   "seconds": 99.12540560000343
+  },
+  {
+   "index": 10,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3683,
+   "outcome": "step 39 certificate holds",
+   "seconds": 100.317197700002
+  },
+  {
+   "index": 11,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3562,
+   "outcome": "step 39 certificate holds",
+   "seconds": 109.70825729999342
+  },
+  {
+   "index": 12,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3918,
+   "step39_dual": {
+    "status": "Unknown",
+    "delta": 0.0,
+    "min_slack": -1.862645149230957e-09,
+    "equality_residual": 1.1194497346878052e-06,
+    "bound": 100000000.0
+   },
+   "interior_status": "Unknown",
+   "interior_objective": -0.0002966005682680465,
+   "T_interior": 3922,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0006512278678178354,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0006512278678178354,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0006512278669683118,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0006512278646326941,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 58091.010670267045,
+    "equality_residual": 8.889473974704742e-07,
+    "bound": 100000000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3915,
+    "tight": 3922,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 11
+   },
+   "outcome": "extended certificate",
+   "seconds": 496.01108530000784
+  },
+  {
+   "index": 13,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3325,
+   "step39_dual": {
+    "status": "Optimal",
+    "delta": 9.711627766768736e-22,
+    "min_slack": -1.3969838619232178e-09,
+    "equality_residual": 7.897615432739258e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Unknown",
+   "interior_objective": 0.02086675009475605,
+   "T_interior": 3331,
+   "extra": 6,
+   "extra_candidates": 0,
+   "extra_pairs": 6,
+   "extra_mixed_pairs": 6,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 11386,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06641717401620463,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20409,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.0664171740158696,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06641717395699766,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06641717395699766,
+     "ok": false,
+     "reason": "LP status 1"
+    },
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06641717395540071,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 0.06641717395503646,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 101153.08179984987,
+    "equality_residual": 9.424984455108643e-07,
+    "bound": 100000000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3324,
+    "tight": 3331,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 10
+   },
+   "outcome": "extended certificate",
+   "seconds": 4044.7401733000006
+  },
+  {
+   "index": 14,
+   "kind": "facet",
+   "face_solutions": 7,
+   "T": 3648,
+   "step39_dual": {
+    "status": "Unknown",
+    "delta": 1.6306495960175604e-21,
+    "min_slack": -1.3969838619232178e-09,
+    "equality_residual": 9.313225746154785e-07,
+    "bound": 100000000.0
+   },
+   "interior_status": "Optimal",
+   "interior_objective": -9.815907372485132e-06,
+   "T_interior": 3652,
+   "extra": 4,
+   "extra_candidates": 0,
+   "extra_pairs": 4,
+   "extra_mixed_pairs": 4,
+   "T_not_positive": 0,
+   "witnesses": [
+    {
+     "column": 20325,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 1.182965272307651e-05,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20399,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 1.1829639391252717e-05,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20320,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 1.182963859606692e-05,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    },
+    {
+     "column": 20414,
+     "pair": true,
+     "mixed": true,
+     "interior_value": 1.182963859606692e-05,
+     "ok": true,
+     "value": "1/4",
+     "support": 2920
+    }
+   ],
+   "extended_dual": {
+    "status": "Optimal",
+    "delta": 1.0,
+    "min_slack": 71203.14234832674,
+    "equality_residual": 7.711350917816162e-07,
+    "bound": 100000000.0
+   },
+   "extended_certificate": true,
+   "extended_diag": {
+    "independent_columns": 3645,
+    "tight": 3652,
+    "nonzero_dual_rows": 29416,
+    "tight_exact": true,
+    "loose_nonnegative": true,
+    "objective_zero": true,
+    "denominator_digits": 12
+   },
+   "outcome": "extended certificate",
+   "seconds": 317.9044209999847
+  }
+ ],
+ "verdict": {
+  "H1": false,
+  "H2": true
+ },
+ "seconds": 10768.184415100026
+}

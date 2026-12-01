@@ -1,0 +1,3 @@
+1/3 forum1106_219_minus_59 RuntimeError: Simplex fallback failed too: Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None) count=None ref=7 7549s
+2/3 forum1106_257_minus_68 COUNT(4) proved count=4 ref=4 7877s
+3/3 forum1106_339_minus_62 COUNT(6) proved count=6 ref=6 10406s

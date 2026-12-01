@@ -1,0 +1,43 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+{
+ "board": "forum1106_284_minus_45",
+ "anchors": 128,
+ "size_record": {
+  "anchors": 128,
+  "rows": 29416,
+  "columns": 20949,
+  "lp_calls": 32,
+  "sample_rank": 6,
+  "sampled_solutions": 7,
+  "sampled_fractional": 0,
+  "outcome": "hull_numerical",
+  "solutions": 8,
+  "union": 135,
+  "dimension": 7,
+  "residual_equations": 3,
+  "facets": 8
+ },
+ "hull_seconds": 896.5102570000163,
+ "solutions": 8,
+ "verdict": {
+  "H1": false,
+  "H2": true
+ },
+ "seconds": 10768.184415100026
+}
+{'index': 0, 'kind': 'support', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 1, 'kind': 'affine_min', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 2, 'kind': 'affine_max', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 3, 'kind': 'affine_min', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 4, 'kind': 'affine_max', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 5, 'kind': 'affine_min', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 6, 'kind': 'affine_max', 'outcome': 'extended certificate', 'T': 3929, 'T_interior': 3933, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 7, 'kind': 'facet', 'outcome': 'step 39 certificate holds', 'T': 3865, 'T_interior': None, 'extra': None, 'extra_mixed_pairs': None}
+{'index': 8, 'kind': 'facet', 'outcome': 'extended certificate', 'T': 3881, 'T_interior': 3885, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 9, 'kind': 'facet', 'outcome': 'step 39 certificate holds', 'T': 3541, 'T_interior': None, 'extra': None, 'extra_mixed_pairs': None}
+{'index': 10, 'kind': 'facet', 'outcome': 'step 39 certificate holds', 'T': 3683, 'T_interior': None, 'extra': None, 'extra_mixed_pairs': None}
+{'index': 11, 'kind': 'facet', 'outcome': 'step 39 certificate holds', 'T': 3562, 'T_interior': None, 'extra': None, 'extra_mixed_pairs': None}
+{'index': 12, 'kind': 'facet', 'outcome': 'extended certificate', 'T': 3918, 'T_interior': 3922, 'extra': 4, 'extra_mixed_pairs': 4}
+{'index': 13, 'kind': 'facet', 'outcome': 'extended certificate', 'T': 3325, 'T_interior': 3331, 'extra': 6, 'extra_mixed_pairs': 6}
+{'index': 14, 'kind': 'facet', 'outcome': 'extended certificate', 'T': 3648, 'T_interior': 3652, 'extra': 4, 'extra_mixed_pairs': 4}
