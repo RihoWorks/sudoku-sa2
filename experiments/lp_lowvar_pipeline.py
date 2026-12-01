@@ -192,7 +192,9 @@ def collection_job(task):
         result = pipeline(Rows.from_domains(domains), reference, givens_text, domains_text, kind,
                           f"{collection}_{line}_pipeline")
         out.update(result)
-        out["outcome"] = "pipeline_proof" if result.get("exact") else "pipeline_open"
+        # An exception inside pipeline() (for example while writing the package) is an error, not an open board.
+        out["outcome"] = ("pipeline_error" if "error" in result
+                          else "pipeline_proof" if result.get("exact") else "pipeline_open")
     except Exception as error:  # recorded, never silently dropped
         out["error"] = f"{type(error).__name__}: {error}"
     out["seconds"] = perf_counter() - started

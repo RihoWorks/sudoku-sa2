@@ -62,6 +62,7 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
     model = rows.assemble(keys)
     matrix, rhs, pairs = model
     cost = exact_feasible(rows, model, decode(solution))
+    folder.mkdir(parents=True, exist_ok=True)  # certificates/forum_sample/ is git-ignored, so absent in a fresh clone
     write_matrix(folder / base_name, ordinary)
     write_matrix(folder / matrix_name, matrix)
     package = {
