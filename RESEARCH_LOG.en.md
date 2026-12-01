@@ -4955,3 +4955,7 @@ An external check (the web version of Claude) cloned the public repository. All 
 - **The demo** is now in English.
 
 Results and certificates do not change.
+
+## 2026-12-01 · Repo · Correction: multi-solution packages and rounding in the README
+
+The README fix of the previous entry was imprecise. The sentence "the multi-solution packages are chains of exact LP duals only" does not hold at the package level. `export_count_certificates.py` still writes `conditional_passes`, and the COUNT packages of four boards (#187−64, #218−41, #343−68, #97−37; both the `var_low` and the `lowvar_mid` package) contain 1–2 conditional eliminations. Only the `*_lifted_*` packages of these boards are rounding-free (step 42c). The README now says: every package whose `conditional_passes` is empty is rounding-free; that holds for the folder `certificates/lifted/`, the four `*_lifted_*` packages and the multi-solution packages of 13 boards. Found by an external check.

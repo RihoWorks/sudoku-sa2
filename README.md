@@ -28,12 +28,13 @@ Estonian, the language of the collaboration, and is the canonical version.
 > counterexample, and every claim about a specific board is backed by a certificate. "Without
 > search" means without combinatorial branching; the work is done by linear programming.
 >
-> **What the verifier checks.** The packages in [`certificates/lifted`](certificates/lifted) and
-> the multi-solution packages are chains of exact LP duals only: strong propagation (a dual of the
-> plain LP), then one sparse SA-2 lift. The other packages, including those the pipeline writes,
-> also contain *LP conditioning* steps, which use integrality ($x_t \le u < 1 \Rightarrow
-> x_t = 0$). That these steps also hold in full SA-2 without rounding is a short argument on paper
-> ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
+> **What the verifier checks.** A package whose `conditional_passes` list is empty is a chain of
+> exact LP duals only: strong propagation (a dual of the plain LP), then one sparse SA-2 lift. That
+> holds for [`certificates/lifted`](certificates/lifted), the four `*_lifted_*` multi-solution
+> packages and the multi-solution packages of 13 of the 17 boards. All other packages, including
+> those the pipeline writes, also contain *LP conditioning* steps, which use integrality
+> ($x_t \le u < 1 \Rightarrow x_t = 0$). That these steps also hold in full SA-2 without rounding
+> is a short argument on paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 
 **Try it in the browser.** The [Sudoku lab](https://rihoworks.github.io/sudoku-sa2/demo/) ([source](demo/index.html)) shows the archived LP and SA-2 runs
 on the same board, runs propagation and a bounded backtracking search in the browser, and has a

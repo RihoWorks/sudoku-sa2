@@ -4953,3 +4953,7 @@ Väline kontroll (Claude'i veebiversioon) kloonis avaliku repo. Kõik 10 jälgit
 - **Demo** on nüüd inglise keeles.
 
 Tulemusi ega tõendeid see ei muuda.
+
+## 2026-12-01 · Repo · Parandus: mitme lahendiga paketid ja ümardus README-s
+
+Eelmise sissekande README parandus oli ebatäpne. Lause „the multi-solution packages are chains of exact LP duals only“ ei kehti paketi tasemel. `export_count_certificates.py` kirjutab endiselt `conditional_passes`, ja nelja laua COUNT-pakettides (#187−64, #218−41, #343−68, #97−37; nii `var_low` kui ka `lowvar_mid` paketis) on 1–2 tingimuslikku välistust. Ümardusvabad on ainult nende laudade `*_lifted_*` paketid (samm 42c). README ütleb nüüd: ümardusvaba on iga pakett, mille `conditional_passes` on tühi; see kehtib kausta `certificates/lifted/`, nelja `*_lifted_*` paketi ja 13 laua mitme lahendiga pakettide kohta. Leidis väline kontroll.
