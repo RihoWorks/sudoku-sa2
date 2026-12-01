@@ -9,19 +9,16 @@ alone can satisfy its product rows. A feasible screen proves the move is exactly
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from highspy import HighsModelStatus
 import numpy as np
-from scipy.optimize import linprog
 
 from sudoku_lp.export_adaptive_certificate import LOOKAHEAD_SOURCES
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_blind_lookahead_experiment import solve
 from sudoku_lp.lp_experiment_9x9 import candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows
 from lp_lookahead_warm import WarmMove, _ok, screen_zero
 
 def timed_trial(mover, anchor):

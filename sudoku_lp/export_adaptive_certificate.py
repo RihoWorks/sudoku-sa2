@@ -14,7 +14,7 @@ from scipy.optimize import linprog
 
 from sudoku_lp.lp_experiment import propagate
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, build_matrix, candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows, exact_feasible
+from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, Rows, exact_feasible
 from sudoku_lp.lp_experiment_quadratic_9x9 import candidate_list, project_by_conditioning
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains
 from sudoku_lp.lp_strict_dual import zero_dual_certificate

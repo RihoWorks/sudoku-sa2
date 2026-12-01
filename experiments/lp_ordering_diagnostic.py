@@ -47,7 +47,7 @@ import numpy as np  # noqa: E402
 
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_doubling import ZERO, lp, ordering, scout_cost  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible, integral_completion  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible, integral_completion  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode  # noqa: E402
 from lp_full_sa2_check import records  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402

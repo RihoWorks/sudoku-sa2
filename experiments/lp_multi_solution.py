@@ -84,7 +84,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_doubling import lp  # noqa: E402
 from sudoku_lp.lp_experiment import propagate  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, completions  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows  # noqa: E402
 from sudoku_lp.lp_experiment_quadratic_9x9 import project_by_conditioning  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains  # noqa: E402
 from lp_full_sa2_check import records  # noqa: E402

@@ -13,7 +13,6 @@ from sudoku_lp.paths import artifact
 import json
 import sys
 
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT
 from lp_lowvar_pipeline import collection_job
 
 PUZZLES = {

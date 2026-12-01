@@ -30,13 +30,12 @@ for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
 import sys  # noqa: E402
 from time import perf_counter  # noqa: E402
 
 from lp_blind_lookahead_experiment import run  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode  # noqa: E402
 
 VARIANTS = {"ids": {"scout_mode": "ids"}, "ids_batch2": {"scout_mode": "ids", "batch": 2}, "batch2": {"batch": 2}}

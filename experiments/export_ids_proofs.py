@@ -13,7 +13,6 @@ standard-library verifier (python -I -S verify_adaptive_certificate.py works on 
 from sudoku_lp.paths import FORUM_PACKAGES, artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linprog
@@ -25,7 +24,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from sudoku_lp.lp_benchmark_external import exact_zero_dual
 from sudoku_lp.lp_experiment import TOLERANCE
 from sudoku_lp.lp_experiment_9x9 import candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible
 from sudoku_lp.lp_experiment_rules_9x9 import decode
 from verifier.verify_adaptive_certificate import verify
 

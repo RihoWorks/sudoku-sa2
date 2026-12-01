@@ -5,7 +5,6 @@ from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linprog

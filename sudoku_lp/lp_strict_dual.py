@@ -18,7 +18,6 @@ from fractions import Fraction
 from math import lcm
 
 import numpy as np
-from scipy.linalg import lu_factor  # noqa: F401  (kept for interactive diagnostics)
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix, hstack
 from scipy.sparse.linalg import splu
@@ -71,7 +70,6 @@ def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
     box = highspy.kHighsInf if bound is None else bound
     col_lower = np.concatenate((np.full(rows, -box), [0.0]))
     col_upper = np.concatenate((np.full(rows, box), [1.0]))
-    csc = constraints.tocsc()
     h.passModel(highspy.HighsLp())  # reset
     h.addVars(rows + 1, col_lower, col_upper)
     h.changeColsCost(rows + 1, np.arange(rows + 1, dtype=np.int32), objective)
@@ -171,7 +169,7 @@ def exact_solve(square, rhs):
 
 
 def exact_certificate(matrix, cost, support, y, denominator=2 ** 32):
-    tight, loose = np.flatnonzero(support), np.flatnonzero(support == 0)
+    tight = np.flatnonzero(support)
     transposed = matrix.T.tocsr()
     # Keep A'Y within int64: |Y| * (largest column count) must stay below 2^62 (larger boxes, Codex review).
     column_count = int(np.diff(matrix.tocsc().indptr).max())

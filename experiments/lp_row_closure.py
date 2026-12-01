@@ -43,7 +43,7 @@ import numpy as np
 
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_doubling import ZERO, lp, scout_cost
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible, integral_completion
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible, integral_completion
 from sudoku_lp.lp_experiment_rules_9x9 import decode
 from lp_full_sa2_check import records
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load

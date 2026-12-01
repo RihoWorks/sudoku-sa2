@@ -4,7 +4,6 @@ from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 from functools import partial
 import json
-from pathlib import Path
 from random import Random
 from statistics import median
 from time import perf_counter
@@ -16,7 +15,7 @@ from scipy.optimize import linprog
 from sudoku_lp.lp_benchmark_external import SYMBOLS, board_geometry, board_lines
 from sudoku_lp.lp_experiment import propagate
 from sudoku_lp.lp_experiment_9x9 import build_matrix, candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, Rows
 from sudoku_lp.lp_experiment_rules_9x9 import stronger_domains
 
 

@@ -3,7 +3,6 @@
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 import sys
 
 from sudoku_lp.analyze_adaptive_structure import METRICS, PairGraph, domains_for, load, proof_keys, verify_and_select

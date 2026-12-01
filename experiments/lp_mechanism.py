@@ -56,7 +56,7 @@ from scipy.stats import rankdata, spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lp_ordering_diagnostic import board_rows  # noqa: E402
-from verifier.verify_adaptive_certificate import check_preprocessing, groups_for  # noqa: E402
+from verifier.verify_adaptive_certificate import check_preprocessing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = FORUM_PACKAGES

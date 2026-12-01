@@ -20,7 +20,6 @@ Pre-registered before the first full run (step 14 of RESEARCH_LOG.md):
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 from random import Random
 import sys
 from time import perf_counter

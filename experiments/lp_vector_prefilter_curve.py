@@ -9,7 +9,7 @@ import json
 
 import numpy as np
 
-from lp_vector_prefilter import FEATURE_FILE, FLAT, K_NEIGHBOURS, USEFUL, ROOT, random_recall, zscore
+from lp_vector_prefilter import FEATURE_FILE, FLAT, K_NEIGHBOURS, USEFUL, random_recall, zscore
 
 KS = (10, 20, 30, 40, 60, 80, 120)
 

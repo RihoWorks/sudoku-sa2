@@ -36,7 +36,6 @@ from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 from itertools import combinations  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
 import sys  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -44,7 +43,7 @@ from scipy.stats import spearmanr  # noqa: E402
 
 from lp_activation_analysis import board_rows  # noqa: E402
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible  # noqa: E402
 from lp_lookahead_warm import _Warm  # noqa: E402
 
 DIRECTIONS = 8

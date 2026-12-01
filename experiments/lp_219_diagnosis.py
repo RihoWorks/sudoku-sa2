@@ -175,7 +175,6 @@ def part_b(board, anchors, seed, variant, limit):
 def part_c(board, budget, folder, stem):
     givens_text, givens, rows = setting(board)
     started = perf_counter()
-    timed.BUDGET = budget  # the budget check inside timed.run_size
     out = {"part": "C", "board": board, "ordering": "lowvar_mid", "sizes": []}
     try:
         out["reference_count"] = len(ms.completions(givens, limit=1000))
@@ -184,7 +183,7 @@ def part_c(board, budget, folder, stem):
         order = ms.make_order(ms.base_points(rows), "lowvar_mid")
         for k in (*[s for s in ms.SIZES if s < n], n):
             t = perf_counter()
-            record, found = timed.run_size(rows, order, k, started)
+            record, found = timed.run_size(rows, order, k, started, budget=budget)
             record["seconds"] = perf_counter() - t
             out["sizes"].append(record)
             if found is not None:

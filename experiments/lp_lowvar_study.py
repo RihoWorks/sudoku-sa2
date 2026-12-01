@@ -62,7 +62,7 @@ from scipy.stats import spearmanr  # noqa: E402
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_doubling import ZERO, lp, ordering, scout_cost  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import candidate_label  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, exact_feasible, integral_completion  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import exact_feasible, integral_completion  # noqa: E402
 from lp_full_sa2_check import PACKAGE_DIR  # noqa: E402
 from lp_ordering_diagnostic import base_points, board_rows  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402

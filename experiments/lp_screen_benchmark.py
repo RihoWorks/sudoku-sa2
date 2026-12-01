@@ -13,7 +13,6 @@ profile in lp_lookahead_profile.json:
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 import sys
 
 from lp_blind_lookahead_experiment import exploratory_boards, main_boards, run

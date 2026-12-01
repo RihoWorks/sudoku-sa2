@@ -24,7 +24,7 @@ from scipy.stats import spearmanr
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_blind_lookahead_experiment import solve
 from sudoku_lp.lp_experiment_9x9 import candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows
 from lp_full_sa2_check import records
 
 STATES = {219: (0, 5, 10), 196: (0, 10, 20)}

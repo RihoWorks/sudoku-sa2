@@ -43,7 +43,6 @@ from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
 from math import comb  # noqa: E402
-from pathlib import Path  # noqa: E402
 import sys  # noqa: E402
 
 import export_count_certificates as export  # noqa: E402

@@ -9,7 +9,6 @@ Every exported certificate is checked with exact fractions before it is written.
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linprog

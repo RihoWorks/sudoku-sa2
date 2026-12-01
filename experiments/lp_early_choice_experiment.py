@@ -30,14 +30,13 @@ for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
 from random import Random  # noqa: E402
 import sys  # noqa: E402
 from time import perf_counter  # noqa: E402
 
 from lp_blind_lookahead_experiment import run  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import candidate_label  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode  # noqa: E402
 
 BOARD = 219

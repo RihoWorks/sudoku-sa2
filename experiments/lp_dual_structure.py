@@ -50,7 +50,7 @@ from lp_activation_analysis import board_rows
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_blind_lookahead_experiment import solve
 from sudoku_lp.lp_experiment_9x9 import candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, Rows
 from sudoku_lp.lp_experiment_rules_9x9 import decode
 from lp_utility_metrics import states as utility_states
 

@@ -72,7 +72,8 @@ def timed_solve(cost, model, record, phase):
     return result
 
 
-def run_size(rows, order, k, started):
+def run_size(rows, order, k, started, budget=None):
+    budget = BUDGET if budget is None else budget  # board budget in seconds (a parameter since the audit)
     n = len(rows.candidates)
     t0 = perf_counter()
     model = rows.assemble(ms.keys_for(rows, order[:k]))
@@ -81,7 +82,7 @@ def run_size(rows, order, k, started):
               "assemble_seconds": perf_counter() - t0}
     solutions = {}
     for seed in range(ms.SAMPLES):
-        if perf_counter() - started > BUDGET:
+        if perf_counter() - started > budget:
             raise Budget
         gauss = np.rint(1000 * np.random.default_rng(seed).standard_normal(n))
         cost = np.concatenate((gauss, np.zeros(len(pairs))))
@@ -100,7 +101,7 @@ def run_size(rows, order, k, started):
         checks, shape = ms.hull_checks(rows, S)
         violated = None
         for cost_c, beta, kind in checks:
-            if perf_counter() - started > BUDGET:
+            if perf_counter() - started > budget:
                 raise Budget
             cost = np.concatenate((np.array(cost_c, dtype=float), np.zeros(len(pairs))))
             result = timed_solve(cost, model, record, "check")
@@ -127,14 +128,15 @@ def run_size(rows, order, k, started):
     return record, None
 
 
-def certify(rows, model, S, checks, started):
+def certify(rows, model, S, checks, started, budget=None):
+    budget = BUDGET if budget is None else budget
     matrix, rhs, pairs = model
     n = len(rows.candidates)
     group_row = next(i for i in range(matrix.shape[0]) if rhs[i] == 1)
     g_cols = matrix[group_row].indices
     results = []
     for cost_c, beta, kind in checks:
-        if perf_counter() - started > BUDGET:
+        if perf_counter() - started > budget:
             results.append({"kind": kind, "ok": False, "reason": "board budget"})
             continue
         t = perf_counter()

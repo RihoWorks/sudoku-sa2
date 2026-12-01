@@ -4,7 +4,6 @@ from sudoku_lp.paths import artifact
 from functools import cache
 from itertools import product
 import json
-from pathlib import Path
 from statistics import median
 
 from sudoku_lp.lp_experiment import propagate, propagate_domains

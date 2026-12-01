@@ -13,11 +13,10 @@ Pre-registered before the first full run (step 17 of RESEARCH_LOG.md):
 from sudoku_lp.paths import artifact
 from argparse import ArgumentParser
 import json
-from pathlib import Path
 import sys
 
 from lp_blind_lookahead_experiment import exploratory_boards, main_boards, run
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows
 
 
 def trajectory(result):

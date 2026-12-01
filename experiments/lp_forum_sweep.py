@@ -50,7 +50,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_blind_lookahead_experiment import run as lookahead
 from sudoku_lp.lp_experiment import TOLERANCE, propagate
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, candidate_label, completions
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible
 from sudoku_lp.lp_experiment_quadratic_9x9 import project_by_conditioning
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains
 from verifier.verify_adaptive_certificate import verify

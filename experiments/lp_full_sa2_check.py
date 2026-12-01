@@ -29,7 +29,6 @@ for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
 import sys  # noqa: E402
 from time import perf_counter  # noqa: E402
 
@@ -43,7 +42,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from sudoku_lp.lp_benchmark_external import exact_zero_dual  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import candidate_label  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode  # noqa: E402
 from verifier.verify_adaptive_certificate import verify  # noqa: E402
 

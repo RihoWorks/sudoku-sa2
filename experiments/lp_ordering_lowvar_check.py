@@ -7,12 +7,10 @@ whether the set was sufficient.
 
 from sudoku_lp.paths import artifact
 import json
-from random import Random
 
 import numpy as np
 
 from lp_ordering_diagnostic import BOARDS, SIZE, base_points, board_rows, orderings
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT
 
 
 def main():

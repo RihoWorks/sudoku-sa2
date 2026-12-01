@@ -17,7 +17,6 @@ The full lift itself has a single feasible x (step 29), so its covariance is zer
 
 from sudoku_lp.paths import artifact
 import json
-from pathlib import Path
 
 import numpy as np
 from scipy.linalg import subspace_angles
@@ -25,7 +24,7 @@ from scipy.linalg import subspace_angles
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for
 from lp_blind_lookahead_experiment import solve
 from sudoku_lp.lp_experiment_9x9 import candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows
 from lp_full_sa2_check import records
 
 BOARDS = (219, 196)

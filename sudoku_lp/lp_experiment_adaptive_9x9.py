@@ -14,7 +14,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 
-from sudoku_lp.lp_benchmark_external import ROOT, exact_zero_dual, peak_memory
+from sudoku_lp.lp_benchmark_external import exact_zero_dual, peak_memory
 from sudoku_lp.lp_experiment import TOLERANCE
 from sudoku_lp.lp_experiment_9x9 import build_matrix, candidate_label
 from sudoku_lp.lp_experiment_quadratic_9x9 import build_quadratic_lift, candidate_list

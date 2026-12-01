@@ -41,7 +41,6 @@ from argparse import ArgumentParser  # noqa: E402
 from collections import deque  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
 from random import Random  # noqa: E402
 import sys  # noqa: E402
 
@@ -50,7 +49,7 @@ import numpy as np  # noqa: E402
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from lp_batch_benchmark import boards  # noqa: E402
 from lp_blind_lookahead_experiment import solve  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, conflict_neighborhoods, exact_feasible  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, conflict_neighborhoods, exact_feasible  # noqa: E402
 
 SEED = 291130
 PERMUTATIONS = 2000

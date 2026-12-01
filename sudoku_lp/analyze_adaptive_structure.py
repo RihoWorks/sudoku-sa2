@@ -6,7 +6,6 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations
 import json
-from pathlib import Path
 from random import Random
 from statistics import mean
 
@@ -18,7 +17,7 @@ from scipy.sparse.csgraph import connected_components
 from sudoku_lp.lp_benchmark_external import exact_zero_dual
 from sudoku_lp.lp_experiment import propagate
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, candidate_label
-from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, ROOT, Rows, adaptive, exact_feasible, strictly_positive_dual_slacks
+from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, Rows, adaptive, exact_feasible, strictly_positive_dual_slacks
 from sudoku_lp.lp_experiment_quadratic_9x9 import build_quadratic_lift
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains
 

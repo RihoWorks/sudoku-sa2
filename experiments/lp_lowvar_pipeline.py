@@ -58,7 +58,8 @@ from sudoku_lp.lp_benchmark_external import exact_zero_dual  # noqa: E402
 from lp_doubling import ZERO, lp, scout_cost  # noqa: E402
 from sudoku_lp.lp_experiment import propagate  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, candidate_label, completions  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, exact_feasible, integral_completion  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible, integral_completion  # noqa: E402
+from sudoku_lp.paths import ROOT  # noqa: E402
 from sudoku_lp.lp_experiment_quadratic_9x9 import project_by_conditioning  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains  # noqa: E402
 from lp_full_sa2_check import PACKAGE_DIR, records  # noqa: E402

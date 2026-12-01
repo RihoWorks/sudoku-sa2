@@ -7,7 +7,7 @@ import json
 import numpy as np
 from scipy.optimize import linprog
 
-from sudoku_lp.lp_benchmark_external import ROOT, SYMBOLS
+from sudoku_lp.lp_benchmark_external import SYMBOLS
 from sudoku_lp.lp_experiment import propagate
 from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, build_matrix, verify_point
 from sudoku_lp.lp_experiment_quadratic_9x9 import build_quadratic_lift, candidate_list, project_by_conditioning

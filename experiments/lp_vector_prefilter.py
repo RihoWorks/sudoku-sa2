@@ -53,7 +53,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for, move_distance  # 
 from lp_batch_benchmark import boards  # noqa: E402
 from lp_blind_lookahead_experiment import solve  # noqa: E402
 from sudoku_lp.lp_experiment_9x9 import candidate_label  # noqa: E402
-from sudoku_lp.lp_experiment_adaptive_9x9 import ROOT, Rows, per_row_violation  # noqa: E402
+from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, per_row_violation  # noqa: E402
 
 _lookahead_module.TIME_LIMIT = 1e9  # never let a slow validation LP abort the reconstruction
 NO_LIMIT = 1e9
