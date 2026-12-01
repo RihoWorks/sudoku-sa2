@@ -4648,3 +4648,83 @@ Eelregistreering on commit'is `c4adbc6`, enne e-posti ümberkirjutust `cde9279`.
 - Tulemuste commit `a8fcab012b2d68d6b57c619903f194044962fb59`, eelregistreering ja kood `c4adbc6`.
 - Kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python lp_219_diagnosis.py`.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0 (highspy). Seemned 0–15 valimi sihifunktsioonidele ja 0–127 baaspunktidele.
+
+## 2026-12-01 · 41e · `lowvar_mid` vs `var_low` 17 mitme lahendiga laual: H1 kinnitust, H2 ümber lükatud
+
+### Hüpotees
+
+Eelregistreering on commit'is `559cdee`. Hüpoteesid ja võrdlusalus on skripti [`lp_multi_solution_lowvar_mid.py`](experiments/lp_multi_solution_lowvar_mid.py) docstringis ja failis `docs/preregistration_hashes.txt`. Sammus 41d tõestas `lowvar_mid` laua #219−59 64 ankruga ja suitsutestis laua #284−4 64 ankruga (`var_low` vajas 96). Kontrollime, kas see eelis kehtib kõigil 17 laual.
+
+- **H1 (peamine).** `lowvar_mid` jõuab kattele väiksema ankrute arvuga sagedamini kui vastupidi. Kasutame ühepoolset märgitesti 17 laual, viigid jäävad välja, nõue \(p<0{,}05\). Lisaks raporteerime tulemuse 15 laual, mida varem ei nähtud.
+- **H2.** Iga laud saab eelarve piires viiteloendusega võrdse arvu, mille kinnitab standardteegi kontrollija.
+- **H3.** Ükski kontrollitud arv ei erine viiteloendusest. Erinevust ei oodatud, aga see kontrolliti.
+- Ankrute arvu loetakse eelregistreeringu järgi ainult **kontrollitud** tulemuse korral. Muul juhul on laua tulemus \(\infty\) ja see läheb `var_low` kasuks.
+
+### Metoodika
+
+- Sammu 41d torujuhe (`lp_219_diagnosis.part_c`) igal laual:
+  - eeltöötlus, `lowvar_mid` järjestus 128 baaspunktist;
+  - suurused 64, 96, 128, 192 ja kõik ankrud;
+  - 16 täisarvulist Gaussi valimi-LP-d iga suuruse kohta;
+  - kattekontrollid;
+  - eksport (42a eksportija, tõstetud tugi ja sisepunkti varulahendus);
+  - 42b kontrollija.
+- Laua eelarve 5 h, 5 töötajat, suurima `var_low` suurusega lauad enne.
+- Võrdlusalus (`var_low`, sammud 39 ja 41a) on skripti fikseeritud: viis lauda 96, viis lauda 128, kuus lauda 192 ankrut. #219−59 ei jõudnud kattele kunagi.
+- Ajad on ainult suunaandvad. Viimase laua (#197−0) viimased umbes 30 minutit jooksid samal ajal kasutaja muu koormusega.
+
+### Tulemused
+
+**Analüüsiviga ja parandus.** Algne aruanne loendas kontrollituks iga tulemuse, mille `outcome` lõppes sõnaga „verified“. Sinna kuulus ka „hull reached, **not** verified“, nii et algne aruanne näitas 17/17 ja \(p=0{,}00049\). See aruanne on alles failis `results/step41/lp_multi_solution_lowvar_mid_as_run.json`. Parandatud predikaat on `outcome.startswith("COUNT(")`. Aruanne arvutati muutmata JSONL-ist uuesti (`6e093b9`). Allpool on parandatud arvud.
+
+| Laud | `var_low` | `lowvar_mid` | Tulemus | Dim / tahud | Aeg |
+| --- | ---: | ---: | --- | --- | ---: |
+| #219−59 | — | **64** | COUNT(7) ✔ | 4 / 6 | 392 s |
+| #197−0 | 192 | 192 | COUNT(8) ✔ | 6 / 8 | 14 669 s |
+| #257−68 | 192 | **96** | COUNT(4) ✔ | 3 / 4 | 878 s |
+| #339−62 | 192 | **128** | COUNT(6) ✔ | 5 / 6 | 3 276 s |
+| #343−42 | 192 | **96** | COUNT(3) ✔ | 2 / 3 | 683 s |
+| #343−68 | 192 | **96** | COUNT(5) ✔ | 4 / 5 | 789 s |
+| #371−28 | 192 | **96** | COUNT(5) ✔ | 4 / 5 | 748 s |
+| #101−20 | 128 | 128 | COUNT(2) ✔ | 1 / 2 | 918 s |
+| #284−45 | 128 | (96) | kate, **kontrollimata** | 7 / 8 | 1 583 s |
+| #318−34 | 128 | **64** | COUNT(3) ✔ | 2 / 3 | 222 s |
+| #318−54 | 128 | 128 | COUNT(5) ✔ | 4 / 5 | 2 985 s |
+| #97−37 | 128 | 128 | COUNT(4) ✔ | 3 / 4 | 2 189 s |
+| #187−64 | 96 | **64** | COUNT(3) ✔ | 2 / 3 | 229 s |
+| #218−41 | 96 | 96 | COUNT(4) ✔ | 3 / 4 | 704 s |
+| #284−4 | 96 | **64** | COUNT(4) ✔ | 3 / 4 | 199 s |
+| #311−56 | 96 | **64** | COUNT(2) ✔ | 1 / 2 | 173 s |
+| nasty−7 | 96 | (96) | kate, **kontrollimata** | 4 / 5 | 943 s |
+
+- **H1 leidis kinnitust.** Kõigil 17 laual tuli `lowvar_mid` kasuks 10, `var_low` kasuks 2 ja viike oli 5, ühepoolne \(p=0{,}0193\). Varem nägemata 15 laual oli seis 8 : 2 ja viike 5, \(p=0{,}055\). See alamhulk ei ole iseseisvalt oluline, kuid seda raporteeriti ainult lisana.
+- **H2 lükati ümber.** Kontrollitud loendus tuli 15 laual 17-st. Laudadel #284−45 ja nasty−7 jõudis `lowvar_mid` numbriliselt kattele 96 ankruga, kuid eksport katkes veaga `No exact dual for a facet check`. Torujuhe peatub katte leidmisel ega proovi suuremat mudelit, seega neil laudadel tõendit ei tekkinud. Mõlemal laual tõestas `var_low` sama arvu varem (42a paketid).
+- **H3 peab.** Kõik 15 kontrollitud arvu võrduvad viiteloendusega ja ühtki vale arvu pole.
+- Kahest `var_low` „võidust“ on #284−45 tegelikult numbriliselt väiksem (96 vs 128). Eelregistreeritud reegli järgi läheb see siiski kaotusena kirja, sest tõendit pole.
+- Katte dimensioonid ja tahkude arvud on samad mis `var_low`-ga, nagu S-i omadustelt oodatud. Sisepunkti tuge ei vajanud ükski kontrollitud laud.
+- #197−0 jäi 192 ankru juurde. Laua aeg oli 4,1 h, millest eksport võttis 9 706 s. `var_low` vajas sammus 39 sellele lauale 5,1 h (teise koormuse all).
+
+### Interpretatsioon
+
+- `lowvar_mid` on mitme lahendiga laudadel ankrute arvu poolest selgelt parem järjestus. Ühelgi laual ei vajanud see numbriliselt rohkem ankruid. Väiksem mudel tähendab enamasti ka mitu korda lühemat aega (192 → 96: umbes 11–13 min vs tunnid).
+- Uus nõrk koht on täpne duaal. Kahel laual on numbriline kate olemas, aga ühe tahukontrolli range-vaba duaali ei õnnestunud täpseks ratsionaalarvuks teha. See on ekspordi ja duaali probleem, mitte loenduse probleem: arvud on õiged ja `var_low` paketid tõendavad need.
+- Eksport ei salvestanud vea korral kontrollide kirjeid (`check_records` kirjutatakse alles pärast tsüklit). Seetõttu ei ole teada, kas tõstetud tugi, sisepunkti tugi või mõlemad ebaõnnestusid.
+
+### Otsused
+
+- Mitme lahendiga laudade vaikimisi järjestuseks saab `lowvar_mid`. Kui täpset duaali ei leita, liigutakse järgmise suuruse juurde, mitte ei peatuta.
+- 42a/42b `var_low` paketid jäävad ametlikeks tõenditeks laudadele #284−45 ja nasty−7.
+- Eksportija peab vea korral salvestama ka kontrollide kirjed. See parandus tehakse koos auditiparandustega.
+
+### Lahtised küsimused
+
+- **Kavandatud (pole tehtud):** #284−45 ja nasty−7 täpse duaali diagnoos 96 ankru juures. Kas viga on tõstetud toes, sisepunkti toes või ratsionaalses parandamises? Kas 128 ankrut aitaks?
+- Kas `lowvar_mid` eelis kehtib ka suurematel valimitel (andmestiku ülejäänud mitme lahendiga lauad)?
+
+### Reprodutseeritavus
+
+- Tulemuste commit `6e093b9`, eelregistreering `559cdee`.
+- Analüüsi parandus on samas commit'is: muudetud on predikaat `lp_multi_solution_lowvar_mid.py` ridadel 77 ja 120 ning algne aruanne on `_as_run.json`. Eelregistreeritud räsi viitab parandamata versioonile.
+- Kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python lp_multi_solution_lowvar_mid.py`. Lõpetatud JSONL-i korral arvutab sama käsk ainult aruande uuesti.
+- Paketid `certificates/forum_sample/count/<laud>_lowvar_mid_count_*` on Gitist väljas.
+- Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned 0–15 valimi sihifunktsioonidele ja 0–127 baaspunktidele.
