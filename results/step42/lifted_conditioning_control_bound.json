@@ -1,0 +1,42 @@
+[
+ {
+  "board": "adaptive",
+  "status": 0,
+  "max_wrong_weight": 51.52558277108862,
+  "max_target_weight_at_optimum": 0.4886046642085993,
+  "rows": 5704,
+  "columns": 5452
+ },
+ {
+  "board": "geometry_20",
+  "status": 0,
+  "max_wrong_weight": 52.45098039215685,
+  "max_target_weight_at_optimum": 0.5686274509803928,
+  "rows": 4792,
+  "columns": 4625
+ },
+ {
+  "board": "lookahead_norvig_hardest_2",
+  "status": 0,
+  "max_wrong_weight": 43.64066193853429,
+  "max_target_weight_at_optimum": 0.04964539007092228,
+  "rows": 3744,
+  "columns": 3177
+ },
+ {
+  "board": "lookahead_norvig_hardest_6",
+  "status": 0,
+  "max_wrong_weight": 49.97911507126368,
+  "max_target_weight_at_optimum": 0.13168991242296402,
+  "rows": 3588,
+  "columns": 3193
+ },
+ {
+  "board": "lookahead_tdoku_1106_2",
+  "status": 0,
+  "max_wrong_weight": 47.599999999999994,
+  "max_target_weight_at_optimum": 0.19999999999999996,
+  "rows": 3196,
+  "columns": 3162
+ }
+]

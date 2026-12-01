@@ -1,0 +1,9 @@
+1/9 lookahead_norvig_hardest_2  targets=5 lifted=True tamper=0 control=False 7s
+2/9 lookahead_tdoku_1106_2  targets=6 lifted=True tamper=0 control=False 9s
+3/9 lookahead_norvig_hardest_6  targets=8 lifted=True tamper=0 control=False 9s
+4/9 geometry_20  targets=28 lifted=True tamper=0 control=False 20s
+5/9 adaptive  targets=28 lifted=True tamper=0 control=False 24s
+6/9 forum1106_187_minus_64  targets=1 lifted=True tamper=0 control=True 131s
+7/9 forum1106_218_minus_41  targets=2 lifted=True tamper=0 control=True 608s
+8/9 forum1106_343_minus_68  targets=1 lifted=True tamper=0 control=True 773s
+9/9 forum1106_97_minus_37  targets=2 lifted=True tamper=0 control=True 2267s

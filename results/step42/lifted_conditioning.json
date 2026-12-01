@@ -1,0 +1,1696 @@
+{
+ "boards": 9,
+ "H1_accepted": [
+  "lookahead_norvig_hardest_2",
+  "lookahead_tdoku_1106_2",
+  "lookahead_norvig_hardest_6",
+  "geometry_20",
+  "adaptive",
+  "forum1106_187_minus_64",
+  "forum1106_218_minus_41",
+  "forum1106_343_minus_68",
+  "forum1106_97_minus_37"
+ ],
+ "H2_tamper_pass": [
+  "lookahead_norvig_hardest_2",
+  "lookahead_tdoku_1106_2",
+  "lookahead_norvig_hardest_6",
+  "geometry_20",
+  "adaptive",
+  "forum1106_187_minus_64",
+  "forum1106_218_minus_41",
+  "forum1106_343_minus_68",
+  "forum1106_97_minus_37"
+ ],
+ "control_accepted": [
+  "forum1106_187_minus_64",
+  "forum1106_218_minus_41",
+  "forum1106_343_minus_68",
+  "forum1106_97_minus_37"
+ ],
+ "verdict": {
+  "H1": true,
+  "H2": true
+ },
+ "results": [
+  {
+   "board": "lookahead_norvig_hardest_2",
+   "source": "certificates/lookahead_norvig_hardest_2_certificate.json",
+   "source_sha256": "1f11e14507eaaa4e92f75c9b4f731a9ca9f23b997ce30ef0f2cb90cf1954603c",
+   "targets": [
+    [
+     0,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     66,
+     7
+    ],
+    [
+     73,
+     4
+    ]
+   ],
+   "source_anchors": 16,
+   "count": 1,
+   "reference_count": 1,
+   "lifted": {
+    "union": 56,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 204,
+    "anchors": 21,
+    "rows": 4844,
+    "columns": 4039,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 111,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 2.106082999962382,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/lifted/lookahead_norvig_hardest_2_lifted_certificate.json",
+    "package_bytes": 531355,
+    "build_seconds": 2.331419800000731,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 316 propagation eliminations, 0 conditional eliminations, 1 exact 4844 \u00d7 4039 LP checks: exactly 1 solutions (simplex).",
+     "stderr": "",
+     "seconds": 0.23400770005537197
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 316 propagation eliminations, 0 conditional eliminations, 1 exact 4844 \u00d7 4039 LP checks: exactly 1 solutions (simplex).\nlookahead_norvig_hardest_2_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: not applicable\n  drop_solution: not applicable\n  repeat_solution: not applicable\n  swap_count_solution: rejected: Invalid completion\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: not applicable\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 0.6503457999788225
+    }
+   },
+   "control": {
+    "union": 56,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 204,
+    "anchors": 16,
+    "rows": 3744,
+    "columns": 3177,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 111,
+        "status": "Unknown",
+        "delta": -0.31305009525771793,
+        "bound": 100000000.0
+       },
+       {
+        "support": "interior",
+        "size": 1692,
+        "status": "Infeasible",
+        "delta": 0.0,
+        "bound": 100000000.0
+       }
+      ],
+      "interior_seconds": 0.15825709997443482,
+      "interior_status": "Optimal",
+      "seconds": 2.310591099958401,
+      "exact": false
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": false,
+    "build_seconds": 2.5364409999456257
+   },
+   "seconds": 7.385333299986087
+  },
+  {
+   "board": "lookahead_tdoku_1106_2",
+   "source": "certificates/lookahead_tdoku_1106_2_certificate.json",
+   "source_sha256": "43d3e191e9ec5c98bf05f2cc1d90eb7dc5df4019b4fa850aa5166da66b814e91",
+   "targets": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     19,
+     1
+    ],
+    [
+     19,
+     8
+    ]
+   ],
+   "source_anchors": 13,
+   "count": 1,
+   "reference_count": 1,
+   "lifted": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 242,
+    "anchors": 19,
+    "rows": 4564,
+    "columns": 4446,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 226,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 100000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 2.8030029000365175,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/lifted/lookahead_tdoku_1106_2_lifted_certificate.json",
+    "package_bytes": 527449,
+    "build_seconds": 3.085511300014332,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 288 propagation eliminations, 0 conditional eliminations, 1 exact 4564 \u00d7 4446 LP checks: exactly 1 solutions (simplex).",
+     "stderr": "",
+     "seconds": 0.2555786000448279
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 288 propagation eliminations, 0 conditional eliminations, 1 exact 4564 \u00d7 4446 LP checks: exactly 1 solutions (simplex).\nlookahead_tdoku_1106_2_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: not applicable\n  drop_solution: not applicable\n  repeat_solution: not applicable\n  swap_count_solution: rejected: Invalid completion\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: not applicable\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 0.6984425999689847
+    }
+   },
+   "control": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 242,
+    "anchors": 13,
+    "rows": 3196,
+    "columns": 3162,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 226,
+        "status": "Unknown",
+        "delta": -0.2985423117195342,
+        "bound": 100000000.0
+       },
+       {
+        "support": "interior",
+        "size": 932,
+        "status": "Infeasible",
+        "delta": 0.0,
+        "bound": 100000000.0
+       }
+      ],
+      "interior_seconds": 0.3183992999838665,
+      "interior_status": "Optimal",
+      "seconds": 1.8689195000333712,
+      "exact": false
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": false,
+    "build_seconds": 2.107856200018432
+   },
+   "seconds": 8.566709799983073
+  },
+  {
+   "board": "lookahead_norvig_hardest_6",
+   "source": "certificates/lookahead_norvig_hardest_6_certificate.json",
+   "source_sha256": "afec782c57ad74c1094020a13d9270f80cbfaaa5ef08106729cb7e723f42b3db",
+   "targets": [
+    [
+     57,
+     8
+    ],
+    [
+     59,
+     8
+    ],
+    [
+     68,
+     1
+    ],
+    [
+     68,
+     8
+    ],
+    [
+     75,
+     8
+    ],
+    [
+     77,
+     8
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     48,
+     4
+    ]
+   ],
+   "source_anchors": 15,
+   "count": 1,
+   "reference_count": 1,
+   "lifted": {
+    "union": 57,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 216,
+    "anchors": 23,
+    "rows": 5380,
+    "columns": 4656,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 113,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 2.5306426000315696,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/lifted/lookahead_norvig_hardest_6_lifted_certificate.json",
+    "package_bytes": 599580,
+    "build_seconds": 2.7753391000442207,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 305 propagation eliminations, 0 conditional eliminations, 1 exact 5380 \u00d7 4656 LP checks: exactly 1 solutions (simplex).",
+     "stderr": "",
+     "seconds": 0.2654562999960035
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 305 propagation eliminations, 0 conditional eliminations, 1 exact 5380 \u00d7 4656 LP checks: exactly 1 solutions (simplex).\nlookahead_norvig_hardest_6_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: not applicable\n  drop_solution: not applicable\n  repeat_solution: not applicable\n  swap_count_solution: rejected: Completion is not a Sudoku solution\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: not applicable\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 0.7539313999586739
+    }
+   },
+   "control": {
+    "union": 57,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 216,
+    "anchors": 15,
+    "rows": 3588,
+    "columns": 3193,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 113,
+        "status": "Unknown",
+        "delta": -0.38010065104840735,
+        "bound": 100000000.0
+       },
+       {
+        "support": "interior",
+        "size": 2565,
+        "status": "Infeasible",
+        "delta": 0.0,
+        "bound": 100000000.0
+       }
+      ],
+      "interior_seconds": 0.2166268000146374,
+      "interior_status": "Optimal",
+      "seconds": 1.7759347999817692,
+      "exact": false
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": false,
+    "build_seconds": 1.9966774999629706
+   },
+   "seconds": 8.66231310000876
+  },
+  {
+   "board": "geometry_20",
+   "source": "certificates/geometry_20_certificate.json",
+   "source_sha256": "025f92bc16c05dc253c041c57299eb186c7b8195ef49f4c50338bb4848f27542",
+   "targets": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     54,
+     2
+    ],
+    [
+     57,
+     2
+    ],
+    [
+     57,
+     3
+    ],
+    [
+     62,
+     3
+    ],
+    [
+     67,
+     8
+    ],
+    [
+     68,
+     5
+    ],
+    [
+     68,
+     6
+    ],
+    [
+     75,
+     7
+    ],
+    [
+     78,
+     7
+    ],
+    [
+     58,
+     2
+    ],
+    [
+     59,
+     3
+    ],
+    [
+     69,
+     6
+    ],
+    [
+     54,
+     6
+    ],
+    [
+     61,
+     8
+    ]
+   ],
+   "source_anchors": 20,
+   "count": 1,
+   "reference_count": 1,
+   "lifted": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 240,
+    "anchors": 48,
+    "rows": 11176,
+    "columns": 10062,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 280,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 9.758482700039167,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/lifted/geometry_20_lifted_certificate.json",
+    "package_bytes": 1294796,
+    "build_seconds": 10.111958599998616,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 11176 \u00d7 10062 LP checks: exactly 1 solutions (simplex).",
+     "stderr": "",
+     "seconds": 0.44160240003839135
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 11176 \u00d7 10062 LP checks: exactly 1 solutions (simplex).\ngeometry_20_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: not applicable\n  drop_solution: not applicable\n  repeat_solution: not applicable\n  swap_count_solution: rejected: Invalid completion\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: not applicable\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 1.5058998999884352
+    }
+   },
+   "control": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 240,
+    "anchors": 20,
+    "rows": 4792,
+    "columns": 4625,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 280,
+        "status": "Unknown",
+        "delta": -0.3745540138491701,
+        "bound": 100000000.0
+       },
+       {
+        "support": "interior",
+        "size": 3182,
+        "status": "Infeasible",
+        "delta": 0.0,
+        "bound": 100000000.0
+       }
+      ],
+      "interior_seconds": 0.5316953999572434,
+      "interior_status": "Optimal",
+      "seconds": 3.2904443999868818,
+      "exact": false
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": false,
+    "build_seconds": 3.538769799983129
+   },
+   "seconds": 20.182429100037552
+  },
+  {
+   "board": "adaptive",
+   "source": "certificates/adaptive_certificate.json",
+   "source_sha256": "6584a84d4972b9f0898879e2632b966033417713ac842c3171a18bac2314a160",
+   "targets": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     28,
+     1
+    ],
+    [
+     34,
+     0
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     54,
+     2
+    ],
+    [
+     57,
+     2
+    ],
+    [
+     57,
+     3
+    ],
+    [
+     62,
+     3
+    ],
+    [
+     67,
+     8
+    ],
+    [
+     68,
+     5
+    ],
+    [
+     68,
+     6
+    ],
+    [
+     75,
+     7
+    ],
+    [
+     78,
+     7
+    ],
+    [
+     58,
+     2
+    ],
+    [
+     59,
+     3
+    ],
+    [
+     69,
+     6
+    ],
+    [
+     54,
+     6
+    ],
+    [
+     61,
+     8
+    ]
+   ],
+   "source_anchors": 24,
+   "count": 1,
+   "reference_count": 1,
+   "lifted": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 240,
+    "anchors": 52,
+    "rows": 12088,
+    "columns": 10785,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 333,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.315796200011391,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/lifted/adaptive_lifted_certificate.json",
+    "package_bytes": 1407677,
+    "build_seconds": 12.69388739997521,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 12088 \u00d7 10785 LP checks: exactly 1 solutions (simplex).",
+     "stderr": "",
+     "seconds": 0.46867739997105673
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 12088 \u00d7 10785 LP checks: exactly 1 solutions (simplex).\nadaptive_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: not applicable\n  drop_solution: not applicable\n  repeat_solution: not applicable\n  swap_count_solution: rejected: Invalid completion\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: not applicable\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 1.6195143000222743
+    }
+   },
+   "control": {
+    "union": 58,
+    "dimension": 0,
+    "residual_equations": 0,
+    "facets": 0,
+    "candidates": 240,
+    "anchors": 24,
+    "rows": 5704,
+    "columns": 5452,
+    "checks": 1,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 333,
+        "status": "Unknown",
+        "delta": -0.4205462176222977,
+        "bound": 100000000.0
+       },
+       {
+        "support": "interior",
+        "size": 4206,
+        "status": "Infeasible",
+        "delta": 0.0,
+        "bound": 100000000.0
+       }
+      ],
+      "interior_seconds": 0.6926912000053562,
+      "interior_status": "Optimal",
+      "seconds": 4.706288499990478,
+      "exact": false
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": false,
+    "build_seconds": 4.99173890001839
+   },
+   "seconds": 24.354463200026657
+  },
+  {
+   "board": "forum1106_187_minus_64",
+   "source": "certificates/forum_sample/count/forum1106_187_minus_64_lowvar_mid_count_certificate.json",
+   "source_sha256": "a6d0a0ceb38abf5d01fbe1e9719d8de398aa026cb5b101b44401fb2b3f5e592a",
+   "targets": [
+    [
+     2,
+     8
+    ]
+   ],
+   "source_anchors": 64,
+   "count": 3,
+   "reference_count": 3,
+   "lifted": {
+    "union": 111,
+    "dimension": 2,
+    "residual_equations": 0,
+    "facets": 3,
+    "candidates": 245,
+    "anchors": 65,
+    "rows": 15316,
+    "columns": 13333,
+    "checks": 4,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1884,
+        "status": "Optimal",
+        "delta": 0.04817350932978134,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 16.152171799971256,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1516,
+        "status": "Optimal",
+        "delta": 0.3665034402631527,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 13.233197800000198,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1490,
+        "status": "Optimal",
+        "delta": 0.3894867807116767,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.703562100010458,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1118,
+        "status": "Optimal",
+        "delta": 0.16057441253106425,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 17.45456009998452,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_187_minus_64_lifted_certificate.json",
+    "package_bytes": 3297552,
+    "build_seconds": 61.630902000004426,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 286 propagation eliminations, 0 conditional eliminations, 4 exact 15316 \u00d7 13333 LP checks: exactly 3 solutions (simplex).",
+     "stderr": "",
+     "seconds": 1.220805500051938
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 286 propagation eliminations, 0 conditional eliminations, 4 exact 15316 \u00d7 13333 LP checks: exactly 3 solutions (simplex).\nforum1106_187_minus_64_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: rejected: Check dual bound too weak\n  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0\n  repeat_solution: rejected: Solutions are missing or repeated\n  swap_count_solution: rejected: Completion is not a Sudoku solution\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2]\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 8.081437699962407
+    }
+   },
+   "control": {
+    "union": 111,
+    "dimension": 2,
+    "residual_equations": 0,
+    "facets": 3,
+    "candidates": 245,
+    "anchors": 64,
+    "rows": 15084,
+    "columns": 13161,
+    "checks": 4,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1884,
+        "status": "Optimal",
+        "delta": 0.002085650992714204,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 16.12567769997986,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1516,
+        "status": "Optimal",
+        "delta": 0.2976078808786636,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.916013399953954,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1490,
+        "status": "Optimal",
+        "delta": 0.33265992027659347,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.609459800005425,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1118,
+        "status": "Optimal",
+        "delta": 0.13245744646100696,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.715838200005237,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_187_minus_64_lifted_control_certificate.json",
+    "package_bytes": 3246103,
+    "build_seconds": 55.63120489998255,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 286 propagation eliminations, 0 conditional eliminations, 4 exact 15084 \u00d7 13161 LP checks: exactly 3 solutions (simplex).",
+     "stderr": "",
+     "seconds": 1.200873900030274
+    }
+   },
+   "seconds": 131.18117220001295
+  },
+  {
+   "board": "forum1106_218_minus_41",
+   "source": "certificates/forum_sample/count/forum1106_218_minus_41_lowvar_mid_count_certificate.json",
+   "source_sha256": "35446727da8a53f66ac38cc607400e7f6db11433504df2da7360b0d177954e21",
+   "targets": [
+    [
+     21,
+     7
+    ],
+    [
+     46,
+     8
+    ]
+   ],
+   "source_anchors": 96,
+   "count": 4,
+   "reference_count": 4,
+   "lifted": {
+    "union": 123,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "candidates": 234,
+    "anchors": 98,
+    "rows": 22972,
+    "columns": 17451,
+    "checks": 5,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2595,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 72.42766450002091,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2275,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 62.79652809997788,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2482,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 65.7640962000005,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2527,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 56.94142470002407,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1383,
+        "status": "Optimal",
+        "delta": 0.9999999999999997,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 45.89297510002507,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_218_minus_41_lifted_certificate.json",
+    "package_bytes": 5802381,
+    "build_seconds": 306.9800113000092,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 305 propagation eliminations, 0 conditional eliminations, 5 exact 22972 \u00d7 17451 LP checks: exactly 4 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.095742200035602
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 305 propagation eliminations, 0 conditional eliminations, 5 exact 22972 \u00d7 17451 LP checks: exactly 4 solutions (simplex).\nforum1106_218_minus_41_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: rejected: Check dual bound too weak\n  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0\n  repeat_solution: rejected: Solutions are missing or repeated\n  swap_count_solution: rejected: Completion is not a Sudoku solution\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 13.071135799982585
+    }
+   },
+   "control": {
+    "union": 123,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "candidates": 234,
+    "anchors": 96,
+    "rows": 22508,
+    "columns": 17197,
+    "checks": 5,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2595,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 52.56136019999394,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2275,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 58.62109779997263,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2482,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 62.24887269997271,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2527,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 53.90565590001643,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1383,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 50.73016989999451,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_218_minus_41_lifted_control_certificate.json",
+    "package_bytes": 5681875,
+    "build_seconds": 280.75013259996194,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 305 propagation eliminations, 0 conditional eliminations, 5 exact 22508 \u00d7 17197 LP checks: exactly 4 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.0979961999692023
+    }
+   },
+   "seconds": 608.3754476999748
+  },
+  {
+   "board": "forum1106_343_minus_68",
+   "source": "certificates/forum_sample/count/forum1106_343_minus_68_lowvar_mid_count_certificate.json",
+   "source_sha256": "89a9651a69d549263f39cf16e211b2b4c7e80ab4d7eefb468a6d865b4bce7919",
+   "targets": [
+    [
+     0,
+     8
+    ]
+   ],
+   "source_anchors": 96,
+   "count": 5,
+   "reference_count": 5,
+   "lifted": {
+    "union": 115,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 5,
+    "candidates": 258,
+    "anchors": 97,
+    "rows": 22740,
+    "columns": 19521,
+    "checks": 6,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2867,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 65.94031999999424,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2789,
+        "status": "Optimal",
+        "delta": 0.9999999999999988,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 81.36261369998101,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2394,
+        "status": "Optimal",
+        "delta": 0.9999999999999997,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 51.666683099989314,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1946,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 41.201577199972235,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2788,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 49.393570599961095,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2795,
+        "status": "Optimal",
+        "delta": 0.9999999999999902,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 71.2316571000265,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_343_minus_68_lifted_certificate.json",
+    "package_bytes": 6695567,
+    "build_seconds": 363.25756610004464,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 273 propagation eliminations, 0 conditional eliminations, 6 exact 22740 \u00d7 19521 LP checks: exactly 5 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.366621099994518
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 273 propagation eliminations, 0 conditional eliminations, 6 exact 22740 \u00d7 19521 LP checks: exactly 5 solutions (simplex).\nforum1106_343_minus_68_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: rejected: Check dual bound too weak\n  drop_solution: rejected: No support check: candidates outside the solutions are not shown to be 0\n  repeat_solution: rejected: Solutions are missing or repeated\n  swap_count_solution: rejected: Invalid completion\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3, 4]\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 16.795276599994395
+    }
+   },
+   "control": {
+    "union": 115,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 5,
+    "candidates": 258,
+    "anchors": 96,
+    "rows": 22508,
+    "columns": 19370,
+    "checks": 6,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2867,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 64.64849669998512,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2789,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 75.58018839999568,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2394,
+        "status": "Optimal",
+        "delta": 0.9999999999999996,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 48.16789500002051,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1946,
+        "status": "Optimal",
+        "delta": 0.9999999999999996,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 44.04783730005147,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2788,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 58.553664699953515,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2795,
+        "status": "Optimal",
+        "delta": 0.9999999999999977,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 91.53116860002046,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_343_minus_68_lifted_control_certificate.json",
+    "package_bytes": 6623455,
+    "build_seconds": 384.6721038999967,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 273 propagation eliminations, 0 conditional eliminations, 6 exact 22508 \u00d7 19370 LP checks: exactly 5 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.307256000000052
+    }
+   },
+   "seconds": 773.1246649000095
+  },
+  {
+   "board": "forum1106_97_minus_37",
+   "source": "certificates/forum_sample/count/forum1106_97_minus_37_lowvar_mid_count_certificate.json",
+   "source_sha256": "d8bd705da5341f3dad1bba109dd767d8f744ed56667c72ec943703cab9244bda",
+   "targets": [
+    [
+     0,
+     4
+    ],
+    [
+     41,
+     2
+    ]
+   ],
+   "source_anchors": 128,
+   "count": 4,
+   "reference_count": 4,
+   "lifted": {
+    "union": 91,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "candidates": 243,
+    "anchors": 130,
+    "rows": 30396,
+    "columns": 22217,
+    "checks": 5,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2689,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 242.95482470002025,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2660,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 230.96499859995674,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2114,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 211.00170649995562,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2531,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 253.39220559998648,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2187,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 251.5993949000258,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_97_minus_37_lifted_certificate.json",
+    "package_bytes": 7782905,
+    "build_seconds": 1191.3758889000164,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 296 propagation eliminations, 0 conditional eliminations, 5 exact 30396 \u00d7 22217 LP checks: exactly 4 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.6350434999912977
+    },
+    "tamper": {
+     "returncode": 0,
+     "stdout": "Verified 296 propagation eliminations, 0 conditional eliminations, 5 exact 30396 \u00d7 22217 LP checks: exactly 4 solutions (simplex).\nforum1106_97_minus_37_lifted_certificate.json: PASS\n  unchanged: accepted\n  bump_check_dual: rejected: Check dual violates a column bound\n  raise_check_bound: rejected: Check dual bound too weak\n  drop_solution: rejected: Equalities on P do not cut out the affine hull of the solutions\n  repeat_solution: rejected: Solutions are missing or repeated\n  swap_count_solution: rejected: Completion is not a Sudoku solution\n  drop_support_check: rejected: No support check: candidates outside the solutions are not shown to be 0\n  drop_facet_check: rejected: No inequality certifies the facet through solutions [1, 2, 3]\n  drop_affine_side: not applicable\n  bump_strong_dual: rejected: Base dual violates a column bound\n  drop_conditional_dual: not applicable\n  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations",
+     "stderr": "",
+     "seconds": 19.021056700032204
+    }
+   },
+   "control": {
+    "union": 91,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "candidates": 243,
+    "anchors": 128,
+    "rows": 29932,
+    "columns": 22006,
+    "checks": 5,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2689,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 207.60105029999977,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2660,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 203.00985939998645,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2114,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 220.95996349997586,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2531,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 210.75357979995897,
+      "exact": true
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2187,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 204.01357560005272,
+      "exact": true
+     }
+    ],
+    "interior_checks": 0,
+    "all_exact": true,
+    "package": "certificates/forum_sample/count/forum1106_97_minus_37_lifted_control_certificate.json",
+    "package_bytes": 7663543,
+    "build_seconds": 1047.9297470999882,
+    "verify": {
+     "returncode": 0,
+     "stdout": "Verified 296 propagation eliminations, 0 conditional eliminations, 5 exact 29932 \u00d7 22006 LP checks: exactly 4 solutions (simplex).",
+     "stderr": "",
+     "seconds": 2.571143999986816
+    }
+   },
+   "seconds": 2267.166023900034
+  }
+ ]
+}
