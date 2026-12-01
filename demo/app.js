@@ -41,6 +41,7 @@
     let selected = 0;
     let roundIndex = 0;
     let selectedAnchor = null;
+    let networkAnchor = null;
     let runId = 0;
     let lastCustom;
 
@@ -139,6 +140,7 @@
         const buttons = visibleAnchors().map(anchor => {
             const button = action(`${local(anchor.cell)}=${anchor.digit}`, "", () => {
                 selectedAnchor = anchor;
+                drawNetwork(anchor);
                 chooseCell(anchor.cell, true);
                 get("board").children[anchor.cell].scrollIntoView({block: "nearest"});
             });
@@ -156,7 +158,106 @@
         write("round-info", `${number.format(round.rows)} võrrandit · ${number.format(round.pair_variables)} paarismuutujat`);
         drawAnchorList();
         drawBoard();
+        drawNetwork(networkAnchor);
         if (focus) get("rounds").children[i].focus();
+    }
+
+    function groupName(group) {
+        if (group < 81) return local(group) + " · lahter";
+        const family = ["Rida", "Veerg", "Plokk"][Math.floor(group / 81) - 1];
+        return `${family} ${Math.floor(group % 81 / 9) + 1} · number ${group % 9 + 1}`;
+    }
+
+    function drawNetwork(preferred) {
+        const section = get("network");
+        section.hidden = !active.proof || get("workspace").hidden;
+        networkAnchor = null;
+        if (section.hidden) return;
+        const anchors = visibleAnchors();
+        get("network-empty").hidden = !!anchors.length;
+        get("network-content").hidden = !anchors.length;
+        if (!anchors.length) return;
+        networkAnchor = anchors.includes(preferred) ? preferred : anchors[0];
+        const select = get("network-anchor");
+        select.replaceChildren(...anchors.map(a => {
+            const option = elt("option", `${local(a.cell)} = ${a.digit}`);
+            option.value = anchorLabel(a);
+            return option;
+        }));
+        select.value = anchorLabel(networkAnchor);
+        drawNetworkGroups();
+    }
+
+    function drawNetworkGroups() {
+        const supportOnly = get("network-support").checked;
+        const select = get("network-group");
+        const old = select.value;
+        const equations = networkAnchor.equations.filter(row => !supportOnly || row[2] !== "0");
+        const groups = new Map();
+        const names = ["Lahtrid", "Reas olevad numbrid", "Veerus olevad numbrid", "Plokis olevad numbrid"];
+        for (const [id, group, dual, terms] of equations) {
+            const family = Math.floor(group / 81);
+            if (!groups.has(family)) {
+                const list = elt("optgroup");
+                list.label = names[family];
+                groups.set(family, list);
+            }
+            const option = elt("option", `${groupName(group)} · ${terms.length} paari`);
+            option.value = String(id);
+            groups.get(family).append(option);
+        }
+        select.replaceChildren(...groups.values());
+        select.disabled = !equations.length;
+        const row = equations.find(eq => String(eq[0]) === old)
+            || equations.find(eq => eq[3].length >= 3 && eq[3].length <= 5) || equations[0];
+        if (row) select.value = String(row[0]);
+        drawNetworkGraph();
+    }
+
+    function goToCandidate(cell) {
+        selectStage(keys.indexOf("conditioned"));
+        chooseCell(cell, true);
+    }
+
+    function drawNetworkGraph() {
+        const root = get("network-graph");
+        const a = networkAnchor;
+        const row = a.equations.find(eq => String(eq[0]) === get("network-group").value);
+        if (!row) {
+            root.replaceChildren();
+            write("network-meta", "Selle ankru ükski võrrand ei kuulu duaali toesse.");
+            write("network-caption", "Kõigi mudeli võrrandite vaatamiseks lülita filter välja.");
+            return;
+        }
+        const [id, group, dual, terms] = row;
+        const meta = get("network-meta");
+        meta.replaceChildren(elt("strong", `Maatriksi rida ${id}`), elt("span", `Duaalkordaja ${dual}`));
+        const graph = elt("div", undefined, "equation-graph");
+        const label = `${local(a.cell)}=${a.digit}`;
+        const anchor = action(undefined, "graph-node graph-anchor", () => goToCandidate(a.cell));
+        anchor.append(elt("small", "Ankur"), elt("strong", label));
+        const edges = elt("div", undefined, "graph-terms");
+        const candidates = active.proof.candidates;
+        for (const i of terms) {
+            const [cell, digit] = candidates[i];
+            const candidate = `${local(cell)}=${digit}`;
+            const branch = elt("div", undefined, "graph-branch");
+            const term = action(undefined, "graph-node graph-term", () => goToCandidate(cell));
+            term.append(elt("small", "Kandidaat"), elt("strong", candidate));
+            term.setAttribute("aria-label", `Paar ${label} ja ${candidate}. Ava kandidaat laual.`);
+            branch.append(term);
+            edges.append(branch);
+        }
+        if (!terms.length) {
+            const branch = elt("div", undefined, "graph-branch");
+            branch.append(elt("span", "Ühilduvaid kandidaate pole", "graph-node graph-term"));
+            edges.append(branch);
+        }
+        graph.append(anchor, edges);
+        root.replaceChildren(elt("p", `${groupName(group)} · ${terms.length} paarismuutujat`, "graph-group"), graph);
+        write("network-caption", terms.length
+            ? "Paarismuutujate summa võrdub ankru kaaluga. Kui ankur on tõene, peab selles rühmas leiduma temaga ühilduv valik."
+            : "Paarismuutujate summa on 0, seega sunnib see võrrand ankru kaalu nulliks.");
     }
 
     function drawFootprint(showRows) {
@@ -178,7 +279,11 @@
 
     function drawProof() {
         get("proof").hidden = !active.proof;
-        if (!active.proof) return;
+        if (!active.proof) {
+            get("network").hidden = true;
+            networkAnchor = null;
+            return;
+        }
         const p = active.proof;
         drawFootprint(false);
         get("rounds").replaceChildren(...p.rounds.map((r, i) =>
@@ -228,6 +333,12 @@
         chooseCell((selected + shift + 81) % 81, true);
     });
     get("show-removals").addEventListener("change", drawBoard);
+    get("network-anchor").addEventListener("change", ({target}) => {
+        networkAnchor = visibleAnchors().find(a => anchorLabel(a) === target.value);
+        drawNetworkGroups();
+    });
+    get("network-group").addEventListener("change", drawNetworkGraph);
+    get("network-support").addEventListener("change", drawNetworkGroups);
     get("pairs-metric").addEventListener("click", () => drawFootprint(false));
     get("rows-metric").addEventListener("click", () => drawFootprint(true));
     get("prev").addEventListener("click", () => selectStage(current - 1, true));
@@ -253,6 +364,7 @@
             else {
                 get("workspace").hidden = true;
                 get("proof").hidden = true;
+                get("network").hidden = true;
                 get("sources").replaceChildren();
             }
             get("board-input").focus();

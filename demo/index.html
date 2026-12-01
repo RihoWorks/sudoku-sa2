@@ -113,6 +113,27 @@
         </div>
       </div>
     </section>
+    <section class="panel network-panel" id="network" aria-labelledby="network-title" hidden>
+      <div class="panel-head">
+        <div><h2 id="network-title">SA-2 seosegraaf</h2>
+        <p>Vali ankur ja üks Sudoku rühm. Iga haru on selle võrrandi paarismuutuja.</p></div>
+      </div>
+      <p class="note" id="network-empty" hidden>Vali vähemalt 8 ankruga ring, et näha korrutisvõrrandeid.</p>
+      <div class="network-layout" id="network-content">
+        <div class="network-controls">
+          <label for="network-anchor">Ankur</label>
+          <select id="network-anchor"></select>
+          <label class="toggle"><input id="network-support" type="checkbox" checked> Ainult duaali toes</label>
+          <label for="network-group">Sudoku rühm</label>
+          <select id="network-group"></select>
+          <div class="network-meta" id="network-meta" aria-live="polite"></div>
+        </div>
+        <figure class="network-figure">
+          <div id="network-graph"></div>
+          <figcaption id="network-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
     <footer><span id="sources"></span><span>9 × 9 Sudoku · katsete arhiiv</span></footer>
   </main>
 </body>
