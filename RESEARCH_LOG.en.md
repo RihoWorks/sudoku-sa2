@@ -4897,3 +4897,12 @@ None of the fixes changed the validity of any certificate. What changed is how m
   - `f73bf23` (output of the rerun).
 - Rerun from the repository root: `sh results/step42/run_audit_reverify.sh`. The output is in the files `results/step42/audit_verify_all.txt` and `audit_tamper.txt`.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, pyflakes 4.0.3. No randomness.
+
+## 2026-12-01 · Repo · The English log and its consistency check
+
+This is an infrastructure step, not an experiment. At the user's request the log now exists in English too, because the repository is going public.
+
+- **Done.** The file `RESEARCH_LOG.en.md` translates all 71 entries. Headings, tables, numbers, links, code blocks and commit hashes are the same; numbers are in English form (1,419 and 32.5). The Estonian log remains canonical.
+- **Check.** [`check_log_translation.py`](docs/check_log_translation.py) compares the files entry by entry: dates, the number of subheadings and table rows, hashes, links, code blocks and the multiset of numbers. On its first run it found 20 differences. They were gaps in the checker's formatting rules (LaTeX comma, sets, thousands separator) and four places where the translation added a number (for example "degree-2" instead of the words "teise astme"). These were fixed, and now there are 0 differences. The check also runs in CI.
+- **Rule.** AGENTS.md now requires every new entry to go into both files in the same commit, with the check giving 0 differences.
+- **Reproducibility.** Commit `98c0c9f`. From the repository root: `python docs/check_log_translation.py` (standard library only).

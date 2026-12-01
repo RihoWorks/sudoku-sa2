@@ -4895,3 +4895,12 @@ Eesmärk oli parandada need nii, et ükski senine tõend ei muutuks kehtetuks.
   - `f73bf23` (kordusotsuse väljund).
 - Kordusotsus repo juurest: `sh results/step42/run_audit_reverify.sh`. Väljund on failides `results/step42/audit_verify_all.txt` ja `audit_tamper.txt`.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, pyflakes 4.0.3. Juhuslikkust pole.
+
+## 2026-12-01 · Repo · Ingliskeelne logi ja selle kooskõla kontroll
+
+See on infrastruktuurisamm, mitte katse. Kasutaja soovil on logi nüüd ka inglise keeles, sest repo läheb avalikuks.
+
+- **Tehtud.** Fail `RESEARCH_LOG.en.md` tõlgib kõik 71 sissekannet. Pealkirjad, tabelid, arvud, lingid, koodiplokid ja commit'ide räsid on samad; arvud on inglise kujul (1,419 ja 32.5). Eestikeelne logi jääb kanooniliseks.
+- **Kontroll.** [`check_log_translation.py`](docs/check_log_translation.py) võrdleb faile sissekande kaupa: kuupäevad, alapealkirjade ja tabeliridade arv, räsid, lingid, koodiplokid ja arvude hulk. Esimesel jooksul leidis see 20 erinevust. Need olid kontrollija vormingureeglite puudused (LaTeX-i koma, hulgad, tuhandete eraldaja) ja neli kohta, kus tõlge lisas arvu (näiteks „degree-2“ sõnade „teise astme“ asemel). Need parandati, ja nüüd on erinevusi 0. Kontroll jookseb ka CI-s.
+- **Reegel.** AGENTS.md nõuab nüüd, et iga uus sissekanne läheb mõlemasse faili samas commit'is ja kontroll annab 0 erinevust.
+- **Reprodutseeritavus.** Commit `98c0c9f`. Repo juurest: `python docs/check_log_translation.py` (ainult standardteek).
