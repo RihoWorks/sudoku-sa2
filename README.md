@@ -2,63 +2,42 @@
 
 **sudoku-sa2** · Adaptive Sparse Sherali–Adams Relaxation and Exact Solution Certification
 
-It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
-into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
-representation do the same for a Sudoku, so that the solution simply *appears* without any
-search?**
+It started, as in [xkcd 356](https://xkcd.com/356/), with a question about support vector
+machines. Kernel methods lift data into a higher-dimensional space where hidden structure becomes
+linear. **Could a lifted representation do the same for a Sudoku, so that the solution appears
+without search?**
 
-Four days, 42 numbered experiments and about 190 commits later, the answer for the boards we
-tried is **yes**, with a mathematically checkable proof attached:
+Four days, 42 numbered experiments and about 200 commits later, the answer for the boards we
+tried is **yes**, with a checkable proof:
 
 - Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
   (SA-2)**, which adds a variable for every pair of compatible candidates.
-- On **every uniquely solvable 9 × 9 board we tested**, roughly 220 boards including some of the
-  hardest known, this relaxation turned out to contain **only the true solution**. Some boards
-  were decided earlier by propagation and LP conditioning; the hard ones are where SA-2 was
-  needed.
-- That claim comes with an **exact rational certificate**: an integer/fraction dual vector that a
-  ~400-line verifier using only the Python standard library can check.
-- No branching and no backtracking happen inside the method. A solver can find the solution and
-  prove its uniqueness with **about 130 linear programs and 1–3 minutes per hard board**.
+- On **every uniquely solvable 9 × 9 board we tested** (about 220, including some of the hardest
+  known) this relaxation contains **only the true solution**.
+- Each such claim comes with an **exact rational certificate** that a ~400-line verifier using
+  only the Python standard library checks.
+- There is no branching or backtracking. A hard board takes **about 130 linear programs and
+  1–3 minutes**, proof included.
+- Boards with **several solutions** work too: all solutions are found and their number is proved.
 
-This README tells the story: the ideas, the mathematics, what worked, and the many things that did
-**not** work and why. The day-by-day lab notebook, with every hypothesis registered in advance,
-every result and every mistake, is [`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md) in English. The
-original, [`RESEARCH_LOG.md`](RESEARCH_LOG.md), is written in Estonian, the language of the
-collaboration; it is canonical, and both files get every new entry.
+The lab notebook, with every hypothesis registered in advance, is
+[`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md). The original [`RESEARCH_LOG.md`](RESEARCH_LOG.md) is in
+Estonian, the language of the collaboration, and is the canonical version.
 
-> **Scope, said honestly.** This is not a proof that SA-2 decides *every* 9 × 9 Sudoku. We have
-> found no counterexample among the boards we tried, and every claim about a specific board is
-> backed by a certificate. "Without search" means without combinatorial branching. The work is
-> done by linear programming, which is polynomial time but not cheap.
+> **Scope.** This is not a proof that SA-2 decides *every* 9 × 9 Sudoku. We found no
+> counterexample, and every claim about a specific board is backed by a certificate. "Without
+> search" means without combinatorial branching; the work is done by linear programming.
 >
-> **What exactly the verifier checks.** Every exported package is a chain of exact LP duals only:
-> strong propagation (a dual of the plain LP), then one sparse SA-2 lift on the resulting domains.
-> Earlier packages also used *LP conditioning*, which removes a candidate because the plain LP
-> bounds it below 1; strictly, that is an integer rounding step. Step 42c moved those eliminations
-> into the lift (the eliminated candidate gets its own anchor rows), so no rounding is left in any
-> checked chain. That full SA-2 on the original domains decides the same boards follows from a
-> short argument on paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
+> **What the verifier checks.** A chain of exact LP duals: strong propagation (a dual of the plain
+> LP), then one sparse SA-2 lift on the resulting domains. No integer rounding step is used. That
+> full SA-2 on the original domains decides the same boards follows from a short argument on
+> paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 
-**Try it in the browser.** Open the [Sudoku lab](demo/index.html) locally to compare the archived LP and SA-2
-experiments on the same board. The demo also runs Sudoku propagation and a bounded
-backtracking comparison in your browser. Open `demo/index.html` directly or serve
-the repository with `python -m http.server 8000` and visit
-`http://localhost:8000/demo/`. To refresh the data from the repository's artifacts,
-run `python -B demo/build_data.py` from the repository root.
-
-The [geometry panel](demo/index.html#geometry) uses common 2D coordinates for
-all rounds of each board. It shows the convex hull of feasible points and a
-numerical outer approximation from 64 support directions. Exact certificates
-give the final point and triangle. The slider adds one anchor at a time for
-both boards, from 0 to 24 or 0 to 96. Playback shows the measured projections.
-Where the same support value occurs at both ends of a range on the three-solution
-board, the tighter endpoint supplies a feasible point for every prefix in
-between. To regenerate the projections and the
-downloadable candidate-space points, install `requirements.txt`
-and run `python -B demo/build_geometry.py`.
-To verify the fractional witness at 19 anchors and the exact point at 20,
-run `python -B demo/certify_geometry_jump.py --verify-only`.
+**Try it in the browser.** The [Sudoku lab](demo/index.html) shows the archived LP and SA-2 runs
+on the same board, runs propagation and a bounded backtracking search in the browser, and has a
+[geometry view](demo/index.html#geometry) that adds one anchor at a time and shows how the
+relaxation shrinks. Open `demo/index.html` directly or run `python -m http.server 8000` and visit
+`http://localhost:8000/demo/`.
 
 ---
 
@@ -83,13 +62,13 @@ run `python -B demo/certify_geometry_jump.py --verify-only`.
 
 | Question | Answer (for the boards we tested) |
 | --- | --- |
-| Does the plain LP relaxation of Sudoku pin down the solution? | On 4 × 4, always. On hard 9 × 9, **no**: fractional points survive. |
-| Does the degree-2 lift (SA-2) pin it down? | **Yes, on every unique 9 × 9 board tried** (~220, incl. 55 that needed the full machinery). |
-| Can we prove it, not just observe it numerically? | **Yes**: exact rational duals, checked by a standalone verifier. All 898 proof packages re-checked with the current verifier. |
-| Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
-| How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`, steps 40–40b). |
-| How fast? | 25–200 s per hard board on one desktop core, including the proof. |
-| And boards with several solutions? | On all 17 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching, and every count is checked by the standalone verifier (steps 39–42). |
+| Does the plain LP relaxation pin down the solution? | On 4 × 4, always. On hard 9 × 9, **no**: fractional points survive. |
+| Does the degree-2 lift (SA-2)? | **Yes, on every unique 9 × 9 board tried** (~220, of which 55 needed the full machinery). |
+| Is that proved or only observed? | **Proved**: exact rational duals, checked by a standalone verifier. All 898 proof packages pass. |
+| Are all pair variables needed? | No. Typically 64–128 "anchors" out of ~230 candidates suffice. |
+| How are they chosen? | 128 small random LPs on the plain relaxation; take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`). |
+| How fast? | 25–200 s per hard board on one desktop core, proof included. |
+| Several solutions? | On all 17 tested boards SA-2 **found every solution and proved their number** (2–8), checked by the same verifier. |
 
 ---
 
@@ -98,92 +77,85 @@ run `python -B demo/certify_geometry_jump.py --verify-only`.
 ### 2.1 Sudoku as a 0/1 linear system
 
 Use one variable per **candidate**, a (cell, digit) pair: $x_{c,d} \in \{0, 1\}$. Sudoku has
-four families of "exactly one" constraints, 324 equations in all:
+324 "exactly one" constraints:
 
 - every cell holds exactly one digit;
 - every digit appears exactly once in each row, column and box.
 
-Each is a linear equation $\sum_{i \in g} x_i = 1$ over a **group** $g$ of candidates. A
-Sudoku solution is exactly a 0/1 vector satisfying all 324 equations.
+Each is a linear equation $\sum_{i \in g} x_i = 1$ over a **group** $g$ of candidates. A Sudoku
+solution is exactly a 0/1 vector satisfying all 324 equations.
 
-The **LP relaxation** replaces $x \in \{0,1\}$ with $x \ge 0$. If the relaxation has only
-one feasible point, that point is the solution and no search is needed.
-
-To test that, we use the known (or self-found) solution $x^*$ and solve
+The **LP relaxation** replaces $x \in \{0,1\}$ with $x \ge 0$. If it has only one feasible point,
+that point is the solution. To test this for a known (or self-found) solution $x^*$, solve
 
 $$
 \min \; \sum_i (x^*_i - 1)\, x_i \quad\text{s.t.}\quad Ax = b,\; x \ge 0 .
 $$
 
-The negated optimum is the largest total weight the relaxation can put on **wrong candidates**,
-the *wrong mass*. If it is 0, the relaxation is decided.
+The negated optimum is the largest weight the relaxation can put on **wrong candidates**, the
+*wrong mass*. If it is 0, the relaxation is decided.
 
 ### 2.2 The degree-2 Sherali–Adams lift
 
-Multiply every group equation by a single candidate variable $x_a$, called the **anchor**, and
-introduce pair variables $x_{ai} \approx x_a x_i$:
+Multiply every group equation by one candidate variable $x_a$, the **anchor**, and introduce pair
+variables $x_{ai} \approx x_a x_i$:
 
 $$
 \sum_{i \in g,\; i \text{ compatible with } a} x_{ai} \;=\; x_a \qquad \text{for every anchor } a \text{ and group } g \not\ni a .
 $$
 
-Here $i$ is compatible with $a$ when the two share no group; incompatible pairs are 0 in
-every solution. Every true solution, with $x_{ai} = x_a x_i$, satisfies these **product rows**,
-so the lift is still a relaxation, but a much tighter one. With every candidate as an anchor this
-is exactly the degree-2 level of the Sherali–Adams hierarchy. For a hard 9 × 9 board that means
-about 230 candidates, 25 000 pair columns and 50 000 rows.
+Candidates $i$ and $a$ are compatible when they share no group; incompatible pairs are 0 in every
+solution. Every solution, with $x_{ai} = x_a x_i$, satisfies these **product rows**, so the lift
+is still a relaxation, only tighter. With every candidate as an anchor this is the degree-2 level
+of the Sherali–Adams hierarchy: for a hard 9 × 9 board about 230 candidates, 25 000 pair columns
+and 50 000 rows.
 
-Intuition: the product row says *"if $a$ were true, the group $g$ would still need a value
-compatible with $a$"*. Chained together, such rows express the forcing chains human solvers use,
-but all at once and fractionally.
+A product row says *"if $a$ were true, group $g$ would still need a value compatible with $a$"*.
+Combined, such rows express the forcing chains human solvers use, all at once and fractionally.
 
 ### 2.3 Exact certificates
 
-A numerical LP saying "wrong mass = 0.0000000002" is not a proof. LP duality gives one: if there
-is a vector $y$ with
+A solver reporting "wrong mass = 0.0000000002" is not a proof. LP duality gives one: if a vector
+$y$ satisfies
 
 $$
 A^\top y \le c, \qquad b^\top y = 0,
 $$
 
-then $c \cdot x \ge 0$ for every feasible $x$. Because $c \cdot x = -(\text{wrong mass})$,
-every wrong candidate must be 0.
+then $c \cdot x \ge 0$ for every feasible $x$. Since $c \cdot x = -(\text{wrong mass})$, every
+wrong candidate is 0.
 
 We compute such a $y$ in **exact rational arithmetic**:
 
-1. **Strict complementarity (Goldman–Tucker).** We look for a dual that is tight exactly on the
-   support $T$ of the lifted solution and *strictly* slack everywhere else. We solve
-   $\max \delta$ subject to $A_T^\top y = c_T$, $A_N^\top y + \delta \le c_N$ and
-   $\lvert y\rvert \le \text{box}$. The box escalates $10^4 \to 10^6 \to 10^8$.
-2. Round $y$ to a dyadic grid. The slack $\delta > 0$ absorbs the rounding error on the loose
-   side.
-3. **Repair the tight side exactly** with a rational solve on a nonsingular $\lvert T\rvert \times \lvert T\rvert$
-   block, chosen by LU pivoting.
+1. **Strict complementarity (Goldman–Tucker).** Find a dual that is tight on the support $T$ of the
+   lifted solution and strictly slack elsewhere: $\max \delta$ subject to $A_T^\top y = c_T$,
+   $A_N^\top y + \delta \le c_N$, $\lvert y\rvert \le \text{box}$, with the box growing
+   $10^4 \to 10^6 \to 10^8$.
+2. Round $y$ to a dyadic grid; the slack $\delta > 0$ absorbs the rounding error.
+3. Repair the tight side exactly with a rational solve on a nonsingular
+   $\lvert T\rvert \times \lvert T\rvert$ block.
 4. Check everything with integers.
 
-The resulting **certificate package** contains the givens, the preprocessing evidence, the matrix
-in Matrix Market format and the rational dual. It is checked by
-[`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py). The verifier rebuilds the
-Sudoku equations from scratch, uses only `fractions` and `json`, and runs as
-`python -I -S verifier/verify_adaptive_certificate.py <package.json>`. Tamper tests (corrupt a dual entry,
-a row, the solution, …) are rejected; see [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py).
+A **certificate package** holds the givens, the preprocessing certificates, the matrix (Matrix
+Market) and the rational dual. [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py)
+rebuilds the Sudoku equations from scratch, uses only `fractions` and `json`, and runs as
+`python -I -S verifier/verify_adaptive_certificate.py <package.json>`.
+[`check_verifier_tamper.py`](verifier/check_verifier_tamper.py) corrupts packages in many ways
+and requires the verifier to reject every copy.
 
-### 2.4 Preprocessing, which is also certified
+### 2.4 Preprocessing
 
-Before the lift we run two sound eliminations:
+Before the lift, two eliminations shrink the board:
 
-- **Strong propagation**: singles plus a bipartite-matching rule. Its result is certified by a
-  dual of the plain LP.
-- **LP conditioning**: if the plain LP bounds $x_a \le u < 1$, candidate $a$ lies in no
-  solution. On its own this is a rounding step ($x_a$ is 0 or 1). In the lift it is not needed:
-  if $x_a > 0$, the row $y_{a,\cdot}/x_a$ satisfies the plain LP with coordinate $a$ equal to 1,
-  which the same dual rules out, so $x_a = 0$ and every pair containing $a$ is 0 as well. This
-  needs the anchor rows of $a$ in the lift.
+- **Strong propagation**: singles plus a bipartite-matching rule, certified by a dual of the plain
+  LP.
+- **LP conditioning**: if the plain LP bounds $x_a \le u < 1$, candidate $a$ is in no solution. In
+  the lift this needs no rounding: if $x_a > 0$, the row $y_{a,\cdot}/x_a$ satisfies the plain LP
+  with coordinate $a$ equal to 1, which the same dual rules out. So $x_a = 0$, and so is every pair
+  containing $a$, provided the anchor rows of $a$ are in the lift.
 
-Each elimination carries its own small dual in the certificate package. Since step 42c the
-published packages ([`certificates/lifted`](certificates/lifted)) put the anchor rows of every
-conditioned candidate into the lift instead, so the verifier checks a chain of LP duals with no
-rounding at all.
+The published packages ([`certificates/lifted`](certificates/lifted)) include those anchor rows,
+so the verifier checks only LP duals.
 
 ---
 
@@ -191,138 +163,112 @@ rounding at all.
 
 ### Act I: "Surely the LP is enough" (steps 1–5)
 
-- **Step 2, 4 × 4, exhaustive.** Every uniquely solvable 4 × 4 Sudoku is fully decided by
-  single-candidate propagation, so the LP is trivially exact. Unsatisfying.
-- **Steps 3–4, 9 × 9.** The plain LP finds eliminations that simple rules miss. Stronger rules
-  cover 87% of them. But on hard boards the plain LP **stalls with exact fractional points**,
-  and a unique discrete solution does not imply a unique LP point. A neat fact explains why:
-  every unit's cell × digit table in the LP is doubly stochastic, so by Birkhoff–von Neumann it
-  is a convex combination of permutations. The plain LP is "locally consistent", which is not
-  enough.
+- **4 × 4, exhaustively.** Every uniquely solvable 4 × 4 Sudoku is decided by single-candidate
+  propagation, so the LP is trivially exact.
+- **9 × 9.** The plain LP finds eliminations that simple rules miss; stronger rules cover 87% of
+  them. On hard boards, however, the plain LP **stalls at exact fractional points**: a unique
+  solution does not imply a unique LP point. Each unit's cell × digit table in the LP is doubly
+  stochastic, hence a convex combination of permutations (Birkhoff–von Neumann). The plain LP is
+  locally consistent, which is not enough.
 
 ### Act II: Going quadratic (steps 6–15)
 
-- **Step 6.** Adding pair variables (the quadratic lift) decided **all 12** boards on which the
-  plain LP had stalled.
-- **Step 7.** We recognised this as Sherali–Adams level 2 and separated two questions. Do the
-  small *conditional* LPs (one candidate fixed at 1) stall? Does the *full* lift admit a
-  fractional point? These are different, and the full lift is stronger.
-- **Steps 8–10.** On independent collections (Norvig `top95` and `hardest`, Tdoku `forum_hardest`)
-  the full lift was often too big to solve quickly, so we started **choosing anchors**: only some
-  candidates get product rows. We also built the first exact certificate and the first verifier.
-- **Steps 11–13.** What makes an anchor useful? An **oracle** that measures each anchor's true
-  effect needed only 11 anchors where heuristics needed 47. Small proofs exist; finding them is
-  the hard part. That theme stays with us until the end.
-- **Step 14.** A fully **blind look-ahead**: try every candidate anchor and keep the one that
-  moves the LP most. It came within 1.24× of the oracle and produced the first exact SA-2
-  uniqueness proofs for three hard boards (Norvig `hardest` #2 and #6, Tdoku 1106 #2).
-- **Step 15.** Independent verification: standalone verifier, rebuilt equations, tamper tests.
+- **Step 6.** Pair variables decided **all 12** boards on which the plain LP had stalled.
+- **Step 7.** This is Sherali–Adams level 2. Two questions separate here: do the small
+  *conditional* LPs (one candidate fixed at 1) stall, and does the *full* lift admit a fractional
+  point? The full lift is stronger.
+- **Steps 8–10.** On Norvig's `top95` and `hardest` and Tdoku's `forum_hardest` the full lift was
+  often too big, so only some candidates became **anchors**. The first exact certificate and
+  verifier date from here.
+- **Steps 11–13.** An **oracle** measuring each anchor's true effect needed 11 anchors where
+  heuristics needed 47. Small proofs exist; finding them is the hard part.
+- **Step 14.** A **blind look-ahead** tries every candidate anchor and keeps the one that moves the
+  LP most. It came within 1.24× of the oracle and proved three hard boards (Norvig `hardest` #2 and
+  #6, Tdoku 1106 #2).
+- **Step 15.** Standalone verifier, rebuilt equations, tamper tests.
 
 ### Act III: The cost wall (steps 16–26)
 
-- **Step 16, the counterexample hunt.** 50 random boards from Tdoku's `forum_hardest_1106`. **No
-  counterexample**: no board ever stalled with positive wrong mass. But on 30 boards the look-ahead
-  ran out of its 20-minute budget. Each round solves ~230 trial LPs on a growing model.
-- **Steps 17–25.** A long campaign to make look-ahead cheaper or smarter: warm starts, zero-impact
-  prefilters, several anchors per round, score caching, activation structure, blind utility
-  metrics, dual structure, reduced row types and integrality-seeking scout directions. Most of
-  this failed (see [§6](#6-what-did-not-work-and-why)), but it taught us a central lesson:
-  **an anchor's usefulness depends on the direction the proof needs, and that direction depends
-  on the unknown solution.**
-- **Step 26, portfolio.** Run several variants in parallel and stop at the first proof. 5 of 24
-  budget boards were proved, and no single variant dominated.
+- **Step 16.** 50 random boards from Tdoku's `forum_hardest_1106`. **No counterexample**: no board
+  stalled with positive wrong mass. But on 30 boards look-ahead ran out of its 20-minute budget;
+  each round solves ~230 trial LPs on a growing model.
+- **Steps 17–25.** Attempts to make look-ahead cheaper or smarter: warm starts, prefilters,
+  several anchors per round, score caching, structural and dual signals, integrality-seeking scout
+  directions. Most failed (see [§6](#6-what-did-not-work-and-why)). The common reason: **an
+  anchor's usefulness depends on the direction the proof needs, and that direction depends on the
+  unknown solution.**
+- **Step 26.** A portfolio of variants proved 5 of 24 remaining budget boards; no variant
+  dominated.
 
-### Act IV: Brute honesty: just use everything (steps 27–31)
+### Act IV: Just use everything (steps 27–31)
 
-- **Step 27.** Solve the **full** SA-2 lift on the 22 remaining budget boards. Numerically, the
-  wrong mass was 0 on **all 22**. But the HiGHS duals would not rationalize: 0 of 22 exact
-  certificates.
-- **Step 29.** The **strict-complementarity certificate** method of §2.3 was built for this. It
-  produced exact, verified proofs for **22 of 22** full-lift boards. Together with earlier sparse
-  proofs, **all 30 budget boards are now exactly SA-2 decided.**
-- **Steps 30–31.** How small can a proof be? Iterative reweighting of a group-sparse dual shrank
-  board #196 from 220 to **83 anchors**, with an exact proof. That shows 83 suffice; the true
-  minimum may be smaller. We also introduced **doubling**: grow the model 32 → 64 → 96 → 128 →
-  all along a cheap ordering, with no trial LPs at all.
+- **Step 27.** The **full** SA-2 lift on the 22 remaining budget boards: wrong mass numerically 0
+  on **all 22**, but 0 of 22 solver duals could be turned into exact certificates.
+- **Step 29.** The strict-complementarity method of §2.3 produced exact, verified proofs for **22
+  of 22**. All 30 budget boards are now decided by SA-2.
+- **Steps 30–31.** Reweighting a group-sparse dual shrank the proof of board #196 from 220 to
+  **83 anchors** (an upper bound; the minimum may be smaller). **Doubling** grows the model
+  32 → 64 → 96 → 128 → all along a cheap ordering, without trial LPs.
 
 ### Act V: The variance clue (steps 30b–38)
 
-- **Covariance.** Sample 128 random-objective LPs on the cheap *plain* relaxation and compute each
-  candidate's variance $C_{ii}$. The sample turned out to be low-dimensional: participation
-  ratio ≈ 16, against ≈ 27 for a matched null model.
-- **Step 31a.** We tried the anchors with the *highest* variance first, reasoning that the most
-  uncertain candidates were the most informative. This **failed on 5/5 boards**, while a random
-  ordering mostly worked.
-- **Step 32, diagnosing the failure.** It was neither redundancy nor coverage. The high-variance
-  ordering **completely excludes the low-variance candidates**, and the reversed ordering (lowest
-  variance first) was sufficient on 5/5 boards. A planned Schur-complement "diversity" ordering
-  was dropped.
-- **Step 33.** Low variance here mostly means "almost always 0". The low-variance orderings reach
-  sufficiency at 64–128 anchors, the full-lift duals put their weight on low-variance anchors
-  (22/22 boards), and the ordering generalised to 9/9 new boards.
-- **Step 34, the pipeline.** 128 tiny LPs give the variance ordering, doubling grows the model, and
-  an exact certificate closes it. **All 55 boards that preprocessing left open, from three
-  collections, were proved exactly, each in 1–3 minutes.** That compares with 35–64 minutes per
-  full-lift proof and with look-ahead failing in 20 minutes.
-- **Steps 35–38, why.** See [§7](#7-why-it-works-what-the-certificates-say).
-- **Step 37, the "Nasty" Sudoku.** A board the user identified as the "Nasty" puzzle from Aragón
-  Artacho, Borwein and Tam's Douglas–Rachford paper, where their projection method struggled. Our
-  pipeline proved it in **46 s with 64 anchors**. (It is a different kind of method, so this is not
-  a race, but "near-solutions" do not trouble the SA-2 relaxation.)
+- **Covariance.** 128 random-objective LPs on the cheap *plain* relaxation give each candidate a
+  variance $C_{ii}$. The sample is low-dimensional: participation ratio ≈ 16, against ≈ 27 for a
+  matched null model.
+- **Step 31a.** Highest variance first ("most uncertain = most informative") **failed on 5/5
+  boards**; a random ordering mostly worked.
+- **Step 32.** The reason was neither redundancy nor coverage: that ordering **leaves out every
+  low-variance candidate**. Lowest variance first was sufficient on 5/5.
+- **Step 33.** Low variance mostly means "almost always 0". Low-variance orderings suffice at
+  64–128 anchors, full-lift duals put their weight on low-variance anchors (22/22 boards), and
+  the ordering carried over to 9/9 new boards.
+- **Step 34, the pipeline.** Variance ordering, doubling and an exact certificate: **all 55 boards
+  left open after preprocessing, from three collections, proved exactly, 1–3 minutes each.** A
+  full-lift proof took 35–64 minutes, and look-ahead failed within 20.
+- **Step 37.** The "Nasty" puzzle from Aragón Artacho, Borwein and Tam's Douglas–Rachford paper,
+  hard for their projection method: proved in **46 s with 64 anchors**.
+- **Steps 35–38** explain why the ordering works; see [§7](#7-why-it-works-what-the-certificates-say).
 
-### Act VI: From a single point to the geometry of all solutions (step 39)
+### Act VI: All solutions, not one (step 39 onwards)
 
-Everything so far assumed a unique solution. The collaborator asked what happens when there are
-several. The question came from a slip: while discussing the "Nasty" board we had mentioned
-removing its top-left 7, and that board turned out to have exactly **5** solutions. Our first
-reaction was "then it is no longer a proper Sudoku". The collaborator's reply: *what kind of
-Sudoku solver cannot find one solution out of five?* So the new goal was to find **all**
-solutions and **prove how many there are**, still without a single discrete branch.
+Remove the top-left 7 from the "Nasty" board and it has exactly **5** solutions. Our first
+reaction was "then it is no longer a proper Sudoku". The collaborator's reply: *what kind of Sudoku
+solver cannot find one solution out of five?* So the goal became to find **all** solutions and
+**prove how many there are**, still without branching.
 
-**The idea.** Let $P$ be the SA-2 relaxation projected onto the candidate variables and $S$ the
-set of solutions found. If $P = \mathrm{conv}(S)$, the relaxation is exactly the polytope of
-the solutions. Every integral point of $P$ is then a vertex of $\mathrm{conv}(S)$, i.e. one of
-the found solutions, so the board has **exactly $\lvert S\rvert$ solutions**. That is a statement about a
-polytope, and polytopes can be certified with LP duality.
+**The idea.** Let $P$ be the SA-2 relaxation projected onto the candidates and $S$ the solutions
+found. If $P = \mathrm{conv}(S)$, every integral point of $P$ is a vertex of $\mathrm{conv}(S)$,
+i.e. one of the found solutions, so the board has **exactly $\lvert S\rvert$ solutions**. A
+statement about a polytope can be certified with LP duality.
 
-**Finding.** Random-objective LPs end at vertices (IPM with crossover). Integral vertices are
-solutions. Once $k$ solutions are known, we look for a direction in which $P$ sticks out of
-$\mathrm{conv}(S_k)$. Either a new vertex appears, or the check below certifies that there is
-none.
+**Finding.** Random-objective LPs end at vertices; integral vertices are solutions. With $k$
+solutions known, search for a direction in which $P$ sticks out of $\mathrm{conv}(S_k)$. Either a
+new vertex appears, or the checks below certify that there is none.
 
 **Proving, in this order:**
 
-1. **Support.** One LP shows that $P$ puts no weight outside the union of the solutions'
-   candidates.
-2. **Affine hull first.** If $\mathrm{conv}(S)$ is lower-dimensional, checking its facets is
-   not enough, because $P$ could leave $\mathrm{aff}(S)$ in a direction no facet sees. So
-   every equation of $\mathrm{aff}(S)$ that does not already follow from the Sudoku equations
-   is proved with a minimum and a maximum LP.
+1. **Support.** $P$ puts no weight outside the union of the solutions' candidates.
+2. **Affine hull.** Every equation of $\mathrm{aff}(S)$ that does not follow from the Sudoku
+   equations is proved with a minimum and a maximum LP. Without this, $P$ could leave
+   $\mathrm{aff}(S)$ in a direction no facet sees.
 3. **Facets.** One LP per facet of $\mathrm{conv}(S)$ inside $\mathrm{aff}(S)$.
 
-Every check has the form "the maximum of $\ell^\top x$ over $P$ is $\beta$". It gets the same kind
-of exact certificate as the uniqueness proofs. Shifting the cost by $\beta$ times one group row
-(group rows sum to 1) turns the target value into 0. The strict-slack construction of step 29
-then runs on the optimal **face**: its support is the union of the rank-one lifts of the
-solutions that lie on that face.
+Each check, "the maximum of $\ell^\top x$ over $P$ is $\beta$", gets an exact certificate as in
+§2.3, built on the optimal **face** of the check.
 
-**What happened.** We tried 17 boards: Nasty without the 7, plus 16 forum boards with one clue
-removed. A backtracking counter was used only for comparison. On **all 17** the relaxation found
-every solution and proved how many there are (2 to 8), with **no wrong count** and no branching.
-Each count is checked by the standalone standard-library verifier, which works out the shape of
-$\mathrm{conv}(S)$ itself ([certificate format](docs/ADAPTIVE_CERTIFICATE.md)).
+**Result.** 17 boards: Nasty without the 7, and 16 forum boards with one clue removed. On **all
+17** every solution was found and the count proved (2 to 8 solutions), with **no wrong count**.
+The verifier works out the shape of $\mathrm{conv}(S)$ itself
+([certificate format](docs/ADAPTIVE_CERTIFICATE.md)).
 
-- **Nasty without its top-left 7** has 5 solutions, which differ in 32 cells. Proved with 96
-  anchors in 16 minutes.
 - **Mostly simplices, not always.** On 15 boards the solutions are affinely independent and
-  $\mathrm{conv}(S)$ is a simplex. On #197−0 the 8 solutions span only 6 dimensions (8 facets),
-  and on #219−59 the 7 solutions span 4 (6 facets). The relaxation was exact in every case.
-- **The instructive failure: #284−45.** Its first certificates failed, because the solver looked
-  for the dual on the wrong support. Pair variables that mix two different solutions are not zero
-  on the optimal face; they sit at exactly 1/4. Taking the support from an interior point of the
-  face fixed all 11 missing certificates.
-- **Cost** is driven by model size: minutes at 64–96 anchors, hours at 192. Each facet is its
-  own LP, so more solutions cost more.
+  $\mathrm{conv}(S)$ is a simplex. On #197−0 the 8 solutions span 6 dimensions (8 facets), on
+  #219−59 the 7 solutions span 4 (6 facets).
+- **#284−45.** Its first certificates failed: pair variables that mix two different solutions are
+  not zero on the optimal face, they sit at exactly 1/4. Taking the support from an interior point
+  of the face fixed all 11 missing certificates.
+- **Cost** grows with model size (minutes at 64–96 anchors, hours at 192) and with the number of
+  facets, one LP each.
 
 ---
 
@@ -349,8 +295,8 @@ for k in 64, 96, 128, …, all:
         done
 ```
 
-Code: [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py). Typical cost: ~132 LPs, most of them the
-tiny point LPs, plus one strict-slack LP for the certificate.
+Code: [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py). Typical cost: ~132 LPs, most
+of them small, plus one strict-slack LP for the certificate.
 
 ---
 
@@ -360,21 +306,15 @@ tiny point LPs, plus one strict-slack LP for the certificate.
 
 | Collection | Boards | Decided by propagation / conditioning | Needed SA-2 | SA-2 proved exactly |
 | --- | ---: | ---: | ---: | ---: |
-| Tdoku `forum_hardest_1106`, random 50 (step 16) | 50 | 0 / 5 | 45 | **45** (15 by look-ahead, 30 later; see below) |
+| Tdoku `forum_hardest_1106`, random 50 (step 16) | 50 | 0 / 5 | 45 | **45** |
 | Norvig `top95` + `hardest` (steps 8, 34) | 106 | 32 / 72 | 2 | **2** |
 | Tdoku `forum_hardest_1905_11+`, random 30 (step 34) | 30 | 0 / 7 | 23 | **23** |
 | Tdoku `magictour_top1465`, random 30 (step 34) | 30 | 13 / 17 | 0 | – |
 | "Nasty" Sudoku (step 37) | 1 | – | 1 | **1** |
 
-The 30 "budget boards" of step 16 were later proved exactly in three ways:
-
-- full lift + strict slack (step 29, 22 boards);
-- sparse look-ahead or portfolio proofs (8 boards);
-- again by the final pipeline (step 34, 30/30 with each ordering).
-
 **Counterexamples found: 0.**
 
-### Boards with several solutions (step 39)
+### Boards with several solutions
 
 | Board | Solutions | Anchors | dim aff(S) | Facets | Exact certificates | Time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -391,89 +331,76 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 | #343−68 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.0 h |
 | #371−28 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.4 h |
 | #197−0 | **8 proved** | 192 | 6 | 8 | 9 / 9 | 5.1 h |
-| #284−45 | **8 proved** (step 41b, interior support) | 128 | 7 | 8 | 15 / 15 | 1.6 h + 3 h |
-| #339−62 | **6 proved** (step 41a) | 192 | 5 | 6 | 11 / 11 (two extra affine equations) | 2.9 h |
-| #257−68 | **4 proved** (step 41a) | 192 | 3 | 4 | 5 / 5 | 2.2 h |
-| #219−59 | **7 proved** (step 41d, `lowvar_mid`) | 64 | 4 | 7 | 7 / 7 (6 facets, not a simplex) | 6 min |
+| #284−45 | **8 proved** (interior support) | 128 | 7 | 8 | 15 / 15 | 1.6 h + 3 h |
+| #339−62 | **6 proved** | 192 | 5 | 6 | 11 / 11 (two extra affine equations) | 2.9 h |
+| #257−68 | **4 proved** | 192 | 3 | 4 | 5 / 5 | 2.2 h |
+| #219−59 | **7 proved** (`lowvar_mid`) | 64 | 4 | 6 | 7 / 7 (not a simplex) | 6 min |
 
-"#284−45" means forum board 284 with the clue in cell 45 removed. Wrong counts: **0**.
+"#284−45" is forum board 284 with the clue in cell 45 removed. With the `lowvar_mid` ordering
+most of these need fewer anchors (192 → 96 on four boards).
 
-### Pipeline (step 34), 30 budget boards
+### Pipeline, 30 budget boards
 
 | Ordering | Exact proofs | Proved at 64 / 96 / 128 anchors | Time per board |
 | --- | ---: | --- | --- |
 | `var_low` | 30 / 30 | 0 / 28 / 2 | median 74 s (55–175 s) |
 | `lowvar_mid` | 30 / 30 | 8 / 20 / 2 | median 74 s (26–197 s) |
 
-All 85 packages from step 34 pass the isolated standard-library verifier; tamper checks reject
-the corrupted copies.
-
-### Choosing the ordering (steps 40–41e)
-
-Putting the stable fractional candidates first (`lowvar_mid`) beat plain low variance
-(`var_low`) in a pre-registered test: 24 vs 12 proofs at 64 anchors on 48 new boards
-(p = 0.004), confirmed on 47 more boards and on the multi-solution boards. It is the default.
+In a pre-registered test on 48 new boards, `lowvar_mid` proved 24 boards at 64 anchors and
+`var_low` 12 (p = 0.004); it is the default.
 
 ### What is proved and what is measured
 
-Every claim of the form "this board has exactly k solutions" is backed by a certificate package
-that the standard-library verifier checks in exact arithmetic, independent of the machine and the
-solver that produced it. Everything else is a measurement: running times, anchor counts, success
-rates, and the statement that a model is *not* yet exact at some size (a fractional vertex from a
-floating-point solver). The anchor count at which a board is first proved is a certified upper
-bound, not a minimum. Times were measured with wall-clock limits and parallel workers, so they
-depend on hardware and load.
+Every claim "this board has exactly k solutions" rests on a certificate that the
+standard-library verifier checks in exact arithmetic, whatever machine produced it. Everything
+else is a measurement: times, anchor counts, success rates, and statements that a model is *not*
+yet exact at some size (a fractional vertex from a floating-point solver). The anchor count at
+which a board is first proved is an upper bound, not a minimum. Times depend on hardware and
+load.
 
 ---
 
 ## 6. What did not work, and why
 
-Negative results are half of the story. Every row below is an experiment with a hypothesis
-registered before it was run.
+Each row was a pre-registered hypothesis.
 
 | Step | Idea | What happened | Why (as far as we know) |
 | --- | --- | --- | --- |
-| 2 | Find a fractional point on 4 × 4 | None exist for unique 4 × 4 puzzles | Singles propagation already decides them; 4 × 4 is too small to be interesting |
-| 3–4 | Plain LP is enough on 9 × 9 | Stalls with exact fractional points | Unit tables are doubly stochastic, so the LP is locally consistent but globally loose |
+| 2 | Find a fractional point on 4 × 4 | None exist for unique 4 × 4 puzzles | Singles propagation already decides them |
+| 3–4 | Plain LP is enough on 9 × 9 | Stalls with exact fractional points | Unit tables are doubly stochastic: locally consistent, globally loose |
 | 12 | Grow anchors along a compatibility network | 2.1× more anchors than the simple rule | Ignores whether a candidate is already decided; ~41% of picks were useless |
-| 13 | Predict anchor usefulness from static features | Best feature barely beat "fractionality" (ρ 0.554 vs 0.540) | Usefulness depends on the proof's direction, which static features cannot see |
-| 17 | Warm-started look-ahead ≥ 2× faster | 1.7× | Late rounds add hundreds of rows per anchor, and the simplex still has to travel far |
-| 18 | Skip trial LPs predicted to have zero impact | Correct, but no speed-up | The skipped LPs were already the cheap ones; cost is dominated by 40–150 positive-impact trials |
-| 19, 25 | Several anchors per round | Fewer rounds, but gains do not add up, and the model grows by up to +130% columns | In half of multi-anchor rounds the extra anchors added nothing; synergy was rare (1–9%) |
-| 20 | Cache scores / rank by early dual-simplex bounds | The next best anchor is in the previous top 20 only half the time; early bounds were ~0 | Scores are unstable (a quarter of winners were zero-impact last round), and the LPs are heavily degenerate |
-| 21 | Anchor activation is local | No locality beyond chance | Activation measured by scout-point movement mostly reflects the random scout direction, not the proof |
-| 22 | Blind "relaxation width" metrics | Correlation with true usefulness ≈ 0.10 (best 0.28) | Usefulness is direction-specific; a few random directions in 230 dimensions rarely hit it |
-| 23 | Read future proof anchors off scout-LP duals | AUC 0.41, slightly *anti*-predictive | Scout duals certify optimality of a random objective, which is unrelated to the proof |
-| 24a | Drop block-product rows (or keep only cell products) | Without blocks: same strength but **slower** (325 s vs 0.6 s). Cell-only: no stronger than the plain LP | Redundant rows help the solver; cell products only work together with row and column products |
-| 27 | Use the full lift's numerical dual as the certificate | 0/22 rationalized; dense duals (228/232 anchors) | Degenerate optimum: the solver's dual is one arbitrary point of a big dual face. Fixed by strict complementarity (step 29) |
-| 27 | Rank or ℓ1 probes to shrink full-lift duals | Did not find small exact duals | Same degeneracy; superseded by group-sparse reweighting |
-| 28 | Vector-embedding (kNN) prefilter for anchors | Recall@20 0.61 vs random 0.47, below the pre-registered bar | Similar boards do not share useful anchors strongly enough |
+| 13 | Predict anchor usefulness from static features | Best feature barely beat fractionality (ρ 0.554 vs 0.540) | Usefulness depends on the proof's direction, which static features cannot see |
+| 17 | Warm-started look-ahead ≥ 2× faster | 1.7× | Late rounds add hundreds of rows per anchor |
+| 18 | Skip trial LPs predicted to have zero impact | Correct, but no speed-up | The skipped LPs were already the cheap ones |
+| 19, 25 | Several anchors per round | Fewer rounds, but the gains do not add up and the model grows up to +130% | In half of the rounds the extra anchors added nothing |
+| 20 | Cache scores / rank by early dual-simplex bounds | The next best anchor is in the previous top 20 only half the time; early bounds ≈ 0 | Scores are unstable and the LPs are heavily degenerate |
+| 21 | Anchor activation is local | No locality beyond chance | It mostly reflects the random scout direction, not the proof |
+| 22 | Blind "relaxation width" metrics | Correlation with true usefulness ≈ 0.10 (best 0.28) | Random directions in 230 dimensions rarely hit the one the proof needs |
+| 23 | Read future proof anchors off scout-LP duals | AUC 0.41, slightly *anti*-predictive | Scout duals certify a random objective, unrelated to the proof |
+| 24a | Drop box-product rows (or keep only cell products) | Without boxes: same strength but **slower** (325 s vs 0.6 s). Cell-only: no stronger than the plain LP | Redundant rows help the solver; cell products work only with row and column products |
+| 27 | Use the full lift's numerical dual as the certificate | 0/22 rationalized; dense duals (228/232 anchors) | Degenerate optimum; fixed by strict complementarity (step 29) |
+| 28 | Nearest-neighbour prefilter for anchors | Recall@20 0.61 vs random 0.47, below the pre-registered bar | Similar boards do not share useful anchors strongly enough |
 | 29 | Off-the-shelf exact LP (PySCIPOpt) | The wheel had no exact mode | Built our own certificate method instead |
-| 31a | High variance first ("most uncertain = most informative") | 0/5 sufficient at 128 anchors | It excludes all low-variance candidates, and those carry the proof (steps 32–33) |
-| 32 | Schur-complement "diversity" ordering | Not built | Diversity (low correlation) did not predict sufficiency at all |
-| 33 | Low variance helps already at 32–64 anchors | No: all orderings are equal there; the advantage appears as a jump at 96 | Sufficiency is a threshold phenomenon |
-| 35 | Cheap propagation "reach" predicts dual weight | 0/22 boards better than variance | Reach correlates with variance but not with the dual |
-| 36 | Inside low-variance anchors, rows with *uncertain* partners matter most | Opposite: removing rows with stable partners gives 0/30 sufficient, removing uncertain ones gives 14/30 | The proof needs ties *among* the stable candidates (step 38 confirmed partner stability, not pair closure, is the cause) |
-| 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | The lifted mixed pair variables are positive (1/4) on the optimal face, so the assumed support was too small; with the interior-point support all 15 checks are exact (step 41b) |
-| 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
+| 31a | High variance first | 0/5 sufficient at 128 anchors | It excludes all low-variance candidates, and those carry the proof |
+| 32 | Schur-complement "diversity" ordering | Not built | Low correlation did not predict sufficiency |
+| 33 | Low variance helps already at 32–64 anchors | All orderings are equal there; the advantage appears as a jump at 96 | Sufficiency is a threshold phenomenon |
+| 35 | Cheap propagation "reach" predicts dual weight | 0/22 boards better than variance | Reach correlates with variance, not with the dual |
+| 36 | Rows with *uncertain* partners matter most | Opposite: without rows with stable partners 0/30 sufficient, without uncertain ones 14/30 | The proof needs ties among the stable candidates (confirmed in step 38) |
 | 40 | Fractionality of one LP point (classic partial RLT) | Worse than random at 96 anchors (16/30 vs 20–23) | The candidates the proof needs are stable across optima, not fractional at one of them |
 
 ---
 
 ## 7. Why it works: what the certificates say
 
-Steps 35–38 opened up the proofs.
+- **Two roles (step 35, all 22 full-lift proofs).** A product row $\sum_i x_{ai} = x_a$ enters a
+  proof either
+  - **as a cap**, $\sum_i x_{ai} \le x_a$: an almost excluded $a$ forces its pairs to be small, or
+  - **as an expansion**: $x_a$ is written as the sum of its pairs and refuted through them.
 
-- **Role split (step 35, all 22 full-lift proofs).** A product row
-  $\sum_i x_{ai} = x_a$ can enter a proof in two ways:
-  - **as a cap**, $\sum_i x_{ai} \le x_a$: an almost-excluded $a$ forces its pairs to be small;
-  - **as an expansion**: $x_a$ is written as a sum of its pairs and refuted through them.
-
-  The total dual mass is split almost exactly 50/50 between the two roles on every board. **Who**
-  plays which role is not random: low-variance anchors are predominantly **caps**, and
-  high-variance candidates are **expanded** (Spearman −0.61 … −0.83, 22/22 boards; consistent on
-  the group-sparse and pipeline proofs).
-- **Causal test (steps 36, 38).** Remove a third of the anchor rows and re-solve:
+  The dual mass splits about 50/50 between the roles. Low-variance anchors are mostly **caps**,
+  high-variance candidates are **expanded** (Spearman −0.61 … −0.83, 22/22 boards; the same on the
+  group-sparse and pipeline proofs).
+- **Causal test (steps 36, 38).** Remove a third of the anchor rows and solve again:
 
   | Rows removed | Sufficient |
   | --- | ---: |
@@ -485,63 +412,42 @@ Steps 35–38 opened up the proofs.
   A matched design separated "partner is stable" from "partner is itself an anchor": stability is
   what matters (15/30 vs 0/30 at equal closure; 2 vs 0 at equal stability).
 
-**Current picture.** The proof first nails down the block of nearly excluded candidates *among
-themselves* through their product rows. That rigid block then caps the pair variables of the
-uncertain candidates, which are refuted by expansion. Remove the internal ties of the stable
-block and the whole argument collapses. Cheap variance sampling finds that block without knowing
-the solution.
+**The picture.** The proof first pins down the block of nearly excluded candidates *among
+themselves*. That rigid block caps the pair variables of the uncertain candidates, which are then
+refuted by expansion. Remove the ties inside the stable block and the argument collapses. Variance
+sampling finds that block without knowing the solution.
 
 ---
 
 ## 8. Open questions
 
-- **The exact-dual failures of step 41e.** On #284−45 and nasty−7 the 96-anchor `lowvar_mid` hull
-  is numerically there but one facet check gets no exact dual. Lifted support, interior support or
-  the rational repair?
-- **Group anchors and projected SA-2 cuts** (Sherali and Adams 1998; Sherali, Lee and Kim 2005),
-  the next planned steps.
-- **Can every finite solution set be certified this way?** #197−0 and #219−59 show the relaxation
-  can be exact on non-simplex hulls; how often that holds on larger samples is open.
-- **Does SA-2 decide every unique 9 × 9 Sudoku?** We have no counterexample, and also no proof.
-- **The true minimal anchor set.** 83 suffice on #196 and greedy removal keeps about 45 of 64 on
-  other boards. Can the stable block be identified directly?
-- **A full machine check on the original domains.** The checked chain starts from the
-  strong-propagation domains; the step to full SA-2 on the original domains is on paper
-  ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
+- **Missing exact duals.** On #284−45 and nasty−7 the 96-anchor `lowvar_mid` hull is numerically
+  there, but one facet check gets no exact dual.
+- **Group anchors and projected SA-2 cuts** (Sherali and Adams 1998; Sherali, Lee and Kim 2005).
+- **Non-simplex hulls.** How often are the solutions affinely dependent on larger samples?
+- **Does SA-2 decide every unique 9 × 9 Sudoku?** No counterexample, and no proof.
+- **Minimal anchor sets.** 83 suffice on #196, and greedy removal keeps about 45 of 64 on other
+  boards. Can the stable block be identified directly?
+- **A full machine check on the original domains.** The step from the strong-propagation domains
+  to full SA-2 is on paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 - **16 × 16 and larger boards.**
-- **A command-line prototype** ("Sudoku Relaxation Lab"): solve a board, emit a certificate,
-  verify it. Later a static replay viewer.
+- **A command-line tool**: solve a board, write a certificate, verify it.
 
 ---
 
 ## 9. Running it yourself
 
-Requirements: Python 3.12, NumPy, SciPy and HiGHS via `highspy`. The exact versions of the
-research log are pinned in [`requirements.txt`](requirements.txt).
+Python 3.12 with NumPy, SciPy and HiGHS (`highspy`); the versions used are pinned in
+[`requirements.txt`](requirements.txt).
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m pip install -e .
 ```
 
-The editable install makes the `sudoku_lp` package importable everywhere, so no `PYTHONPATH` is
-needed. Experiments import each other by name; Python finds them because a script's own folder is
-always on the path, so run them as `python experiments/<name>.py` from the repository root or as
-`python <name>.py` inside `experiments/`.
-
-Without installing (as in the research log, with `highspy` in `.deps`), set `PYTHONPATH` instead.
-The separator is `;` on Windows and `:` on Linux and macOS:
-
-```powershell
-$env:PYTHONPATH = ".deps;."
-```
-
-```bash
-export PYTHONPATH=".deps:."
-```
-
-The research log writes these commands in the Windows form, for example
-`PYTHONPATH="../.deps;.."` inside `experiments/`; on Linux and macOS replace `;` with `:`.
+Run experiments as `python experiments/<name>.py` from the repository root. Without the editable
+install, add the repository root to `PYTHONPATH`. The research log's commands use the Windows
+form `".deps;."`; on Linux and macOS the separator is `:`.
 
 Prove the "Nasty" Sudoku and verify the certificate:
 
@@ -556,62 +462,54 @@ Run the pipeline on the 30 budget boards (5 workers, about 15 minutes):
 python experiments/lp_lowvar_pipeline.py budget
 ```
 
-The verifier needs nothing but the standard library. `-I -S` isolates it from site packages and
-from the project directory on purpose.
-
-Certificate packages are written to `certificates/forum_sample/`, which is git-ignored because
-it is large (about 2 GB). Every package can be regenerated from the commands in the research log.
+The verifier needs only the standard library; `-I -S` keeps site packages and the project
+directory out of it. Generated packages go to `certificates/forum_sample/` (about 2 GB,
+git-ignored) and can be regenerated with the commands in the research log.
 
 ---
 
 ## 10. Repository map
 
 ```text
-sudoku_lp/      shared code: candidate model, preprocessing, degree-two lift, exact duals,
-                certificate export, artifact paths (paths.py)
-verifier/       standard-library certificate verifier and tamper test (run with python -I -S)
-experiments/    one script per research-log step, plus analyses and audits
+sudoku_lp/      shared code: candidate model, preprocessing, lift, exact duals, export, paths
+verifier/       standard-library verifier and tamper test (run with python -I -S)
+experiments/    one script per research-log step
 data/           input boards
-results/stepNN/ outputs of research-log step NN (results/audit/ for the audits)
-certificates/   tracked proof packages; forum_sample/ holds the generated ones (git-ignored)
+results/stepNN/ outputs of step NN (results/audit/ for the audits)
+certificates/   tracked proof packages; forum_sample/ holds generated ones (git-ignored)
 docs/           certificate format, pre-registration hashes, literature register
 ```
 
-Module names are the ones the research log uses, so a step's script is easy to find. Shared
-modules that began as early experiments (steps 2–13) kept their names when they moved into
-`sudoku_lp/`.
+Module names match the research log, including early experiments (steps 2–13) that became shared
+code.
 
 | Area | Files |
 | --- | --- |
-| Lab notebook | [`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md) (English), [`RESEARCH_LOG.md`](RESEARCH_LOG.md) (Estonian, canonical), [`check_log_translation.py`](docs/check_log_translation.py) (keeps them in step), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt), [`commit_hash_map.tsv`](docs/commit_hash_map.tsv) (commit hashes cited before 2026-12-01 → current ones) |
-| Model building | [`lp_experiment_adaptive_9x9.py`](sudoku_lp/lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](sudoku_lp/lp_anchor_lookahead_experiment.py) (`keys_for`) |
+| Lab notebook | [`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md), [`RESEARCH_LOG.md`](RESEARCH_LOG.md) (Estonian, canonical), [`check_log_translation.py`](docs/check_log_translation.py), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt), [`commit_hash_map.tsv`](docs/commit_hash_map.tsv) (hashes cited before 2026-12-01 → current) |
+| Model | [`lp_experiment_adaptive_9x9.py`](sudoku_lp/lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](sudoku_lp/lp_anchor_lookahead_experiment.py) (`keys_for`) |
 | Preprocessing | [`lp_experiment_rules_9x9.py`](sudoku_lp/lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](sudoku_lp/lp_experiment_quadratic_9x9.py) (LP conditioning) |
 | Exact certificates | [`lp_strict_dual.py`](sudoku_lp/lp_strict_dual.py), [`export_adaptive_certificate.py`](sudoku_lp/export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py), [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |
-| Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
-| Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
+| Pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
+| Look-ahead | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
-| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b), `lp_anchor_relations.py` (40c), `lp_anchor_ablation.py` (40c (c)), `lp_predictor_confirm.py` (40d) |
-| Multiple solutions (steps 39, 41) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py), [`lp_multi_solution_timed.py`](experiments/lp_multi_solution_timed.py) (41a), [`lp_lifted_support.py`](experiments/lp_lifted_support.py) (41b), [`export_count_certificates.py`](experiments/export_count_certificates.py) (42a, format 2) |
-| Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
-| Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
-| Proof packages | [`certificates/`](certificates) (tracked examples); `certificates/forum_sample/` (generated, git-ignored) |
-| Paths | [`paths.py`](sudoku_lp/paths.py): scripts name artifacts by file name and `artifact()` finds them; new steps write to `step_dir(N)` |
+| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_*.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_anchor_relations.py`, `lp_anchor_ablation.py`, `lp_predictor_confirm.py` |
+| Several solutions | [`lp_multi_solution.py`](experiments/lp_multi_solution.py), [`lp_multi_solution_timed.py`](experiments/lp_multi_solution_timed.py), [`lp_lifted_support.py`](experiments/lp_lifted_support.py), [`export_count_certificates.py`](experiments/export_count_certificates.py), [`lifted_conditioning.py`](experiments/lifted_conditioning.py) |
+| Inputs | [`data/`](data) (Norvig, Tdoku and scaled 16 × 16 boards, 9 × 9 control sample) |
+| Results | [`results/stepNN/`](results): `*.json` summaries, `*.jsonl` per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
+| Proof packages | [`certificates/`](certificates) (tracked); `certificates/forum_sample/` (generated, git-ignored) |
 
 ---
 
 ## 11. How we worked
 
-- **Pre-registration.** Before every experiment the hypotheses and pass/fail criteria were
-  committed to git, or their SHA-256 was recorded with a timestamp for overnight runs. Results
-  that contradicted them were logged as such, and many were.
-- **Exact over numerical.** A board counts as "proved" only with a certificate that the
-  standalone verifier accepts. Numerical results are reported as numerical.
-- **Negative results are results.** See [§6](#6-what-did-not-work-and-why).
-- **Human + AI collaboration.** The research direction, many key ideas and several important
-  corrections came from the human collaborator. Examples: integrality-seeking scout directions,
-  covariance, "mean or variance?", the affine-hull-before-facets correction, and treating
-  multi-solution boards as first-class. Implementation, runs and the log were done with Claude
-  (Anthropic). An independent code review by Codex found four real bugs, all fixed and logged.
+- **Pre-registration.** Hypotheses and pass/fail criteria were committed before every experiment
+  (for overnight runs, their SHA-256 with a timestamp). Failed hypotheses are logged as failed.
+- **Exact over numerical.** A board counts as proved only with a certificate the standalone
+  verifier accepts.
+- **Human + AI collaboration.** The research direction, many key ideas and several corrections came
+  from the human collaborator: integrality-seeking scout directions, covariance, "mean or
+  variance?", the affine hull before the facets, and treating multi-solution boards as first-class.
+  Implementation, runs and the log were done with Claude (Anthropic); Codex reviewed the code.
 
 ---
 
