@@ -33,7 +33,7 @@ Estonian, the language of the collaboration, and is the canonical version.
 > full SA-2 on the original domains decides the same boards follows from a short argument on
 > paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 
-**Try it in the browser.** The [Sudoku lab](demo/index.html) shows the archived LP and SA-2 runs
+**Try it in the browser.** The [Sudoku lab](https://rihoworks.github.io/sudoku-sa2/demo/) ([source](demo/index.html)) shows the archived LP and SA-2 runs
 on the same board, runs propagation and a bounded backtracking search in the browser, and has a
 [geometry view](demo/index.html#geometry) that adds one anchor at a time and shows how the
 relaxation shrinks. Open `demo/index.html` directly or run `python -m http.server 8000` and visit
