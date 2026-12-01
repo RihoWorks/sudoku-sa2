@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122626">
+  <title>Kuidas Sudoku labor töötab?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a class="brand" href="index.html">← Sudoku labor</a>
+      <a class="source-link" href="../RESEARCH_LOG.md">Uurimislogi <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell guide">
+    <header class="guide-intro">
+      <h1>Kuidas Sudoku labor <em>töötab?</em></h1>
+      <p>Võta üks lahter, kuhu võiks tulla 2 või 7. Sudoku lahendis peab üks neist võitma. Lineaarses mudelis võivad mõlemad esialgu saada näiteks pool punkti. Graafik näitab, mis juhtub, kui lisame piiranguid selliste jagatud valikute välistamiseks.</p>
+      <nav class="guide-topics" aria-label="Selgituse teemad">
+        <a href="#baas-lp">Baas-LP</a>
+        <a href="#ankrud">SA-2 ja ankrud</a>
+        <a href="#duaal">Duaaltõend</a>
+        <a href="#graafik">Geomeetriagraafik</a>
+      </nav>
+    </header>
+
+    <section class="panel guide-section" id="baas-lp" aria-labelledby="lp-title">
+      <h2 id="lp-title">Baas-LP lubab jagatud valikuid</h2>
+      <p><strong>Kandidaat</strong> on näiteks väide „selles lahtris on 2“. Sudoku reeglid nõuavad igas lahtris üht numbrit ning iga numbri üht esinemist reas, veerus ja plokis. Sudoku lahendis saab iga kandidaat kaalu 1 või 0.</p>
+      <p><strong>LP</strong> tähendab lineaarset programmeerimist. Baas-LP lubab kaaludeks kõiki arve nullist üheni. Rühma kaalud peavad endiselt kokku andma 1. Seega sobib üksiku lahtri võrrandisse ka ½ + ½. Kogu laua punkt on lubatud ainult siis, kui kõik rühmad täidavad korraga oma võrrandid.</p>
+      <p>Seda leevendust nimetatakse <strong>relaksatsiooniks</strong>. See sisaldab kõiki Sudoku lahendeid ja võib lubada lisaks murdarvulisi punkte. LP-lahendaja saab kontrollida, kui suureks ühe kandidaadi kaal üldse minna saab. Kui ülempiir jääb alla ühe, saab selle kandidaadi päris Sudoku lahenditest välistada.</p>
+    </section>
+
+    <section class="panel guide-section" id="ankrud" aria-labelledby="anchor-title">
+      <h2 id="anchor-title">SA-2 seob valikuid paarikaupa</h2>
+      <p>Valime ankru, näiteks „1. rea 5. veerus on 3“. <strong>Paarismuutuja</strong> annab kaalu sellele, et ankur ja mõni teine kandidaat kehtivad korraga. Kui ankur kehtib, peab näiteks sama rea 2. veerus ikkagi leiduma üks ankruga ühilduv number. Kui ankru kaal on osaline, peab nende paaride kaalude summa võrduma ankru kaaluga.</p>
+      <p>See on üks <strong>Sherali–Adamsi teise astme</strong> ehk SA-2 piirang. Päris Sudoku lahend täidab selle alati. Mõni murdarvuline LP-punkt ei suuda oma üksikute kandidaatide kaale kõigi paaritingimustega korraga sobitada ja langeb mudelist välja. Üks ankur lisab samasuguseid tingimusi paljudele rühmadele.</p>
+      <p>Adaptiivne mudel alustab väikese ankrute hulgaga ja lisab neid vajaduse korral. Lõpptulemus sõltub ka ankrujärjekorrast. Seosegraafis saab vaadata ühe ankru üht tingimust korraga. <a href="index.html#network">Ava SA-2 seosegraaf</a></p>
+    </section>
+
+    <section class="panel guide-section" id="duaal" aria-labelledby="dual-title">
+      <h2 id="dual-title">Duaaltõend kinnitab, mis on võimatu</h2>
+      <p>Kujuta ette, et üks Sudoku lahend on juba leitud. Märgime kõik kandidaadid, mis selles lahendis puuduvad. Seejärel küsime LP-lt, kui suureks võib nende <strong>valede kandidaatide kogukaal</strong> mistahes lubatud punktis minna. Kui see kaal on alati null, saab iga lahter ainult leitud lahendi numbri.</p>
+      <p><strong>Duaal</strong> on viis sellele kogukaalule ülempiir leida. Duaalkordajad ütlevad, millise kaaluga mudeli eri võrrandeid kokku liita. Kasutades ka seda, et kandidaatide kaalud on vähemalt null, saame kõigile lubatud punktidele ühise ülempiiri. <strong>Duaali toes</strong> on võrrandid, mille kordaja on nullist erinev.</p>
+      <p>Arvuti võib esmalt leida piiri ligikaudselt. Täpne sertifikaat salvestab kordajad harilike murdudena. Eraldi kontrollprogramm saab nendega võrrandid ja ülempiiri uuesti üle kontrollida, ilma LP-d lahendamata. <a href="../docs/ADAPTIVE_CERTIFICATE.md">Sertifikaadi tehniline kirjeldus</a></p>
+    </section>
+
+    <section class="panel guide-section" id="graafik" aria-labelledby="chart-title">
+      <h2 id="chart-title">Graafik näitab lahendusruumi varju</h2>
+      <p>Üks punkt tähistab kõigi kandidaatide kaale üle terve laua. Valime kaks vaatesuunda ja joonistame nende põhjal kahemõõtmelise projektsiooni. Sama laua teljed ja mõõtkava püsivad liugurit liigutades paigal. Kui piirjoon näib paigal, võib ruum mõnes teises suunas siiski kitseneda.</p>
+      <dl class="guide-legend">
+        <div><dt>Täpid</dt><dd>LP-st leitud kaalukomplektid. Roheline S tähistab päris Sudoku lahendit.</dd></div>
+        <div><dt>Pidev joon</dt><dd>Leitud punktide kumer kate. Kahe lubatud punkti vahele jääv lõik täidab samuti LP piirangud.</dd></div>
+        <div><dt>Katkendjoon</dt><dd>Numbriline välispiir. See saadakse LP piire 64 suunas mõõtes. Tegelik projektsioon peaks jääma seesmise katte ja arvutusliku välispiiri vahele.</dd></div>
+      </dl>
+      <p><strong>Proovi 19 → 20 ankrut.</strong> Ühe lahendiga laual on 19 ankruga veel täpselt kontrollitud murdarvuline punkt. Järgmise ankru lisamisel tõestab sertifikaat, et kogu kandidaadiruumis jääb üks punkt. Kolme lahendiga laua tõendatud lõppkujund on kolmnurk. Selle tippudes on Sudoku lahendid ja sees nende murdarvulised segud.</p>
+      <p>Liugur näitab ette arvutatud arhiivikatseid. Oma laua sisestamisel saab brauseris proovida Sudoku reegleid ja tagurdusotsingut.</p>
+      <p><a class="primary guide-back" href="index.html#geometry">Ava geomeetriavaade</a></p>
+    </section>
+  </main>
+</body>
+</html>

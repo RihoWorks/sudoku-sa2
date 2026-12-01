@@ -22,6 +22,23 @@ a { color: inherit; text-underline-offset: .22em; }
 .brand svg { width: 27px; height: 27px; fill: none; stroke: #b7d5b9; stroke-width: 1.15; }
 .brand .mark { fill: var(--lime); stroke: none; }
 .source-link { color: #e0eadf; font-size: 13px; }
+.lab-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+.guide-link { color: var(--lime); font-size: 13px; font-weight: 650; }
+.guide { max-width: 930px; padding-block: 36px 48px; }
+.guide-intro { margin-bottom: 24px; }
+.guide-intro p { font-size: 17px; color: var(--muted); line-height: 1.6; margin: 16px 0; max-width: 65ch; }
+.guide-topics { display: flex; flex-wrap: wrap; gap: 7px; }
+.guide-topics a { padding: 6px 11px; border: 1px solid #aebeb2; border-radius: 6px; background: var(--surface); color: #28523e; font-size: 13px; }
+.guide-section { margin: 0 0 14px; scroll-margin-top: 16px; }
+.guide-section p, .guide-section dd { font-size: 15px; line-height: 1.65; color: #344b44; }
+.guide-section p:last-child { margin-bottom: 0; }
+.guide-section a:not(.primary), .proof-guide a { color: #11604e; }
+.guide-legend { background: #edf3e6; border-radius: 7px; padding: 9px 14px; }
+.guide-legend div { display: grid; grid-template-columns: minmax(88px,.34fr) 1fr; gap: 8px; padding: 7px 0; }
+.guide-legend dt { font-weight: 720; font-size: 14px; }
+.guide-legend dd { margin: 0; }
+.guide-back { display: inline-block; }
+.proof-guide { margin-bottom: 10px !important; }
 .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-block: 36px 29px; }
 h1 { margin: 0; font: 600 clamp(2.35rem, 5vw, 4.65rem)/.98 "Instrument Serif", Georgia, serif; letter-spacing: -.056em; }
 h1 em { font-weight: 500; color: #336354; }
