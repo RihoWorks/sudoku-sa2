@@ -4574,3 +4574,77 @@ See on infrastruktuurisamm, mitte katse. Enne repo avaldamist GitHubis palus kas
 - **Mõju viidetele.** Commit'ide räsid muutusid. Selles logis, skriptide docstringides ja dokumentides enne seda sissekannet viidatud commit'id on vanad räsid. Neid tagantjärele ei muudetud. Vastavustabel vana → uus on failis [docs/commit_hash_map.tsv](docs/commit_hash_map.tsv).
 - **Varukoopia.** Enne ümberkirjutust tehti kogu repost bundle väljaspool repot. Lisaks jäid kohalikku repot viited `refs/original/`.
 - **Edaspidi.** Selle repo `user.email` on nüüd `noreply`-aadress. Alates sellest sissekandest viitab logi uutele räsidele.
+
+## 2026-12-01 · 41d · #219−59: viga ei kordunud, `lowvar_mid` tõestab COUNT(7)
+
+### Hüpotees
+
+Eelregistreering on commit'is `c4adbc6`, enne e-posti ümberkirjutust `cde9279`. Laud #219−59 (7 lahendit) oli 17 mitme lahendiga lauast ainus, millel ei olnud lahendite arvu tõestatud. Sammudes 39 ja 41a (`var_low`) oli 64 ankru mudel murdarvuline. 96 ankru juures lõppes üks LP HiGHS-i IPM-i veaga ja duaalsimpleksi varulahendus jõudis 3600 s piirini. Ei salvestatud, milline LP see oli.
+
+- **H1.** Viga on taasesitatav: mõni 96 ankru valimi-LP lõpeb uuesti lahendaja vea või ajapiiriga.
+- **H2.** Vähemalt üks lahendaja seadistus lahendab selle LP 1800 s jooksul.
+- **H3.** `lowvar_mid`-järjestusega jõuab torujuhe 5 h jooksul katteni \(|S|=7\) ja standardteegi kontrollija kinnitab paketi.
+
+### Metoodika
+
+[`lp_219_diagnosis.py`](experiments/lp_219_diagnosis.py), samm 41d.
+
+- **A.** `var_low`, 96 ankrut. Sammu 39 valimi-LP-d seemnetega 0–15 (scipy `highs-ipm` crossover'iga, piir 3600 s). Lõpetada esimese vea juures. Kui viga ei tule, kasutab osa B kõige aeglasemat LP-d.
+- **B.** Kuus HiGHS-i seadistust sellel LP-l, piir 1800 s:
+  - IPM crossover'iga ja ilma;
+  - IPM ilma presolve'ita;
+  - duaalne ja primaalne simpleks;
+  - PDLP.
+- **C.** Täielik loendustorujuhe `lowvar_mid`-järjestusega:
+  - suurused 64, 96, 128, 192 ja kõik ankrud;
+  - 16 valimi-LP-d;
+  - kattekontrollid sammu 41a duplikaadireegliga;
+  - eksport sammu 42a eksportijaga (vajadusel sisepunkti toega);
+  - kontroll sammu 42b standardteegi kontrollijaga.
+- A ja C jooksid paralleelselt, B pärast A-d. Suitsutest tehti laual #284−4 (kirjas docstringis).
+
+### Tulemused
+
+- **H1 lükati ümber.** Kõik 16 valimi-LP-d lahenesid optimaalselt ja täisarvuliselt 17–22 sekundiga. Sammude 39 ja 41a viga 96 ankru valimi-LP-des ei kordunud.
+- **H2 ei olnud rakendatav,** sest vigast LP-d ei leitud. Kõige aeglasem LP (seeme 1) lahenes viie seadistusega kuuest:
+
+  | Seadistus | Aeg |
+  | --- | ---: |
+  | IPM ilma crossover'ita | 15 s |
+  | PDLP | 16 s |
+  | IPM crossover'iga | 28 s |
+  | IPM ilma presolve'ita | 39 s |
+  | duaalsimpleks | 132 s |
+  | primaalsimpleks | ajapiir 1800 s |
+
+- **H3 leidis kinnitust.** `lowvar_mid` jõudis kumera katteni juba **64 ankruga**:
+  - LP-sid kokku 29: 16 valimi- ja 13 kontroll-LP-d;
+  - aeg 233 s;
+  - valim andis 6 lahendit, kontrollid lisasid seitsmenda.
+  
+  Eksportimiseks kulus 108 s ja kõigi 7 kontrolli duaalid tulid tõstetud toelt. Kontrollija kinnitas: „exactly 7 solutions (4-dimensional polytope with 6 facets)“ 1,7 sekundiga. Kogu laua aeg oli **343 s**. Varem ebaõnnestus sama laud kahel korral ja ühel korral kulus 2,1 h.
+- **Teine mittesimpleks.** 7 lahendit asuvad 4-mõõtmelises afiinses ruumis ja kattel on 6 tahku. Sammu 42b kontrollija laiendus oli siin kohe vajalik.
+- **Kõik 17 mitme lahendiga lauda on nüüd tõestatud.** Kõik 17 paketti on standardteegi kontrollijaga kinnitatud; #219−59 pakett on kaustas `certificates/forum_sample/count/` (Gitist väljas).
+
+### Interpretatsioon
+
+`var_low` järjestusega jääb ebaselgeks, kus ja miks sammu 41a viga tekkis. 96 ankru valimi-LP-d on korras, nii et viga oli kas kattekontrollides 96 ankru juures või suuremal mudelil. 41a kirje läks vea tõttu kaotsi.
+
+`lowvar_mid`-järjestus muudab selle küsimuse praktiliselt tähtsusetuks, sest laud lahenes 64 ankruga ja alla 6 minuti. Suitsutestis vajas #284−4 samuti 64 ankrut `var_low` 96 asemel. Kaks lauda on aga liiga vähe, et väita, nagu oleks `lowvar_mid` mitme lahendiga laudadel üldiselt parem.
+
+### Otsused
+
+- Vaikimisi järjestus mitme lahendiga laudadel võiks olla `lowvar_mid`. Seda tuleb enne kontrollida eelregistreeritud võrdlusega kõigil 17 laual.
+- Sertifitseerimise sisepunkti toe varulahendus on eksportija kaudu juba vaikimisi kasutusel: torujuhe proovib seda, kui tõstetud tugi ei piisa. Siin seda vaja ei läinud.
+- Sama `var_low`-jooksu pikema piiriga ei korrata.
+
+### Lahtised küsimused
+
+- **Kavandatud (pole tehtud): `lowvar_mid` vs `var_low` kõigil 17 mitme lahendiga laual.** Mõõdikud oleksid tõestuse suurus, aeg ja dimensioon. `var_low` tulemused on sammudest 39 ja 41 juba olemas.
+- Kus täpselt ebaõnnestus sammu 41a `var_low`-jooks? See vajaks iga LP salvestamist enne lahendamist. Ainult selle pärast korduskatset ei kavandata.
+
+### Reprodutseeritavus
+
+- Tulemuste commit `a8fcab012b2d68d6b57c619903f194044962fb59`, eelregistreering ja kood `c4adbc6`.
+- Kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python lp_219_diagnosis.py`.
+- Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0 (highspy). Seemned 0–15 valimi sihifunktsioonidele ja 0–127 baaspunktidele.
