@@ -4298,3 +4298,33 @@ Kui kasutaja tahab näha LP-d ja SA-2 ka oma laual, on vaja valida, kuidas käiv
 ### Reprodutseeritavus
 
 Demo commit 29c7a32d83aaa64311584e82635213f6bd70c89e. Andmete taastamiseks käivita repo juures python -B demo/build_data.py (Python 3.12.10, standardteek). Seejärel ava demo/index.html Chrome'is. Kasutajaliidest kontrolliti Node 20.13.1 ja Playwrightiga. Demo arvutused ei kasuta juhuarve. Arhiivi adaptiivse jooksu seeme on 0.
+
+## 2026-12-01 · Demo · SA-2 korrutisvõrrandi seosegraaf
+
+### Hüpotees
+
+Ühe ankru ja ühe Sudoku rühma koos vaatamine aitab näha, millise seose SA-2 baas-LP-le lisab.
+
+### Metoodika
+
+Andmeeksport jooksutab samamoodi nagu esimeses demos täpse kontrollija. Eksport loeb kontrollitud maatriksist iga ankru võrrandi paariveerud ja lisab sertifikaadi ratsionaalse duaalkordaja. Iga graafis nähtav haru vastab ühele selle võrrandi paarismuutujale. Võrrandi valikut piirab valitud ankruring. Duaali toe filtrit saab sisse ja välja lülitada.
+
+### Tulemused
+
+Graaf kuvab 24 ankru 5472 korrutisvõrrandit. Neist 1180 on lõplikus duaaltõendis nullist erineva kordajaga. Näidise vaikevaade on maatriksi rida 2514. Ankur on rea 1 veeru 5 kandidaat 3. Rea 1 veeru 2 neli ühilduvat kandidaati on 2, 4, 5 ja 7. Võrrandi duaalkordaja on −535994/3. Chrome’is kontrolliti ankru- ja rühmavalikut, nullkordajaga võrrandi kuvamist, ankruringide vahetust, kandidaadi leidmist laual ning paigutust 1440 ja 390 piksli laiusega.
+
+### Interpretatsioon
+
+Harud näitavad kohaliku võrrandi tingimuslikku seost. Paarismuutujate summa võrdub ankru kaaluga. Iga üksiku haru väärtuse otsustamiseks on vaja ülejäänud süsteemi. Kuvatud kordaja on lõplikust tõendist ka siis, kui valitud on varasem ankruring.
+
+### Otsused
+
+Ühe valitud võrrandiga vaade hoiab seosed loetavad. Samalt lehelt saab liikuda kandidaadi juurde tingimusliku LP järel lauale.
+
+### Lahtised küsimused
+
+Mitme ankru vahel jagatud paarismuutujate seosed on järgmise võimaliku graafivaate teema.
+
+### Reprodutseeritavus
+
+Demo commit 09068eeb576ef3ba82505463c99354f4cbb251c0. Käsk python -B demo/build_data.py (Python 3.12.10, standardteek). Korduskäivitus andis baiditäpselt sama demo/data.js. Ava demo/index.html ning vali „Raske laud · SA-2 tõend“. Brauserikontroll Chrome’i ja Playwrightiga (Node 20.13.1). Uusi juhuarve ei kasutatud.
