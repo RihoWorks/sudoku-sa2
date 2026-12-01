@@ -4065,3 +4065,203 @@ Otsustusreegel: H1 → ankrueelarves on varu ja järgmised sammud vaatavad, mis 
 $env:PYTHONPATH = ".deps;."
 python experiments/lp_anchor_ablation.py
 ```
+
+## 2026-12-01 · Öine järjekord: eelregistreeringud ja hoiuvalimi lukustus
+
+Kolm katset (40d, 41a, 41b) eelregistreeriti enne jooksu. Skriptide SHA-256 ja kellaaeg (2026-12-01T00:44:20+02:00) on failis `docs/preregistration_hashes.txt`. Git-commit tehti alles hommikul, sest öösel järelevalveta commit'e ei tehtud. Enne commit'i `43e131cb1f775f1d10591fd267e73d3d565ceb2e` arvutati räsid uuesti ja kõik kattusid, seega skripte ja hoiuvalimit pärast jooksu ei muudetud.
+
+**Hoiuvalim:** fail `data/holdout_forum_hardest_1905.json`, 100 rida kogust `puzzles4_forum_hardest_1905` (seeme 2026). Välja on jäetud kõik `puzzles5` mõistatused. Hoiuvalimit ei vaadata enne lõppväiteid.
+
+## 2026-12-01 · 40d · Kas sammu 40c (c) ennustajad kehtivad uutel laudadel?
+
+**Hüpotees.** Sammu 40c (c) uuriv kõrvalvaade leidis, et alles jäänud ankrute arv on väiksem laudadel, kus on rohkem lokaalseid summaseoseid (Spearman −0,39) ja kus rohkem järjestusi tõestab 64 ankruga (−0,48). Need tulemused leiti pärast andmete nägemist, seega kontrollime neid uutel laudadel. Kood: [lp_predictor_confirm.py](experiments/lp_predictor_confirm.py), eelregistreering `43e131cb1f775f1d10591fd267e73d3d565ceb2e`.
+
+- **H1:** Spearman(lokaalsed summaseosed, alles jäänud) < 0.
+- **H2:** Spearman(64 ankruga tõestavate järjestuste arv, alles jäänud) < 0.
+- **H3:** laudadel, mille `lowvar_mid` tõestab 64 ankruga, on lokaalseid summaseoseid rohkem (Mann–Whitney, ühepoolne).
+
+**Metoodika.**
+
+- **Andmed:** 60 rida kogust `forum_hardest_1905`, valitud seemnega `Random(42)`. Sammude 34, 40 ja 40b read on välja jäetud.
+- **Igal laual:**
+  - `var_low`, `lowvar_mid` ja `max_low_t0` tõestuskatse 64 ankruga;
+  - sammu 40c paariseosed;
+  - kui `lowvar_mid` tõestas, siis sammu 40c (c) ablatsioon ja lõpliku hulga täpne tõend.
+- **Jooks:** 5 töötajat, 00:44–02:39.
+- **Suitsutest:** valimist väljas, sammu 34 real 1814: alles jäi 24, tõend kontrollitud.
+
+### Tulemused
+
+[Tulemused](results/step40/lp_predictor_confirm.json)
+
+- **Valim:** 60 lauda, vigu 0. 13 lauda lahenes tingimuslikul eeltöötlusel, analüüsiti 47.
+- **Tõestas 64 ankruga** (47-st):
+
+  | Järjestus | Tõestatud |
+  | --- | ---: |
+  | `var_low` | 15 |
+  | `lowvar_mid` | 24 |
+  | `max_low_t0` | 20 |
+
+  Paarikaupa:
+  - `lowvar_mid` vs `var_low`: 10 lauda ainult esimesel, 1 ainult teisel, p = 0,006;
+  - `lowvar_mid` vs `max_low_t0`: 7 vs 3, p = 0,17.
+
+  See on sõltumatu kordus sammu 40b valikule.
+- **Ablatsioon** (24 lauda):
+  - alles jäi 10–57 ankrut, mediaan 38;
+  - 22 lõplikku hulka said täpse tõendi;
+  - 2 hulka (read 18078 ja 27729, alles 25 ja 37) jäid ilma täpse tõendita: range lõtkuga duaal andis oleku `Unknown` ja ratsionaliseerimine ebaõnnestus.
+
+  Ka need kaks hulka läbisid numbrilise kontrolli. Rida 27729 vajas ablatsiooniks 5572 s.
+- **H1 lükati ümber:** ρ = −0,02, p = 0,46 (n = 24).
+- **H2 leidis kinnitust:** ρ = −0,41, p = 0,022 (n = 24).
+- **H3 lükati ümber:**
+  - `lowvar_mid` tõestatud laudadel oli lokaalseid summaseoseid keskmiselt 13,75, ülejäänutel 13,57, p = 0,60;
+  - `var_low` jaotuses (kirjeldav) 13,8 vs 13,6.
+
+### Interpretatsioon
+
+- **Lokaalsete summaseoste arv ei ennusta midagi.** Sammu 40c (c) seos (−0,39) ja sammu 40c `var_low` erinevus (15,6 vs 13,2) ei kordunud. Need olid tõenäoliselt juhus või sõltusid valimist. Seega tuleb maha võtta ka sammu 40c (c) tõlgendus „kahe kandidaadiga üksuste poolest rikkad lauad on kerged“.
+- **Kordub ainult üldine „kerguse“ tunnus:** lauad, mida tõestab rohkem järjestusi, vajavad vähem ankruid. See on peaaegu tautoloogiline (mõlemad mõõdavad laua kergust) ega selgita põhjust.
+- **`lowvar_mid` eelis `var_low` ees kordus uutel laudadel** (24 vs 15). Vaikimisi järjestuse valik püsib.
+- **Kaks lõplikku hulka jäid ilma täpse tõendita.** Põhjus on tõendi koostamine piiri lähedal, mitte vale tulemus. Siiski ei tohi neid lugeda tõestatuks.
+
+### Otsused
+
+- Paariseosed kui lihtne ennustaja langevad ära. Sammu 40e (paaride vahelejätmisega järjestus) põhjendus jääb alles sammu 40c (c) H2 põhjal: seotud ankrud on sagedamini liiased. Kasu on siiski väike, keskmiselt 3,2 ankrut.
+- Ablatsiooni kaks täpse tõendita hulka märgitakse eraldi. Need lähevad hiljem tõendi ehitajasse uuesti suurema kastiga.
+
+### Lahtised küsimused
+
+- Mis ennustab laua kergust peale tautoloogiliste tunnuste?
+- Miks andis range lõtkuga duaal ridadel 18078 ja 27729 oleku `Unknown`?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `43e131cb1f775f1d10591fd267e73d3d565ceb2e` (eelregistreering, kood), `e68228ec6e6c1362047ca30e42cadc514c50505f` (tulemused).
+- **Seeme:** `Random(42)` valimi jaoks, muud juhuslikkust pole.
+- **Paketid:** `certificates/forum_sample/step40d/`, Gitist väljas.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_predictor_confirm.py
+```
+
+## 2026-12-01 · 41a · Sammu 39 kolm lõpetamata lauda ajamõõtmisega
+
+**Hüpotees.** Sammu 39 kolm lauda jäid lõpetamata aja või LP piirangu tõttu. Kas 5 h eelarve lauale (sertifikaadid kaasa arvatud) ja varajane peatus esimese murdarvulise valimipunkti juures toovad nad lõpuni? Kood: [lp_multi_solution_timed.py](experiments/lp_multi_solution_timed.py).
+
+- **H1:** vähemalt 2 lauda 3-st jõuavad numbrilise kuju P = conv(S) ja võrdluse arvuni.
+- **H2:** ükski tõestatud arv ei erine võrdluse arvust.
+
+**Metoodika.** Meetod on sama mis sammus 39 (`var_low`, suurused 64, 96, 128, 192, kõik). Lisatud:
+
+- iga LP aja mõõtmine;
+- varajane peatus;
+- tipu duplikaadi parandus;
+- 5 h eelarve;
+- 3 töötajat; samal ajal jooksis 41b ühe protsessiga.
+
+Kestus 02:39–05:33.
+
+### Tulemused
+
+[Tulemused](results/step41/lp_multi_solution_timed.json) · [Edenemine](results/step41/lp_multi_solution_timed_progress.log)
+
+| Laud | Tulemus | Aeg | 192 ankrut: valim / kontroll | Sertifikaadid |
+| --- | --- | ---: | --- | --- |
+| #339−62 | **COUNT(6) tõestatud**, võrdlus 6 | 10406 s | 1550 s / 2152 s (11 LP, aeglaseim 759 s) | 11/11, duaalid 6255 s |
+| #257−68 | **COUNT(4) tõestatud**, võrdlus 4 | 7877 s | 2617 s / 2171 s (5 LP, aeglaseim 1454 s) | 5/5, duaalid 2690 s |
+| #219−59 | viga: simpleksi varulahendus jõudis 3600 s LP piirini | 7549 s | – | – |
+
+- **H1 leidis kinnitust** (2/3).
+- **H2 leidis kinnitust:** erinevaid arve ei olnud.
+- **Laud #219−59:** 64 ankrut oli murdarvuline 4 s-ga. Järgmisel suurusel ebaõnnestus IPM ja simpleksi varulahendus katkes 3600 s piiril. See on sama koht, kus samm 39 peatus.
+- **Duplikaattippe** ei tulnud ette.
+- **Aja jaotus:**
+  - 64–128 ankrut võttis kokku alla 6 min;
+  - 192 ankru juures jagunes aeg umbes võrdselt valimi-LP-de, kontroll-LP-de ja range lõtkuga duaalide vahel;
+  - #339−62 puhul olid sertifikaadid (6255 s) suurim osa.
+
+### Interpretatsioon
+
+- **Kahe sammus 39 lõpetamata laua arv on nüüd täpselt tõestatud.** Sammu 39 piirang oli ajapiir, mitte meetod.
+- **Kitsaskoht on 192 ankru juures** kahes kohas: aeglaseimad üksikud kontroll-LP-d (kuni 24 min) ja range lõtkuga duaalid (keskmiselt 9–10 min). Vastus sammu 39 lisa lahtisele küsimusele: kumbki ei domineeri üksi.
+- **#219−59 numbriline probleem on reprodutseeritav.** Seda ei lahenda ainult suurem eelarve.
+
+### Otsused
+
+- Mitme lahendusega laudade COUNT-tõendite eksport ja kontrollija laiendamine muutub kiireloomulisemaks: nüüd on 2 lisalauda, mida eksportida.
+- Laua #219−59 jaoks proovida järjestust `lowvar_mid` (eraldi eelregistreeritud) või LP eelskaleerimist. Mitte jooksutada sama asja pikema piiriga.
+
+### Lahtised küsimused
+
+- Miks ebaõnnestub IPM laual #219−59 juba 96 ankru juures?
+- Kas „kõigepealt kahanda, siis sertifitseeri“ variant lühendaks 192 ankru kontroll-LP-sid?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `43e131cb1f775f1d10591fd267e73d3d565ceb2e`, `e68228ec6e6c1362047ca30e42cadc514c50505f`.
+- **Seemned:** valimi seemned 0–15 nagu sammus 39.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_multi_solution_timed.py
+```
+
+## 2026-12-01 · 41b · #284−45: puuduv sertifikaat on tõstetud toe probleem
+
+**Hüpotees.** Sammus 39 jõudis laud #284−45 (8 lahendust) 128 ankruga numbrilise kuju P = conv(S) juurde, kuid 11 kontrolli 15-st ei saanud range lõtkuga duaali. Minu oletus oli, et tõstetud ruumis on optimaalsel tahul positiivsed ka segapaaride muutujad, st paarid, mille kandidaadid on eri lahendustest. Sel juhul on tegelik tugi suurem kui T. Kasutaja viiesammuline plaan: sisepunkt, lisatugi, täpsed tunnistajad ja laiendatud toega duaal. Kood: [lp_lifted_support.py](experiments/lp_lifted_support.py).
+
+- **H1:** iga ebaõnnestuva kontrolli sisepunkti tugi on suurem kui T ja iga proovitud täpne tunnistaja läbib kontrolli.
+- **H2:** laiendatud toega saab iga kontroll täpse sertifikaadi, seega COUNT(8) on tõestatud.
+
+**Metoodika.**
+
+- Sammu 39 mudel, 128 ankrut.
+- HiGHS IPM ilma crossover'ita.
+- Kontrolli kohta kuni 10 täpset tunnistajat (tipp, mis maksimeerib z_j tahul, kontrollitud ratsionaalarvudega).
+- Laiendatud toega range lõtkuga duaal ja sammu 39 `face_certificate`.
+- Ajapiir 4 h; jooks 02:39–05:39.
+
+### Tulemused
+
+[Tulemused](results/step41/lp_lifted_support.json)
+
+- **Kuju jõuti uuesti:** 897 s; 8 lahendust, dim 7, 3 jääkvõrrandit, 8 tahku. Kontrolle oli 15: tugi, 6 afiinset, 8 tahku.
+- **Sammu 39 sertifikaat kehtis 4 tahul.** Ülejäänud 11 kontrollil oli delta 0 nagu sammus 39.
+- **Kõigil 11 ebaõnnestunud kontrollil:**
+  - sisepunkti tugi oli suurem kui T, 4 lisaveergu (ühel tahul 6), kõik segapaarid;
+  - lisakandidaate polnud;
+  - ükski T veerg polnud sisepunktis null.
+- **Tunnistajad:** 46-st läbis 45. Väärtus oli igal juhul 1/4. Üks (tahk 13, veerg 20414) jäi kontrollimata, sest LP katkes iteratsioonipiiril (olek 1). Seepärast lükkub H1 vormiliselt ümber.
+- **Laiendatud toega duaal:** iga 11 kontrolli delta ≈ 1 ja iga täpne sertifikaat kehtis. Kolmel juhul oli sisepunkti olek `Unknown`. Sertifikaadi kehtivus ei sõltu sellest, kas laiendatud tugi on täpselt õige.
+- **H2 leidis kinnitust:** COUNT(8) on laual #284−45 nüüd täpselt tõestatud.
+- **Aeg:** kontrolli kohta 100–650 s, tahk 13 4045 s, kokku 10768 s.
+
+### Interpretatsioon
+
+- **Sammu 39 lahtine küsimus on lahendatud.** Projektsioon oli täpne. Range duaali puudumise põhjustasid segapaaride muutujad, mis optimaalsel tahul on positiivsed väärtusega 1/4. Rank-one tõstetud tugi alahindab tegelikku tuge.
+- **Mitme lahendusega laudade sertifitseerimisel tuleb tugi võtta sisepunktist,** mitte lahenduste rank-one tõstetest. Kuna sertifikaat kontrollitakse täpselt, ei tee liiga suur tugi tõendit valeks.
+- **H1 vormiline ümberlükkamine on tehniline** (üks LP iteratsioonipiir). Sisuliselt toetavad seda 45 tunnistajat 45-st.
+
+### Otsused
+
+- Sammu 39 sertifitseerimine täiendatakse: kui T peal duaali ei leidu, proovitakse sisepunkti toega. See muudatus eelregistreeritakse ja kontrollitakse enne laiendamist kõigil sammu 39 ja 41a laudadel.
+- COUNT-sertifikaatide eksport peab hõlmama ka laiendatud toe.
+
+### Lahtised küsimused
+
+- Kas väärtus 1/4 on struktuurne (näiteks kahe lahenduspaari keskmine)?
+- Kas sisepunkti tugi leiab kiiremini kontrollid, mida sammus 39 ei tõestatud?
+
+### Reprodutseeritavus
+
+- **Commit'id:** `43e131cb1f775f1d10591fd267e73d3d565ceb2e`, `e68228ec6e6c1362047ca30e42cadc514c50505f`.
+- **Juhuslikkus:** puudub (valimi seemned 0–15 nagu sammus 39).
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_lifted_support.py
+```

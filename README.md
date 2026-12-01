@@ -58,8 +58,7 @@ Estonian, the language of the collaboration.
 | Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
 | How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`, steps 40–40b). |
 | How fast? | 25–200 s per hard board on one desktop core, including the proof. |
-| And boards with several solutions? | On 13 of 16 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching. |
-| What about boards with several solutions? | Ongoing (step 39): can SA-2 find *all* solutions and prove the count without branching? |
+| And boards with several solutions? | On 16 of 17 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching (steps 39–41). |
 
 ---
 
@@ -281,6 +280,11 @@ counts from a backtracking counter were used for comparison only):
 | Stopped unfinished after 4.2 h, when we stopped the 6 h run (#339−62) | 1 |
 | **Wrong counts** | **0** |
 
+**Step 41 update.** With a 5 h board budget, #339−62 (COUNT(6)) and #257−68 (COUNT(4)) were
+proved exactly; #219−59 failed again at the same LP (simplex fallback at its 3600 s limit). The
+#284−45 explanation below was confirmed and its COUNT(8) is now proved. That makes **16 of 17**
+boards proved, every one with a simplex $\operatorname{conv}(S)$, and still 0 wrong counts.
+
 - **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
   solutions differ in 32 cells.
 - **A surprise in the geometry.** On every proved board the solutions were affinely independent:
@@ -293,8 +297,12 @@ counts from a backtracking counter were used for comparison only):
   found no strict-slack dual ($\delta = 0$ even with a $10^8$ box). Our untested explanation: the
   projection may be exact while the *lifted* pair variables still have freedom. Pairs $x_{ab}$
   with $a$ and $b$ from different solutions would make the true face support larger than the
-  union of rank-one lifts. The collaborator's verification plan is in the log, and it is the first
-  task of step 41.
+  union of rank-one lifts. **Step 41b confirmed this.** An interior point of each failing face
+  (HiGHS IPM without crossover) was positive on 4–6 extra columns, all mixed pairs. Exact
+  rational witnesses showed 45 of 46 of them at value 1/4 on the face; one witness LP hit its
+  iteration limit. With the interior support every one of the 11 missing certificates was found
+  and checked exactly, so COUNT(8) is proved. The rank-one union underestimates the face
+  support, and the certifier should take the support from an interior point.
 - **Cost.** Time is driven mainly by model size: 10–16 minutes at 96 anchors, 30–46 at 128 and
   3–5 hours at 192. The number of solutions comes second, since each facet is its own LP.
   Late boards *looked* slower because the slow 192-anchor boards happened to come last in the
@@ -302,8 +310,7 @@ counts from a backtracking counter were used for comparison only):
   down with reuse.
 
 These certificates were checked in exact rational arithmetic during the run. They have not yet
-been exported for the standalone verifier the way the uniqueness proofs are. That is also on the
-step 41 list.
+been exported for the standalone verifier the way the uniqueness proofs are; that is the next task.
 
 ---
 
@@ -372,9 +379,10 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 | #343−68 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.0 h |
 | #371−28 | **5 proved** | 192 | 4 | 5 | 6 / 6 | 3.4 h |
 | #197−0 | **8 proved** | 192 | 6 | 8 | 9 / 9 | 5.1 h |
-| #284−45 | 8, numerical only | 128 | 7 | 8 | 4 / 15 | 1.6 h |
-| #257−68, #219−59 | time limit / solver failure | | | | | |
-| #339−62 | stopped unfinished | | | | | |
+| #284−45 | **8 proved** (step 41b, interior support) | 128 | 7 | 8 | 15 / 15 | 1.6 h + 3 h |
+| #339−62 | **6 proved** (step 41a) | 192 | 5 | 6 | 11 / 11 (two extra affine equations) | 2.9 h |
+| #257−68 | **4 proved** (step 41a) | 192 | 3 | 4 | 5 / 5 | 2.2 h |
+| #219−59 | solver failure (steps 39 and 41a) | | | | | |
 
 "#284−45" means forum board 284 with the clue in cell 45 removed. Wrong counts: **0**.
 
@@ -418,7 +426,7 @@ registered before it was run.
 | 33 | Low variance helps already at 32–64 anchors | No: all orderings are equal there; the advantage appears as a jump at 96 | Sufficiency is a threshold phenomenon |
 | 35 | Cheap propagation "reach" predicts dual weight | 0/22 boards better than variance | Reach correlates with variance but not with the dual |
 | 36 | Inside low-variance anchors, rows with *uncertain* partners matter most | Opposite: removing rows with stable partners gives 0/30 sufficient, removing uncertain ones gives 14/30 | The proof needs ties *among* the stable candidates (step 38 confirmed partner stability, not pair closure, is the cause) |
-| 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | Probably the lifted pair variables keep freedom on the optimal face, so the assumed support is too small (untested) |
+| 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | The lifted mixed pair variables are positive (1/4) on the optimal face, so the assumed support was too small; with the interior-point support all 15 checks are exact (step 41b) |
 | 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
 
 ### Process mistakes we made and fixed
@@ -432,8 +440,8 @@ registered before it was run.
   zeros; it is now 1e-6.
 - **Stacking two heavy jobs** slowed both. We now run them one at a time.
 - **No time limit on the certification phase** (step 39): one board ran 5 hours where the
-  search phase was capped at 90 minutes. To be fixed in step 41, together with a rare
-  duplicate-vertex bug.
+  search phase was capped at 90 minutes. Fixed in step 41a (one 5 h budget for everything),
+  together with a rare duplicate-vertex bug.
 - **An overclaim corrected by the collaborator:** "about 80 anchors are needed" → "83 anchors
   suffice; the minimum may be smaller".
 
@@ -490,9 +498,20 @@ the solution.
   It did spend more of its 64 anchors on them than the maximum ranking (32 vs 8 boards, p < 0.001),
   but boards it proved had *more* such anchors, not fewer (2.4 vs 1.0). The pairs are real but
   do not explain the difference; dropping them is not the fix.
-- **Next (step 41): make the solution counts verifiable outside the solver.** Export COUNT
-  certificates for the standalone verifier, test the lifted-support explanation on #284−45, add a
-  time limit to the certification phase, and start from a single scout solution.
+- **Step 40c (c), how many of the 64 anchors does a proof need?** Greedy removal (last anchor
+  first, one pass) on the 44 boards `lowvar_mid` proves at 64 kept a median of 44.5 anchors
+  (13–25 on 11 boards, 45–58 on 22), every final set exactly proved. Tied-pair anchors were
+  removed far more often (65 % vs 37 %, 34/7 boards, p = 2.5e-5), so they are mostly redundant,
+  but removing them alone frees only ~3 anchors.
+- **Step 40d, do simple board features predict how many anchors are needed?** On 60 new boards,
+  no: the number of two-candidate unit relations predicted nothing (ρ = −0.02). Only the
+  near-tautological "boards that more orderings prove need fewer anchors" held (ρ = −0.41).
+  `lowvar_mid` again beat `var_low` (24 vs 15 of 47, p = 0.006). 2 of 24 ablated sets got no
+  exact certificate (strict-slack dual status unknown) and are not counted as proved.
+- **Step 41: multi-solution boards.** See the step 41 update above: three more counts proved,
+  and the support explanation for #284−45 confirmed.
+- **Next:** export COUNT certificates (with interior-point support) for the standalone verifier,
+  make interior-point support the certifier's fallback, and look at why #219−59 breaks the LP.
 - Can every finite solution set be certified this way, or only when $\operatorname{conv}(S)$ is a
   simplex? Does the affine independence of the solutions hold beyond the boards where it worked?
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
@@ -565,8 +584,8 @@ modules that began as early experiments (steps 2–13) kept their names when the
 | Final pipeline | [`lp_lowvar_pipeline.py`](experiments/lp_lowvar_pipeline.py), [`lp_user_puzzle.py`](experiments/lp_user_puzzle.py) |
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
-| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b), `lp_anchor_relations.py` (40c) |
-| Multiple solutions (step 39) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py) |
+| Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b), `lp_anchor_relations.py` (40c), `lp_anchor_ablation.py` (40c (c)), `lp_predictor_confirm.py` (40d) |
+| Multiple solutions (steps 39, 41) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py), [`lp_multi_solution_timed.py`](experiments/lp_multi_solution_timed.py) (41a), [`lp_lifted_support.py`](experiments/lp_lifted_support.py) (41b) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
 | Proof packages | [`certificates/`](certificates) (tracked examples); `certificates/forum_sample/` (generated, git-ignored) |
