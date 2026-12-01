@@ -1,0 +1,51 @@
+Verified 290 propagation eliminations, 28 conditional eliminations, and the exact 5704 × 4795 LP proof.
+adaptive_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 290 propagation eliminations, 28 conditional eliminations, and the exact 4792 × 4072 LP proof.
+geometry_20_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 316 propagation eliminations, 5 conditional eliminations, and the exact 3744 × 3096 LP proof.
+lookahead_norvig_hardest_2_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 305 propagation eliminations, 8 conditional eliminations, and the exact 3588 × 3068 LP proof.
+lookahead_norvig_hardest_6_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Completion is not a Sudoku solution
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Base dual violates a column bound
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 3196 × 3084 LP proof.
+lookahead_tdoku_1106_2_certificate.json: PASS
+  unchanged: accepted
+  bump_dual: rejected: Lift dual violates a column bound
+  drop_dual_row: rejected: Lift dual violates a column bound
+  swap_solution: rejected: Invalid completion
+  zero_wrong_objective: rejected: Objective differs from the wrong-candidate test
+  bump_strong_dual: rejected: Base dual violates a column bound
+  drop_conditional_dual: rejected: Conditioning bound is not strict
+  flip_matrix_entry: rejected: Matrix differs from the Sudoku equations
+exit=0

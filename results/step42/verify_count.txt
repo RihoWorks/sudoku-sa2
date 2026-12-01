@@ -1,0 +1,25 @@
+forum1106_101_minus_20_count_certificate.json	exit=0	1.7s	Verified 288 propagation eliminations, 0 conditional eliminations, 3 exact 30448 × 23068 LP checks: exactly 2 solutions.
+forum1106_187_minus_64_count_certificate.json	exit=0	1.6s	Verified 286 propagation eliminations, 1 conditional eliminations, 4 exact 22508 × 18003 LP checks: exactly 3 solutions.
+forum1106_197_minus_0_count_certificate.json	exit=1	5.6s	Traceback (most recent call last):
+  File "C:\stuff\sudoku_solver\verifier\verify_adaptive_certificate.py", line 249, in <module>
+    verify(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "certificates" / "adaptive_certificate.json")
+  File "C:\stuff\sudoku_solver\verifier\verify_adaptive_certificate.py", line 217, in verify
+    verify_count(proof, path, domains, propagated, conditioned)
+  File "C:\stuff\sudoku_solver\verifier\verify_adaptive_certificate.py", line 194, in verify_count
+    require(rank(directions) == k - 1, "Solutions are not affinely independent (only simplex hulls are supported)")
+  File "C:\stuff\sudoku_solver\verifier\verify_adaptive_certificate.py", line 11, in require
+    raise ValueError(message)
+ValueError: Solutions are not affinely independent (only simplex hulls are supported)
+forum1106_218_minus_41_count_certificate.json	exit=0	1.9s	Verified 305 propagation eliminations, 2 conditional eliminations, 5 exact 22508 × 16977 LP checks: exactly 4 solutions.
+forum1106_257_minus_68_count_certificate.json	exit=0	3.6s	Verified 267 propagation eliminations, 0 conditional eliminations, 5 exact 45552 × 32437 LP checks: exactly 4 solutions.
+forum1106_284_minus_45_count_certificate.json	exit=0	5.4s	Verified 295 propagation eliminations, 0 conditional eliminations, 15 exact 29416 × 20949 LP checks: exactly 8 solutions.
+forum1106_284_minus_4_count_certificate.json	exit=0	1.7s	Verified 298 propagation eliminations, 0 conditional eliminations, 5 exact 22120 × 16917 LP checks: exactly 4 solutions.
+forum1106_311_minus_56_count_certificate.json	exit=0	1.2s	Verified 295 propagation eliminations, 0 conditional eliminations, 3 exact 22508 × 18024 LP checks: exactly 2 solutions.
+forum1106_318_minus_34_count_certificate.json	exit=0	2.0s	Verified 285 propagation eliminations, 0 conditional eliminations, 4 exact 29932 × 22263 LP checks: exactly 3 solutions.
+forum1106_318_minus_54_count_certificate.json	exit=0	3.4s	Verified 287 propagation eliminations, 0 conditional eliminations, 8 exact 29932 × 22028 LP checks: exactly 5 solutions.
+forum1106_339_minus_62_count_certificate.json	exit=0	6.5s	Verified 278 propagation eliminations, 0 conditional eliminations, 11 exact 43236 × 29784 LP checks: exactly 6 solutions.
+forum1106_343_minus_42_count_certificate.json	exit=0	2.9s	Verified 267 propagation eliminations, 0 conditional eliminations, 4 exact 44780 × 30747 LP checks: exactly 3 solutions.
+forum1106_343_minus_68_count_certificate.json	exit=0	4.0s	Verified 273 propagation eliminations, 1 conditional eliminations, 6 exact 44780 × 29501 LP checks: exactly 5 solutions.
+forum1106_371_minus_28_count_certificate.json	exit=0	4.1s	Verified 274 propagation eliminations, 0 conditional eliminations, 6 exact 44780 × 30941 LP checks: exactly 5 solutions.
+forum1106_97_minus_37_count_certificate.json	exit=0	2.2s	Verified 296 propagation eliminations, 2 conditional eliminations, 5 exact 29932 × 21722 LP checks: exactly 4 solutions.
+nasty_minus_top_left_7_count_certificate.json	exit=0	2.0s	Verified 296 propagation eliminations, 0 conditional eliminations, 6 exact 22896 × 18028 LP checks: exactly 5 solutions.
