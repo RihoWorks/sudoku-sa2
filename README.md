@@ -71,7 +71,7 @@ run `python -B demo/certify_geometry_jump.py --verify-only`.
 5. [Results](#5-results)
 6. [What did not work, and why](#6-what-did-not-work-and-why)
 7. [Why it works: what the certificates say](#7-why-it-works-what-the-certificates-say)
-8. [Open questions and current work](#8-open-questions-and-current-work)
+8. [Open questions](#8-open-questions)
 9. [Running it yourself](#9-running-it-yourself)
 10. [Repository map](#10-repository-map)
 11. [How we worked](#11-how-we-worked)
@@ -389,7 +389,7 @@ LP conditioning     ──►  each elimination certified by a small dual
   ▼
 128 Gaussian-objective LPs on the plain relaxation  →  variance C_ii per candidate
   ▼
-order anchors: var_low (smallest C_ii first)  or  lowvar_mid (0.1 ≤ μ ≤ 0.9 first, then C_ii)
+order anchors: lowvar_mid (default: 0.1 ≤ μ ≤ 0.9 first, then smallest C_ii)  or  var_low
   ▼
 for k in 64, 96, 128, …, all:
     build SA-2 model with the first k anchors
@@ -459,6 +459,17 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 All 85 packages from step 34 pass the isolated standard-library verifier; tamper checks reject
 the corrupted copies.
 
+### Choosing the ordering (steps 40–41e)
+
+At 96 anchors every value-based ordering proved all 30 fresh boards of step 40, so the
+difference shows at 64 anchors. In a pre-registered confirmation on 48 new boards (step 40b),
+`lowvar_mid` proved **24** at 64 anchors and `var_low` **12** (paired 15 : 3, p = 0.004); it was
+confirmed again on 47 more boards (24 vs 15, step 40d). On the 17 multi-solution boards it
+reached the hull with fewer anchors on 10 boards and more on 2 (step 41e). `lowvar_mid` is
+therefore the default ordering. Greedy removal from the 64-anchor proofs (step 40c) kept a
+median of 44.5 anchors, so the budget has some slack, but no simple board feature predicted how
+much (step 40d).
+
 ### What is exact and what is measured
 
 An external audit (December 2026) asked us to separate these clearly.
@@ -515,6 +526,10 @@ registered before it was run.
 | 36 | Inside low-variance anchors, rows with *uncertain* partners matter most | Opposite: removing rows with stable partners gives 0/30 sufficient, removing uncertain ones gives 14/30 | The proof needs ties *among* the stable candidates (step 38 confirmed partner stability, not pair closure, is the cause) |
 | 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | The lifted mixed pair variables are positive (1/4) on the optimal face, so the assumed support was too small; with the interior-point support all 15 checks are exact (step 41b) |
 | 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
+| 40 | Fractionality of one LP point (classic partial RLT) | Worse than random at 96 anchors (16/30 vs 20–23) | The candidates the proof needs are stable across optima, not fractional at one of them |
+| 40c | `var_low` wastes anchors on tied pairs ($x_a + x_b = 1$, $x_a = x_b$) | It does pick more of them, but proved boards had *more* such anchors | Tied anchors are mostly redundant (removed 65 % vs 37 %), yet they mark easy boards rather than cause failures |
+| 40d | Simple board features predict the anchors needed | Number of two-candidate relations: ρ = −0.02 | Only the near-tautological "boards more orderings prove need fewer anchors" held |
+| 41e | `lowvar_mid` on all 17 multi-solution boards | Hull at 96 anchors on #284−45 and nasty−7, but no exact dual for one facet check | Not diagnosed yet; their `var_low` packages remain the proofs |
 
 ### Process mistakes we made and fixed
 
@@ -567,59 +582,24 @@ the solution.
 
 ---
 
-## 8. Open questions and current work
+## 8. Open questions
 
-- **Step 40: is it really the variance?** On 30 fresh hard boards with equal budgets, every
-  value-based ordering proved all 30 at 96 anchors, so the pre-registered metric hit a ceiling.
-  At 64 anchors they separate: the mean and the zero frequency prove 3/30 (chance level), the
-  variance 13/30, and the **maximum over the 128 points** and `lowvar_mid` 20/30, twice as
-  fast. The single-point fractionality used by classic partial RLT was worse than chance at
-  96 anchors (16/30 vs 20–23).
-- **Step 40b, the confirmatory test** (48 new boards, 64 anchors as the primary metric):
-  `lowvar_mid` (stable *fractional* candidates first, then low variance) beat `var_low`
-  24 vs 12 (paired 15/3, p = 0.004) and becomes the default ordering. The maximum ranking was
-  better too (17–19) but missed the pre-registered significance bar, so step 40 had flattered it.
-- **Step 40c, does the variance waste anchors on tied pairs?** The base equations already fix
-  some relations between candidates: $x_a + x_b = 1$ (mostly two candidates left in a unit) or
-  $x_a = x_b$. Such partners have exactly equal variance, so `var_low` takes them side by side.
-  It did spend more of its 64 anchors on them than the maximum ranking (32 vs 8 boards, p < 0.001),
-  but boards it proved had *more* such anchors, not fewer (2.4 vs 1.0). The pairs are real but
-  do not explain the difference; dropping them is not the fix.
-- **Step 40c (c), how many of the 64 anchors does a proof need?** Greedy removal (last anchor
-  first, one pass) on the 44 boards `lowvar_mid` proves at 64 kept a median of 44.5 anchors
-  (13–25 on 11 boards, 45–58 on 22), every final set exactly proved. Tied-pair anchors were
-  removed far more often (65 % vs 37 %, 34/7 boards, p = 2.5e-5), so they are mostly redundant,
-  but removing them alone frees only ~3 anchors.
-- **Step 40d, do simple board features predict how many anchors are needed?** On 60 new boards,
-  no: the number of two-candidate unit relations predicted nothing (ρ = −0.02). Only the
-  near-tautological "boards that more orderings prove need fewer anchors" held (ρ = −0.41).
-  `lowvar_mid` again beat `var_low` (24 vs 15 of 47, p = 0.006). 2 of 24 ablated sets got no
-  exact certificate (strict-slack dual status unknown) and are not counted as proved.
-- **Step 41: multi-solution boards.** See the step 41 update above: three more counts proved,
-  and the support explanation for #284−45 confirmed.
-- **Steps 42a–42b: COUNT certificates for the standalone verifier.** All 16 exported and verified
-  with the standard library; the verifier enumerates the facets of $\mathrm{conv}(S)$ itself,
-  so the non-simplex #197−0 is covered too.
-- **Step 41d: #219−59.** The old solver failure did not reproduce; with `lowvar_mid` the board is
-  COUNT(7) at 64 anchors in under 6 minutes, so all 17 multi-solution boards are proved and
-  verified. The exporter already falls back to interior-point support when the lifted support is
-  not enough.
-- **Step 41e: `lowvar_mid` vs `var_low` on all 17 multi-solution boards.** `lowvar_mid` reached
-  the hull with fewer anchors on 10 boards, `var_low` on 2, 5 ties (sign test p = 0.019); 192 → 96
-  anchors on four boards. On #284−45 and nasty−7 no exact dual was found for one facet check at
-  96 anchors, so those two count against it (their `var_low` packages remain the proofs).
-- **Step 42c: rounding-free packages.** See above: all 9 packages that used LP conditioning were
-  rebuilt with the conditioned candidates as anchors and verified.
-- **Next:** the exact-dual failures of step 41e, then the planned steps on group anchors and
-  projected SA-2 cuts.
-- Can every finite solution set be certified this way? #197−0 shows the relaxation can be exact on
-  a non-simplex hull; how often the solutions are affinely independent is still open.
-- Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
-- What is the true minimal anchor set (83 suffice on #196)? Can the stable block be identified
-  directly and the model shrunk below 64 anchors?
-- 16 × 16 and larger boards.
-- A command-line prototype ("Sudoku Relaxation Lab"): solve a board, emit a certificate, verify it.
-  Later a static replay viewer.
+- **The exact-dual failures of step 41e.** On #284−45 and nasty−7 the 96-anchor `lowvar_mid` hull
+  is numerically there but one facet check gets no exact dual. Lifted support, interior support or
+  the rational repair?
+- **Group anchors and projected SA-2 cuts** (Sherali and Adams 1998; Sherali, Lee and Kim 2005),
+  the next planned steps.
+- **Can every finite solution set be certified this way?** #197−0 and #219−59 show the relaxation
+  can be exact on non-simplex hulls; how often that holds on larger samples is open.
+- **Does SA-2 decide every unique 9 × 9 Sudoku?** We have no counterexample, and also no proof.
+- **The true minimal anchor set.** 83 suffice on #196 and greedy removal keeps about 45 of 64 on
+  other boards. Can the stable block be identified directly?
+- **A full machine check on the original domains.** The checked chain starts from the
+  strong-propagation domains; the step to full SA-2 on the original domains is on paper
+  ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
+- **16 × 16 and larger boards.**
+- **A command-line prototype** ("Sudoku Relaxation Lab"): solve a board, emit a certificate,
+  verify it. Later a static replay viewer.
 
 ---
 
