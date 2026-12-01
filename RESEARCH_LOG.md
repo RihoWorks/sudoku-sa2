@@ -4940,3 +4940,16 @@ Katse commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Käivita python -m unitte
 - **Viga.** GitHub Actionsi esimeses jooksus kukkus `export-smoke` töö veaga `ModuleNotFoundError: No module named 'verifier'`. `pip install -e .` paigaldas ainult paketi `sudoku_lp`, kuid `lp_full_sa2_check.py` impordib kontrollija. Kohapeal varjas viga `PYTHONPATH`, mis sisaldab repo juurkausta.
 - **Parandus.** `pyproject.toml` paigaldab nüüd paketid `sudoku_lp` ja `verifier`. Kontrolliti puhtas venv'is (`pip install -e . --no-deps --no-build-isolation`), kus `PYTHONPATH` sisaldas ainult `.deps`-i: ühiktestid, Nasty COUNT(1) eksport koos kontrolliga ja Norvigi #2 tõstetud eksport läbisid.
 - Tõendeid ega tulemusi see ei mõjuta. GitHubi korduv jooks tuleb pärast pushi üle vaadata.
+
+## 2026-12-01 · Repo · Värske klooni kontroll: kiirstardi viga, README ebakõlad ja lemma lünk
+
+Väline kontroll (Claude'i veebiversioon) kloonis avaliku repo. Kõik 10 jälgitavat paketti olid VALID ja võltsingud PASS. Leitud probleemid ja parandused:
+
+- **Viga: README kiirstart ei töötanud värskes kloonis.** `python experiments/lp_user_puzzle.py nasty` tõestas laua, kuid paketi kirjutamine kukkus, sest Gitist väljas olevat kausta `certificates/forum_sample/` kloonis pole. Viga salvestati tulemusena `pipeline_open`, mis näeb välja nagu „meetod ei tõestanud“. Parandus: `export()` loob kausta ise ja erind `pipeline()` sees annab tulemuse `pipeline_error`. CI-s polnud seda näha, sest suitsutest kirjutas kausta `$RUNNER_TEMP`; nüüd jookseb CI-s ka README kiirstart. Värskes kloonis: mõlemad järjestused `pipeline_proof` (96 ja 64 ankrut), kontrollija VALID.
+- **README: ümardus.** Lause „no integer rounding step is used“ kehtis ainult kausta `certificates/lifted/` ja mitme lahendiga pakettide kohta. Teised paketid, ka need, mida pipeline kirjutab, sisaldavad tingimuslikke välistusi. Sõnastus parandati.
+- **README: lauad.** „~220, of which 55“ ei klappinud tulemuste tabeliga (SA-2 vajas 71 lauda). Tabelisse lisati sammude 40–40b 100 uut lauda (22 eeltöötlusega, 78 SA-2-ga); kokku umbes 320 lauda, millest 149 vajas SA-2.
+- **README: 898 paketti.** Väide polnud avalikust repost kontrollitav. Uus fail `docs/package_manifest.tsv` annab kõigi 898 kontrollitud paketi SHA-256 (JSON ja mõlemad maatriksid). README ütleb, et CI kontrollib jälgitavaid pakette ja teised tuleb uuesti genereerida.
+- **Lemma lünk.** Summa võetakse üle kõigi 324 grupi, kuid kindlate lahtrite grupid on \(M\)-ist välja jäetud. Tõestusse lisati: kindla kandidaadi \(f\) jaoks \(w_f=x_t\), sest \(y_{t,f}=x_t x_f=x_t\); kontrollija kontrollib duaali ka kindlate kandidaatide veergudel.
+- **Demo** on nüüd inglise keeles.
+
+Tulemusi ega tõendeid see ei muuda.

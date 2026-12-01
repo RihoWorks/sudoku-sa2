@@ -4942,3 +4942,16 @@ Experiment commit e3b60b0e5df6d1b8fd09e6cfd8f97c529796548c. Run python -m unitte
 - **Failure.** In the first GitHub Actions run the `export-smoke` job failed with `ModuleNotFoundError: No module named 'verifier'`. `pip install -e .` installed only the package `sudoku_lp`, but `lp_full_sa2_check.py` imports the checker. Locally the error was hidden by a `PYTHONPATH` that contains the repository root.
 - **Fix.** `pyproject.toml` now installs the packages `sudoku_lp` and `verifier`. Checked in a clean venv (`pip install -e . --no-deps --no-build-isolation`) with only `.deps` on `PYTHONPATH`: the unit tests, the Nasty COUNT(1) export with its check and the Norvig #2 lifted export passed.
 - Certificates and results are not affected. The repeated run on GitHub must be checked after the push.
+
+## 2026-12-01 · Repo · Fresh-clone check: quickstart bug, README inconsistencies and a gap in the lemma
+
+An external check (the web version of Claude) cloned the public repository. All 10 tracked packages were VALID and the tampers PASS. Problems found and fixes:
+
+- **Bug: the README quickstart did not work in a fresh clone.** `python experiments/lp_user_puzzle.py nasty` proved the board, but writing the package failed, because the git-ignored folder `certificates/forum_sample/` does not exist in a clone. The error was recorded as the outcome `pipeline_open`, which looks like "the method did not prove it". Fix: `export()` creates the folder itself, and an exception inside `pipeline()` gives the outcome `pipeline_error`. CI did not see it, because the smoke test wrote to `$RUNNER_TEMP`; CI now also runs the README quickstart. In a fresh clone: both orderings `pipeline_proof` (96 and 64 anchors), checker VALID.
+- **README: rounding.** The sentence "no integer rounding step is used" held only for the folder `certificates/lifted/` and the multi-solution packages. The other packages, including those the pipeline writes, contain conditional eliminations. The wording was fixed.
+- **README: boards.** "~220, of which 55" did not match the results table (71 boards needed SA-2). The 100 new boards of steps 40–40b were added to the table (22 by preprocessing, 78 by SA-2); in total about 320 boards, of which 149 needed SA-2.
+- **README: 898 packages.** The claim could not be checked from the public repository. The new file `docs/package_manifest.tsv` gives the SHA-256 of all 898 checked packages (the JSON and both matrices). The README says that CI checks the tracked packages and that the others must be regenerated.
+- **Gap in the lemma.** The sum runs over all 324 groups, but the groups of fixed cells are left out of \(M\). Added to the proof: for a fixed candidate \(f\), \(w_f=x_t\), because \(y_{t,f}=x_t x_f=x_t\); the checker checks the dual on the columns of fixed candidates too.
+- **The demo** is now in English.
+
+Results and certificates do not change.

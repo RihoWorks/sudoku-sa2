@@ -12,8 +12,8 @@ tried is **yes**, with a checkable proof:
 
 - Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
   (SA-2)**, which adds a variable for every pair of compatible candidates.
-- On **every uniquely solvable 9 × 9 board we tested** (about 220, including some of the hardest
-  known) this relaxation contains **only the true solution**.
+- On **every uniquely solvable 9 × 9 board in our results** (about 320, including some of the
+  hardest known) this relaxation contains **only the true solution**.
 - Each such claim comes with an **exact rational certificate** that a ~400-line verifier using
   only the Python standard library checks.
 - There is no branching or backtracking. A hard board takes **about 130 linear programs and
@@ -28,10 +28,12 @@ Estonian, the language of the collaboration, and is the canonical version.
 > counterexample, and every claim about a specific board is backed by a certificate. "Without
 > search" means without combinatorial branching; the work is done by linear programming.
 >
-> **What the verifier checks.** A chain of exact LP duals: strong propagation (a dual of the plain
-> LP), then one sparse SA-2 lift on the resulting domains. No integer rounding step is used. That
-> full SA-2 on the original domains decides the same boards follows from a short argument on
-> paper ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
+> **What the verifier checks.** The packages in [`certificates/lifted`](certificates/lifted) and
+> the multi-solution packages are chains of exact LP duals only: strong propagation (a dual of the
+> plain LP), then one sparse SA-2 lift. The other packages, including those the pipeline writes,
+> also contain *LP conditioning* steps, which use integrality ($x_t \le u < 1 \Rightarrow
+> x_t = 0$). That these steps also hold in full SA-2 without rounding is a short argument on paper
+> ([conditioning lemma](docs/ADAPTIVE_CERTIFICATE.md#conditioning-lemma)).
 
 **Try it in the browser.** The [Sudoku lab](https://rihoworks.github.io/sudoku-sa2/demo/) ([source](demo/index.html)) shows the archived LP and SA-2 runs
 on the same board, runs propagation and a bounded backtracking search in the browser, and has a
@@ -63,8 +65,8 @@ relaxation shrinks. Open `demo/index.html` directly or run `python -m http.serve
 | Question | Answer (for the boards we tested) |
 | --- | --- |
 | Does the plain LP relaxation pin down the solution? | On 4 × 4, always. On hard 9 × 9, **no**: fractional points survive. |
-| Does the degree-2 lift (SA-2)? | **Yes, on every unique 9 × 9 board tried** (~220, of which 55 needed the full machinery). |
-| Is that proved or only observed? | **Proved**: exact rational duals, checked by a standalone verifier. All 898 proof packages pass. |
+| Does the degree-2 lift (SA-2)? | **Yes, on every unique 9 × 9 board in our results** (~320, of which 149 were not already decided by preprocessing). |
+| Is that proved or only observed? | **Proved**: exact rational duals, checked by a standalone verifier. CI checks the tracked packages; the others can be regenerated. |
 | Are all pair variables needed? | No. Typically 64–128 "anchors" out of ~230 candidates suffice. |
 | How are they chosen? | 128 small random LPs on the plain relaxation; take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`). |
 | How fast? | 25–200 s per hard board on one desktop core, proof included. |
@@ -154,8 +156,9 @@ Before the lift, two eliminations shrink the board:
   with coordinate $a$ equal to 1, which the same dual rules out. So $x_a = 0$, and so is every pair
   containing $a$, provided the anchor rows of $a$ are in the lift.
 
-The published packages ([`certificates/lifted`](certificates/lifted)) include those anchor rows,
-so the verifier checks only LP duals.
+The packages in [`certificates/lifted`](certificates/lifted) include those anchor rows, so for
+them the verifier checks only LP duals. The other packages keep the conditioning steps and their
+duals.
 
 ---
 
@@ -311,6 +314,7 @@ of them small, plus one strict-slack LP for the certificate.
 | Tdoku `forum_hardest_1905_11+`, random 30 (step 34) | 30 | 0 / 7 | 23 | **23** |
 | Tdoku `magictour_top1465`, random 30 (step 34) | 30 | 13 / 17 | 0 | – |
 | "Nasty" Sudoku (step 37) | 1 | – | 1 | **1** |
+| Tdoku `forum_hardest_1905_11+`, 100 new boards (steps 40–40b) | 100 | 0 / 22 | 78 | **78** |
 
 **Counterexamples found: 0.**
 
@@ -464,7 +468,10 @@ python experiments/lp_lowvar_pipeline.py budget
 
 The verifier needs only the standard library; `-I -S` keeps site packages and the project
 directory out of it. Generated packages go to `certificates/forum_sample/` (about 2 GB,
-git-ignored) and can be regenerated with the commands in the research log.
+git-ignored) and can be regenerated with the commands in the research log;
+[`package_manifest.tsv`](docs/package_manifest.tsv) lists the SHA-256 of the 898 packages we
+checked. A regenerated package can differ in its dual multipliers; the verifier decides whether
+it is valid.
 
 ---
 

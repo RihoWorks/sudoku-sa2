@@ -56,3 +56,7 @@ jobs:
         working-directory: experiments
         run: |
           python lifted_conditioning.py --smoke ../certificates/lookahead_norvig_hardest_2_certificate.json "$RUNNER_TEMP/lifted-smoke"
+      - name: README quickstart in a fresh checkout (no certificates/forum_sample yet)
+        run: |
+          python experiments/lp_user_puzzle.py nasty
+          python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_nasty_pipeline_lowvar_mid_64_certificate.json
