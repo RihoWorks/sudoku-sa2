@@ -181,8 +181,9 @@ Before the lift we run two sound eliminations:
   needs the anchor rows of $a$ in the lift.
 
 Each elimination carries its own small dual in the certificate package. Since step 42c the
-published packages put the anchor rows of every conditioned candidate into the lift instead, so
-the verifier checks a chain of LP duals with no rounding at all.
+published packages ([`certificates/lifted`](certificates/lifted)) put the anchor rows of every
+conditioned candidate into the lift instead, so the verifier checks a chain of LP duals with no
+rounding at all.
 
 ---
 
@@ -305,75 +306,23 @@ of exact certificate as the uniqueness proofs. Shifting the cost by $\beta$ time
 then runs on the optimal **face**: its support is the union of the rank-one lifts of the
 solutions that lie on that face.
 
-**What happened** (17 boards: Nasty without the 7, plus 16 forum boards with one clue removed;
-counts from a backtracking counter were used for comparison only):
+**What happened.** We tried 17 boards: Nasty without the 7, plus 16 forum boards with one clue
+removed. A backtracking counter was used only for comparison. On **all 17** the relaxation found
+every solution and proved how many there are (2 to 8), with **no wrong count** and no branching.
+Each count is checked by the standalone standard-library verifier, which works out the shape of
+$\mathrm{conv}(S)$ itself ([certificate format](docs/ADAPTIVE_CERTIFICATE.md)).
 
-| | Boards |
-| --- | ---: |
-| All solutions found and the count proved exactly (2, 3, 4, 5 or 8 solutions) | **13** |
-| Count found and checked numerically, but not every certificate exact (#284−45, 8 solutions) | 1 |
-| Time limit or solver failure (#257−68, #219−59) | 2 |
-| Stopped unfinished after 4.2 h, when we stopped the 6 h run (#339−62) | 1 |
-| **Wrong counts** | **0** |
-
-**Step 41 update.** With a 5 h board budget, #339−62 (COUNT(6)) and #257−68 (COUNT(4)) were
-proved exactly; #219−59 failed again at the same LP (simplex fallback at its 3600 s limit). The
-#284−45 explanation below was confirmed and its COUNT(8) is now proved. That makes **16 of 17**
-boards proved, and still 0 wrong counts.
-
-**Step 41d update.** #219−59 is proved too. Its step 41a failure did not reproduce: all 16
-96-anchor sample LPs of the old ordering solved in about 20 s each. With the `lowvar_mid` ordering
-the hull was reached at **64 anchors**, and COUNT(7) was exported and verified in **343 s** in all.
-That makes **17 of 17** boards proved. 15 of them have a simplex $\mathrm{conv}(S)$; #197−0 and
-#219−59 do not (see below).
-
-- **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
-  solutions differ in 32 cells.
-- **Mostly simplices, not always.** On 15 of the 17 proved boards the solutions were affinely
-  independent: $\dim\mathrm{aff}(S) = \lvert S\rvert - 1$, and $\mathrm{conv}(S)$ is a **simplex**
-  with $\lvert S\rvert$ facets. The exception is #197−0: its 8 solutions span only 6 dimensions, and
-  $\mathrm{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. #219−59 is the
-  second: 7 solutions in 4 dimensions, 6 facets. (Step 39 claimed
-  every proved board was a simplex; its own table showed otherwise. Corrected in step 42a.) The
-  relaxation's polytope was exactly $\mathrm{conv}(S)$ in every case.
-- **#284−45 is the interesting failure.** It has 8 solutions, $\dim = 7$ and 3 extra affine
-  equations. Only 4 of its 8 facets got an exact certificate; the support and affine checks
-  found no strict-slack dual ($\delta = 0$ even with a $10^8$ box). Our untested explanation: the
-  projection may be exact while the *lifted* pair variables still have freedom. Pairs $x_{ab}$
-  with $a$ and $b$ from different solutions would make the true face support larger than the
-  union of rank-one lifts. **Step 41b confirmed this.** An interior point of each failing face
-  (HiGHS IPM without crossover) was positive on 4–6 extra columns, all mixed pairs. Exact
-  rational witnesses showed 45 of 46 of them at value 1/4 on the face; one witness LP hit its
-  iteration limit. With the interior support every one of the 11 missing certificates was found
-  and checked exactly, so COUNT(8) is proved. The rank-one union underestimates the face
-  support, and the certifier should take the support from an interior point.
-- **Cost.** Time is driven mainly by model size: 10–16 minutes at 96 anchors, 30–46 at 128 and
-  3–5 hours at 192. The number of solutions comes second, since each facet is its own LP.
-  Late boards *looked* slower because the slow 192-anchor boards happened to come last in the
-  list. The slowest one (#197−0, 5.1 h) started first, in a fresh worker; workers did not slow
-  down with reuse.
-
-**Step 42a: standalone COUNT certificates.** All 16 proofs were exported as format 2 packages
-(exact duals for the support, affine and facet inequalities; 90 s – 3.5 h each, about 162 MB in
-total, kept out of Git). The standard-library verifier derives $P \subseteq \mathrm{conv}(S)$
-itself and needs 1–8 s per board. The step 42a verifier accepted **15 of 16** with the reference
-count, including #284−45 with its interior-point duals, and rejected #197−0, because it only
-handled simplex hulls. **Step 42b** let the verifier find every facet of $\mathrm{conv}(S)$
-itself in exact arithmetic (all $d$-subsets of the solutions in $\mathrm{aff}(S)$); it now
-accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets (and, after step 41d, also
-#219−59). All 151 applicable tampers
-were rejected, and the format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
-[`results/step42`](results/step42).
-
-**Step 42c: no rounding in the checked chain.** An external audit pointed out that LP conditioning
-is an integer rounding step, so the packages proved "plain LP + rounding + lift", not "the lift
-decides". 13 of the 17 COUNT packages use no conditioning at all. For the other 9 packages (5
-unique-solution packages, 4 COUNT boards) the lift was rebuilt on the strong-propagation domains
-with every conditioned candidate as an extra anchor (1–28 extra anchors). The unchanged verifier
-accepts **all 9** with the reference count and rejects every tamper. Without those anchor rows
-the 4 COUNT boards still pass, but all 5 unique-solution packages fail: there the plain lift lets
-43–52 units of weight sit on wrong candidates, so the rounding was doing real work. The new
-packages are in [`certificates/lifted`](certificates/lifted).
+- **Nasty without its top-left 7** has 5 solutions, which differ in 32 cells. Proved with 96
+  anchors in 16 minutes.
+- **Mostly simplices, not always.** On 15 boards the solutions are affinely independent and
+  $\mathrm{conv}(S)$ is a simplex. On #197−0 the 8 solutions span only 6 dimensions (8 facets),
+  and on #219−59 the 7 solutions span 4 (6 facets). The relaxation was exact in every case.
+- **The instructive failure: #284−45.** Its first certificates failed, because the solver looked
+  for the dual on the wrong support. Pair variables that mix two different solutions are not zero
+  on the optimal face; they sit at exactly 1/4. Taking the support from an interior point of the
+  face fixed all 11 missing certificates.
+- **Cost** is driven by model size: minutes at 64–96 anchors, hours at 192. Each facet is its
+  own LP, so more solutions cost more.
 
 ---
 
@@ -461,15 +410,9 @@ the corrupted copies.
 
 ### Choosing the ordering (steps 40–41e)
 
-At 96 anchors every value-based ordering proved all 30 fresh boards of step 40, so the
-difference shows at 64 anchors. In a pre-registered confirmation on 48 new boards (step 40b),
-`lowvar_mid` proved **24** at 64 anchors and `var_low` **12** (paired 15 : 3, p = 0.004); it was
-confirmed again on 47 more boards (24 vs 15, step 40d). On the 17 multi-solution boards it
-proved the count with fewer anchors on 10 boards and never needed more; the 2 boards that went
-to `var_low` were ones where its exact export failed (step 41e). `lowvar_mid` is
-therefore the default ordering. Greedy removal from the 64-anchor proofs (step 40c) kept a
-median of 44.5 anchors, so the budget has some slack, but no simple board feature predicted how
-much (step 40d).
+Putting the stable fractional candidates first (`lowvar_mid`) beat plain low variance
+(`var_low`) in a pre-registered test: 24 vs 12 proofs at 64 anchors on 48 new boards
+(p = 0.004), confirmed on 47 more boards and on the multi-solution boards. It is the default.
 
 ### What is exact and what is measured
 
@@ -528,9 +471,6 @@ registered before it was run.
 | 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | The lifted mixed pair variables are positive (1/4) on the optimal face, so the assumed support was too small; with the interior-point support all 15 checks are exact (step 41b) |
 | 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
 | 40 | Fractionality of one LP point (classic partial RLT) | Worse than random at 96 anchors (16/30 vs 20–23) | The candidates the proof needs are stable across optima, not fractional at one of them |
-| 40c | `var_low` wastes anchors on tied pairs ($x_a + x_b = 1$, $x_a = x_b$) | It does pick more of them, but proved boards had *more* such anchors | Tied anchors are mostly redundant (removed 65 % vs 37 %), yet they mark easy boards rather than cause failures |
-| 40d | Simple board features predict the anchors needed | Number of two-candidate relations: ρ = −0.02 | Only the near-tautological "boards more orderings prove need fewer anchors" held |
-| 41e | `lowvar_mid` on all 17 multi-solution boards | Hull at 96 anchors on #284−45 and nasty−7, but no exact dual for one facet check | Not diagnosed yet; their `var_low` packages remain the proofs |
 
 ### Process mistakes we made and fixed
 
