@@ -465,7 +465,8 @@ At 96 anchors every value-based ordering proved all 30 fresh boards of step 40, 
 difference shows at 64 anchors. In a pre-registered confirmation on 48 new boards (step 40b),
 `lowvar_mid` proved **24** at 64 anchors and `var_low` **12** (paired 15 : 3, p = 0.004); it was
 confirmed again on 47 more boards (24 vs 15, step 40d). On the 17 multi-solution boards it
-reached the hull with fewer anchors on 10 boards and more on 2 (step 41e). `lowvar_mid` is
+proved the count with fewer anchors on 10 boards and never needed more; the 2 boards that went
+to `var_low` were ones where its exact export failed (step 41e). `lowvar_mid` is
 therefore the default ordering. Greedy removal from the 64-anchor proofs (step 40c) kept a
 median of 44.5 anchors, so the budget has some slack, but no simple board feature predicted how
 much (step 40d).
