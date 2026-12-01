@@ -4472,3 +4472,33 @@ Mitme lahendiga laudade lahendite arv on nüüd kontrollitav ainult Pythoni stan
 - Eksport kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python export_count_certificates.py`.
 - Kontroll ja võltsingud repo juurest: `sh results/step42/run_verify_tamper.sh`.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseemneid ei kasutatud.
+
+## 2026-12-01 · Demo · Lugemisjuhend alustajale
+
+### Hüpotees
+
+Kandidaadi lihtne näide aitab mõista, mida baas-LP lubab, mida SA-2 piirab ja mida duaaltõend kinnitab.
+
+### Metoodika
+
+Kirjeldasime 2 ja 7 vahel jaotatud kaalu, ankru korrutisvõrrandit ning valede kandidaatide kogukaalu ülempiiri. Juhend viitab eelnevalt kontrollitud üleminekule 19 ankrult 20-le ning seletab graafiku täppe, seesmist katet ja numbrilist välispiiri.
+
+### Tulemused
+
+[Uus lugemisjuhend](demo/guide.html) on kättesaadav labori päisest, graafiku juurest ja tõendipaneelist. Chrome'i kontroll läbis otselingid, tagasiliikumise ja 390 piksli laiuse vaate. Uut lahenduseksperimenti ei tehtud.
+
+### Interpretatsioon
+
+Juhend kõrvutab samas vaates nähtava projektsiooni ja kogu kandidaadiruumis kehtiva tõendi. Arusaadavust lugejatega eraldi ei testitud.
+
+### Otsused
+
+Pikem selgitus on oma lehel. Katses saab liikuda otse vastava mõiste juurde.
+
+### Lahtised küsimused
+
+Milline mõiste vajab algaja lugeja tagasiside põhjal veel näidet?
+
+### Reprodutseeritavus
+
+Juhendi commit 4d27b03ce3c78eaf45b97060332fcfeafbf0d950. Ava demo/guide.html brauseris. Linke kontrolliti Chrome'is Playwrighti ja Node 20.13.1 abil. Juhuarve ei kasutatud.
