@@ -10,9 +10,15 @@ run `python -B demo/build_data.py` from the repository root.
 The [geometry panel](demo/index.html#geometry) uses common 2D coordinates for
 all rounds of each board. It shows the convex hull of feasible points and a
 numerical outer approximation from 64 support directions. Exact certificates
-give the final point and triangle. To regenerate the projections and the
+give the final point and triangle. The slider adds one anchor at a time for
+both boards, from 0 to 24 or 0 to 96. Playback shows the measured projections.
+Where the same support value occurs at both ends of a range on the three-solution
+board, the tighter endpoint supplies a feasible point for every prefix in
+between. To regenerate the projections and the
 downloadable candidate-space points, install `requirements-incremental.txt`
 and run `python -B demo/build_geometry.py`.
+To verify the fractional witness at 19 anchors and the exact point at 20,
+run `python -B demo/certify_geometry_jump.py --verify-only`.
 
 It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
 into a higher-dimensional space where hidden structure becomes linear. **Could a lifted

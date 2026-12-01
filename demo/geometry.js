@@ -9,6 +9,11 @@
     const tableStates = new Map(SUDOKU_GEOMETRY.cases.map(item => [item.id, item]));
     let study;
     let index;
+    let playing = null;
+    const jump = SUDOKU_GEOMETRY_JUMP;
+    const isExact = stage => stage.exact || (study.id === "single" && stage.anchors >= jump.firstExact);
+    const colorFor = (i, n) => n <= 4 ? palette[i]
+        : i === 0 ? palette[0] : i === n - 1 ? palette[3] : palette[1 + Number(i >= n / 2)];
 
     function render() {
         const {width, height} = canvas.getBoundingClientRect();
@@ -81,14 +86,18 @@
         }
 
         const stage = study.stages[index];
+        const n = study.stages.length;
         if (get("geometry-overlay").checked) {
             study.stages.forEach((item, i) => {
-                if (i !== index) polygon(item.inner, palette[i], false);
+                if (i !== index && (n <= 4 || i === 0 || i === index - 1)) {
+                    polygon(item.inner, colorFor(i, n), false);
+                }
             });
         }
-        const color = palette[index];
-        polygon(stage.inner, color, true);
-        if (get("geometry-outer").checked && !stage.exact) polygon(stage.outer, color + "a8", false, true);
+        const color = colorFor(index, n);
+        const boundary = isExact(stage) && study.solutions.length === 1 ? study.solutions : stage.inner;
+        polygon(boundary, color, true);
+        if (get("geometry-outer").checked && !isExact(stage)) polygon(stage.outer, color + "a8", false, true);
 
         function dot(point, radius, color) {
             ctx.beginPath();
@@ -96,7 +105,7 @@
             ctx.fillStyle = color;
             ctx.fill();
         }
-        if (get("geometry-samples").checked && !stage.exact) {
+        if (get("geometry-samples").checked && !isExact(stage)) {
             stage.samples.forEach(p => dot(p, 2.8, color + "a8"));
         }
         study.solutions.forEach((point, i) => {
@@ -116,39 +125,85 @@
         get("geometry-stage").value = i;
         get("geometry-stage").setAttribute("aria-valuetext", `${stage.anchors} ankrut`);
         get("geometry-count").value = `${stage.anchors} ankrut`;
-        [...get("geometry-steps").children].forEach((button, j) => {
-            button.setAttribute("aria-pressed", String(j === i));
+        [...get("geometry-steps").children].forEach(button => {
+            button.setAttribute("aria-pressed", String(Number(button.dataset.stage) === i));
         });
         const [inner, outer] = stage.area;
-        const description = stage.exact
+        const description = isExact(stage)
             ? study.solutions.length === 1 ? "Täpselt üks punkt" : "Täpne lahendite kumer kate"
             : `Pindala ${number.format(inner)}–${number.format(outer)}`;
-        get("geometry-result").textContent = `${description} · ${number.format(stage.rows)} võrrandit · ${number.format(stage.pairs)} paarismuutujat`;
+        const jumpText = study.id === "single" && stage.anchors === jump.firstExact
+            ? " · esimene tõendatud punkt selles ankrujärjekorras" : "";
+        const provenance = stage.directDirections === undefined ? ""
+            : ` · ${stage.directDirections} uut suunaoptimumi`;
+        const bracketed = stage.bracketedDirections
+            ? ` · ${stage.bracketedDirections} suunal vahemik` : "";
+        get("geometry-result").textContent = `${description}${jumpText} · ${number.format(stage.rows)} võrrandit · ${number.format(stage.pairs)} paarismuutujat${provenance}${bracketed}`;
+        const proof = get("geometry-proof");
+        proof.href = study.id === "triangle" ? "triangle-proof.zip" : "../certificates/" + jump.certificate;
+        proof.textContent = study.id === "triangle" ? "Lõppetapi tõend ↗" : `${jump.firstExact} ankru tõend ↗`;
         canvas.setAttribute("aria-label", `${stage.anchors} ankrut. ${description}. ${study.solutions.length} Sudoku lahendit.`);
         render();
     }
 
     function chooseStudy() {
+        stopPlayback();
         study = tableStates.get(get("geometry-case").value) || SUDOKU_GEOMETRY.cases[0];
-        const labels = study.stages.map((stage, i) => {
+        const stride = study.id === "triangle" ? 16 : 4;
+        const labels = study.stages.flatMap((stage, i) => {
+            const beforeJump = study.id === "single" && stage.anchors === jump.firstExact - 1;
+            if (study.stages.length > 4 && stage.anchors % stride !== 0
+                && !beforeJump && i !== study.stages.length - 1) return [];
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = stage.anchors;
+            button.dataset.stage = i;
             button.setAttribute("aria-label", `${stage.anchors} ankrut`);
-            button.style.setProperty("--round-color", palette[i]);
-            button.addEventListener("click", () => chooseStage(i));
-            return button;
+            button.style.setProperty("--round-color", colorFor(i, study.stages.length));
+            button.addEventListener("click", () => {
+                stopPlayback();
+                chooseStage(i);
+            });
+            return [button];
         });
         get("geometry-steps").replaceChildren(...labels);
         get("geometry-stage").max = study.stages.length - 1;
-        get("geometry-proof").href = study.id === "single"
-            ? "../certificates/adaptive_certificate.json" : "triangle-proof.zip";
-        get("geometry-method").textContent = `${study.axisName}. Teljed ja mõõtkava püsivad kõigis ringides. Vaheetappides on seesmised katted ja ${SUDOKU_GEOMETRY.angles} LP suunast saadud välispiirid numbrilised. Punkt või kolmnurk lõppastmes on tõendatud. Projektsioon võib muutusi varjata.`;
+        const resolution = study.stages.length > 4 ? "Liugur liigub ühe ankru kaupa. Võrdluses on alg- ja eelmine ring. "
+            : "Liugur liigub mõõdetud ankruringide kaupa. ";
+        const reuse = study.id === "triangle"
+            ? " Võrdse suunapiiriga vaheastmetel kasutame rangema ringi teostatavat punkti." : "";
+        get("geometry-method").textContent = resolution + `${study.axisName}. Teljed ja mõõtkava püsivad kõigis ringides. Vaheetappides on seesmised katted ja ${SUDOKU_GEOMETRY.angles} LP suunast saadud välispiirid numbrilised.${reuse} Lõppkuju on tõendatud. Projektsioon võib muutusi varjata.`;
         chooseStage(0);
     }
 
+    function stopPlayback() {
+        clearInterval(playing);
+        playing = null;
+        const button = get("geometry-play");
+        button.textContent = "▶ Esita";
+        button.setAttribute("aria-label", "Esita mõõdetud ankrusammud");
+    }
+
+    get("geometry-play").addEventListener("click", () => {
+        if (playing !== null) {
+            stopPlayback();
+            return;
+        }
+        const last = study.stages.length - 1;
+        if (index === last) chooseStage(0);
+        const button = get("geometry-play");
+        button.textContent = "Ⅱ Paus";
+        button.setAttribute("aria-label", "Peata esitus");
+        playing = setInterval(() => {
+            chooseStage(index + 1);
+            if (index === last) stopPlayback();
+        }, last > 50 ? 260 : 520);
+    });
     get("geometry-case").addEventListener("change", chooseStudy);
-    get("geometry-stage").addEventListener("input", e => chooseStage(Number(e.target.value)));
+    get("geometry-stage").addEventListener("input", e => {
+        stopPlayback();
+        chooseStage(Number(e.target.value));
+    });
     for (const id of ["geometry-overlay", "geometry-samples", "geometry-outer"]) {
         get(id).addEventListener("change", render);
     }

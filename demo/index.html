@@ -10,6 +10,7 @@
   <script defer src="model.js"></script>
   <script defer src="app.js"></script>
   <script defer src="geometry-data.js"></script>
+  <script defer src="geometry-jump.js"></script>
   <script defer src="geometry.js"></script>
 </head>
 <body>
@@ -103,6 +104,7 @@
         </div>
       </div>
       <div class="geometry-toolbar">
+        <button class="quiet" type="button" id="geometry-play" aria-label="Esita mõõdetud ankrusammud">▶ Esita</button>
         <label for="geometry-stage">Ankruring <output id="geometry-count" for="geometry-stage"></output></label>
         <input id="geometry-stage" type="range" min="0" max="3" value="0" step="1">
         <div id="geometry-steps" class="rounds" aria-label="Vali ankruring"></div>
@@ -111,8 +113,8 @@
         <canvas id="geometry-canvas" role="img"></canvas>
       </div>
       <div class="geometry-options">
-        <label class="toggle"><input id="geometry-overlay" type="checkbox" checked> Eri ringide piirjooned</label>
-        <label class="toggle"><input id="geometry-samples" type="checkbox" checked> Juhuslike LP-sihtide punktid</label>
+        <label class="toggle"><input id="geometry-overlay" type="checkbox" checked> Võrdle piirjooni</label>
+        <label class="toggle"><input id="geometry-samples" type="checkbox" checked> LP-punktid</label>
         <label class="toggle"><input id="geometry-outer" type="checkbox" checked> Välispiir</label>
       </div>
       <p class="geometry-result" id="geometry-result" aria-live="polite"></p>

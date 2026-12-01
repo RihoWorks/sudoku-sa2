@@ -98,7 +98,8 @@ button:disabled { cursor: default; opacity: .43; }
 .proof-panel { margin-top: 19px; }
 .geometry-panel { margin-top: 19px; scroll-margin-top: 12px; }
 .geometry-head select { min-width: 230px; }
-.geometry-toolbar { display: grid; grid-template-columns: auto minmax(100px, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+.geometry-toolbar { display: grid; grid-template-columns: auto auto minmax(100px, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+.geometry-toolbar > button { min-width: 77px; }
 .geometry-toolbar input { width: 100%; accent-color: var(--teal); }
 .geometry-toolbar output { display: inline-block; background: #e4efd7; color: #28523e; border-radius: 20px; margin-left: 4px; padding: 3px 8px; font: 12px ui-monospace, monospace; }
 .geometry-toolbar .rounds { margin: 0; }
@@ -160,6 +161,7 @@ footer a { margin-right: 10px; display: inline-block; }
   .geometry-head { display: block; }
   .geometry-head label { display: inline-block; margin-top: 10px; }
   .geometry-head select { min-width: 0; }
-  .geometry-toolbar { grid-template-columns: auto minmax(80px, 1fr); gap: 8px; }
+  .geometry-toolbar { grid-template-columns: auto 1fr; gap: 8px; }
+  .geometry-toolbar > input { grid-column: 1 / -1; }
   .geometry-toolbar .rounds { grid-column: 1 / -1; }
 }
