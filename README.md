@@ -1,6 +1,35 @@
 # Sudoku in Higher Dimensions: A Journey Beyond Backtracking
 
-Open [Sudoku labor](demo/index.html) locally to compare the archived LP and SA-2
+It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
+into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
+representation do the same for a Sudoku, so that the solution simply *appears* without any
+search?**
+
+Four days, 42 numbered experiments and about 175 commits later, the answer for the boards we
+tried is **yes**, with a mathematically checkable proof attached:
+
+- Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
+  (SA-2)**, which adds a variable for every pair of compatible candidates.
+- On **every uniquely solvable 9 × 9 board we tested**, roughly 220 boards including some of the
+  hardest known, this relaxation turned out to contain **only the true solution**. Some boards
+  were decided earlier by propagation and LP conditioning; the hard ones are where SA-2 was
+  needed.
+- That claim comes with an **exact rational certificate**: an integer/fraction dual vector that a
+  ~300-line verifier using only the Python standard library can check.
+- No branching and no backtracking happen inside the method. A solver can find the solution and
+  prove its uniqueness with **about 130 linear programs and 1–3 minutes per hard board**.
+
+This README tells the story: the ideas, the mathematics, what worked, and the many things that did
+**not** work and why. The day-by-day lab notebook, with every hypothesis registered in advance,
+every result and every mistake, is [`RESEARCH_LOG.md`](RESEARCH_LOG.md). It is written in
+Estonian, the language of the collaboration.
+
+> **Scope, said honestly.** This is not a proof that SA-2 decides *every* 9 × 9 Sudoku. We have
+> found no counterexample among the boards we tried, and every claim about a specific board is
+> backed by a certificate. "Without search" means without combinatorial branching. The work is
+> done by linear programming, which is polynomial time but not cheap.
+
+**Try it in the browser.** Open the [Sudoku lab](demo/index.html) locally to compare the archived LP and SA-2
 experiments on the same board. The demo also runs Sudoku propagation and a bounded
 backtracking comparison in your browser. Open `demo/index.html` directly or serve
 the repository with `python -m http.server 8000` and visit
@@ -19,35 +48,6 @@ downloadable candidate-space points, install `requirements-incremental.txt`
 and run `python -B demo/build_geometry.py`.
 To verify the fractional witness at 19 anchors and the exact point at 20,
 run `python -B demo/certify_geometry_jump.py --verify-only`.
-
-It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
-into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
-representation do the same for a Sudoku, so that the solution simply *appears* without any
-search?**
-
-Three days, 40 numbered experiments and about 135 commits later, the answer for the boards we
-tried is **yes**, with a mathematically checkable proof attached:
-
-- Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
-  (SA-2)**, which adds a variable for every pair of compatible candidates.
-- On **every uniquely solvable 9 × 9 board we tested**, roughly 220 boards including some of the
-  hardest known, this relaxation turned out to contain **only the true solution**. Some boards
-  were decided earlier by propagation and LP conditioning; the hard ones are where SA-2 was
-  needed.
-- That claim comes with an **exact rational certificate**: an integer/fraction dual vector that a
-  ~150-line verifier using only the Python standard library can check.
-- No branching and no backtracking happen inside the method. A solver can find the solution and
-  prove its uniqueness with **about 130 linear programs and 1–3 minutes per hard board**.
-
-This README tells the story: the ideas, the mathematics, what worked, and the many things that did
-**not** work and why. The day-by-day lab notebook, with every hypothesis registered in advance,
-every result and every mistake, is [`RESEARCH_LOG.md`](RESEARCH_LOG.md). It is written in
-Estonian, the language of the collaboration.
-
-> **Scope, said honestly.** This is not a proof that SA-2 decides *every* 9 × 9 Sudoku. We have
-> found no counterexample among the boards we tried, and every claim about a specific board is
-> backed by a certificate. "Without search" means without combinatorial branching. The work is
-> done by linear programming, which is polynomial time but not cheap.
 
 ---
 
@@ -659,3 +659,9 @@ modules that began as early experiments (steps 2–13) kept their names when the
   (`forum_hardest_1106`, `forum_hardest_1905_11+`, `magictour_top1465`).
 - HiGHS: [highs.dev](https://highs.dev).
 - R. Munroe. [xkcd 356: Nerd Sniping](https://xkcd.com/356/).
+
+## License
+
+The code and documentation are released under the [MIT License](LICENSE). The puzzle collections in
+[`data/`](data) come from the sources listed above and keep their own terms; see
+[`data/scaled_sudoku_LICENSE.txt`](data/scaled_sudoku_LICENSE.txt) for the scaled boards.
