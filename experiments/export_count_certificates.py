@@ -203,7 +203,8 @@ def check_dual(matrix, rhs, pairs, n, S, cost_c, beta, group_row, g_cols, record
     return None
 
 
-def job(task, folder=FOLDER):
+def job(task, folder=FOLDER, ordering="var_low", stem=None):
+    """ordering/stem: step 41d (lowvar_mid pipeline); the defaults are the step 42a export."""
     board, givens_text, anchors, solution_strings = task
     started = perf_counter()
     out = {"board": board, "anchors": anchors, "count": len(solution_strings)}
@@ -214,7 +215,7 @@ def job(task, folder=FOLDER):
             raise RuntimeError("Preprocessing differs from step 39")
         rows = ms.Rows.from_domains(domains)
         n = len(rows.candidates)
-        order = ms.make_order(ms.base_points(rows), "var_low")
+        order = ms.make_order(ms.base_points(rows), ordering)
         keys = ms.keys_for(rows, order[:min(anchors, n)])
         model = rows.assemble(keys)
         matrix, rhs, pairs = model
@@ -241,7 +242,7 @@ def job(task, folder=FOLDER):
                              "cost": [[j, int(v)] for j, v in enumerate(cost_c) if v],
                              "dual": [[r, str(v)] for r, v in sorted(dual.items())]})
         out["check_records"] = records
-        stem = f"{board}_count"
+        stem = stem or f"{board}_count"
         folder.mkdir(parents=True, exist_ok=True)
         write_matrix(folder / f"{stem}_base_matrix.mtx", ordinary)
         write_matrix(folder / f"{stem}_certificate.mtx", matrix)
