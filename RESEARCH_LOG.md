@@ -4502,3 +4502,66 @@ Milline mõiste vajab algaja lugeja tagasiside põhjal veel näidet?
 ### Reprodutseeritavus
 
 Juhendi commit 4d27b03ce3c78eaf45b97060332fcfeafbf0d950. Ava demo/guide.html brauseris. Linke kontrolliti Chrome'is Playwrighti ja Node 20.13.1 abil. Juhuarve ei kasutatud.
+
+## 2026-12-01 · 42b · Kontrollija leiab mittesimpleksi tahud ise
+
+Jätkab sammu 42a, kus kontrollija lükkas #197−0 tagasi, sest selle lahendite kumer kate pole simpleks.
+
+### Hüpotees
+
+Eelregistreering on commit'is `37d9226` (räsid failis `docs/preregistration_hashes.txt`).
+
+- **H1.** Kui kontrollija leiab \(\operatorname{conv}(S)\) tahud ise täpselt, kinnitab ta #197−0 puhul täpselt 8 lahendit ja 8 tahku. Paketti ega eksporti ei muudeta.
+- **H2.** Ülejäänud 15 paketti ja kõik formaadi 1 paketid läbivad kontrolli endiselt. Kõik rakendatavad võltsingud lükatakse tagasi kõigil 16 paketil, sh tahu eemaldamine #197−0 puhul.
+
+### Metoodika
+
+- **Kontrollija muudatus** ([kood](verifier/verify_adaptive_certificate.py), kirjeldus failis [ADAPTIVE_CERTIFICATE.md](docs/ADAPTIVE_CERTIFICATE.md)). Simpleksi tingimus asendati üldise sammuga:
+  - \(\operatorname{aff}(S)\) kujutatakse afiinselt ruumi \(\mathbb R^d\) suunavektorite pöördveergude abil;
+  - kõik \(d\)-elemendilised afiinselt sõltumatud lahendite alamhulgad vaadatakse läbi;
+  - alamhulga hüpertasand on tahk, kui kõik lahendid jäävad selle ühele poole.
+  
+  Iga tahu jaoks nõutakse kontrollitud võrratust, mis on tahu lahenditel võrdus ja ülejäänutel range. Afiinse katte tingimuseks sai astak \(|U|-d\), varem \(|U|-(k-1)\). Simpleksi puhul on see sama tingimus mis sammus 42a.
+- **Suitsutest enne eelregistreeringut.**
+  - Tahkude loendus anti testkujunditele, mis olid kõrgemamõõtmelisse ruumi sisse pandud: punkt, lõik, kolmnurk, ruut, ruut keskpunktiga, kuup, oktaeeder, kolm kollineaarset punkti ja 4-simpleks. Kõik andsid õige dimensiooni ja tahkude arvu (näiteks kuup 6 tahku, igaühes 4 tippu, ja oktaeeder 8 tahku).
+  - Neli valimivälist paketti sammu 42a suitsutestist kinnitati uuesti.
+  - Ühe neist võltsingud lükati tagasi.
+  - #197−0 ja teisi katse pakette enne eelregistreeringut ei käivitatud.
+- **Käivitus.** Sama skript mis sammus 42a, väljundfailid järelliitega `_42b`.
+
+### Tulemused
+
+- **H1 leidis kinnitust.** #197−0: „exactly 8 solutions (6-dimensional polytope with 8 facets)“, kontroll kestis 5,7 s ([väljund](results/step42/verify_count_42b.txt)). Kontrollija leitud tahud:
+  - 4 tahku 6 tipuga: lahendid {1–6}, {1,3,4,5,6,8}, {2–7} ja {3–8};
+  - 4 tahku 7 tipuga: lahendid {1,2,3,4,5,7,8}, {1,2,3,4,6,7,8}, {1,2,3,5,6,7,8} ja {1,2,4,5,6,7,8}.
+  
+  Igaühe jaoks leidus paketis eksporditud tahuvõrratus.
+- **H2 leidis kinnitust.**
+  - Ülejäänud 15 paketti kinnitati simpleksina sama arvuga, 1,2–7,9 s.
+  - Formaadi 1 paketid läbisid kontrolli ja kõik nende 35 võltsingut lükati tagasi ([väljund](results/step42/tamper_format1_42b.txt)).
+  - COUNT-pakettidel lükati tagasi kõik 151 rakendatavat võltsingut ([väljund](results/step42/tamper_count_42b.txt)).
+  - #197−0 puhul oli rakendatavaid võltsinguid 9. Tahu eemaldamise järel teatas kontrollija „No inequality certifies the facet through solutions [1, 2, 3, 4, 5, 6]“. Lahendi eemaldamise järel tekkis uus tahk, mida ükski võrratus ei kinnitanud.
+- **Kõik 16 mitme lahendiga laua lahendite arvu tõestust on nüüd kontrollitavad ainult Pythoni standardteegiga.**
+
+### Interpretatsioon
+
+#197−0 näitab, et osaline SA-2 projektsioon võib olla täpselt \(\operatorname{conv}(S)\) ka siis, kui kate pole simpleks. Sel laual on 4 tahku isegi mittesimpleksilised (7 tippu 6-mõõtmelises ruumis). Sammu 39 COUNT(8) tõestuse tahkude loendi täielikkus tuli ujukomaarvutusest. Nüüd on see täpselt ja iseseisvalt kontrollitud.
+
+Meetodi piir: alamhulkade arv \(\binom{k}{d}\) kasvab kiiresti. Praegu on see kuni 28, aga suure lahendite arvuga laudadel võib see piirata kontrollija sobivust. Lisaks peab LP projektsioon olema täpselt \(\operatorname{conv}(S)\).
+
+### Otsused
+
+- Kontrollija üldine tahusamm jääb formaadi 2 osaks.
+- Lauad #219−59 ja tõestamata mitme lahendiga lauad jäävad edasiste sammude teemaks.
+- Lahendite arvu tõendite ekspordi ja kontrollija töö loetakse lõpetatuks.
+
+### Lahtised küsimused
+
+- Kui sageli on lahendid afiinselt sõltumatud suuremas mitme lahendiga laudade valimis? Seni on selline 15 laua 16-st.
+- Sertifitseerija vaikimisi sisepunkti toe varulahendus ja #219−59 diagnoos on endiselt kavandatud, mitte alustatud.
+
+### Reprodutseeritavus
+
+- Tulemuste commit `d6331bc58a296e3047fc12333d92efe7ade16bf2`, eelregistreering ja kontrollija kood `37d9226`. Paketid on samad mis sammus 42a (`ba0d726` eksportija, kaustas `certificates/forum_sample/count/`, Gitist väljas).
+- Repo juurest: `sh results/step42/run_verify_tamper_42b.sh`.
+- Python 3.12.10, ainult standardteek (`python -I -S`). Juhuarvuseemneid ei kasutatud.
