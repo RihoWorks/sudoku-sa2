@@ -4328,3 +4328,37 @@ Mitme ankru vahel jagatud paarismuutujate seosed on järgmise võimaliku graafiv
 ### Reprodutseeritavus
 
 Demo commit 09068eeb576ef3ba82505463c99354f4cbb251c0. Käsk python -B demo/build_data.py (Python 3.12.10, standardteek). Korduskäivitus andis baiditäpselt sama demo/data.js. Ava demo/index.html ning vali „Raske laud · SA-2 tõend“. Brauserikontroll Chrome’i ja Playwrightiga (Node 20.13.1). Uusi juhuarve ei kasutatud.
+
+## 2026-12-01 · Demo · LP-relaksatsiooni mõõdetud geomeetria
+
+### Hüpotees
+
+Samadele telgedele projitseeritud kandidaadiruum näitab piirangute mõju ka siis, kui lahtiste lahtrite arv ei muutu. Tõendatud lõppkujund on ühel laual punkt ja teisel lahendite kumer kate.
+
+### Metoodika
+
+Kasutasime sammu 10 Tdoku laua 1 sertifikaati ning sammu 42 COUNT(3) laua forum1106_187_minus_64 paketti. Mõlema puhul alustasime sertifikaadis säilitatud LP eelastmest. Hoidsime projektsioonimuutujad paigal ja lisasime lõpliku sertifikaadi ankrute prefikseid. Kuues vaheetapis maksimeerisime 32 kindla seemnega Gaussi sihifunktsiooni ja 64 ühtlaselt jaotatud suunda. Kordasime sihifunktsioone sama laua kõigis vaheetappides. Ühe lahendiga laua PCA sobitasime ühisele LP-punktide kogumile. Kolme lahendiga laua teljed moodustavad lahendite afiinses tasandis ortonormaalse baasi. Mõlemal juhul kasutasime sama laua kõigis ringides samu telgi, alguspunkti ja ekraanimõõtkava.
+
+Seesmise hulknurga saime leitud teostatavate punktide kumerast kattest. Välispiiri saime lõigates läbi 64 optimeeritud pooltasandiga, lisades suunatugedele 10⁻⁷ numbrilise varu. Vaheetappide LP-punktide võrduse jääk, mittenegatiivsus ja projektsioonisuundade kahanemine kontrolliti tolerantsiga 10⁻⁷. Mõlemad täpsed lõppkujud tulid eraldi kontrollitud sertifikaatidest.
+
+### Tulemused
+
+- Tdoku laual 1 olid 0, 8 ja 16 ankru pindalavahemikud vastavalt 32,41–32,71, 32,11–32,45 ja 30,30–30,56. 24 ankruga on kandidaadiruumi projektsioon täpselt üks punkt.
+- Kolme lahendiga laual kattusid 0, 8 ja 24 ankru mõõdetud projektsioonid arvutustäpsuse piires. Pindalavahemik oli kõigil 30,01–30,47. 96 ankruga tõendab sertifikaat täpselt kolme lahendi kumerat katet. Projektsioonis on see pindalaga ligikaudu 25,41 kolmnurk. 64 ankruga täielik suunaskaneerimine jäi pooleli ja seda etappi joonisele ei lisatud.
+- Sõltumatu andmekontroll arvutas kandidaatvektoritest projektsioonid uuesti, võrdles hulknurkade pindalasid, vaatas suunatugede pesastumist ja kontrollis mõlema lähtepaketi SHA-256 räsi. Chrome’is kontrolliti liugurit, lauavalikut ja joonise ümberjoonistamist töölaua- ja mobiililaiusel.
+
+### Interpretatsioon
+
+Varajased liftid võivad valitud tasandil paista peaaegu samad. Eriti kolme lahendiga laual on teljed valitud täpsete lahendite tasandis, seega võivad teistes suundades toimunud muutused olla nähtamatud. Arvulised sise- ja välispiirid kirjeldavad seda projektsiooni. Täpsed sertifikaadid kehtivad kogu kandidaatmuutujate projektsioonile.
+
+### Otsused
+
+[Geomeetriavaade](demo/index.html#geometry) kuvab andmetest arvutatud kujud neljal ankrutasemel kummalgi laual. Üksikute tasemete piirjooned saab korraga sisse lülitada. [Kandidaatvektorid ja teljed](demo/geometry-points.npz) on eraldi failis. Kolme lahendiga laua [kontrollitud sertifikaat](demo/triangle-proof.zip) on koos maatriksitega arhiveeritud, et demo saaks taastada ka puhtast repost.
+
+### Lahtised küsimused
+
+Kas täiendav projektsioonisuund, mis on lahendite afiinsest tasandist väljas, eristab kolme lahendiga laua vaheetappe?
+
+### Reprodutseeritavus
+
+Katse commit db3c336a16101c2b2ded5affa934eecf7b9126b5. Paigalda requirements-incremental.txt ja käivita python -B demo/build_geometry.py. Kohaliku .deps kasutamisel lisa see PYTHONPATH-i. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeme 26012026. Vaheetappides 576 sihifunktsiooni optimeerimist. Ava demo/index.html ja vali geomeetriavaates laud.
