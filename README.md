@@ -78,7 +78,7 @@ run `python -B demo/certify_geometry_jump.py --verify-only`.
 | Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
 | How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`, steps 40–40b). |
 | How fast? | 25–200 s per hard board on one desktop core, including the proof. |
-| And boards with several solutions? | On 16 of 17 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching (steps 39–41). |
+| And boards with several solutions? | On all 17 tested boards SA-2 **found all solutions and proved their number** (2–8), with no branching, and every count is checked by the standalone verifier (steps 39–42). |
 
 ---
 
@@ -303,15 +303,21 @@ counts from a backtracking counter were used for comparison only):
 **Step 41 update.** With a 5 h board budget, #339−62 (COUNT(6)) and #257−68 (COUNT(4)) were
 proved exactly; #219−59 failed again at the same LP (simplex fallback at its 3600 s limit). The
 #284−45 explanation below was confirmed and its COUNT(8) is now proved. That makes **16 of 17**
-boards proved, and still 0 wrong counts. 15 of them have a simplex $\operatorname{conv}(S)$; #197−0 does
-not (see below).
+boards proved, and still 0 wrong counts.
+
+**Step 41d update.** #219−59 is proved too. Its step 41a failure did not reproduce: all 16
+96-anchor sample LPs of the old ordering solved in about 20 s each. With the `lowvar_mid` ordering
+the hull was reached at **64 anchors**, and COUNT(7) was exported and verified in **343 s** in all.
+That makes **17 of 17** boards proved. 15 of them have a simplex $\operatorname{conv}(S)$; #197−0 and
+#219−59 do not (see below).
 
 - **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
   solutions differ in 32 cells.
-- **Mostly simplices, not always.** On 15 of the 16 proved boards the solutions were affinely
+- **Mostly simplices, not always.** On 15 of the 17 proved boards the solutions were affinely
   independent: $\dim\operatorname{aff}(S) = \lvert S\rvert - 1$, and $\operatorname{conv}(S)$ is a **simplex**
   with $\lvert S\rvert$ facets. The exception is #197−0: its 8 solutions span only 6 dimensions, and
-  $\operatorname{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. (Step 39 claimed
+  $\operatorname{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. #219−59 is the
+  second: 7 solutions in 4 dimensions, 6 facets. (Step 39 claimed
   every proved board was a simplex; its own table showed otherwise. Corrected in step 42a.) The
   relaxation's polytope was exactly $\operatorname{conv}(S)$ in every case.
 - **#284−45 is the interesting failure.** It has 8 solutions, $\dim = 7$ and 3 extra affine
@@ -338,7 +344,8 @@ itself and needs 1–8 s per board. The step 42a verifier accepted **15 of 16** 
 count, including #284−45 with its interior-point duals, and rejected #197−0, because it only
 handled simplex hulls. **Step 42b** let the verifier find every facet of $\operatorname{conv}(S)$
 itself in exact arithmetic (all $d$-subsets of the solutions in $\operatorname{aff}(S)$); it now
-accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets. All 151 applicable tampers
+accepts **all 16**, #197−0 as a 6-dimensional polytope with 8 facets (and, after step 41d, also
+#219−59). All 151 applicable tampers
 were rejected, and the format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
 [`results/step42`](results/step42).
 
@@ -412,7 +419,7 @@ The 30 "budget boards" of step 16 were later proved exactly in three ways:
 | #284−45 | **8 proved** (step 41b, interior support) | 128 | 7 | 8 | 15 / 15 | 1.6 h + 3 h |
 | #339−62 | **6 proved** (step 41a) | 192 | 5 | 6 | 11 / 11 (two extra affine equations) | 2.9 h |
 | #257−68 | **4 proved** (step 41a) | 192 | 3 | 4 | 5 / 5 | 2.2 h |
-| #219−59 | solver failure (steps 39 and 41a) | | | | | |
+| #219−59 | **7 proved** (step 41d, `lowvar_mid`) | 64 | 4 | 7 | 7 / 7 (6 facets, not a simplex) | 6 min |
 
 "#284−45" means forum board 284 with the clue in cell 45 removed. Wrong counts: **0**.
 
@@ -543,8 +550,12 @@ the solution.
 - **Steps 42a–42b: COUNT certificates for the standalone verifier.** All 16 exported and verified
   with the standard library; the verifier enumerates the facets of $\operatorname{conv}(S)$ itself,
   so the non-simplex #197−0 is covered too.
-- **Next:** make interior-point support the certifier's fallback, and look at why #219−59 breaks
-  the LP.
+- **Step 41d: #219−59.** The old solver failure did not reproduce; with `lowvar_mid` the board is
+  COUNT(7) at 64 anchors in under 6 minutes, so all 17 multi-solution boards are proved and
+  verified. The exporter already falls back to interior-point support when the lifted support is
+  not enough.
+- **Next:** compare `lowvar_mid` with `var_low` on all 17 multi-solution boards (pre-registered),
+  then the planned steps on group anchors and projected SA-2 cuts.
 - Can every finite solution set be certified this way? #197−0 shows the relaxation can be exact on
   a non-simplex hull; how often the solutions are affinely independent is still open.
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
