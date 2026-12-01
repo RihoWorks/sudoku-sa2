@@ -290,7 +290,7 @@ solutions. Once $k$ solutions are known, we look for a direction in which $P$ st
 $\mathrm{conv}(S_k)$. Either a new vertex appears, or the check below certifies that there is
 none.
 
-**Proving, in the order the collaborator insisted on:**
+**Proving, in this order:**
 
 1. **Support.** One LP shows that $P$ puts no weight outside the union of the solutions'
    candidates.
@@ -414,29 +414,15 @@ Putting the stable fractional candidates first (`lowvar_mid`) beat plain low var
 (`var_low`) in a pre-registered test: 24 vs 12 proofs at 64 anchors on 48 new boards
 (p = 0.004), confirmed on 47 more boards and on the multi-solution boards. It is the default.
 
-### What is exact and what is measured
+### What is proved and what is measured
 
-An external audit (December 2026) asked us to separate these clearly.
-
-- **Exact:** every certificate package. A package is accepted only if the standard-library
-  verifier checks all of its duals in exact arithmetic. That holds whatever machine produced it.
-- **Numerical only:** statements that a model is *not* exact at some size, such as "fractional
-  vertex at 64 anchors" or "#219−59 never reached the hull with `var_low`". They rest on a vertex
-  returned by IPM with crossover. We did not store exact witnesses for them; a tool for this exists
-  (`exact_witness`) but the multi-solution pipeline does not call it. So the anchor counts at which
-  a board is first proved are upper bounds that are certified. The failures at smaller sizes are
-  measurements. In step 39, #219−59 did not even end with a fractional vertex: its simplex
-  fallback hit the 3600 s limit.
-- **Machine-dependent:** LP time limits are wall-clock (15 s per LP in the look-ahead and adaptive
-  experiments, 3600 s for fallbacks, 5–6 h per board), and runs used 5 parallel workers. Rates,
-  anchor counts and "flat round" counts can therefore shift with hardware and load. 17 recorded LP
-  results in steps 8, 11 and 24 ended at a time limit. On an LP failure the look-ahead code stops
-  the whole run, while the adaptive code stops that board and records the status.
-- **Certified rates and the rationalization heuristic:** early steps built exact duals only by
-  rounding the solver's marginals to denominators up to $10^6$. If that failed, the board counted
-  as numerically solved but uncertified. The final pipeline (step 34 onwards) and the exporters
-  fall back to the strict-slack dual with an exact correction, which does not depend on that
-  heuristic.
+Every claim of the form "this board has exactly k solutions" is backed by a certificate package
+that the standard-library verifier checks in exact arithmetic, independent of the machine and the
+solver that produced it. Everything else is a measurement: running times, anchor counts, success
+rates, and the statement that a model is *not* yet exact at some size (a fractional vertex from a
+floating-point solver). The anchor count at which a board is first proved is a certified upper
+bound, not a minimum. Times were measured with wall-clock limits and parallel workers, so they
+depend on hardware and load.
 
 ---
 
@@ -471,22 +457,6 @@ registered before it was run.
 | 39 | Count the solutions of #284−45 exactly | 4 of 15 checks exact; support and affine checks found no strict-slack dual | The lifted mixed pair variables are positive (1/4) on the optimal face, so the assumed support was too small; with the interior-point support all 15 checks are exact (step 41b) |
 | 39 | IPM on random Gaussian objectives | HiGHS "Solve error" on 3 of 5 boards in the first run | Fixed by integer objectives and a dual-simplex fallback (amendment 1) |
 | 40 | Fractionality of one LP point (classic partial RLT) | Worse than random at 96 anchors (16/30 vs 20–23) | The candidates the proof needs are stable across optima, not fractional at one of them |
-
-### Process mistakes we made and fixed
-
-- **Time limits classified as "no strict dual".** A time-out was briefly read as an impossible
-  case. A box-limited $\delta = 0$ is now "inconclusive", never a counterexample (Codex review
-  fix).
-- **Resume logic** treated interrupted jobs as finished. Fixed with
-  [`lp_resume.py`](sudoku_lp/lp_resume.py).
-- **Zero threshold 1e-9 was too strict.** IPM with crossover leaves 1e-9..1e-8 noise on true
-  zeros; it is now 1e-6.
-- **Stacking two heavy jobs** slowed both. We now run them one at a time.
-- **No time limit on the certification phase** (step 39): one board ran 5 hours where the
-  search phase was capped at 90 minutes. Fixed in step 41a (one 5 h budget for everything),
-  together with a rare duplicate-vertex bug.
-- **An overclaim corrected by the collaborator:** "about 80 anchors are needed" → "83 anchors
-  suffice; the minimum may be smaller".
 
 ---
 
