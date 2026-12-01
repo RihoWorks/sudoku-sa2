@@ -1,6 +1,7 @@
 """Verify the exported Sudoku proof with only the Python standard library."""
 
 from fractions import Fraction
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -131,6 +132,57 @@ def rank(rows):
     return found
 
 
+def eliminate(rows, width):
+    """Exact reduced row echelon form; returns (rows, pivot columns)."""
+    rows = [list(row) for row in rows]
+    pivots = []
+    for col in range(width):
+        found = len(pivots)
+        pivot = next((i for i in range(found, len(rows)) if rows[i][col] != 0), None)
+        if pivot is None:
+            continue
+        rows[found], rows[pivot] = rows[pivot], rows[found]
+        head = [value / rows[found][col] for value in rows[found]]
+        rows[found] = head
+        for i in range(len(rows)):
+            if i != found and rows[i][col] != 0:
+                factor = rows[i][col]
+                rows[i] = [a - factor * b for a, b in zip(rows[i], head)]
+        pivots.append(col)
+    return rows[:len(pivots)], pivots
+
+
+def hull_facets(points):
+    """All facets of conv(points) inside aff(points), as sets of indices of the points on them.
+
+    Coordinates: x -> (x - x_0) restricted to pivot columns J of the direction rows, an affine
+    isomorphism of aff(points) onto R^d. Every facet of the d-dimensional polytope contains d
+    affinely independent points, so trying every d-subset finds all of them."""
+    origin = points[0]
+    directions = [[a - b for a, b in zip(x, origin)] for x in points]
+    _, pivots = eliminate(directions[1:], len(origin))
+    d = len(pivots)
+    if d == 0:
+        return 0, set()  # a single point has no facets
+    coords = [[row[j] for j in pivots] for row in directions]
+    facets = set()
+    for subset in combinations(range(len(points)), d):
+        base = coords[subset[0]]
+        spanning = [[a - b for a, b in zip(coords[i], base)] for i in subset[1:]]
+        reduced, free = eliminate(spanning, d)
+        if len(free) != d - 1:
+            continue  # not affinely independent
+        missing = next(col for col in range(d) if col not in free)
+        normal = [Fraction(0)] * d
+        normal[missing] = Fraction(1)
+        for row, col in zip(reduced, free):
+            normal[col] = -row[missing]
+        values = [sum(n * (a - b) for n, a, b in zip(normal, x, base)) for x in coords]
+        if all(v >= 0 for v in values) or all(v <= 0 for v in values):
+            facets.add(frozenset(i for i, v in enumerate(values) if v == 0))
+    return d, facets
+
+
 def completion(text, domains):
     digits = [int(symbol) - 1 for symbol in text]
     require(len(digits) == 81 and all(digit in domain for digit, domain in zip(digits, domains)), "Invalid completion")
@@ -189,9 +241,7 @@ def verify_count(proof, path, domains, propagated, conditioned):
         support = tuple(-int(j in set(outside)) for j in range(n))
         require((support, 0) in valid, "No support check: candidates outside the solutions are not shown to be 0")
     restrict = lambda vector: [Fraction(vector[j]) for j in union]  # noqa: E731
-    origin = restrict(points[0])
-    directions = [[a - b for a, b in zip(restrict(x), origin)] for x in points[1:]]
-    require(rank(directions) == k - 1, "Solutions are not affinely independent (only simplex hulls are supported)")
+    dimension, facets = hull_facets([restrict(x) for x in points])
     equations = []
     for row, (anchor, group) in enumerate(proof["rows"]):
         if anchor is None:
@@ -200,13 +250,16 @@ def verify_count(proof, path, domains, propagated, conditioned):
     for cost, beta in valid:
         if (tuple(-v for v in cost), -beta) in pairs:
             equations.append(restrict(cost))
-    require(rank(equations) == len(union) - (k - 1), "Equalities on P do not cut out the affine hull of the solutions")
-    for i in range(k if k > 1 else 0):  # k = 1: aff(S) is the point itself
-        require(any(all(sum(c * x for c, x in zip(cost, points[j])) == beta for j in range(k) if j != i) and
-                    sum(c * x for c, x in zip(cost, points[i])) > beta for cost, beta in valid),
-                f"No facet inequality separates solution {i + 1} from the others")
+    require(rank(equations) == len(union) - dimension, "Equalities on P do not cut out the affine hull of the solutions")
+    # Each facet of conv(S) needs a verified inequality tight on its solutions and strict on the
+    # rest: on aff(S) it is then a positive multiple of the facet's own inequality.
+    for facet in sorted(facets, key=sorted):  # dimension 0: no facets, aff(S) is the point itself
+        require(any(all((sum(c * x for c, x in zip(cost, points[j])) == beta) == (j in facet) for j in range(k))
+                    for cost, beta in valid),
+                f"No inequality certifies the facet through solutions {sorted(i + 1 for i in facet)}")
+    shape = "simplex" if dimension == k - 1 else f"{dimension}-dimensional polytope with {len(facets)} facets"
     print(f"Verified {propagated} propagation eliminations, {conditioned} conditional eliminations, "
-          f"{len(valid)} exact {height} × {width} LP checks: exactly {k} solutions.")
+          f"{len(valid)} exact {height} × {width} LP checks: exactly {k} solutions ({shape}).")
 
 
 def verify(path):

@@ -36,3 +36,12 @@ aa307d351e6cc6bfa1d71e70901b061c0d6d3e23c8d18b555427ca2c5a3220d1 *data/holdout_f
 8d7f37ab9c842f6b645c687903defddcf2ea622bbded1d013ef9163175a2e041 *experiments/export_count_certificates.py
 680d2cdabbeac557181f2171f8ae75416ffcf3b75633f5c2a66527d3ac426147 *verifier/verify_adaptive_certificate.py
 b8c284445d7d608a170ae03e058d25d70a9a0048c76779c9311ab86ecc4fdfa9 *verifier/check_verifier_tamper.py
+
+# Step 42b (verifier: exact facet enumeration for non-simplex conv(S)), before the run
+# H1: forum1106_197_minus_0 (k=8, dim 6) is accepted with exactly 8 solutions and 8 facets.
+# H2: the other 15 step 42a packages, the format 1 packages (adaptive, 3 lookahead, geometry_20) still pass;
+#     every applicable tamper on all 16 COUNT packages is rejected (incl. drop_facet_check on 197-0).
+# Smoke before registration: unit shapes (point..cube, octahedron) and 4 scratch packages outside the sample only.
+2026-12-01T13:45:26+02:00
+bb0000dcd6fba6b623a3836d813524cd91c7b29a418fe8829e8d7ce88344caa9 *verifier/verify_adaptive_certificate.py
+b8c284445d7d608a170ae03e058d25d70a9a0048c76779c9311ab86ecc4fdfa9 *verifier/check_verifier_tamper.py
