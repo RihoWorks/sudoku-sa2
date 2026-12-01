@@ -112,9 +112,110 @@ def expected_matrix(proof, domains):
     return candidates, entries
 
 
+def rank(rows):
+    """Rank of a list of Fraction rows (Gaussian elimination, exact)."""
+    rows = [list(row) for row in rows if any(row)]
+    found = 0
+    width = len(rows[0]) if rows else 0
+    for col in range(width):
+        pivot = next((i for i in range(found, len(rows)) if rows[i][col] != 0), None)
+        if pivot is None:
+            continue
+        rows[found], rows[pivot] = rows[pivot], rows[found]
+        head = rows[found]
+        for i in range(found + 1, len(rows)):
+            if rows[i][col] != 0:
+                factor = rows[i][col] / head[col]
+                rows[i] = [a - factor * b for a, b in zip(rows[i], head)]
+        found += 1
+    return found
+
+
+def completion(text, domains):
+    digits = [int(symbol) - 1 for symbol in text]
+    require(len(digits) == 81 and all(digit in domain for digit, domain in zip(digits, domains)), "Invalid completion")
+    group_counts = [0] * 324
+    for cell, digit in enumerate(digits):
+        for group in groups_for(cell, digit):
+            group_counts[group] += 1
+    require(group_counts == [1] * 324, "Completion is not a Sudoku solution")
+    return digits
+
+
+def verify_count(proof, path, domains, propagated, conditioned):
+    """Format 2: the givens have exactly len(solutions) Sudoku solutions (see docs/ADAPTIVE_CERTIFICATE.md)."""
+    require(proof.get("claim") == "count", "Unsupported claim")
+    texts = proof["solutions"]
+    require(len(texts) >= 1 and len(set(texts)) == len(texts), "Solutions are missing or repeated")
+    candidates, expected = expected_matrix(proof, domains)
+    height, width, entries = read_matrix(path.with_name(proof["matrix"]))
+    require(entries == expected and height == len(proof["rows"]) and
+            width == len(candidates) + len(proof["pair_columns"]), "Matrix differs from the Sudoku equations")
+    n = len(candidates)
+    rhs = proof["rhs"]
+    points = []
+    for text in texts:
+        digits = completion(text, domains)
+        x = [int(digits[cell] == digit) for cell, digit in candidates]
+        rank_one = x + [x[a] * x[b] for a, b in proof["pair_columns"]]
+        rows_value = [0] * height
+        for (row, col), value in entries.items():
+            rows_value[row] += value * rank_one[col]
+        require(rows_value == rhs, "Rank-one solution violates an equality")
+        points.append(x)
+    # Every check: c . x >= beta on P, proved by M^T y <= (c, 0) and b . y >= beta.
+    valid = []
+    for check in proof["checks"]:
+        cost = [0] * n
+        for col, value in check["cost"]:
+            require(0 <= col < n and cost[col] == 0 and isinstance(value, int) and value != 0, "Invalid check cost")
+            cost[col] = value
+        beta = check["beta"]
+        require(isinstance(beta, int), "Invalid check bound")
+        dual = sparse_dual(check["dual"], height)
+        columns = [0] * width
+        for (row, col), value in entries.items():
+            if row in dual:
+                columns[col] += value * dual[row]
+        require(all(left <= right for left, right in zip(columns, cost + [0] * (width - n))),
+                "Check dual violates a column bound")
+        require(sum(dual.get(row, 0) * value for row, value in enumerate(rhs)) >= beta, "Check dual bound too weak")
+        valid.append((tuple(cost), beta))
+    # The hull argument, derived here from the verified inequalities only.
+    k = len(points)
+    union = sorted({j for x in points for j in range(n) if x[j]})
+    outside = [j for j in range(n) if j not in set(union)]
+    if outside:
+        support = tuple(-int(j in set(outside)) for j in range(n))
+        require((support, 0) in valid, "No support check: candidates outside the solutions are not shown to be 0")
+    restrict = lambda vector: [Fraction(vector[j]) for j in union]  # noqa: E731
+    origin = restrict(points[0])
+    directions = [[a - b for a, b in zip(restrict(x), origin)] for x in points[1:]]
+    require(rank(directions) == k - 1, "Solutions are not affinely independent (only simplex hulls are supported)")
+    equations = []
+    for row, (anchor, group) in enumerate(proof["rows"]):
+        if anchor is None:
+            equations.append([Fraction(int(entries.get((row, j), 0))) for j in union])
+    pairs = set(valid)
+    for cost, beta in valid:
+        if (tuple(-v for v in cost), -beta) in pairs:
+            equations.append(restrict(cost))
+    require(rank(equations) == len(union) - (k - 1), "Equalities on P do not cut out the affine hull of the solutions")
+    for i in range(k if k > 1 else 0):  # k = 1: aff(S) is the point itself
+        require(any(all(sum(c * x for c, x in zip(cost, points[j])) == beta for j in range(k) if j != i) and
+                    sum(c * x for c, x in zip(cost, points[i])) > beta for cost, beta in valid),
+                f"No facet inequality separates solution {i + 1} from the others")
+    print(f"Verified {propagated} propagation eliminations, {conditioned} conditional eliminations, "
+          f"{len(valid)} exact {height} × {width} LP checks: exactly {k} solutions.")
+
+
 def verify(path):
     proof = json.loads(path.read_text(encoding="utf-8"))
-    require(proof["format_version"] == 1, "Unsupported certificate format")
+    require(proof["format_version"] in (1, 2), "Unsupported certificate format")
+    if proof["format_version"] == 2:
+        domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
+        verify_count(proof, path, domains, propagated, conditioned)
+        return
     domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
     solution = [int(digit) - 1 for digit in proof["solution"]]
     require(len(solution) == 81 and all(digit in domain for digit, domain in zip(solution, domains)), "Invalid completion")

@@ -59,18 +59,83 @@ def flip_matrix_entry(folder, proof):
 JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, bump_strong_dual, drop_conditional_dual)
 
 
+# ---------- format 2 (COUNT) packages ----------
+
+def first_check(proof, kind):
+    return next((c for c in proof["checks"] if c["kind"] == kind), None)
+
+
+def bump_check_dual(proof):
+    check = max(proof["checks"], key=lambda c: len(c["dual"]))
+    row, value = check["dual"][0]
+    check["dual"][0] = [row, str(Fraction(value) + Fraction(1, 1000))]
+
+
+def raise_check_bound(proof):
+    first_check(proof, "facet")["beta"] += 1
+
+
+def drop_solution(proof):
+    proof["solutions"].pop()
+
+
+def repeat_solution(proof):
+    proof["solutions"][-1] = proof["solutions"][0]
+
+
+def swap_count_solution(proof):
+    digits = list(proof["solutions"][0])
+    open_cells = [cell for cell, symbol in enumerate(proof["givens"]) if symbol == "."]
+    first, second = open_cells[0], next(c for c in open_cells[1:] if digits[c] != digits[open_cells[0]])
+    digits[first], digits[second] = digits[second], digits[first]
+    proof["solutions"][0] = "".join(digits)
+
+
+def drop_support_check(proof):
+    proof["checks"].remove(first_check(proof, "support"))
+
+
+def drop_facet_check(proof):
+    proof["checks"].remove(first_check(proof, "facet"))
+
+
+def drop_affine_side(proof):
+    proof["checks"].remove(first_check(proof, "affine_max"))
+
+
+def applicable(name, proof):
+    """A tamper needs the part it changes; otherwise it is reported as not applicable."""
+    if name == "drop_support_check":
+        support = first_check(proof, "support")
+        return support is not None and bool(support["cost"])
+    if name in ("drop_facet_check", "raise_check_bound"):
+        return first_check(proof, "facet") is not None
+    if name == "drop_affine_side":
+        return first_check(proof, "affine_max") is not None
+    if name in ("drop_solution", "repeat_solution"):
+        return len(proof["solutions"]) > 1
+    if name == "drop_conditional_dual":
+        return bool(proof["conditional_passes"])
+    return True
+
+
+COUNT_TAMPERS = (bump_check_dual, raise_check_bound, drop_solution, repeat_solution, swap_count_solution,
+                 drop_support_check, drop_facet_check, drop_affine_side, bump_strong_dual, drop_conditional_dual)
+
+
 def run(package):
     original = json.loads(package.read_text(encoding="utf-8"))
     files = [package.name, original["matrix"], original["base_matrix"]]
     outcomes = {}
-    for name in ("unchanged",) + tuple(t.__name__ for t in JSON_TAMPERS) + ("flip_matrix_entry",):
+    tampers = COUNT_TAMPERS if original["format_version"] == 2 else JSON_TAMPERS
+    for name in ("unchanged",) + tuple(t.__name__ for t in tampers) + ("flip_matrix_entry",):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             for item in files:
                 shutil.copy(package.with_name(item), folder / item)
             proof = json.loads(json.dumps(original))
-            if name == "drop_conditional_dual" and not proof["conditional_passes"]:
-                outcomes[name] = "not applicable: no conditional eliminations"
+            if name not in ("unchanged", "flip_matrix_entry") and not applicable(name, proof):
+                outcomes[name] = "not applicable"
                 continue
             if name == "flip_matrix_entry":
                 flip_matrix_entry(folder, proof)

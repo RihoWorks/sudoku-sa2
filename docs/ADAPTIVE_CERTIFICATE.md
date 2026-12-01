@@ -43,3 +43,27 @@ python -I -S verifier/check_verifier_tamper.py
 ```
 
 [Negatiivsed kontrollid](../verifier/check_verifier_tamper.py) muudavad paketi koopias ühe koha ja nõuavad, et kontrollija selle tagasi lükkaks. [Ekspordikood](../sudoku_lp/export_adaptive_certificate.py) taasesitab paketid käsuga `python sudoku_lp/export_adaptive_certificate.py --lookahead`.
+
+## Lahendite arvu tõend (formaat 2, samm 42a)
+
+Mitme lahendiga laua pakett (`format_version: 2`, `claim: "count"`) tõendab, et etteantud numbritel on **täpselt** `len(solutions)` Sudoku lahendit. Eeltöötluse väljad, `projection_columns`, `pair_columns`, `rows`, `rhs` ja mõlemad maatriksifailid on samad nagu formaadis 1. Lisaks on paketis:
+
+- `solutions`: lahendite lauastringid;
+- `checks`: võrratused \(c\cdot x\ge\beta\) kandidaatidel. Igal võrratusel on hõre kordajate loend `cost` (`[veerg, täisarv]`), `beta` ja duaal `dual`. Välja `kind` kontrollija ei usalda, see on lugeja jaoks.
+
+Kontrollija sammud:
+
+1. Eeltöötlus ja maatriks kontrollitakse nagu formaadis 1. Iga lahend peab olema eri Sudoku lahend etteantud numbritele ja selle astaku 1 tõste peab rahuldama \(Mz=b\).
+2. Iga võrratuse puhul kontrollitakse \(M^\mathsf T y\le(c,0)\) ja \(b^\mathsf T y\ge\beta\). Siis kehtib \(c\cdot x\ge\beta\) kogu projektsioonil \(P\). See projektsioon sisaldab kõiki lahendeid.
+3. Kontrollija järeldab ise, et \(P\subseteq\operatorname{conv}(S)\):
+   - **(a) Tugi.** Kui leidub võrratus, mille kordaja on −1 igal kandidaadil väljaspool lahendite tugede ühendit \(U\) ja 0 sees ning \(\beta=0\), siis on väljaspool \(U\) iga \(x=0\).
+   - **(b) Afiinne kate.** \(M\) rühmaread koos mõlemas suunas kehtivate võrratustega peavad \(U\) peal olema astakuga \(\lvert U\rvert-(k-1)\), ja lahendid peavad olema afiinselt sõltumatud. Siis on see süsteem täpselt \(\operatorname{aff}(S)\) ja iga \(x\in P\) avaldub kujul \(x=\sum\lambda_j s_j\), kus \(\sum\lambda_j=1\).
+   - **(c) Tahud.** Iga lahendi \(s_i\) jaoks peab leiduma võrratus, mis on teistel lahenditel võrdus ja \(s_i\) peal range. See annab \(\lambda_i\ge0\).
+4. Iga 0/1-punkt hulgas \(\operatorname{conv}(S)\) on üks punktidest \(S\), sest 0/1-punktid on kuubi tipud. Seega pole teisi lahendeid. Kui \(\operatorname{conv}(S)\) pole simpleks, lükkab kontrollija paketi tagasi: see juht jääb praegu ulatusest välja.
+
+```powershell
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/count/forum1106_284_minus_45_count_certificate.json
+python -I -S verifier/check_verifier_tamper.py certificates/forum_sample/count/forum1106_284_minus_45_count_certificate.json
+```
+
+Paketid tehakse käsuga `python experiments/export_count_certificates.py` (`PYTHONPATH=../.deps;..`, käivitatakse kaustast `experiments`). Võltsingukontrollid formaadile 2: duaali muutmine, \(\beta\) tõstmine, lahendi eemaldamine, kordamine või muutmine ning tugi-, tahu- või ühe suuna võrratuse eemaldamine.
