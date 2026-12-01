@@ -71,12 +71,9 @@ Kaust `certificates/forum_sample/` on Gitist välja jäetud (paketid on kokku um
 <a id="conditioning-lemma"></a>
 ## Konditsioneerimise lemma ja ümardusvabad paketid (samm 42c)
 
-**Lemma.** Olgu tõstetud LP-s kõik põhi-LP grupivõrrandid ja kandidaadi \(t\) ankrureadad \(\sum_{i\in g} y_{t,i}=x_t\) kõigi gruppide \(g\) üle, kus \(t
-otin g\). Olgu \(z\ge 0\) selle LP punkt ja olgu ringi alguse põhi-LP duaal \(y\) selline, et \(\sum_{g
-i c} y_g\le -[c=t]\) iga veeru \(c\) korral ja \(\sum_g y_g>-1\). Siis \(x_t=0\).
+**Lemma.** Olgu tõstetud LP-s kõik põhi-LP grupivõrrandid ja kandidaadi \(t\) ankrureadad \(\sum_{i\in g} y_{t,i}=x_t\) kõigi gruppide \(g\) üle, kus \(t\notin g\). Olgu \(z\ge 0\) selle LP punkt ja olgu ringi alguse põhi-LP duaal \(y\) selline, et \(\sum_{g\ni c} y_g\le -[c=t]\) iga veeru \(c\) korral ja \(\sum_g y_g>-1\). Siis \(x_t=0\).
 
-*Tõestus.* Vektori \(w=(y_{t,c})_c\) (kus \(w_t=x_t\) ja \(y_{t,c}=0\), kui \(c\) jagab \(t\)-ga gruppi) grupisummad on kõik \(x_t\). Seega \(\sum_g y_g x_t=\sum_c w_c\sum_{g
-i c}y_g\le -w_t=-x_t\), st \((1+\sum_g y_g)\,x_t\le 0\) ja \(x_t=0\). Varasemate ringide välistatud kandidaatidel on \(w\) null, sest nende enda ankrureadadest tuleb \(y_{e,t}\le x_e=0\). Seetõttu kehtib ringi duaal ka nendel veergudel. Lõpuks annab \(x_t=0\) koos \(t\) ankruridadega nulli igale \(t\)-d sisaldavale paariveerule. ∎
+*Tõestus.* Vektori \(w=(y_{t,c})_c\) (kus \(w_t=x_t\) ja \(y_{t,c}=0\), kui \(c\) jagab \(t\)-ga gruppi) grupisummad on kõik \(x_t\). Seega \(\sum_g y_g x_t=\sum_c w_c\sum_{g\ni c}y_g\le -w_t=-x_t\), st \((1+\sum_g y_g)\,x_t\le 0\) ja \(x_t=0\). Varasemate ringide välistatud kandidaatidel on \(w\) null, sest nende enda ankrureadadest tuleb \(y_{e,t}\le x_e=0\). Seetõttu kehtib ringi duaal ka nendel veergudel. Lõpuks annab \(x_t=0\) koos \(t\) ankruridadega nulli igale \(t\)-d sisaldavale paariveerule. ∎
 
 Täis-SA-2-s on need read alati olemas, nii et iga tingimuslik välistus kehtib täis-SA-2-s ilma ümarduseta.
 
