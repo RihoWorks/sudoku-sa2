@@ -19,3 +19,14 @@ ed5c8eb97e6d52499b87339364ff1e94d5d76a793d1372e37a499ac47c7983ae *lp_doubling.py
 # Step 34 amendment 1 (tdoku stage), after the collections stage and before the tdoku stage
 2026-11-30T01:34:34+02:00
 09aa685f6c6791015f3e23e382fcfe217d34a72e77debe086c99706738d5adf9 *lp_lowvar_pipeline.py
+
+# Overnight queue 2026-12-01 (no commits until the user is back): steps 40d, 41a, 41b, before the runs
+2026-12-01T00:44:20+02:00
+f0ebf2ca8cacc88420005d1af4618a232a002d20b33a25fa307a62dcab961a54 *experiments/lp_predictor_confirm.py
+458444094311944469860717452d0ba0eb4316389429e222a7f87160adb2e438 *experiments/lp_multi_solution_timed.py
+68bc4b1caa60fc4d40ab1d8f31b26650c4a23e74e640b69a881ea1cb58d84ac9 *experiments/lp_lifted_support.py
+e0ad6bebe701e10546630910981735a21fa72f5d44274ef38e412f4b1a2a0566 *experiments/lp_anchor_relations.py
+e04ffc360e53b106ba3eff8ff6fc8462d2c45ef6a7f445705de19fc70af0e5ca *experiments/lp_anchor_ablation.py
+4b6f1bf66b245838b21f6ab2e91099f8d60d3f59ea227e2cdff414fb5081f78c *experiments/lp_multi_solution.py
+f384f7d348abfcea987864631a0d4c642ea40903d813d2c26beb3d08c2dc548d *sudoku_lp/lp_strict_dual.py
+aa307d351e6cc6bfa1d71e70901b061c0d6d3e23c8d18b555427ca2c5a3220d1 *data/holdout_forum_hardest_1905.json
