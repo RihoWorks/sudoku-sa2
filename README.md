@@ -303,15 +303,17 @@ counts from a backtracking counter were used for comparison only):
 **Step 41 update.** With a 5 h board budget, #339−62 (COUNT(6)) and #257−68 (COUNT(4)) were
 proved exactly; #219−59 failed again at the same LP (simplex fallback at its 3600 s limit). The
 #284−45 explanation below was confirmed and its COUNT(8) is now proved. That makes **16 of 17**
-boards proved, every one with a simplex $\operatorname{conv}(S)$, and still 0 wrong counts.
+boards proved, and still 0 wrong counts. 15 of them have a simplex $\operatorname{conv}(S)$; #197−0 does
+not (see below).
 
 - **Nasty without its top-left 7:** COUNT(5), proved with 96 anchors in 16 minutes. The five
   solutions differ in 32 cells.
-- **A surprise in the geometry.** On every proved board the solutions were affinely independent:
-  $\dim\operatorname{aff}(S) = \lvert S\rvert - 1$, and $\operatorname{conv}(S)$ is a **simplex** with $\lvert S\rvert$
-  facets. The relaxation's polytope was exactly this simplex. We do not yet know whether that is a
-  property of Sudoku (the differences between solutions forming independent cycles) or a selection
-  effect, since the boards with richer geometry may be exactly the ones that failed.
+- **Mostly simplices, not always.** On 15 of the 16 proved boards the solutions were affinely
+  independent: $\dim\operatorname{aff}(S) = \lvert S\rvert - 1$, and $\operatorname{conv}(S)$ is a **simplex**
+  with $\lvert S\rvert$ facets. The exception is #197−0: its 8 solutions span only 6 dimensions, and
+  $\operatorname{conv}(S)$ is a 6-dimensional polytope with 8 vertices and 8 facets. (Step 39 claimed
+  every proved board was a simplex; its own table showed otherwise. Corrected in step 42a.) The
+  relaxation's polytope was exactly $\operatorname{conv}(S)$ in every case.
 - **#284−45 is the interesting failure.** It has 8 solutions, $\dim = 7$ and 3 extra affine
   equations. Only 4 of its 8 facets got an exact certificate; the support and affine checks
   found no strict-slack dual ($\delta = 0$ even with a $10^8$ box). Our untested explanation: the
@@ -329,8 +331,14 @@ boards proved, every one with a simplex $\operatorname{conv}(S)$, and still 0 wr
   list. The slowest one (#197−0, 5.1 h) started first, in a fresh worker; workers did not slow
   down with reuse.
 
-These certificates were checked in exact rational arithmetic during the run. They have not yet
-been exported for the standalone verifier the way the uniqueness proofs are; that is the next task.
+**Step 42a: standalone COUNT certificates.** All 16 proofs were exported as format 2 packages
+(exact duals for the support, affine and facet inequalities; 90 s – 3.5 h each, about 162 MB in
+total, kept out of Git). The standard-library verifier derives $P \subseteq \operatorname{conv}(S)$
+itself and needs 1–7 s per board. It accepts **15 of 16** with the reference count, including
+#284−45 with its interior-point duals. It rejects #197−0, because the pre-registered verifier only
+handles simplex hulls. All 142 applicable tampers on the accepted packages were rejected, and the
+format 1 packages still pass. See [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) and
+[`results/step42`](results/step42).
 
 ---
 
@@ -530,10 +538,13 @@ the solution.
   exact certificate (strict-slack dual status unknown) and are not counted as proved.
 - **Step 41: multi-solution boards.** See the step 41 update above: three more counts proved,
   and the support explanation for #284−45 confirmed.
-- **Next:** export COUNT certificates (with interior-point support) for the standalone verifier,
-  make interior-point support the certifier's fallback, and look at why #219−59 breaks the LP.
-- Can every finite solution set be certified this way, or only when $\operatorname{conv}(S)$ is a
-  simplex? Does the affine independence of the solutions hold beyond the boards where it worked?
+- **Step 42a: COUNT certificates for the standalone verifier.** 16 exported, 15 verified; #197−0
+  is not a simplex and is outside the verifier's current scope.
+- **Next:** let the verifier enumerate the facets of a non-simplex $\operatorname{conv}(S)$ exactly
+  (step 42b, for #197−0), make interior-point support the certifier's fallback, and look at why
+  #219−59 breaks the LP.
+- Can every finite solution set be certified this way? #197−0 shows the relaxation can be exact on
+  a non-simplex hull; how often the solutions are affinely independent is still open.
 - Does SA-2 decide **every** unique 9 × 9 Sudoku? We have no counterexample, and also no proof.
 - What is the true minimal anchor set (83 suffice on #196)? Can the stable block be identified
   directly and the model shrunk below 64 anchors?
@@ -605,7 +616,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 | Look-ahead era | `lp_blind_lookahead_experiment.py`, `lp_lookahead_warm.py`, `lp_batch_benchmark.py`, `lp_ids_*`, `lp_portfolio_*` |
 | Full lift | `lp_full_sa2_check.py`, `lp_full_sa2_exact.py`, `lp_group_sparse_dual.py` |
 | Variance and mechanism | `lp_covariance_*.py`, `lp_doubling.py`, `lp_ordering_diagnostic.py`, `lp_lowvar_study.py`, `lp_mechanism.py`, `lp_row_ablation.py`, `lp_row_closure.py`, `lp_ordering_compare.py` (step 40), `lp_ordering_confirm.py` (40b), `lp_anchor_relations.py` (40c), `lp_anchor_ablation.py` (40c (c)), `lp_predictor_confirm.py` (40d) |
-| Multiple solutions (steps 39, 41) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py), [`lp_multi_solution_timed.py`](experiments/lp_multi_solution_timed.py) (41a), [`lp_lifted_support.py`](experiments/lp_lifted_support.py) (41b) |
+| Multiple solutions (steps 39, 41) | [`lp_multi_solution.py`](experiments/lp_multi_solution.py), [`lp_multi_solution_timed.py`](experiments/lp_multi_solution_timed.py) (41a), [`lp_lifted_support.py`](experiments/lp_lifted_support.py) (41b), [`export_count_certificates.py`](experiments/export_count_certificates.py) (42a, format 2) |
 | Inputs | [`data/`](data) (Norvig, Tdoku forum and scaled 16 × 16 boards, 9 × 9 control sample) |
 | Results | [`results/stepNN/`](results): per research-log step: `*.json` summaries, `*.jsonl` incremental per-job records, `*_progress.log`; [`results/audit/`](results/audit) |
 | Proof packages | [`certificates/`](certificates) (tracked examples); `certificates/forum_sample/` (generated, git-ignored) |
