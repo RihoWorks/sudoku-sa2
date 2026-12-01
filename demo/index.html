@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="et">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122626">
-  <title>Sudoku labor</title>
+  <title>Sudoku lab</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="model.js"></script>
@@ -16,79 +16,79 @@
 <body>
   <header class="masthead">
     <div class="shell mast-inner">
-      <a href="index.html" class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6"/><path d="M11 1v30M21 1v30M1 11h30M1 21h30"/><rect x="12" y="12" width="8" height="8" rx="1" class="mark"/></svg> Sudoku labor</a>
-      <nav class="lab-nav" aria-label="Sudoku labor">
-        <a class="guide-link" href="guide.html">Kuidas see töötab?</a>
-        <a class="source-link" href="https://github.com/RihoWorks/sudoku-sa2/blob/main/RESEARCH_LOG.md">Uurimislogi <span aria-hidden="true">↗</span></a>
+      <a href="index.html" class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="6"/><path d="M11 1v30M21 1v30M1 11h30M1 21h30"/><rect x="12" y="12" width="8" height="8" rx="1" class="mark"/></svg> Sudoku lab</a>
+      <nav class="lab-nav" aria-label="Sudoku lab">
+        <a class="guide-link" href="guide.html">How does it work?</a>
+        <a class="source-link" href="https://github.com/RihoWorks/sudoku-sa2/blob/main/RESEARCH_LOG.en.md">Research log <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="shell">
     <section class="intro">
       <div>
-        <h1>Millal lahend<br><em>muutub paratamatuks?</em></h1>
-        <p>Võrdle Sudoku reegleid, lineaarset relaksatsiooni ja SA-2 paarisseoseid samal laual.</p>
+        <h1>When does the solution<br><em>become inevitable?</em></h1>
+        <p>Compare Sudoku rules, the linear relaxation and SA-2 pair relations on the same board.</p>
       </div>
       <div class="case-picker">
-        <label for="case-select">Katseülesanne</label>
+        <label for="case-select">Example board</label>
         <select id="case-select">
-          <option value="sa2">Raske laud · SA-2 tõend</option>
-          <option value="rules-12">49 lahtist lahtrit · baas-LP</option>
-          <option value="rules-1">Reeglitest piisab</option>
-          <option value="custom">Oma 9 × 9 laud</option>
+          <option value="sa2">Hard board · SA-2 certificate</option>
+          <option value="rules-12">49 open cells · base LP</option>
+          <option value="rules-1">Rules are enough</option>
+          <option value="custom">Your own 9 × 9 board</option>
         </select>
-        <a class="geometry-jump" href="#geometry">Vaata relaksatsiooni geomeetriat ↓</a>
+        <a class="geometry-jump" href="#geometry">See the geometry of the relaxation ↓</a>
       </div>
     </section>
     <form class="custom panel" id="custom" hidden>
-      <label for="board-input">Sinu ülesanne</label>
-      <p>81 märki ühel või mitmel real. Tühi lahter on punkt või 0. Oma laual saad võrrelda reegleid ja tagurdusotsingut.</p>
+      <label for="board-input">Your puzzle</label>
+      <p>81 characters on one or more lines. An empty cell is a dot or 0. On your own board you can compare the rules with backtracking search.</p>
       <textarea id="board-input" spellcheck="false" autocomplete="off" rows="3" required></textarea>
-      <button class="primary" type="submit">Rakenda Sudoku reegleid</button>
+      <button class="primary" type="submit">Apply the Sudoku rules</button>
       <p id="input-error" role="alert"></p>
     </form>
 
     <div class="workspace" id="workspace">
       <section class="panel board-panel" aria-labelledby="board-title">
         <div class="panel-head">
-          <div><h2 id="board-title">Kandidaadilaud</h2><p id="board-subtitle"></p></div>
-          <label class="toggle"><input id="show-removals" type="checkbox" checked> Eelmise sammu välistused</label>
+          <div><h2 id="board-title">Candidate board</h2><p id="board-subtitle"></p></div>
+          <label class="toggle"><input id="show-removals" type="checkbox" checked> Eliminations of the previous step</label>
         </div>
         <div class="board-layout">
           <div class="axis axis-columns" aria-hidden="true"></div>
           <div class="axis axis-rows" aria-hidden="true"></div>
-          <div class="board" id="board" role="group" aria-label="Sudoku laud"></div>
+          <div class="board" id="board" role="group" aria-label="Sudoku board"></div>
         </div>
         <div class="legend">
-          <span><i class="swatch given"></i> Etteantud</span>
-          <span><i class="swatch fixed"></i> Määratud</span>
-          <span><i class="swatch removed"></i> Äsja välistatud</span>
-          <span id="anchor-legend" hidden><i class="swatch anchor"></i> Ankur</span>
+          <span><i class="swatch given"></i> Given</span>
+          <span><i class="swatch fixed"></i> Fixed</span>
+          <span><i class="swatch removed"></i> Just eliminated</span>
+          <span id="anchor-legend" hidden><i class="swatch anchor"></i> Anchor</span>
         </div>
         <div class="cell-detail" id="cell-detail" aria-live="polite"></div>
       </section>
 
       <section class="panel stages-panel" aria-labelledby="stages-title">
         <div class="panel-head">
-          <div><h2 id="stages-title">Meetodite võrdlus</h2><p>Kandidaatide arv igas etapis</p></div>
+          <div><h2 id="stages-title">Methods compared</h2><p>Number of candidates at each stage</p></div>
         </div>
-        <div id="stages" class="stages" aria-label="Vali katse etapp"></div>
+        <div id="stages" class="stages" aria-label="Choose a stage"></div>
         <div class="stage-info">
           <p id="stage-origin" class="origin"></p>
           <h3 id="stage-name"></h3>
           <p id="stage-description"></p>
           <dl class="metrics">
-            <div><dt>Lahtist lahtrit</dt><dd id="metric-open"></dd></div>
-            <div><dt>Kandidaati</dt><dd id="metric-total"></dd></div>
-            <div><dt>Äsja välistatud</dt><dd id="metric-drop"></dd></div>
+            <div><dt>Open cells</dt><dd id="metric-open"></dd></div>
+            <div><dt>Candidates</dt><dd id="metric-total"></dd></div>
+            <div><dt>Just eliminated</dt><dd id="metric-drop"></dd></div>
           </dl>
         </div>
         <div class="stage-nav">
-          <button type="button" class="quiet" id="prev">← Eelmine</button>
-          <button type="button" class="primary" id="next">Järgmine →</button>
+          <button type="button" class="quiet" id="prev">← Previous</button>
+          <button type="button" class="primary" id="next">Next →</button>
         </div>
         <div class="search">
-          <button class="quiet" id="search" type="button">Võrdle tagurdusotsinguga</button>
+          <button class="quiet" id="search" type="button">Compare with backtracking</button>
           <p id="search-result" aria-live="polite"></p>
         </div>
       </section>
@@ -96,60 +96,60 @@
 
     <section class="panel geometry-panel" id="geometry" aria-labelledby="geometry-title">
       <div class="panel-head geometry-head">
-        <div><h2 id="geometry-title">Relaksatsiooni geomeetria</h2>
-        <p>Sama kandidaadiruumi projektsioon eri ankruringides. 0 ankrut tähistab baas-LP-d pärast eelastet. <a href="guide.html#graafik">Kuidas graafikut lugeda?</a></p></div>
+        <div><h2 id="geometry-title">Geometry of the relaxation</h2>
+        <p>The same projection of the candidate space at different anchor rounds. 0 anchors is the base LP after preprocessing. <a href="guide.html#graafik">How to read the chart</a></p></div>
         <div>
-          <label for="geometry-case">Geomeetria katseülesanne</label>
+          <label for="geometry-case">Geometry example</label>
           <select id="geometry-case">
-            <option value="single">Üks lahend · Tdoku #1</option>
-            <option value="triangle">Kolm lahendit · Tdoku #187−64</option>
+            <option value="single">One solution · Tdoku #1</option>
+            <option value="triangle">Three solutions · Tdoku #187−64</option>
           </select>
         </div>
       </div>
       <div class="geometry-toolbar">
-        <button class="quiet" type="button" id="geometry-play" aria-label="Esita mõõdetud ankrusammud">▶ Esita</button>
-        <label for="geometry-stage">Ankruring <output id="geometry-count" for="geometry-stage"></output></label>
+        <button class="quiet" type="button" id="geometry-play" aria-label="Play the measured anchor steps">▶ Play</button>
+        <label for="geometry-stage">Anchor round <output id="geometry-count" for="geometry-stage"></output></label>
         <input id="geometry-stage" type="range" min="0" max="3" value="0" step="1">
-        <div id="geometry-steps" class="rounds" aria-label="Vali ankruring"></div>
+        <div id="geometry-steps" class="rounds" aria-label="Choose an anchor round"></div>
       </div>
       <div class="geometry-chart">
         <canvas id="geometry-canvas" role="img"></canvas>
       </div>
       <div class="geometry-options">
-        <label class="toggle"><input id="geometry-overlay" type="checkbox" checked> Võrdle piirjooni</label>
-        <label class="toggle"><input id="geometry-samples" type="checkbox" checked> LP-punktid</label>
-        <label class="toggle"><input id="geometry-outer" type="checkbox" checked> Välispiir</label>
+        <label class="toggle"><input id="geometry-overlay" type="checkbox" checked> Compare outlines</label>
+        <label class="toggle"><input id="geometry-samples" type="checkbox" checked> LP points</label>
+        <label class="toggle"><input id="geometry-outer" type="checkbox" checked> Outer bound</label>
       </div>
       <p class="geometry-result" id="geometry-result" aria-live="polite"></p>
-      <p class="note">S tähistab Sudoku lahendit. Pidev joon näitab leitud punktide kumerat katet, katkendjoon arvutuslikku välispiiri.</p>
+      <p class="note">S marks a Sudoku solution. The solid line is the convex hull of the points found, the dashed line the computed outer bound.</p>
       <p class="note" id="geometry-method"></p>
       <p class="note geometry-downloads">
-        <a href="geometry-points.npz" download>Laadi alla kandidaatruumi punktid (.npz)</a>
-        <a id="geometry-proof" href="../certificates/adaptive_certificate.json">Lõppetapi tõend ↗</a>
+        <a href="geometry-points.npz" download>Download the candidate-space points (.npz)</a>
+        <a id="geometry-proof" href="../certificates/adaptive_certificate.json">Certificate of the final stage ↗</a>
       </p>
     </section>
 
     <section class="panel proof-panel" id="proof" aria-labelledby="proof-title" hidden>
       <div class="panel-head">
-        <div><h2 id="proof-title">Kui suur mudel tõendiks kulus?</h2>
-        <p>Vali ankruring ja vaata selle kandidaate laual. Iga ankur seob ühe kandidaadi teda sisaldavate korrutisterminitega.</p></div>
-        <a href="../certificates/adaptive_certificate.json" class="artifact-link">Sertifikaat ↗</a>
+        <div><h2 id="proof-title">How large a model did the proof need?</h2>
+        <p>Choose an anchor round and see its candidates on the board. Each anchor ties one candidate to the product terms that contain it.</p></div>
+        <a href="../certificates/adaptive_certificate.json" class="artifact-link">Certificate ↗</a>
       </div>
-      <p class="note proof-guide"><a href="guide.html#duaal">Mida duaaltõend tõestab?</a></p>
+      <p class="note proof-guide"><a href="guide.html#duaal">What does the dual certificate prove?</a></p>
       <div class="proof-layout">
         <div>
           <div class="foot-head">
-            <h3>Mudelite suurus</h3>
-            <div class="rounds" role="group" aria-label="Mõõdik">
-              <button type="button" id="pairs-metric" aria-pressed="true">Paarismuutujad</button>
-              <button type="button" id="rows-metric" aria-pressed="false">Võrrandid</button>
+            <h3>Model size</h3>
+            <div class="rounds" role="group" aria-label="Measure">
+              <button type="button" id="pairs-metric" aria-pressed="true">Pair variables</button>
+              <button type="button" id="rows-metric" aria-pressed="false">Equations</button>
             </div>
           </div>
           <div id="footprint"></div>
           <p class="note" id="footnote"></p>
         </div>
         <div>
-          <h3>Ankrute lisamine</h3>
+          <h3>Adding anchors</h3>
           <div id="rounds" class="rounds"></div>
           <p id="round-info" class="round-info"></p>
           <div id="anchor-list" class="anchors"></div>
@@ -158,16 +158,16 @@
     </section>
     <section class="panel network-panel" id="network" aria-labelledby="network-title" hidden>
       <div class="panel-head">
-        <div><h2 id="network-title">SA-2 seosegraaf</h2>
-        <p>Vali ankur ja üks Sudoku rühm. Iga haru on selle võrrandi paarismuutuja.</p></div>
+        <div><h2 id="network-title">SA-2 relation graph</h2>
+        <p>Choose an anchor and one Sudoku group. Each branch is a pair variable of that equation.</p></div>
       </div>
-      <p class="note" id="network-empty" hidden>Vali vähemalt 8 ankruga ring, et näha korrutisvõrrandeid.</p>
+      <p class="note" id="network-empty" hidden>Choose a round with at least 8 anchors to see product equations.</p>
       <div class="network-layout" id="network-content">
         <div class="network-controls">
-          <label for="network-anchor">Ankur</label>
+          <label for="network-anchor">Anchor</label>
           <select id="network-anchor"></select>
-          <label class="toggle"><input id="network-support" type="checkbox" checked> Ainult duaali toes</label>
-          <label for="network-group">Sudoku rühm</label>
+          <label class="toggle"><input id="network-support" type="checkbox" checked> Only in the dual support</label>
+          <label for="network-group">Sudoku group</label>
           <select id="network-group"></select>
           <div class="network-meta" id="network-meta" aria-live="polite"></div>
         </div>
@@ -177,7 +177,7 @@
         </figure>
       </div>
     </section>
-    <footer><span id="sources"></span><span>9 × 9 Sudoku · katsete arhiiv</span></footer>
+    <footer><span id="sources"></span><span>9 × 9 Sudoku · experiment archive</span></footer>
   </main>
 </body>
 </html>

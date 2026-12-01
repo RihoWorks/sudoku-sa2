@@ -217,13 +217,13 @@ def build(path, steps, samples, angles, all_points, workers):
     samples_by_step = {steps[-1]: vectors}
     if len(vectors) > 1:
         fit = vectors
-        axis_name = "PCA lahendite afiinses tasandis"
+        axis_name = "PCA in the affine plane of the solutions"
     else:
         for step in (0, 8, 16):
             _, _, sample = solve_round((rows, keys, anchors, step, objectives))
             samples_by_step[step] = sample
         fit = np.vstack(list(samples_by_step.values()))
-        axis_name = "Ühine PCA juhuslike LP-sihtide punktidest"
+        axis_name = "Common PCA of the points from random LP objectives"
     _, _, axes = np.linalg.svd(fit-fit.mean(axis=0), full_matrices=False)
     axes = axes[:2]
     axes *= np.sign(axes[np.arange(2), np.abs(axes).argmax(axis=1)])[:, None]

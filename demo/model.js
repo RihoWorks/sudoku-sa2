@@ -27,7 +27,7 @@ globalThis.SudokuModel = (() => {
 
     function normalize(text) {
         const cleaned = text.replace(/\s/g, "").replace(/0/g, ".");
-        if (!/^[.1-9]{81}$/.test(cleaned)) throw new Error("Sisesta 81 märki. Tühi lahter on punkt või 0.");
+        if (!/^[.1-9]{81}$/.test(cleaned)) throw new Error("Enter 81 characters. An empty cell is a dot or 0.");
         return cleaned;
     }
 
@@ -120,9 +120,9 @@ globalThis.SudokuModel = (() => {
     function trace(givens) {
         const raw = initial(givens);
         const simple = raw.slice();
-        if (!singles(simple)) throw new Error("Üksikkandidaatide reeglid leidsid vastuolu.");
+        if (!singles(simple)) throw new Error("The single-candidate rules found a contradiction.");
         const strong = simple.slice();
-        if (!stronger(strong)) throw new Error("Tugevamad reeglid leidsid vastuolu.");
+        if (!stronger(strong)) throw new Error("The stronger rules found a contradiction.");
         return [raw, simple, strong];
     }
 
@@ -143,7 +143,7 @@ globalThis.SudokuModel = (() => {
             ? entry.strongDomains.map(list => list.reduce((mask, d) => mask | digitBit(d), 0))
             : removeLabels(simple, entry.ruleRemoved);
         if (stats(strong).open !== entry.expectedStrong || strong.some((mask, i) => mask !== expected[i])) {
-            throw new Error("Brauseri propagatsioon erineb arhiivi tulemusest.");
+            throw new Error("Browser propagation differs from the archived result.");
         }
         if (!entry.proof) return [...domains, removeLabels(strong, entry.baseZeros)];
         const conditioned = strong.slice();
@@ -151,7 +151,7 @@ globalThis.SudokuModel = (() => {
             conditioned[cell] &= ~digitBit(digit);
         }
         const activeTotal = conditioned.reduce((total, mask) => total + (size[mask] > 1 ? size[mask] : 0), 0);
-        if (activeTotal !== entry.conditionedCount) throw new Error("LP eelaste erineb sertifikaadist.");
+        if (activeTotal !== entry.conditionedCount) throw new Error("LP preprocessing differs from the certificate.");
         return [...domains, conditioned, initial(entry.solution)];
     }
 

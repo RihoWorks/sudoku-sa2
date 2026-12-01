@@ -5,7 +5,7 @@
     const canvas = get("geometry-canvas");
     const ctx = canvas.getContext("2d");
     const palette = ["#718791", "#4378b3", "#8554a9", "#13805e"];
-    const number = new Intl.NumberFormat("et-EE", {maximumFractionDigits: 2});
+    const number = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
     const tableStates = new Map(SUDOKU_GEOMETRY.cases.map(item => [item.id, item]));
     let study;
     let index;
@@ -123,26 +123,26 @@
         index = i;
         const stage = study.stages[i];
         get("geometry-stage").value = i;
-        get("geometry-stage").setAttribute("aria-valuetext", `${stage.anchors} ankrut`);
-        get("geometry-count").value = `${stage.anchors} ankrut`;
+        get("geometry-stage").setAttribute("aria-valuetext", `${stage.anchors} anchors`);
+        get("geometry-count").value = `${stage.anchors} anchors`;
         [...get("geometry-steps").children].forEach(button => {
             button.setAttribute("aria-pressed", String(Number(button.dataset.stage) === i));
         });
         const [inner, outer] = stage.area;
         const description = isExact(stage)
-            ? study.solutions.length === 1 ? "Täpselt üks punkt" : "Täpne lahendite kumer kate"
-            : `Pindala ${number.format(inner)}–${number.format(outer)}`;
+            ? study.solutions.length === 1 ? "Exactly one point" : "Exactly the convex hull of the solutions"
+            : `Area ${number.format(inner)}–${number.format(outer)}`;
         const jumpText = study.id === "single" && stage.anchors === jump.firstExact
-            ? " · esimene tõendatud punkt selles ankrujärjekorras" : "";
+            ? " · first proved point in this anchor order" : "";
         const provenance = stage.directDirections === undefined ? ""
-            : ` · ${stage.directDirections} uut suunaoptimumi`;
+            : ` · ${stage.directDirections} new direction optima`;
         const bracketed = stage.bracketedDirections
-            ? ` · ${stage.bracketedDirections} suunal vahemik` : "";
-        get("geometry-result").textContent = `${description}${jumpText} · ${number.format(stage.rows)} võrrandit · ${number.format(stage.pairs)} paarismuutujat${provenance}${bracketed}`;
+            ? ` · ${stage.bracketedDirections} directions bracketed` : "";
+        get("geometry-result").textContent = `${description}${jumpText} · ${number.format(stage.rows)} equations · ${number.format(stage.pairs)} pair variables${provenance}${bracketed}`;
         const proof = get("geometry-proof");
         proof.href = study.id === "triangle" ? "triangle-proof.zip" : "../certificates/" + jump.certificate;
-        proof.textContent = study.id === "triangle" ? "Lõppetapi tõend ↗" : `${jump.firstExact} ankru tõend ↗`;
-        canvas.setAttribute("aria-label", `${stage.anchors} ankrut. ${description}. ${study.solutions.length} Sudoku lahendit.`);
+        proof.textContent = study.id === "triangle" ? "Certificate of the final stage ↗" : `Certificate at ${jump.firstExact} anchors ↗`;
+        canvas.setAttribute("aria-label", `${stage.anchors} anchors. ${description}. ${study.solutions.length} Sudoku solutions.`);
         render();
     }
 
@@ -158,7 +158,7 @@
             button.type = "button";
             button.textContent = stage.anchors;
             button.dataset.stage = i;
-            button.setAttribute("aria-label", `${stage.anchors} ankrut`);
+            button.setAttribute("aria-label", `${stage.anchors} anchors`);
             button.style.setProperty("--round-color", colorFor(i, study.stages.length));
             button.addEventListener("click", () => {
                 stopPlayback();
@@ -168,11 +168,11 @@
         });
         get("geometry-steps").replaceChildren(...labels);
         get("geometry-stage").max = study.stages.length - 1;
-        const resolution = study.stages.length > 4 ? "Liugur liigub ühe ankru kaupa. Võrdluses on alg- ja eelmine ring. "
-            : "Liugur liigub mõõdetud ankruringide kaupa. ";
+        const resolution = study.stages.length > 4 ? "The slider moves one anchor at a time. The first and the previous round are shown for comparison. "
+            : "The slider moves between the measured anchor rounds. ";
         const reuse = study.id === "triangle"
-            ? " Võrdse suunapiiriga vaheastmetel kasutame rangema ringi teostatavat punkti." : "";
-        get("geometry-method").textContent = resolution + `${study.axisName}. Teljed ja mõõtkava püsivad kõigis ringides. Vaheetappides on seesmised katted ja ${SUDOKU_GEOMETRY.angles} LP suunast saadud välispiirid numbrilised.${reuse} Lõppkuju on tõendatud. Projektsioon võib muutusi varjata.`;
+            ? " Between rounds with equal direction bounds, the feasible point of the tighter round is reused." : "";
+        get("geometry-method").textContent = resolution + `${study.axisName}. The axes and the scale are the same in every round. At intermediate rounds the inner hulls and the outer bounds from ${SUDOKU_GEOMETRY.angles} LP directions are numerical.${reuse} The final shape is proved. A projection can hide changes.`;
         chooseStage(0);
     }
 
@@ -180,8 +180,8 @@
         clearInterval(playing);
         playing = null;
         const button = get("geometry-play");
-        button.textContent = "▶ Esita";
-        button.setAttribute("aria-label", "Esita mõõdetud ankrusammud");
+        button.textContent = "▶ Play";
+        button.setAttribute("aria-label", "Play the measured anchor steps");
     }
 
     get("geometry-play").addEventListener("click", () => {
@@ -192,8 +192,8 @@
         const last = study.stages.length - 1;
         if (index === last) chooseStage(0);
         const button = get("geometry-play");
-        button.textContent = "Ⅱ Paus";
-        button.setAttribute("aria-label", "Peata esitus");
+        button.textContent = "Ⅱ Pause";
+        button.setAttribute("aria-label", "Pause playback");
         playing = setInterval(() => {
             chooseStage(index + 1);
             if (index === last) stopPlayback();

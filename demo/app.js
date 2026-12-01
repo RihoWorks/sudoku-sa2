@@ -17,21 +17,21 @@
         button.addEventListener("click", handler);
         return button;
     };
-    const number = new Intl.NumberFormat("et-EE");
-    const local = i => `r${Math.floor(i / 9) + 1}v${i % 9 + 1}`;
+    const number = new Intl.NumberFormat("en-US");
+    const local = i => `r${Math.floor(i / 9) + 1}c${i % 9 + 1}`;
     const anchorLabel = a => `r${Math.floor(a.cell / 9) + 1}c${a.cell % 9 + 1}=${a.digit}`;
     const stageSpec = {
-        start: ["Etteantud", "Sisend", "Tühjal lahtril on algul kõik üheksa kandidaati. Etteantud number fikseerib ühe kandidaadi."],
-        singles: ["Üksikkandidaadid", "Arvutatud brauseris", "Kui lahtris on üks kandidaat või numbril on üks võimalik koht reas, veerus või plokis, määrab see lahtri väärtuse."],
-        strong: ["Tugevad reeglid", "Arvutatud brauseris", "Lukustunud kandidaadid seovad plokke ridade ja veergudega. Täissobitused kontrollivad, kas igale numbrile leidub samas üksuses korraga eri koht."],
-        base: ["Baas-LP", "Arhiivist · numbriline LP", "Iga kandidaat saab kaalu vahemikus 0–1. Iga lahtri ja numbrirühma kaalude summa peab olema 1. Nullise ülempiiriga kandidaadid eemaldatakse."],
-        conditioned: ["Baas-LP tingimusega", "Arhiivist · täpne tõend", "Iga märgitud kandidaadi puhul tõestab LP, et tema kaal jääb alla ühe. Sudoku lahendis peab kaal olema 0 või 1, seega saab kandidaadi eemaldada."],
-        sa2: ["Adaptiivne SA-2", "Arhiivist · täpne tõend", "Ankrud lisavad valitud kandidaatide korrutised. Täpne duaaltõend sunnib kõigi valede kandidaatide kaalu nulliks."],
+        start: ["Givens", "Input", "An empty cell starts with all nine candidates. A given digit fixes one candidate."],
+        singles: ["Single candidates", "Computed in the browser", "If a cell has one candidate, or a digit has one possible place in a row, column or box, that fixes the cell."],
+        strong: ["Strong rules", "Computed in the browser", "Locked candidates tie boxes to rows and columns. Complete matchings check that every digit can get its own place in a unit at the same time."],
+        base: ["Base LP", "From the archive · numerical LP", "Every candidate gets a weight between 0 and 1. The weights of every cell and digit group must sum to 1. Candidates whose upper bound is zero are removed."],
+        conditioned: ["Base LP, conditioned", "From the archive · exact certificate", "For each marked candidate the LP proves that its weight stays below one. In a Sudoku solution a weight is 0 or 1, so the candidate can be removed."],
+        sa2: ["Adaptive SA-2", "From the archive · exact certificate", "Anchors add the products of chosen candidates. An exact dual certificate forces the weight of every wrong candidate to zero."],
     };
     const sourceNames = {
-        step03: "Lähtekatse", step04: "Reeglite võrdlus", step08: "LP eelaste",
-        "lp_adaptive_full.json": "Täismudel", "lp_adaptive_blind.json": "Adaptiivsed ringid",
-        "lp_adaptive_verified_blind.json": "Duaali tugi", certificates: "Sertifikaat",
+        step03: "Source experiment", step04: "Rule comparison", step08: "LP preprocessing",
+        "lp_adaptive_full.json": "Full model", "lp_adaptive_blind.json": "Adaptive rounds",
+        "lp_adaptive_verified_blind.json": "Dual support", certificates: "Certificate",
     };
     let active;
     let levels;
@@ -52,7 +52,7 @@
     }
 
     function cellName(i) {
-        return `Rida ${Math.floor(i / 9) + 1}, veerg ${i % 9 + 1}`;
+        return `Row ${Math.floor(i / 9) + 1}, column ${i % 9 + 1}`;
     }
 
     function chooseCell(i, focus = false) {
@@ -78,7 +78,7 @@
             const cell = action(undefined, "cell", () => chooseCell(i, true));
             cell.tabIndex = i === selected ? 0 : -1;
             cell.setAttribute("aria-pressed", String(i === selected));
-            cell.setAttribute("aria-label", `${cellName(i)}. ${given ? "Etteantud " : "Kandidaadid "}${values.join(", ")}`);
+            cell.setAttribute("aria-label", `${cellName(i)}. ${given ? "Given " : "Candidates "}${values.join(", ")}`);
             cell.classList.toggle("given", given);
             cell.classList.toggle("fixed", fixed && !given);
             cell.classList.toggle("near", related.has(i));
@@ -101,10 +101,10 @@
         const candidates = model.digitsOf(now[selected]).join(", ");
         const removed = model.digitsOf(before[selected] & ~now[selected]);
         const anchors = visibleAnchors().filter(a => a.cell === selected);
-        const detail = `Kandidaadid ${candidates} · ${removed.length ? "välistati " + removed.join(", ") : "selles etapis välistusi pole"}`;
+        const detail = `Candidates ${candidates} · ${removed.length ? "eliminated " + removed.join(", ") : "no eliminations at this stage"}`;
         const anchorInfo = selectedAnchor
-            ? `Ankur ${selectedAnchor.digit} · ${selectedAnchor.rows} tema võrrandil on tõendis nullist erinev kordaja`
-            : anchors.length ? `Ankrud valitud ringis ${anchors.map(a => a.digit).join(", ")}` : "";
+            ? `Anchor ${selectedAnchor.digit} · ${selectedAnchor.rows} of its equations have a non-zero multiplier in the certificate`
+            : anchors.length ? `Anchors in the chosen round ${anchors.map(a => a.digit).join(", ")}` : "";
         get("cell-detail").replaceChildren(elt("strong", cellName(selected)), elt("span", detail),
             ...(anchorInfo ? [elt("span", anchorInfo)] : []));
     }
@@ -125,7 +125,7 @@
         write("stage-name", title);
         write("stage-origin", origin);
         write("stage-description", description);
-        write("board-subtitle", `${title} · vali lahter üksikasjadeks`);
+        write("board-subtitle", `${title} · choose a cell for details`);
         write("metric-open", stats[i].open);
         write("metric-total", stats[i].total);
         write("metric-drop", i ? stats[i - 1].total - stats[i].total : "—");
@@ -155,7 +155,7 @@
         selectedAnchor = null;
         const round = active.proof.rounds[i];
         [...get("rounds").children].forEach((btn, j) => btn.setAttribute("aria-pressed", String(i === j)));
-        write("round-info", `${number.format(round.rows)} võrrandit · ${number.format(round.pair_variables)} paarismuutujat`);
+        write("round-info", `${number.format(round.rows)} equations · ${number.format(round.pair_variables)} pair variables`);
         drawAnchorList();
         drawBoard();
         drawNetwork(networkAnchor);
@@ -163,9 +163,9 @@
     }
 
     function groupName(group) {
-        if (group < 81) return local(group) + " · lahter";
-        const family = ["Rida", "Veerg", "Plokk"][Math.floor(group / 81) - 1];
-        return `${family} ${Math.floor(group % 81 / 9) + 1} · number ${group % 9 + 1}`;
+        if (group < 81) return local(group) + " · cell";
+        const family = ["Row", "Column", "Box"][Math.floor(group / 81) - 1];
+        return `${family} ${Math.floor(group % 81 / 9) + 1} · digit ${group % 9 + 1}`;
     }
 
     function drawNetwork(preferred) {
@@ -194,7 +194,7 @@
         const old = select.value;
         const equations = networkAnchor.equations.filter(row => !supportOnly || row[2] !== "0");
         const groups = new Map();
-        const names = ["Lahtrid", "Reas olevad numbrid", "Veerus olevad numbrid", "Plokis olevad numbrid"];
+        const names = ["Cells", "Digits in a row", "Digits in a column", "Digits in a box"];
         for (const [id, group, dual, terms] of equations) {
             const family = Math.floor(group / 81);
             if (!groups.has(family)) {
@@ -202,7 +202,7 @@
                 list.label = names[family];
                 groups.set(family, list);
             }
-            const option = elt("option", `${groupName(group)} · ${terms.length} paari`);
+            const option = elt("option", `${groupName(group)} · ${terms.length} pairs`);
             option.value = String(id);
             groups.get(family).append(option);
         }
@@ -225,17 +225,17 @@
         const row = a.equations.find(eq => String(eq[0]) === get("network-group").value);
         if (!row) {
             root.replaceChildren();
-            write("network-meta", "Selle ankru ükski võrrand ei kuulu duaali toesse.");
-            write("network-caption", "Kõigi mudeli võrrandite vaatamiseks lülita filter välja.");
+            write("network-meta", "None of this anchor's equations is in the dual support.");
+            write("network-caption", "Switch the filter off to see every equation of the model.");
             return;
         }
         const [id, group, dual, terms] = row;
         const meta = get("network-meta");
-        meta.replaceChildren(elt("strong", `Maatriksi rida ${id}`), elt("span", `Duaalkordaja ${dual}`));
+        meta.replaceChildren(elt("strong", `Matrix row ${id}`), elt("span", `Dual multiplier ${dual}`));
         const graph = elt("div", undefined, "equation-graph");
         const label = `${local(a.cell)}=${a.digit}`;
         const anchor = action(undefined, "graph-node graph-anchor", () => goToCandidate(a.cell));
-        anchor.append(elt("small", "Ankur"), elt("strong", label));
+        anchor.append(elt("small", "Anchor"), elt("strong", label));
         const edges = elt("div", undefined, "graph-terms");
         const candidates = active.proof.candidates;
         for (const i of terms) {
@@ -243,29 +243,29 @@
             const candidate = `${local(cell)}=${digit}`;
             const branch = elt("div", undefined, "graph-branch");
             const term = action(undefined, "graph-node graph-term", () => goToCandidate(cell));
-            term.append(elt("small", "Kandidaat"), elt("strong", candidate));
-            term.setAttribute("aria-label", `Paar ${label} ja ${candidate}. Ava kandidaat laual.`);
+            term.append(elt("small", "Candidate"), elt("strong", candidate));
+            term.setAttribute("aria-label", `Pair ${label} and ${candidate}. Show the candidate on the board.`);
             branch.append(term);
             edges.append(branch);
         }
         if (!terms.length) {
             const branch = elt("div", undefined, "graph-branch");
-            branch.append(elt("span", "Ühilduvaid kandidaate pole", "graph-node graph-term"));
+            branch.append(elt("span", "No compatible candidates", "graph-node graph-term"));
             edges.append(branch);
         }
         graph.append(anchor, edges);
-        root.replaceChildren(elt("p", `${groupName(group)} · ${terms.length} paarismuutujat`, "graph-group"), graph);
+        root.replaceChildren(elt("p", `${groupName(group)} · ${terms.length} pair variables`, "graph-group"), graph);
         write("network-caption", terms.length
-            ? "Paarismuutujate summa võrdub ankru kaaluga. Kui ankur on tõene, peab selles rühmas leiduma temaga ühilduv valik."
-            : "Paarismuutujate summa on 0, seega sunnib see võrrand ankru kaalu nulliks.");
+            ? "The pair variables sum to the weight of the anchor. If the anchor is true, this group must contain a choice compatible with it."
+            : "The pair variables sum to 0, so this equation forces the weight of the anchor to zero.");
     }
 
     function drawFootprint(showRows) {
         const p = active.proof;
         const [full, adaptive, support] = showRows ? [p.fullRows, p.adaptiveRows, p.dualRows]
             : [p.fullPairs, p.adaptivePairs, p.supportPairs];
-        const rows = [["Täis-SA-2", full, "full"], ["Adaptiivne mudel", adaptive, "adapt"],
-            ["Duaali toes", support, "support"]];
+        const rows = [["Full SA-2", full, "full"], ["Adaptive model", adaptive, "adapt"],
+            ["In the dual support", support, "support"]];
         get("footprint").replaceChildren(...rows.map(([label, total, kind]) => {
             const line = elt("div", undefined, "foot-row");
             line.append(elt("span", label), bar(total, full, kind), elt("span", number.format(total), "count"));
@@ -273,8 +273,8 @@
         }));
         get("pairs-metric").setAttribute("aria-pressed", String(!showRows));
         get("rows-metric").setAttribute("aria-pressed", String(showRows));
-        write("footnote", showRows ? "Duaali toes loetakse nullist erineva kordajaga võrrandid."
-            : "Duaali toes loetakse paarismuutujad, mida puudutab vähemalt üks nullist erineva kordajaga võrrand.");
+        write("footnote", showRows ? "The dual support counts the equations with a non-zero multiplier."
+            : "The dual support counts the pair variables touched by at least one equation with a non-zero multiplier.");
     }
 
     function drawProof() {
@@ -287,7 +287,7 @@
         const p = active.proof;
         drawFootprint(false);
         get("rounds").replaceChildren(...p.rounds.map((r, i) =>
-            action(`${r.anchors} ankrut`, "", () => selectRound(i, true))));
+            action(`${r.anchors} anchors`, "", () => selectRound(i, true))));
         selectRound(p.rounds.length - 1);
     }
 
@@ -310,7 +310,7 @@
         }));
         const links = (entry.sources ?? []).map(path => {
             const key = path.split("/").find(fragment => sourceNames[fragment]);
-            const link = elt("a", sourceNames[key] || "Katseandmed");
+            const link = elt("a", sourceNames[key] || "Experiment data");
             link.href = "../" + path;
             return link;
         });
@@ -347,13 +347,13 @@
         const token = ++runId;
         const givens = active.givens;
         get("search").disabled = true;
-        write("search-result", "Arvutan…");
+        write("search-result", "Computing…");
         setTimeout(() => {
             if (token !== runId) return;
             const {found, nodes, capped} = model.countSolutions(givens);
-            const message = found === 2 ? "Leiti vähemalt kaks lahendit"
-                : capped ? `Otsingupiir, leitud lahendeid ${found}` : found === 1 ? "Täpselt üks lahend" : "Lahend puudub";
-            write("search-result", `${message} · ${number.format(nodes)} otsingusõlme`);
+            const message = found === 2 ? "At least two solutions found"
+                : capped ? `Search limit reached, ${found} solutions found` : found === 1 ? "Exactly one solution" : "No solution";
+            write("search-result", `${message} · ${number.format(nodes)} search nodes`);
             get("search").disabled = false;
         }, 25);
     });
