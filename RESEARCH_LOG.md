@@ -3985,3 +3985,83 @@ Otsustusreegel:
 $env:PYTHONPATH = ".deps;."
 python experiments/lp_anchor_relations.py
 ```
+
+## 2026-12-01 · 40c (c) · Ankrute ablatsioon: kui palju 64 ankrust tõend tegelikult vajab?
+
+**Hüpotees.** Kasutaja punkt 2 Kryptose K2 katsest: seal oli neljas ankur teiste kaudu algebraliselt taastatav. Kas `lowvar_mid` 64 ankru tõenditest saab ankruid eemaldada ilma tõendit kaotamata ja kas eemaldatavad ankrud on just sammu 40c seotud paaride liikmed? Eelregistreering on commit'is `cb8fb05` ([kood](experiments/lp_anchor_ablation.py)), veaparandus commit'is `39c2c11` (vt allpool).
+
+- **H1:** eemaldatud ankrute mediaan on ≥ 8.
+- **H1b** (lisatud pärast suitsutesti, mis eemaldas 40, enne valimi tulemusi): alles jäänud hulga mediaan on ≤ 32.
+- **H2:** seotud ja sidumata ankrute eemaldamise määr erineb (kahepoolne märgitest, p < 0,05), suund raporteeritakse.
+- **H3:** iga lõplik hulk saab kontrollitud täpse tõendi.
+
+Otsustusreegel: H1 → ankrueelarves on varu ja järgmised sammud vaatavad, mis on alles jäänud hulgal ühist. H2 seotud ankrute kasuks → K2 pilt kehtib ja paaride vahelejätmisega järjestus väärib eraldi eelregistreeritud katset. H2 vastupidi → seotud ankrud kannavad tõendit.
+
+**Metoodika.**
+
+- **Andmed:** sammude 40 ja 40b lauad, mille `lowvar_mid` tõestas 64 ankruga (20 + 24 = 44). Eeltöötlus, baaspunktid ja järjestus arvutati uuesti ning salvestatud diagnostika pidi taastuma.
+- **Ablatsioon:** algul 64 esimest ankrut. Kontroll on sammude 34–40 ühesus-LP: väärkaal ≤ \(10^{-6}\). Ankruid prooviti eemaldada pöördjärjekorras (64. ankur esimesena) üks kord läbi. Kui kontroll kehtis ka ilma ankruta, jäeti see välja. Tulemus on minimaalne ainult selle järjekorra suhtes, mitte tõeline miinimum.
+- **Tõend:** lõplik hulk tõestati sammu 40 `prove()`-ga täpselt ja kontrolliti standardteegi kontrollijaga.
+- **Seotud ankur:** ankur, mille sammu 40c klassis on veel mõni algse 64 hulga ankur.
+- **Jooks:** 5 töötajat, muud ei jooksnud.
+- **Viga ja parandus:** esimeses jooksus katkesid 15 sammu 40 lauda kohe taastamiskontrolli tõttu. Põhjus: `job()` muutis lõpliku tõendi jaoks `step40.SIZES` väärtust ja sama töötaja järgmise sammu 40 laua diagnostika arvutati vale suurustega. Kontroll töötas õigesti, ükski laud ei läinud valesti läbi. Parandus (`39c2c11`) taastab iga töö alguses `SIZES = (64, 96, 128)`. Jätkamisloogika jooksutas uuesti ainult need 15 lauda. Analüüs ei muutunud.
+- **Suitsutest:** valimist väljas, sammu 34 real 1814: 64-st jäi alles 24, kõik 4 seotud paari eemaldati, täpne tõend kontrolliti.
+
+### Tulemused
+
+[Tulemused](results/step40/lp_anchor_ablation.json) · [Edenemine](results/step40/lp_anchor_ablation_progress.log)
+
+- **Valim:** 44/44 lauda, vigu 0, kontrolli-LP vigu 0. Kontrolli mediaanaeg oli 2,6 s, laua kohta 2–14 min.
+- **H3 leidis kinnitust:** iga lõpliku hulga täpne tõend kontrolliti.
+- **H1 leidis kinnitust:** eemaldati mediaanina 19,5 ankrut (vahemik 6–51).
+- **H1b lükati ümber:** alles jäi mediaanina 44,5 ankrut. Jaotus on kahetipuline: 11 laual piisas 13–25 ankrust, 22 laual jäi alles 45–58.
+- **H2 leidis kinnitust, seotud ankrute kasuks:**
+  - seotud ankrutest eemaldati keskmiselt 65 %, sidumata ankrutest 37 %;
+  - laudade kaupa oli seotud ankrute määr suurem 34 ja väiksem 7 laual, p = 2,5·10⁻⁵;
+  - kõigi ankrute peale kokku: seotud 69 % (n = 292), sidumata 34 % (n = 2524).
+- **Järjekorra mõju kontroll** (kirjeldav): pöördjärjekord eelistab eemaldada järjestuse lõpust. Seotud ankrute keskmine koht oli 34,2, sidumata ankrutel 31,2. Seotud ankrute eemaldamise määr oli kõrgem igas järjestuse veerandis:
+
+  | Kohad | Seotud | Sidumata |
+  | --- | ---: | ---: |
+  | 0–15 | 0,63 | 0,17 |
+  | 16–31 | 0,55 | 0,21 |
+  | 32–47 | 0,74 | 0,32 |
+  | 48–63 | 0,83 | 0,68 |
+
+- **Paaride kaupa** (215 paari, mille mõlemad liikmed olid algses hulgas): mõlemad eemaldati 118, üks eemaldati 85, kumbagi ei eemaldatud 12 korral.
+- **Eemaldatud vs alles jäänud** (kirjeldav): μ 0,24 vs 0,19, \(C_{ii}\) 0,048 vs 0,043. Kõik 64 ankrut olid kõigil laudadel μ vahemikus [0,1; 0,9].
+- **Uuriv kõrvalvaade** (37 lauda, enne korduse lõppu, eelregistreerimata): alles jäänud ankrute arv langes lokaalsete summaseoste arvuga (Spearman −0,39, p = 0,02) ja järjestuste arvuga, mis laua 64 ankruga tõestasid (−0,48, p = 0,002). Laua suurusega seos puudus. Seda kontrollib samm 40d uutel laudadel.
+
+### Interpretatsioon
+
+- **Ankrueelarves on varu, kuid harva väga suur.** Pooltel laudadel piisab umbes 45 ankrust 64-st. Väike osa laudu tuleb toime 13–25 ankruga. Need on lauad, mida peaaegu kõik järjestused tõestavad.
+- **Seotud ankrud on sagedamini liiased.** See on K2 pildi suund: kui kahe kandidaadi väärtused on lineaarselt seotud, kannab teine ankur vähem uut infot. Pilt pole siiski puhas „üks paarist on tuletatav“: sagedamini eemaldati paari mõlemad liikmed (118 vs 85). Seotud ankrud on seega pigem üldiselt vähem vajalikud, mitte ainult teineteise koopiad.
+- **Vastuolu sammuga 40c näib lahenevat.** Sammus 40c oli tõestatud laudadel rohkem seotud ankruid. Kui seotud ankrud on enamasti liiased ja rikkad kahe kandidaadiga üksuste poolest lauad on kerged, sobivad mõlemad tulemused kokku: seotud ankrud on kerge laua tunnus, mitte tõendi põhjus.
+- **Ulatus:** üks pöördjärjekord, üks järjestus (`lowvar_mid`), üks kogu. Tõeline minimaalne hulk võib olla väiksem.
+
+### Otsused
+
+- Eelregistreeritud reegli järgi:
+  - H1 → järgmised sammud vaatavad, mis on alles jäänud hulgal ühist (seos grupiankrute sammuga 42);
+  - H2 seotud ankrute kasuks → paaride vahelejätmisega järjestus väärib eraldi eelregistreeritud katset. See tühistab sammu 40c otsuse jätta 40d ära. Selle katse nimi on nüüd 40e, sest 40d on juba ennustajate kinnitus.
+- Seotud ankrute eemaldamine üksi ei vabasta palju: keskmiselt 3,2 ankrut 64-st (samm 40c). Suurema võidu annaks alles jäänud hulga struktuuri mõistmine.
+
+### Lahtised küsimused
+
+- Milline on tõeline minimaalne hulk? Kas teine eemaldamisjärjekord (näiteks juhuslik) annab väiksema?
+- Mis on 13–25 ankruga piisavatel hulkadel ühist (paiknemine laual, üksused, rollid sammu 35 mõttes)?
+- Kas paaride vahelejätmisega `lowvar_mid` tõestab 64 ankruga rohkem laudu (40e)?
+
+### Reprodutseeritavus
+
+- **Commit'id:**
+  - `cb8fb05636cd8db2b185fb777b64c7de11ed3172`: eelregistreering ja kood;
+  - `39c2c11c5474cccda81dbb80451103770fbba4ed`: veaparandus (`SIZES` taastamine);
+  - `a08a548b813c6e2daa20b94962d364ae9efcdcf0`: tulemused.
+- **Paketid:** kaust `certificates/forum_sample/step40c/`, Gitist väljas.
+- **Seemned:** sammude 40 ja 40b seemned, uut juhuslikkust ei ole.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_anchor_ablation.py
+```
