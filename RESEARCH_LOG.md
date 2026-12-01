@@ -4397,3 +4397,78 @@ Kui sageli toimub ühese lahendiga laudadel viimane kitsenemine ühe ankru lisam
 ### Reprodutseeritavus
 
 Katse commit b4210ab85f2f45ec91e33efc56063be3c2f4b99f. Käsud python -B demo/build_geometry.py ja python -B demo/certify_geometry_jump.py --verify-only. Kolme lahendiga laua mõõtmisi saab olemasolevatest alusandmetest korrata lipuga --densify-triangle. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS 1.16.0. Juhuarvuseeme 26012026.
+
+## 2026-12-01 · 42a · Lahendite arvu tõendid standardteegi kontrollijale (formaat 2)
+
+### Hüpotees
+
+Eelregistreering on commit'is `ba0d726`. Sammudes 39 ja 41 tõestatud 16 mitme lahendiga laua tõend \(P=\operatorname{conv}(S)\) eksporditakse iseseisvaks paketiks. Laiendatud standardteegi kontrollija järeldab paketist ise, et lahendeid on täpselt \(k\).
+
+- **H1.** Kõik 16 lauda saavad paketi ja kontrollija kinnitab igaühe puhul võrdlusarvu.
+- **H2.** Võltsingukontrollid lükkavad tagasi iga muudetud koopia ja formaadi 1 paketid läbivad kontrolli endiselt.
+- Eelregistreeringu ulatuspiirang: kontrollija toetab ainult simplekskatteid, s.t. afiinselt sõltumatuid lahendeid.
+
+### Metoodika
+
+- **Eksport.** [`export_count_certificates.py`](experiments/export_count_certificates.py) taastab iga laua mudeli: eeltöötlus, `var_low` järjestus ja sama ankrute arv mis tõestuses. Seejärel arvutab see sammu 39 kontrollid `hull_checks`: tugi, afiinsete jääkvõrrandite min ja max ning tahud. Iga kontrolli duaal taastatakse täpselt, esmalt tõstetud toel ja vajaduse korral sisepunkti toel (samm 41b). Viis töötajat, raskemad lauad ees, laua ajapiiranguta.
+- **Kontroll.** `python -I -S verifier/verify_adaptive_certificate.py <pakett>` igal paketil. Kontrollija argument on kirjeldatud failis [ADAPTIVE_CERTIFICATE.md](docs/ADAPTIVE_CERTIFICATE.md):
+  - (a) tugi;
+  - (b) rühmaridade ja kahepoolsete võrduste astak \(|U|-(k-1)\);
+  - (c) iga lahendi jaoks eraldav tahk.
+- **Võltsingud.** `check_verifier_tamper.py` igal formaadi 2 paketil ja ilma argumendita kõigil formaadi 1 pakettidel.
+- Ekspordi ajal jooksis lühikest aega paralleelselt Codexi demomõõtmine (`b4210ab`). See võis seinakellaaegu veidi pikendada, tulemusi mitte.
+
+### Tulemused
+
+**Eksport: 16/16 paketti, lahendite arv võrdub igal laual võrdlusarvuga** ([kokkuvõte](results/step42/count_certificates.json), [edenemislogi](results/step42/count_certificates_progress.log)). Pakettide kogumaht on umbes 162 MB ja need asuvad Gitist väljas kaustas `certificates/forum_sample/count/`.
+
+| Laud | Ankrud | \(k\) | \(\lvert U\rvert\) | Jääkvõrrandid | Kontrollid | Sisepunkti tugi | Eksport | Kontroll |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 343−42 | 192 | 3 | 87 | 0 | 4 | 0 | 4 927 s | kinnitatud, 2,9 s |
+| 257−68 | 192 | 4 | 112 | 0 | 5 | 0 | 5 497 s | kinnitatud, 3,6 s |
+| 101−20 | 128 | 2 | 95 | 0 | 3 | 0 | 491 s | kinnitatud, 1,7 s |
+| 371−28 | 192 | 5 | 88 | 0 | 6 | 0 | 6 971 s | kinnitatud, 4,1 s |
+| 343−68 | 192 | 5 | 115 | 0 | 6 | 0 | 7 000 s | kinnitatud, 4,0 s |
+| 97−37 | 128 | 4 | 91 | 0 | 5 | 0 | 1 017 s | kinnitatud, 2,2 s |
+| 318−34 | 128 | 3 | 99 | 0 | 4 | 0 | 461 s | kinnitatud, 2,0 s |
+| 187−64 | 96 | 3 | 111 | 0 | 4 | 0 | 151 s | kinnitatud, 1,6 s |
+| Nasty − 7 | 96 | 5 | 98 | 0 | 6 | 0 | 249 s | kinnitatud, 2,0 s |
+| 218−41 | 96 | 4 | 123 | 0 | 5 | 0 | 284 s | kinnitatud, 1,9 s |
+| 318−54 | 128 | 5 | 133 | 1 | 8 | 0 | 1 236 s | kinnitatud, 3,4 s |
+| 284−4 | 96 | 4 | 94 | 0 | 5 | 0 | 196 s | kinnitatud, 1,7 s |
+| 311−56 | 96 | 2 | 63 | 0 | 3 | 0 | 90 s | kinnitatud, 1,2 s |
+| **197−0** | 192 | 8 | 128 | 0 | 9 | 0 | 12 606 s | **tagasi lükatud** |
+| 284−45 | 128 | 8 | 135 | 3 | 15 | 11 | 5 855 s | kinnitatud, 5,4 s |
+| 339−62 | 192 | 6 | 95 | 2 | 11 | 0 | 9 738 s | kinnitatud, 6,5 s |
+
+- **Kontroll** ([väljund](results/step42/verify_count.txt)): 15/16 paketti kinnitati võrdlusarvuga. Kolmel laual (318−54, 339−62, 284−45) kasutati esimest korda haru (b) koos jääkvõrranditega. #284−45 pakett, kus 11 kontrolli duaal on sisepunkti toel, kinnitati samuti.
+- **#197−0 lükati tagasi** veaga „Solutions are not affinely independent (only simplex hulls are supported)“. Selle laua 8 lahendi afiinne kate on 6-mõõtmeline, mitte 7-mõõtmeline. \(\operatorname{conv}(S)\) on 8 tipu ja 8 tahuga 6-mõõtmeline hulktahukas, mitte simpleks. Sammu 39 tabel näitas sama: dimensioon 6, 8 tahku.
+- **Võltsingud** ([formaat 2](results/step42/tamper_count.txt), [formaat 1](results/step42/tamper_format1.txt)): 15 kinnitatud paketil lükati tagasi kõik 142 rakendatavat muudetud koopiat. Ühe suuna võrratuse eemaldamine (`drop_affine_side`) oli rakendatav ainult kolmel jääkvõrranditega laual ja lükati igal neist tagasi. Formaadi 1 paketid (sh demo `geometry_20`) läbisid kontrolli ja kõik nende 35 võltsingut lükati tagasi.
+
+**H1 lükati formaalselt ümber (15/16). H2 leidis kinnitust.**
+
+**Parandus sammu 39 logile.** Sammu 39 tulemustes väitsin, et igal tõestatud laual oli \(\dim\operatorname{aff}(S)=|S|-1\) ja \(\operatorname{conv}(S)\) oli simpleks. See oli vale: sama sammu tabelis on #197−0 dimensioon 6 ja \(|S|=8\). Ka hilisemad kokkuvõtted, mille kohaselt „kõik on simpleksid“, on selle laua osas valed. Sammu 39 COUNT(8) tõestus ise jääb kehtima, sest see kasutas tahkude loendit, mitte simpleksi eeldust. Selle loendi täielikkus tuli aga ujukomaarvutusest ega ole iseseisvalt kontrollitud.
+
+### Interpretatsioon
+
+Mitme lahendiga laudade lahendite arv on nüüd kontrollitav ainult Pythoni standardteegiga 15 laual. Kontrollija ei usalda ühtegi silti ega LP-lahendajat. Täpsed duaalid kontrollitakse murdarvudega ja katte argument järeldatakse lahenditest endist. Kontroll võtab 1–7 sekundit, eksport kuni 3,5 tundi.
+
+#197−0 tagasilükkamine on eelregistreeritud ulatuspiiri õige rakendamine, mitte vale tõend. Pakett sisaldab kõiki 8 tahku. Puudu on kontrollija argument, mis tõestaks, et need tahud koos afiinse kattega määravad täpselt \(\operatorname{conv}(S)\), kui see pole simpleks.
+
+### Otsused
+
+- Tulemused commit'iti; pakette Gitti ei lisata.
+- Simpleksi ulatuspiiri ei muudeta tagantjärele selle katse sees. Mittesimpleksi juht on eraldi samm.
+- Väidet „kõik tõestatud lauad on simpleksid“ enam ei kasutata.
+
+### Lahtised küsimused
+
+- **Kavandatud samm 42b (mitte alustatud).** Kontrollija leiab ise täpselt kõik \(\operatorname{conv}(S)\) tahud: iga \(\dim\)-elemendilise afiinselt sõltumatu lahendite alamhulga hüpertasand afiinses kattes on tahk, kui kõik lahendid jäävad selle ühele poole. Iga sellise tahu jaoks nõuab kontrollija võrratust, mis on tahu lahenditel võrdus ja ülejäänutel range. Simpleksi juht on selle erijuht. #197−0 puhul on alamhulki \(\binom{8}{6}=28\).
+- #219−59 jääb endiselt tõestamata.
+
+### Reprodutseeritavus
+
+- Tulemuste commit `0249e7723d4d4e500bf88110e54c4389d9fe4d92`, eelregistreering ja kood `ba0d726`.
+- Eksport kaustast `experiments` (`PYTHONPATH="../.deps;.."`): `python export_count_certificates.py`.
+- Kontroll ja võltsingud repo juurest: `sh results/step42/run_verify_tamper.sh`.
+- Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseemneid ei kasutatud.
