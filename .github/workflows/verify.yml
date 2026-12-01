@@ -1,0 +1,50 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  certificates:
+    name: Standalone verifier and tamper checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify every tracked certificate package (standard library only)
+        run: |
+          for package in certificates/*_certificate.json certificates/lifted/*_certificate.json; do
+            python -I -S verifier/verify_adaptive_certificate.py "$package"
+          done
+      - name: Negative controls (every altered copy must be INVALID)
+        run: python -I -S verifier/check_verifier_tamper.py certificates/*_certificate.json certificates/lifted/*_certificate.json
+
+  lint:
+    name: pyflakes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyflakes==4.0.3
+      - run: python -m pyflakes $(git ls-files '*.py')
+
+  export-smoke:
+    name: Export a COUNT(1) package and verify it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Nasty Sudoku at 96 anchors (not an experiment board)
+        working-directory: experiments
+        env:
+          PYTHONPATH: ..
+        run: |
+          python export_count_certificates.py --smoke "$RUNNER_TEMP/smoke"
+          python -I -S ../verifier/verify_adaptive_certificate.py "$RUNNER_TEMP/smoke/nasty_count_certificate.json"
