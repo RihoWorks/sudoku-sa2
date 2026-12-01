@@ -4565,3 +4565,12 @@ Meetodi piir: alamhulkade arv \(\binom{k}{d}\) kasvab kiiresti. Praegu on see ku
 - Tulemuste commit `d6331bc58a296e3047fc12333d92efe7ade16bf2`, eelregistreering ja kontrollija kood `37d9226`. Paketid on samad mis sammus 42a (`ba0d726` eksportija, kaustas `certificates/forum_sample/count/`, Gitist väljas).
 - Repo juurest: `sh results/step42/run_verify_tamper_42b.sh`.
 - Python 3.12.10, ainult standardteek (`python -I -S`). Juhuarvuseemneid ei kasutatud.
+
+## 2026-12-01 · Repo · Commit'ide e-posti ümberkirjutus enne avaldamist
+
+See on infrastruktuurisamm, mitte katse. Enne repo avaldamist GitHubis palus kasutaja asendada kõigi commit'ide autori ja commit'ija isikliku e-posti GitHubi `noreply`-aadressiga.
+
+- **Tehtud.** `git filter-branch --env-filter` muutis kõigis 174 commit'is ainult autori ja commit'ija e-posti. Failide sisu, kuupäevad ja sõnumid jäid samaks. Iga vana ja uue commit'i puu (tree) räsi kontrolliti ja need on kõik võrdsed. Faile ei muudetud, seega kehtivad kõik eelregistreeringute SHA-256 räsid failis `docs/preregistration_hashes.txt` edasi.
+- **Mõju viidetele.** Commit'ide räsid muutusid. Selles logis, skriptide docstringides ja dokumentides enne seda sissekannet viidatud commit'id on vanad räsid. Neid tagantjärele ei muudetud. Vastavustabel vana → uus on failis [docs/commit_hash_map.tsv](docs/commit_hash_map.tsv).
+- **Varukoopia.** Enne ümberkirjutust tehti kogu repost bundle väljaspool repot. Lisaks jäid kohalikku repot viited `refs/original/`.
+- **Edaspidi.** Selle repo `user.email` on nüüd `noreply`-aadress. Alates sellest sissekandest viitab logi uutele räsidele.

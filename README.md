@@ -610,7 +610,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 
 | Area | Files |
 | --- | --- |
-| Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt) |
+| Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt), [`commit_hash_map.tsv`](docs/commit_hash_map.tsv) (commit hashes cited before 2026-12-01 → current ones) |
 | Model building | [`lp_experiment_adaptive_9x9.py`](sudoku_lp/lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](sudoku_lp/lp_anchor_lookahead_experiment.py) (`keys_for`) |
 | Preprocessing | [`lp_experiment_rules_9x9.py`](sudoku_lp/lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](sudoku_lp/lp_experiment_quadratic_9x9.py) (LP conditioning) |
 | Exact certificates | [`lp_strict_dual.py`](sudoku_lp/lp_strict_dual.py), [`export_adaptive_certificate.py`](sudoku_lp/export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py), [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |

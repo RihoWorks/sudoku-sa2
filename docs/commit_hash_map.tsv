@@ -1,0 +1,178 @@
+# Commit hashes before and after the 2026-12-01 author-email rewrite (step 42b addendum).
+# Only the author/committer email changed (to the GitHub noreply address); every tree is identical.
+# RESEARCH_LOG.md, docstrings and docs written before the rewrite cite the old hashes (left column).
+# old_commit	new_commit	date	subject
+e6e83b0ce914ee2ad7069907d6a6bfdd2cf730ab	a5b8c3e4e8fe111e0d47efe986b7acd62992db79	2026-11-28	Record exhaustive 4x4 Sudoku LP experiment
+da69b990507e9ccbf0afabbd2e479d67698fe235	21d419272d0c06794feaae9cf1d7594966064ee8	2026-11-28	Document chronological research log and reproducibility
+24bf87b8b2ae8457f34136e53c9478d6c9ea8af5	99b5634cd030e029956f46c606d2b1f399c0fe61	2026-11-28	Measure LP deductions on unique 9x9 Sudoku puzzles
+060cf7c4adcd6695b8357bc90a9a1f1a3378796f	ee9667e99c55e4517c4b92715c53ba9b7aec1aed	2026-11-28	Log the 9x9 LP experiment and limitations
+eb0b806250b2eaa9acb7202ed4e36304f812e905	22aedc002580704c248b310caf9bcca13c173bfa	2026-11-28	Measure residual LP deductions after stronger Sudoku rules
+1d9e1c410b3e25381969258f6f756488ce68a691	3bcb94e98f8225f2d0776946e598741237d78d50	2026-11-28	Log the stronger-rule and LP comparison
+52a8facb24381b46ea8cb964cdfdd56fb66e421d	59be8c9debffcadf2257291bc92d88c8e282fc66	2026-11-28	Freeze Sudoku controls for representation experiments
+4d7ff513dc3d0f110da35ebfcc5dd182515d8928	82bb1517587ddd4e29529627d30bc379be1189cd	2026-11-28	Log the control set and representation research plan
+88f4b59a72a9fc4e0e49c25d031cf7dbc7fa6cd1	10975882889ea4062790a31d1fedd08c69a6acbc	2026-11-28	Certify the quadratic LP lift on stalled Sudoku boards
+414efb70d7abdfebac9b73540277e83e2c534d61	ca907cea0929fb7c77ed2c299563c65379b6dd5d	2026-11-28	Log the quadratic LP lift experiment and certificates
+599b13c135ceae4d8ed39c9a67c5c6a960a4d000	e5efc61861a0eac7e6856d1bda9e41afc28869c1	2026-11-28	Benchmark degree-two Sudoku relaxation on external boards
+4a1e34ea8b0d149dcd043aa033092f8e08f7ce30	7ab73d1cfd3a1c444bddf9e8c018aee3b52bd71e	2026-11-28	Log Sherali-Adams equivalence and external benchmark limits
+198d534f387cbe608bb5632ba0366eb949875d62	b33708fda4838d28b355e87aac5f6a76c8ec9fc2	2026-11-28	Build and certify Sudoku pair constraints on demand
+aa1306bb98b45c175176a2feb4e94bf9f3a335b7	c930d261f5e0409c795e91ad7a6fa291fdb0a63b	2026-11-28	Log adaptive pair selection and compact dual proof
+55937083fd12d62155d6d9de47282d6d39b0431a	1423584e0a439b63ab85b042b7dfa019cfe450c5	2026-11-28	Measure incremental simplex and export independently verifiable proofs
+adfe940a443c44ca6599256089cc361ac89356b4	9e0acdc2466551712f07c2bc1c21c1ed1c67b35c	2026-11-28	Log basis replay, independent verification, and dual recovery
+38122fdfdedb944566247b6ad9c790e7445f3b52	f645bcb04f61d8e29ab9aab1fb20800ddda949f2	2026-11-28	Analyze Sudoku proof structure against matched controls
+be380675c8db0795e5725fcc9c174d1fb13f75b5	0317e3bc196825d7c91cbab92580af5ff453f5c5	2026-11-28	Log shared-pair structure and transfer experiments
+8d7a98b31cf2cbeb1eccdbaa2871f7b71377656c	c046df40741c593f28b82a3f0678bc93279d08ff	2026-11-28	Compare anchor-network selection against fractional anchor choice
+3a71dcbb35fd2addd0827bb3fe7aec402f3cce74	ba0fc7ee12e03fa7f2e853a85ad16387d43de149	2026-11-28	Log the anchor-network selection experiment
+910d2cbb249a839cc4cc6a7064b0abf2712dc824	7ac379c052f61eed9adc6195e0e20cf38f5be62e	2026-11-28	Pre-register the one-step anchor lookahead experiment
+e3831ff502a285d723c73831d980c2dabf8b9bf9	662647db26240312b7a340d64dedbd1d54436896	2026-11-28	Record one-step anchor lookahead results
+de0fd6f0deeb20a7bd3f0ff2f9fdec1d6b770faf	b70ad5491714954a7f54f35ddec26dd53f43a8ef	2026-11-28	Log the one-step anchor lookahead experiment
+61001482972b913759e941f8f8828830045eda9b	5066bece2411c138a3919a75d14edbf7504ba57e	2026-11-28	Pre-register the fully blind anchor lookahead experiment
+f115ce56aa0e726067098f9e5fc1907d2a1f0fca	1bf1eb7d9a2255161c7ec6c6f002bafebcca421e	2026-11-28	Record blind lookahead results and exact proofs on three hard boards
+255210c08bb5018d5512305e340a4d5626970f23	ae9def4423a502a4e68e2b6341617620e6d598fc	2026-11-28	Log the fully blind anchor lookahead experiment
+21398d4c9515fa6ef2368d675c18e6b9038e783f	d0b4ef66345de0332f91bb2f6bc5f36aaca45764	2026-11-28	Package and independently verify the three hard-board degree-two proofs
+284907b136530f74c350975994f534768c78da23	ce20e04e3e4ff000b0ccdc7268333c9ecef69047	2026-11-28	Log independent verification of the hard-board proofs
+f8e00b85d4905e0451b58309aef413f05396f8e5	de89f53eef46fd5150d35ffc0eb7682a4812e695	2026-11-28	Pre-register a 50-puzzle forum sweep for degree-two counterexamples
+ca566ede3c72aab9506a36259bc9c29e7565a4d7	57700b01e92b9a215338f5c1558cb221202ad671	2026-11-28	Amend sweep pre-registration: parallel workers and a per-board budget
+864be728eb13e973fc779426faba7441a1b4cd4b	c3e3371ad2db135fc261e6d115be0645b10b44f2	2026-11-28	Record the 50-puzzle forum sweep: 15 verified proofs, 30 budget stops
+9714be82b02c3480cb4444ebc4cea676d7e69ce1	9b1eed66296db8b46c51b04d25118791e25d7bb2	2026-11-28	Log the forum sweep for degree-two counterexamples
+dda37f072cc8221c82a48393b05accf517b7cc4e	98eddeaf426f4338c744ee6dfc953b0fdb99dbf1	2026-11-28	Pre-register the warm-started lookahead benchmark
+ac10c1ade313e75450b169584b6131f84d041ce8	ae48822bd2baa7fb806ab5178c774f4a51636f14	2026-11-28	Make the warm lookahead time limit per solve
+3e647cd452f4ea2522e2c3e0e91d64dab50137cf	2aae5f6814d9d4d0f0e05a27e0bdb3c5969cc0d3	2026-11-28	Record warm-started lookahead benchmark: identical choices, 1.7x on hard boards
+ae3cce49141ea7ade44722d72b7210d3324c05e4	bcf9b2fb2d6049ae9ad030b19fd5934da80c4b2d	2026-11-28	Log the warm-started lookahead benchmark
+b8c0ae22340f6b6ee9f264cd64c43aad111d3503	be5b663eb19a4e722a5e74992b2d579ff2234c8f	2026-11-28	Profile lookahead trials and pre-register the zero-gain screen benchmark
+693a948ecd538e349ff97f6177184916566a6299	27450eb69d774759de834ace735ed6916b53fccf	2026-11-28	Record zero-gain screen benchmark: identical choices, 1.08x
+9760b37c98db2faf55b103dd0440f4ea9126fe65	9bba1eddefdd204160afd5ef383bac9adc9ff28f	2026-11-28	Log the trial profile and zero-gain screen experiment
+9e28ceefc350c1701b063be9fc47fdb1ab9567f2	29692ca076453f3e15afab63754c2dc48b0b06a8	2026-11-28	Pre-register multi-anchor lookahead rounds with joint-gain measurement
+3863127f3d37f5cdd5f2075fc6f8ba3bc72e6026	c1f7f9ce6b8204ddcc231cf288aae8a14886f0ff	2026-11-28	Amend multi-anchor benchmark after the first run aborted on a trial time limit
+65545236b196d44c42b1deaf84fa258e8f4b891d	06d8a8712a50249b74387702792073414fbeed07	2026-11-28	Fix newline literals in the amended multi-anchor benchmark
+718d7e1c2c023b5c8dc996226a02773656881369	ca937910c6a51613d91feb54590a5c97dedf9512	2026-11-28	Record multi-anchor lookahead benchmark
+a96c02fffe2f5628984ca1f303fde44e7aa31f56	f34cae8692204e4f1d5dc8f54ab76f0a19c9b1a0	2026-11-28	Log the multi-anchor lookahead experiment
+42ae82d3f64e34aefa4d49c97928f71693fb34ff	c91416166accc89e3e30270ce218f95bddf7e246	2026-11-28	Pre-register the lookahead score recording and offline stability analysis
+d6431b36d772014c69abe19c5978eb0baf69dcef	c333a5bcc2bcc35f551e40c32246ccc9029cd046	2026-11-28	Record all lookahead scores and analyse their stability
+0094df1048a1acc13c09c7fc408ef555735c434c	0b7039cebc79429719fc8de908ec22b75461b68d	2026-11-28	Log the lookahead score stability analysis
+07d429f62d2a47e926e22c8325332d111fb8a214	f411bfa1498807f00200ac9361dd44023b737960	2026-11-28	Pre-register the anchor activation structure analysis
+2531a8069d6e6f1d905827b47a4a521701ab4344	80786b0105730c83a175af349fb33e14a9c80b5c	2026-11-28	Record anchor activation analysis; fix the F_w gain sign in the summary
+39a7a97db87c6a8bfb5e2228d5e4440dfee43b44	0d350dae7dd81942b4ca4ec98a285a615833de33	2026-11-28	Log the anchor activation structure analysis
+29ebeb34f22e81939f32713e1222c7b03a85b4dd	7c38ba4b1960fde52d9dd04cbb61f0b8325ef029	2026-11-28	Pre-register the blind utility metric study
+53288b29e85a03b2799f1e47c0661ed03ff356ab	21371f71a0da64b418e208ac9fa386fe67a2c0d2	2026-11-28	Record the blind utility metric study
+1ed206ad5144d2645913cb03f6d4aa7ae5a1a640	88d5f91a5aedf05186e3ab5a851e79be0a22ec1b	2026-11-28	Log the blind utility metric study
+2ff1210e8f30e890b9cf9c8c88c6de767d3f8746	81e2ebd62d64c10310d11a5da3fa54b94db2af2c	2026-11-28	Pre-register the dual certificate structure study
+33c7a2d53a397950f750eefbd39f7888e48b5e53	5740ec11b0d63f34915d864f4ef07357e630d4d7	2026-11-28	Record dual certificate structure and early-dual analysis
+4ba26478fb5a083e04bd93d732cbe29bd39089d7	603d5263a5ea85620250be6bc7f468de138c1ab5	2026-11-28	Log the dual certificate structure study
+67944371f6f9dbf428ee1bcc18e6fc28668f2527	0b254d2fbab9a187e16cd1d7e75683e0c68e1de8	2026-11-28	Pre-register the reduced product-row kinds test
+96aedec47840e782c4b677dc79adda83c3d2931e	79a0030befdda7e4ef9b6ed8149d9e5a23e88a14	2026-11-28	Pre-register integrality-directed scouting benchmark
+f895e82eb947ce60de56a9672bd147adc7f2a8ef	39e724939006af0fa7936119d5cd0c4abc25a9d9	2026-11-28	Record reduced product-row kinds test (24a)
+100c86f79ec70644bcbdd3cdccd5d26f3610de4e	3bd98d4e4526496cc9c3bcc2b6374ace6cad1a2d	2026-11-29	Record integrality-directed scouting benchmark (24b)
+17d18e07300c586963c6aeec182c22f451db920b	8edb5dbe60f0d33c0c35b949591634bfebe0fa7b	2026-11-29	Log reduced product rows and integrality-directed scouting
+0120decf40f6490175223bb79a9a5fb857f8c51e	2f93f6c8dea21817807418e82b0dc3fd198d7610	2026-11-29	Rebuild and independently verify the step 24b proofs for forum boards 33 and 88
+1e58e7f49cfd1e7b91cada9a102daf7e138a5f45	e318f1b780f5165c84b664694f2ee86962774224	2026-11-29	Pre-register the ids + batch2 cell of the 2x2 and add a cold retry for warm LPs
+64ffd8edebf237b56ecab8e840a18aa55823481b	100b27b33b1077cccf1ae7b2930299a629eebd3b	2026-11-29	Record the ids + batch2 cell of the 2x2
+9fc33fced67423190312973e1b43198115b0867c	0a372505b8a2b61080e66500fb732e53ed6571bb	2026-11-29	Log proof verification for boards 33 and 88 and the 2x2 comparison
+bfc6773892db414c94a4910f9a747c69ef5d603f	fe7afd85bc918f6430ad548b95759437b77a690a	2026-11-29	Pre-register the portfolio follow-up on the remaining 24 step 16 budget boards
+ebee8ab0d3384e5a234c0897177f385076e051f7	a9d39a57f93523ca7660efa188ebbb24b41d9837	2026-11-29	Record the portfolio run on 24 budget boards and verify its five proofs
+ad435a37e987889e2b78f3414c41ca9639dea8b5	aefb67645ea20318ca2f980ab37861c9c9654234	2026-11-29	Log the portfolio follow-up on the remaining budget boards
+9772b860ebfd8a68024f1a8abf5a4d8ff6e9a641	fc81b6ff66792d02d1cba615d0a7bf3881770fbd	2026-11-29	Pre-register the full degree-2 lift check on the 22 unproved budget boards
+4994be3347149c43b8b55d931c5f9806891a5c84	266be48dfdecd0144c703c00c668b9ef699f2094	2026-11-29	Pre-register the early-choice experiment on board 219 and add a forced anchor prefix
+7fb4dbfd7c7c5a5225e115a294103f80ed137838	cb6b9bdf8105389520834af198bff4f618079793	2026-11-29	Log vector representations and similarity search as a planned research direction
+5bf1726e3739c61a2fec9c4b47e5eddef2aa0bf2	cebb4c72f83b4b28fdcbeb10e495fe7070f28dc5	2026-11-29	Refine the planned vector-similarity direction as an anchor prefilter
+92c9742c9bf394233e03284ea443773963560e5d	115e86c6ee60c96de7b18afc43797576d4fe101f	2026-11-29	Record the full degree-2 lift check, its sparsity probes and the early-choice runs
+e7c2cc25994f9e27dbd22cb9b717c2fbbfde1e89	494365b662d76c8ef1fb461be45fcfadd436e6f9	2026-11-29	Log the full-lift sufficiency check and the early-choice experiment
+bbe80807cf8336fa61cc7ed2dc3d044544dc15be	a4d9208ae7c495c9eccd03ad8357fc21155046f7	2026-11-29	Pre-register the retrospective vector pre-filter test on the step 20 record
+fa98df2f5fe52bc4014e21314670f909fa7fa742	c043263304a48969669f024b53bf74a731732746	2026-11-29	Amend the vector pre-filter test: skip interrupted rounds, record board errors
+30b94a7afa48926a067bd5d41249fb31a190c4fc	cbb9890c9c2ecbaa55a06002397bac9fc762274d	2026-11-29	Record the vector pre-filter test and its exploratory recall curves
+a16a9abd6e3e667752bc9f70072b846de4ff93e9	5818a00791a689c767924e35715164f7acc228da	2026-11-29	Log the retrospective vector pre-filter test
+3bb3aa9f88cd17d96f25d0b78a003cc29de5ec8d	27d2013fb6f93c887739037bed58b46f62c114c9	2026-11-29	Pre-register exact full-lift proofs via strict-slack duals on the 22 budget boards
+05b4bf3f56f9f082aa0afdb6fba8643bbd3e871f	0e1730bf08c1e974059180e833a077c1163407a3	2026-11-29	Amend the exact full-lift run: time limits are inconclusive, rerun them with lower load
+71f90519eda8e8f88d9e20f5a9eba238010d105c	e2ced0b65c52285ef3e9c0c7b913699edd101fc9	2026-11-29	Record exact full-lift proofs for all 22 budget boards and their standalone checks
+bac8c6f0c8d0dff7c93822a3bc3e432a24b89989	4511881772a9698cf3c3c68caf3ff7192dc73e35	2026-11-29	Log exact full-lift proofs via strict complementarity for all 22 budget boards
+531708131e565a854f1f268593cbe97ce3aff7bd	f91efbf33a98d5d338ed55e6e174efba90cd16a8	2026-11-29	Correct the column range in the step 29 log entry
+7d5ce8d38aeabf8e4eac67c4f677efd00b6d7094	0aa25dae59dcd9bd797f29d904c13483123a4f46	2026-11-29	Pre-register the group-sparse dual search for a short proof on board 196
+7c46d5b9682f0971ee08b77802a8c4e08a02d928	29e534625632276c39362cda904d08e443e45f1f	2026-11-29	Amend the group-sparse dual run: skip near-full subset checks, save each round
+b8a20da0f650675e0b6969c5fd89e4cc1836b4da	5fe8968cedae6413fd33279b8d9302ea345c7e4a	2026-11-29	Add a descriptive measurement of the covariance dimension along two trajectories
+c406e4bf1cabf14a45c17c209cf9e80b889eba94	ec27a4090cb113c1e5e950755f8343267a36a848	2026-11-29	Record the covariance dimension measurement on boards 219 and 196
+9fa13977ce48c40986e743c03889f4565c680475	79629967a47fdd864f757aabb275fef2e9f45814	2026-11-29	Add a descriptive stability measurement of covariance quantities versus sample size
+2b1ca23b4391ec283f90b597548dafe06323fd9e	f0fc9b4873084e17549d169e8103e32d4d1e74dc	2026-11-29	Record covariance stability versus sample size
+358f05ed6b2a4b0400c3c85e5fc9298d821a3b80	920e1804c5133bd9e4efa0a3414aa2328001d62a	2026-11-29	Record the group-sparse dual rounds on board 196
+ccad4ec758b4ea1fe10e3a696d26659c8130e9d8	af036c138cfcb5533969c66b61661a6dc0ba6b72	2026-11-29	Log the short-proof search on board 196 and the covariance measurements
+e7bdaa2f09262fd822861e184eeb7dee83412868	6ebb6d26804b518b14c71711354105d832eff95f	2026-11-29	Pre-register the doubling test and continued reweighting on board 196
+a8904c1e2f5c688e83025cde15f21f95706dedad	35cef9d7214ff59630ea98b8ca4590c293183ee0	2026-11-29	Log Schur-complement diverse anchor selection as a planned direction
+d512840e2564d88d7a5d5d359d5f32cfffdb800f	83f1bad6a2e849e1ba78bfaf3587c4ee5a6f0f6e	2026-11-29	Plan a diagnostic of competing explanations before the Schur-complement ordering
+7395d80a10d5f6f43459256bceab8d4e9348d9a8	eadf0879a6f15e9f4ef3c58b3c0c6afd1918c1cf	2026-11-29	Audit Sudoku proof coverage and benchmark diagnostics
+629f857c617c2b972c7ad558e96e4de24e1fe9c1	f2249d448a6630f6e4ed2c51025e77bfb5181712	2026-11-29	Record the doubling test and the continued reweighting on board 196
+9dc9b968f14f24cb70c40abb755a9e8431b23af5	a773d7d0fa5d14ec5a818964aa5af33e383308d3	2026-11-29	Log the doubling test and the 83-anchor proof on board 196
+19c9780f853a87660d1da65402f589ec999932c7	572a348592bac549766a6297e6833a39e582beab	2026-11-29	Log the Sudoku proof and experiment audit
+fc08d6159cf8d0c05092ef37c08e145fdc5aa5eb	c9a153bb4634a8dd73a0d64625c729bda942894d	2026-11-29	Log audit verification of the 83-anchor Sudoku proof
+2e972b2424df4c009810a344f4b4131226d68725	f0a14176ba3f6be71ee0b51a71f716fb874435d7	2026-11-29	Fix four issues from the Codex review: box-limited strict duals, resume of unfinished jobs, interrupted rounds in step 20, unsaved doubling proofs
+5cf538c9c0a1e48f1a3530372eaa0fbbeffade14	6f80a2cbd6d8f750daa917b616db1d8a1d065c01	2026-11-29	Log the four Codex review fixes
+2d244d640c42864cf539eb39aa54d89258dd4baf	40da1b9518d80b61cc01bd3474e94e31eea10456	2026-11-29	Restore code names lost from the Codex fixes log entry
+f457d19b292225f22f8d29ef8c84a6c6be2732df	1b2f92234fc7ad89b4be735ad52192bf7d5d03cd	2026-11-29	Use the 1e-6 zero threshold in the doubling test
+d8449edd4e61022853d0272ee00a73290375b3f6	0d55f3aadc86136d4ff30349ad6fa0c81eff4454	2026-11-29	Pre-register the diagnostic of why the variance ordering failed
+61f238c25c3fb6f8754cf4ccc61a0f34b40cc7dc	f41092d14f8e108c8dae8b748858aa5d438ad691	2026-11-30	Record the ordering diagnostic and the exploratory low-variance check
+9392ae9c9a41e0740b28b79b904fcd854192e845	3d53486c92a11ec81af6c9e01d2bea56161274e8	2026-11-30	Log the diagnostic of the failed variance ordering
+cfe1c2e4144a49bebc823f0fdca2fceaba684b08	9d7f1ec8d7485dfdb3279e275f21e4e86a14d694	2026-11-30	Record the low-variance anchor study: mean versus variance, duals, strength curves, new boards
+50530a6b73e7265dc214e2159fb003e84d85b2ab	3f63e5fa49327cf4fad74b54b226fc5b2b88371a	2026-11-30	Log the low-variance anchor study (step 33)
+40d8976db64c1481ceddbc47d03d0640891cb649	24714463ceb7361ce80ccc6539322a71cdb92b82	2026-11-30	Record the low-variance doubling pipeline with exact proofs (step 34)
+e1fc42fe3b38217ed6b91a33c963a1f918ff1c70	e1b1b39f2e9a28fba1ec7d649f0d939c7aa4c1c7	2026-11-30	Log the low-variance doubling pipeline (step 34)
+9ade4e2ab424bf68b49de9f32ab9226197ecfd9f	de448b5be0f8e28a199290aef74e64f0dc6e4071	2026-11-30	Pre-register the mechanism analysis of low-variance anchors (step 35)
+b81dd97c3318af4ba7d4cce563715eea0bf307f0	8b338e4b00b5abd84232b27d6f49e4bffcd24315	2026-11-30	Record the mechanism analysis of low-variance anchors (step 35)
+f32baa1231ea9b0aff511399fa85ca34ccdc82d1	a73ea2d11dd7604ebb6d69b28d962571556282d5	2026-11-30	Log the mechanism analysis of low-variance anchors (step 35)
+a78870622e47b2225e32e0bf8d5fa533c01a9118	e7f4dfb72949720f7a9044e84bbb48f24a9e7726	2026-11-30	Pre-register the row ablation inside low-variance anchors (step 36)
+7da562cdae4543fc9baa167d4b0fe93b752c413b	8a30b2ce2e28c04e62b30383a1902ab569d2b08f	2026-11-30	Record the row ablation inside low-variance anchors (step 36)
+b86666e4b51a1e4d804a54c09cf751400f578b8d	54723d08338bd1a86caf57d5dd1515edf22b2234	2026-11-30	Prove the Nasty Sudoku with the low-variance pipeline (step 37)
+755b71b6160ef2638ed8109f22fd12d1b3ba35bf	9955c61c24a80b4a62886d892edcec4181f81c5d	2026-11-30	Log the row ablation (step 36) and the Nasty Sudoku proof (step 37)
+42800e36aabd797d80e5f766eafc9aefb17e856d	1dd976ff5453d4533b4e4dadc55c3ad3eb2ffe56	2026-11-30	Pre-register the matched row ablation: stability versus closed pairs (step 38)
+bf942c2ed16e816291e388c553df911ee2d47544	0897831b930722ef5f64de9091a9c5b62cb8c4bc	2026-11-30	Record the matched row ablation: stability versus closed pairs (step 38)
+661d7411f264aa6f532d781d6a87a0faee59ba53	cef57d1344fda367f4fc982ff2464a70e2f369c2	2026-11-30	Log the matched row ablation (step 38) and plan the multi-solution direction
+316a2af9d7501ccc9d36d6da9ef94a54ec14359e	28dabd7b70d1d8a91f44dc4360d8d25d831b9b7d	2026-11-30	Pre-register counting multi-solution Sudokus with SA-2 alone (step 39)
+5e632bce7f1efe86cec5f7ae0b60acb42fc57afd	f7b5ce6b3bacd9de3e3a4cefa49c6acb4a391782	2026-11-30	Add README: the story, the mathematics, results and failed attempts
+e523c9a720848ca837919f6b7ed2dea869569974	7377b500fa924b072c1ef00d14264778741eba9c	2026-11-30	README: use $...$ for inline math so GitHub and VS Code render it
+5b1bd263e294bf5c6b89179ed999d007ef17ba22	c225f6574014d46807eb5cae611973eaaad65a0b	2026-11-30	Amend step 39: integer sample costs and a simplex fallback after HiGHS solve errors; keep run 1
+66bf842aabfc89526eebbcd307e9db72e241d43f	baa08d4f535d7a74d8feeb076d59f51c93d6b421	2026-11-30	README: retitle to 'Sudoku in Higher Dimensions: A Journey Beyond Backtracking'
+a276415f60030e5ee9edb99886a53fa547cbae81	92b937d8ea15a29ea2fdfc9e77ee5a916b208ff5	2026-11-30	Record the Sudoku novelty literature search sources
+467b8191c373b829e87e82192654a37bbc5ccafa	5257fbb4738df71176bd3e9740e0f34e7c8e5dbd	2026-11-30	Log the preliminary Sudoku novelty assessment
+52bc9165d4104829ae35c8b9dd75f6480321dd57	100cae3d88b6b9a131c9d496b50d8ffb7fdd1fe5	2026-11-30	Step 39 results: 13/16 counts proved exactly, no wrong count; run stopped on the last board
+ea1a7b51aff90a180d6593e7ba2d1eaa3ca978e2	513907de35a2b62dffc73cd98f73a11c6b8a7ddc	2026-11-30	Log step 39 (multi-solution counts: 13 proved, 0 wrong) and planned steps 40-45
+827b225ed54895e8cd81ee2b50989da29bab496e	d7a871508ed25b85c8e4715d2a0f5115382864bd	2026-11-30	Log step 39: fix a punctuation slip in the seeds line
+8b98407cd2fce3e1bab356eaed0b8e51ce6010f5	e8a48c08caa4777ef56528eff5006b41bf03df9d	2026-11-30	Reorganise the repository, part 1: data/, results/stepNN/, certificates/, docs/ and paths.py
+e1c9b457bd6694029abd39641da913b8c85d4598	9524186a55c62eee8d071d263067d162468c1558	2026-11-30	Log the repository reorganisation, part 1
+9ffee67549f2a26ef496d931c3af12de7b310304	84f86239273e07b76f3f2de1e29874654e504bd2	2026-11-30	Reorganise the repository, part 2: sudoku_lp/, verifier/ and experiments/
+7ac392f6ab72dc9999eae70d8091618c61de8c8f	ac9e0b5edc3b152c90a6a0a4e0331ce34e35fedd	2026-11-30	Log the repository reorganisation, part 2
+33871d43164b62712cf474452c9a188547b84237	d1b158739f52ed2a3a02c1a5c868bffd077c0e59	2026-11-30	Pre-register step 40: anchor orderings by variance, mean, maximum, zero frequency, one-point fractionality and chance
+40bfd8e1e1ac7f4e7ee952c7d86ae483e2aa3afb	5a9dedd893154bf846697ac7a426c136b17f23b1	2026-11-30	README: add Act VI (all solutions and their count, step 39), multi-solution results, step 40 status
+5222272387efe5cd3c84c4aeaee55b43bedfa31c	ab444b52d31aa663e8309a1039f00c280c1f9b44	2026-11-30	Step 39 timing check: later boards were slower because they needed 192 anchors, not because workers degraded
+547ffc725bb76d6ab44e341f19809ccc2a11b379	0b07aacd88137ef255c01253cd0e2ef45787f6ca	2026-11-30	Step 40 results: all value-based orderings reach P96 = 30/30 (H1, H2 rejected on a ceiling); var_low beats mean and zero frequency at 64 anchors (13 vs 3); max_low and lowvar_mid best (20/30); H3, H4 confirmed
+f47bdab5807ada408934fccd76b8c63c69a0c8b7	f7a375e173e85bf060741095690c98621aa9a9a7	2026-11-30	Log step 40 and summarise it in the README
+c5def9c6c9bc8460c5dc369e3dd3a01b799ee65a	40332bfe69a854a815dd850b3121f1ced7f838da	2026-11-30	Log step 40: fix the Sherali-Lee DOI (take it from the source register)
+371576c929fe5af780a3a8bc12cd39dba5858432	cccd37f5cd2d7d96fb629ea670063c8de67d8490	2026-11-30	Pre-register step 40b: confirmatory test of max_low and lowvar_mid against var_low at 64 anchors
+8e052d1de7fd214b08e1d4a0c95fc92f5b65504c	8807ec2320c1fa722620abaf4b474d67b3c177be	2026-11-30	Step 40b results: lowvar_mid beats var_low at 64 anchors (24 vs 12 of 48, sign test 15/3, p = 0.004); max_low better but not significant (p 0.03-0.09); H2 confirmed, H1, H3, H4 rejected
+345bb8a667ba840ce58b06733e720419cc5f6fff	f9e914ccd5915e36f9710d45b3cda09972f5e214	2026-11-30	Log step 40b; README: lowvar_mid becomes the default ordering
+d5b60b8b2644f9f72d1f2567e9baf5944473d37b	d37574b05b8fc5bf482a646109693b06a6f0b6bb	2026-11-30	README: short version names lowvar_mid as the selection rule
+59a673cabb77705786364a5d815822877a4dfa04	d463d0d57a74478b4599b1ec726404eb3d9d7f2a	2026-11-30	Pre-register step 40c: pair relations of the base equations and anchor budget spent on them
+cc9ded44058f7b82db0c8ac3a628024e1a25cc6d	0a58d91ef5f4c28b65f9fa7bf1171c20e9d26cc4	2026-11-30	Step 40c results: var_low spends more anchors on pair-related candidates than max_low (32/8, p = 9e-5), but boards where it proves at 64 have more such anchors, not fewer (H2 rejected); H1 confirmed
+2edf8bf24ebee0a1775941b1e658797ab3144df6	e4fb48744acd6a0c8d74edde293362ebc2b7d4e9	2026-11-30	Log step 40c; README: pair relations do not explain the ordering gap
+cb8fb05636cd8db2b185fb777b64c7de11ed3172	e1d14a17e2feb6a21c9f43216eb71d44c81f79d9	2026-11-30	Pre-register step 40c (c): greedy anchor ablation of the 64-anchor lowvar_mid proofs
+39c2c11c5474cccda81dbb80451103770fbba4ed	bd0b8470c97c5738d25c4f84973eefa0f062bd6a	2026-12-01	Step 40c (c): reset step40.SIZES per job (prove() narrowed it in reused workers, so step 40 diagnostics failed to reproduce)
+a08a548b813c6e2daa20b94962d364ae9efcdcf0	bc9b41463ab16a77e5e28c7af9b6a07aa0fa4129	2026-12-01	Step 40c (c) results: ablation keeps a median 44.5 of 64 anchors (H1 yes, H1b no); paired anchors removed 65 % vs 37 % (34/7 boards, p = 2.5e-5, H2); all 44 final sets exactly proved (H3)
+b7882270ca3d34c2375d585682e1ac27fbf81d77	9dea0283706d37fc21a8376b08ab65374773eeb2	2026-12-01	Log step 40c (c): anchor ablation results
+43e131cb1f775f1d10591fd267e73d3d565ceb2e	76116d273b2cd3b990c5fb54f6ddfe12d690794f	2026-12-01	Pre-register steps 40d, 41a, 41b and lock a 100-board hold-out (committed after the overnight runs)
+e68228ec6e6c1362047ca30e42cadc514c50505f	31075a9bfb0bc1d2047b44d4c67bfb2be9bb8c10	2026-12-01	Steps 40d, 41a, 41b results: predictors mostly not confirmed; two step 39 boards and #284-45 now exactly proved
+2ac8330317cd288f77b885b441e7ac5c04f44566	e44f42974bccd10dfcebc9443457aa3bf9785dc4	2026-12-01	Log steps 40d, 41a, 41b and the hold-out lock; README: 16 of 17 multi-solution boards proved, #284-45 support explanation confirmed
+ba0d726438823e6748fbce9d25f1912e8b482aac	c6d5db72a22c341fbc8fa248cbdf20f48a16729a	2026-12-01	Pre-register step 42a: export the 16 COUNT proofs for the standard-library verifier (format 2)
+29c7a32d83aaa64311584e82635213f6bd70c89e	2bfda6148f836eb4507d4cf781820427695f1563	2026-12-01	Add the interactive Sudoku methods lab
+8290b88aad578f032ccf1ea45c5604b0f8ea4ce7	b55643d32c16db62d07c2dc80a631e505547a303	2026-12-01	Log the Sudoku lab and its archive and browser checks
+09068eeb576ef3ba82505463c99354f4cbb251c0	9b922f7a262f17c9eb0f9ad0caad00bd240f9898	2026-12-01	Visualize exact SA-2 anchor equations in the Sudoku lab
+b05de73cef1151c021c03f4209d5c64904efc270	1823d5743ab1391f8c879e69265f46d76e1f77a7	2026-12-01	Record the certificate-backed SA-2 graph validation
+db3c336a16101c2b2ded5affa934eecf7b9126b5	6c75a8ee1cec30149709d3a459944982e457aa4a	2026-12-01	Visualize common-axis projections of measured SA-2 relaxations
+f63ea35da5fd7c46b5031e34df579e2b4ce7cbc4	df03f7a4d37845d10aca23842635a48a38c20311	2026-12-01	Log the measured projections and exact end shapes
+b4210ab85f2f45ec91e33efc56063be3c2f4b99f	b7f55b2bf1c6b965406cd852b328c64091fec8df	2026-12-01	Measure and play every SA-2 anchor prefix on both demo boards
+08eb2e57cdcf350c90468318de4b9080d8e2c038	c84c49bd4a368b63df287c8c24698d51f0b69348	2026-12-01	Log the one-anchor sweep and the exact 19-to-20 transition
+0249e7723d4d4e500bf88110e54c4389d9fe4d92	780e54efafc063775536da018ca4a3b949c02ba3	2026-12-01	Step 42a results: 16 COUNT packages exported, 15 verified; 197-0 is not a simplex
+659cb116898ccd1cace1039c07c5846bbcc211ee	3c02d0c467b91e69d0e41c402a02a7cc2a9e64ae	2026-12-01	Log step 42a: 15/16 COUNT packages verified, 197-0 is not a simplex
+9f9b314ec6507bb7b6acf00b8299355817ea77ec	9016bcf39d3d6bed7cec0a4bdd2e9b03496c54b1	2026-12-01	README: step 42a standalone COUNT certificates; 197-0 is not a simplex
+4d27b03ce3c78eaf45b97060332fcfeafbf0d950	252dcf107330d9d6c3211d6559c11633fc5cc6aa	2026-12-01	Explain LP, anchors, certificates and projections in the Sudoku lab
+a762c5bc732d639b7d85e2453df476009b493d38	ff9bedd0b43b9a732c322ca48641bc3748bedfea	2026-12-01	Log the introductory guide and navigation checks
+37d9226b08f42d91fd35d6442f59c2ef613b9930	2a492e5043ac53c1057e0e4ca854c974ba4d1b73	2026-12-01	Pre-register step 42b: verifier enumerates the facets of conv(S) exactly
+d6331bc58a296e3047fc12333d92efe7ade16bf2	1c6e6ec4a381193b752080932b2a48f1dd8ba903	2026-12-01	Step 42b results: all 16 COUNT packages verified, incl. non-simplex 197-0
+9fd7cbf88d64312f64704b7dff956a931a778c20	49e20f575fc23e9b1204f6994d509a1b3f0be40d	2026-12-01	Log step 42b: all 16 COUNT packages verified, 197-0 as a 6-dim polytope
+d90a9f33dce086886db2d89f6bfb06f57f345195	2b09bed86469f7121c39de1dead793fb8c26dc4d	2026-12-01	README: step 42b, all 16 COUNT certificates standalone-verified
+cde927933b4193bb1e2b3f80dc38d2b4502ef993	c4adbc63698130a1065b9dda8b2f4f1ad040366f	2026-12-01	Pre-register step 41d: diagnose the #219-59 LP failure
+5ef7f43ddc65ee5882ec717a1e71437847bf6d29	8d62e0eb8816c6f244327ef6c296c749e51ab129	2026-12-01	Add MIT license, tidy the README opening for publication
