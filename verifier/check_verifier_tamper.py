@@ -29,8 +29,7 @@ def drop_dual_row(proof):
 
 def swap_solution(proof):
     digits = list(proof["solution"])
-    open_cells = [cell for cell, symbol in enumerate(proof["givens"]) if symbol == "."]
-    first, second = open_cells[0], next(c for c in open_cells[1:] if digits[c] != digits[open_cells[0]])
+    first, second = swap_cells(proof["givens"], digits)
     digits[first], digits[second] = digits[second], digits[first]
     proof["solution"] = "".join(digits)
 
@@ -45,17 +44,19 @@ def bump_strong_dual(proof):
 
 
 def drop_conditional_dual(proof):
-    proof["conditional_passes"][0][0]["dual"].pop()
+    next(step["dual"] for batch in proof["conditional_passes"] for step in batch if step["dual"]).pop()
 
 
 def flip_matrix_entry(folder, proof):
     path = folder / proof["matrix"]
     lines = path.read_text(encoding="ascii").splitlines()
-    for index in range(2, len(lines)):
-        row, col, value = lines[index].split()
-        if value == "1" and int(col) > len(proof["projection_columns"]):
-            lines[index] = f"{row} {col} -1"
+    for index, line in enumerate(lines[2:], start=2):
+        if int(line.split()[1]) > len(proof["projection_columns"]):
             break
+    else:
+        index = 2 if len(lines) > 2 else 1
+    first, second, value = lines[index].split()
+    lines[index] = f"{first} {second} {-int(value) if index > 1 else int(value) + 1}"
     path.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
 
 
@@ -63,6 +64,14 @@ def flip_matrix_entry(folder, proof):
 # TypeError before the verifier validated the package schema.
 def unsorted_pair(proof):
     proof["pair_columns"][0] = proof["pair_columns"][0][::-1]
+
+
+def missing_pair_column(proof):
+    proof["pair_columns"].pop()
+
+
+def unsafe_matrix_name(proof):
+    proof["matrix"] = "matrix\0.mtx"
 
 
 def zero_denominator_dual(proof):
@@ -78,7 +87,8 @@ def missing_field(proof):
     del proof["rhs"]
 
 
-SCHEMA_TAMPERS = (unsorted_pair, zero_denominator_dual, float_anchor, missing_field)
+SCHEMA_TAMPERS = (unsorted_pair, missing_pair_column, unsafe_matrix_name,
+                  zero_denominator_dual, float_anchor, missing_field)
 JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, bump_strong_dual,
                 drop_conditional_dual) + SCHEMA_TAMPERS
 
@@ -86,7 +96,7 @@ JSON_TAMPERS = (bump_dual, drop_dual_row, swap_solution, zero_wrong_objective, b
 # ---------- format 2 (COUNT) packages ----------
 
 def first_check(proof, kind):
-    return next((c for c in proof["checks"] if c["kind"] == kind), None)
+    return next((c for c in proof["checks"] if c.get("kind") == kind), None)
 
 
 def bump_check_dual(proof):
@@ -109,8 +119,7 @@ def repeat_solution(proof):
 
 def swap_count_solution(proof):
     digits = list(proof["solutions"][0])
-    open_cells = [cell for cell, symbol in enumerate(proof["givens"]) if symbol == "."]
-    first, second = open_cells[0], next(c for c in open_cells[1:] if digits[c] != digits[open_cells[0]])
+    first, second = swap_cells(proof["givens"], digits)
     digits[first], digits[second] = digits[second], digits[first]
     proof["solutions"][0] = "".join(digits)
 
@@ -127,6 +136,14 @@ def drop_affine_side(proof):
     proof["checks"].remove(first_check(proof, "affine_max"))
 
 
+def swap_cells(givens, digits):
+    open_cells = [cell for cell, symbol in enumerate(givens) if symbol == "."]
+    if not open_cells:
+        return None
+    first, *rest = open_cells
+    return next(((first, other) for other in rest if digits[first] != digits[other]), None)
+
+
 def applicable(name, proof):
     """A tamper needs the part it changes; otherwise it is reported as not applicable."""
     if name == "drop_support_check":
@@ -139,13 +156,22 @@ def applicable(name, proof):
     if name in ("drop_solution", "repeat_solution"):
         return len(proof["solutions"]) > 1
     if name == "drop_conditional_dual":
-        return bool(proof["conditional_passes"])
-    if name == "unsorted_pair":
+        return any(step["dual"] for batch in proof["conditional_passes"] for step in batch)
+    if name in ("unsorted_pair", "missing_pair_column"):
         return bool(proof["pair_columns"])
-    if name == "zero_denominator_dual":
+    if name in ("bump_strong_dual", "zero_denominator_dual"):
         return bool(proof["strong_dual"])
     if name == "float_anchor":
         return any(r[0] is not None for r in proof["rows"])
+    if name in ("bump_dual", "drop_dual_row"):
+        return bool(proof["dual"])
+    if name == "bump_check_dual":
+        return any(check["dual"] for check in proof["checks"])
+    if name == "zero_wrong_objective":
+        return -1 in proof["objective"]
+    if name in ("swap_solution", "swap_count_solution"):
+        solution = proof["solution"] if name == "swap_solution" else proof["solutions"][0]
+        return swap_cells(proof["givens"], solution) is not None
     return True
 
 

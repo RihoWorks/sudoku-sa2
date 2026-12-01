@@ -4787,7 +4787,7 @@ The lemma holds in every lifted LP that contains the anchor rows of \(t\) over a
   - on 4 COUNT boards (64–128 anchors) it succeeded without the target rows too. There, the rounding did no real work.
   - On all 5 format 1 packages the control variant failed: the dual LP was `Infeasible`.
   - A post-hoc analysis, not pre-registered ([`lifted_conditioning_control_bound.py`](experiments/lifted_conditioning_control_bound.py)): without the target rows the control LP allows a total weight of **43.6–52.5** on wrong candidates. The largest weight of the targets at the optimum is 0.05–0.57. These models were far from tight. The rounding did real work in them, and the anchor rows of the targets replace it completely.
-- The five format 1 lifted packages total 4.3 MB and are in the folder `certificates/lifted/` (in Git). The four COUNT packages are in the folder `certificates/forum_sample/count/*_lifted_*` (outside Git).
+- The five format 2 packages lifted from format 1 sources total 4.3 MB and are in `certificates/lifted/` (in Git). The four multi-solution COUNT packages are in `certificates/forum_sample/count/*_lifted_*` (outside Git).
 
 ### Interpretation
 
@@ -4797,7 +4797,7 @@ The lemma holds in every lifted LP that contains the anchor rows of \(t\) over a
   The chain is: strong propagation (a base-LP dual) and one sparse SA-2 lift on the strong domains.
 - The claim is exactly this. **The sparse SA-2 relaxation with the anchor set \(A\cup T\) on the domains of strong propagation** is consistent with the solutions and proves the count. Its rows are true SA-2 rows, applied to every solution.
 - Full SA-2 on the original domains follows from this by a paper argument. For a candidate \(e\) eliminated by strong propagation, the anchor row of \(e\) over the cell group of \(a\) gives \(y_{a,e}\le x_e=0\). This step is not machine-checked separately.
-- For the other ~220 unique boards, whose packages were not exported, the claim holds on paper through the conditioning lemma.
+- For the remaining unique boards with exact post-conditioning proofs, the lemma transfers the conclusion to the original model on paper. About 220 is the total number of uniquely solvable boards tested.
 - The control variant shows that the "price" of the target rows is small. 1–28 anchors are added, up to 2.2 times as many rows, and these are still small LPs. It is worth using in the default export.
 
 ### Decisions

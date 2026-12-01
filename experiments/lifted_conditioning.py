@@ -58,7 +58,8 @@ import export_count_certificates as export  # noqa: E402
 import lp_multi_solution as ms  # noqa: E402
 from sudoku_lp.export_adaptive_certificate import write_matrix  # noqa: E402
 from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
-from sudoku_lp.lp_experiment_9x9 import completions  # noqa: E402
+from sudoku_lp.lp_experiment_9x9 import DIGITS, build_matrix, completions  # noqa: E402
+from sudoku_lp.lp_experiment_quadratic_9x9 import candidate_list  # noqa: E402
 from sudoku_lp.lp_experiment_rules_9x9 import decode  # noqa: E402
 from sudoku_lp.lp_resume import latest as resume_latest, load as resume_load  # noqa: E402
 
@@ -87,7 +88,7 @@ def run(script, package):
             "seconds": perf_counter() - started}
 
 
-def build(name, source, strong, strong_dual, ordinary, anchors, solutions, folder, stem, record):
+def build(source, strong, ordinary, anchors, solutions, folder, stem, record):
     """Lifted model on the strong domains with the given anchors; package written only if all duals exist."""
     rows = ms.Rows.from_domains(strong)
     index = {tuple(c): i for i, c in enumerate(rows.candidates)}
@@ -125,7 +126,7 @@ def build(name, source, strong, strong_dual, ordinary, anchors, solutions, folde
     package = {
         "format_version": 2, "claim": "count", "matrix": f"{stem}_certificate.mtx",
         "base_matrix": f"{stem}_base_matrix.mtx", "givens": source["givens"], "solutions": solutions,
-        "strong_domains": [sorted(d) for d in strong], "strong_dual": strong_dual, "conditional_passes": [],
+        "strong_domains": source["strong_domains"], "strong_dual": source["strong_dual"], "conditional_passes": [],
         "projection_columns": rows.candidates, "pair_columns": list(pairs),
         "rows": [[anchor, rows.original_groups[group]] for anchor, group in keys], "rhs": rhs.tolist(),
         "checks": exported,
@@ -146,12 +147,17 @@ def job(name, source_path=None, folder=None, tamper=True):
     try:
         raw = source_path.read_bytes()
         out["source_sha256"] = hashlib.sha256(raw).hexdigest()
+        source_check = run(VERIFIER, source_path)
+        out["source_verify"] = source_check
+        if source_check["returncode"] != 0:
+            raise RuntimeError(f"Source package did not verify: {source_check['stdout']}")
         source = json.loads(raw)
         solutions = source["solutions"] if source["format_version"] == 2 else [source["solution"]]
-        ordinary, strong, strong_dual, conditioning, domains = export.preprocessing_certificates(source["givens"])
-        if [sorted(d) for d in strong] != source["strong_domains"] or conditioning != source["conditional_passes"]:
-            raise RuntimeError("Preprocessing differs from the source package")
-        targets = [tuple(step["candidate"]) for batch in conditioning for step in batch]
+        givens = decode(source["givens"])
+        initial = [{digit} if digit >= 0 else set(DIGITS) for digit in givens]
+        ordinary, _ = build_matrix(candidate_list(initial))
+        strong = [set(digits) for digits in source["strong_domains"]]
+        targets = [tuple(step["candidate"]) for batch in source["conditional_passes"] for step in batch]
         columns = [tuple(c) for c in source["projection_columns"]]
         anchors = list(dict.fromkeys(columns[a] for a, _ in source["rows"] if a is not None))
         out.update(targets=[list(t) for t in targets], source_anchors=len(anchors), count=len(solutions),
@@ -160,7 +166,7 @@ def job(name, source_path=None, folder=None, tamper=True):
             record = out[variant] = {}
             t = perf_counter()
             stem = f"{name}_lifted" if variant == "lifted" else f"{name}_lifted_control"
-            path = build(name, source, strong, strong_dual, ordinary, chosen, solutions, folder, stem, record)
+            path = build(source, strong, ordinary, chosen, solutions, folder, stem, record)
             record["build_seconds"] = perf_counter() - t
             if path is not None:
                 record["verify"] = run(VERIFIER, path)
@@ -182,8 +188,10 @@ def main():
                         help="run one source package into FOLDER (not an experiment board)")
     args = parser.parse_args()
     if args.smoke:
-        print(json.dumps(job("smoke", args.smoke[0], args.smoke[1]), indent=1))
-        return
+        record = job("smoke", args.smoke[0], args.smoke[1])
+        print(json.dumps(record, indent=1))
+        lifted = record.get("lifted", {})
+        return int("error" in record or not accepted(lifted) or lifted.get("tamper", {}).get("returncode") != 0)
     partial = OUTPUT.with_suffix(".jsonl")
     progress = OUTPUT.with_name(OUTPUT.stem + "_progress.log")
     key = lambda r: r["board"]  # noqa: E731

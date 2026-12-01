@@ -46,7 +46,8 @@ def dual_entries(value):
 
 
 def file_name(value):
-    return isinstance(value, str) and value != "" and Path(value).name == value and value not in (".", "..")
+    return (isinstance(value, str) and bool(value) and value not in (".", "..")
+            and not any(ch in value for ch in "/\\:\0"))
 
 
 def check_schema(proof):
@@ -162,7 +163,11 @@ def expected_matrix(proof, domains):
     candidates = [item for item in columns_of(domains) if len(domains[item[0]]) > 1]
     require(candidates == [tuple(item) for item in proof["projection_columns"]], "Projection columns changed")
     memberships = [groups_for(*item) for item in candidates]
-    active_groups = set().union(*memberships)
+    group_columns = {}
+    for column, groups in enumerate(memberships):
+        for group in groups:
+            group_columns.setdefault(group, []).append(column)
+    active_groups = group_columns.keys()
     fixed_groups = [group for cell, domain in enumerate(domains) if len(domain) == 1
                     for group in groups_for(cell, next(iter(domain)))]
     require(len(fixed_groups) == len(set(fixed_groups)) and active_groups.isdisjoint(fixed_groups)
@@ -174,7 +179,7 @@ def expected_matrix(proof, domains):
     used_pairs = set()
     for row, (anchor, group) in enumerate(proof["rows"]):
         require(0 <= group < 324, "Invalid original group")
-        partners = [i for i, groups in enumerate(memberships) if group in groups]
+        partners = group_columns.get(group, ())
         require(bool(partners), "Row has no active candidates")
         expected_rhs.append(int(anchor is None))
         if anchor is None:
@@ -186,6 +191,7 @@ def expected_matrix(proof, domains):
             for i in partners:
                 if memberships[anchor].isdisjoint(memberships[i]):
                     pair = tuple(sorted((anchor, i)))
+                    require(pair in pairs, f"Missing required pair column {pair}")
                     entries[row, pairs[pair]] = 1
                     used_pairs.add(pair)
     require(used_pairs == pairs.keys(), "Unused pair column")
@@ -343,20 +349,19 @@ def verify_count(proof, path, domains, propagated, conditioned):
 
 
 def verify(path):
-    proof = json.loads(path.read_text(encoding="utf-8"))
+    require(not path.is_dir(), f"Package path {path.name} is a directory")
+    try:
+        proof = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, IsADirectoryError, NotADirectoryError) as error:
+        raise ValueError(f"Package file {path.name} is missing or is not a file") from error
+    except RecursionError as error:
+        raise ValueError("Package JSON is nested too deeply") from error
     check_schema(proof)
+    domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
     if proof["format_version"] == 2:
-        domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
         verify_count(proof, path, domains, propagated, conditioned)
         return
-    domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
-    solution = [int(digit) - 1 for digit in proof["solution"]]
-    require(len(solution) == 81 and all(digit in domain for digit, domain in zip(solution, domains)), "Invalid completion")
-    group_counts = [0] * 324
-    for cell, digit in enumerate(solution):
-        for group in groups_for(cell, digit):
-            group_counts[group] += 1
-    require(group_counts == [1] * 324, "Completion is not a Sudoku solution")
+    solution = completion(proof["solution"], domains)
     candidates, expected = expected_matrix(proof, domains)
     height, width, entries = read_matrix(path.with_name(proof["matrix"]))
     require(entries == expected and height == len(proof["rows"]) and

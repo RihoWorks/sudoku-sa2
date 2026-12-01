@@ -43,8 +43,8 @@ def strict_slack_dual(matrix, cost, support, bound=1e4, time_limit=3600):
         return None, {"status": int(result.status), "message": result.message}
     y = result.x[:rows]
     return y, {"status": int(result.status), "delta": float(result.x[-1]),
-               "min_slack": float((cost[loose] - transposed[loose] @ y).min()),
-               "equality_residual": float(np.abs(transposed[tight] @ y - cost[tight]).max())}
+               "min_slack": float((cost[loose] - transposed[loose] @ y).min()) if len(loose) else 0.0,
+               "equality_residual": float(np.abs(transposed[tight] @ y - cost[tight]).max(initial=0))}
 
 
 def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
@@ -78,12 +78,12 @@ def strict_slack_dual_ipm(matrix, cost, support, bound=1e4, time_limit=3600):
     h.run()
     status = h.modelStatusToString(h.getModelStatus())
     values = np.array(h.getSolution().col_value)
-    if len(values) != rows + 1:
+    if status != "Optimal" or len(values) != rows + 1 or not np.isfinite(values).all():
         return None, {"status": status}
     y = values[:rows]
     return y, {"status": status, "delta": float(values[-1]),
-               "min_slack": float((cost[loose] - transposed[loose] @ y).min()),
-               "equality_residual": float(np.abs(transposed[tight] @ y - cost[tight]).max())}
+               "min_slack": float((cost[loose] - transposed[loose] @ y).min()) if len(loose) else 0.0,
+               "equality_residual": float(np.abs(transposed[tight] @ y - cost[tight]).max(initial=0))}
 
 
 def strict_slack_dual_robust(matrix, cost, support, time_limit=3600, bounds=(1e4, 1e6, 1e8)):
@@ -223,12 +223,14 @@ def independent_tight_columns(matrix, tight):
 
 
 def zero_dual_certificate(marginals, matrix, rhs, cost, support=None, denominator=2 ** 32):
-    """Exact dual y with matrix^T y <= cost and rhs . y = 0, proving min cost . z = 0 over
-    {z >= 0 : matrix z = rhs}; returns (certificate as [[row, "p/q"], ...] or None, method).
+    """Prove cost . z >= 0 over {z >= 0 : matrix z = rhs} using an exact dual y.
+
+    A feasible point of cost zero proves equality. Returns (certificate as [[row, "p/q"], ...]
+    or None, method).
 
     First the rationalized solver marginals (exact_zero_dual, denominators up to 10^6). That is a
     heuristic, so if it fails (external audit, 2026-12-01) the strict-slack dual on ``support``
-    (default: every column of zero cost, which holds every optimal point) is rounded to a dyadic
+    (default: zero-cost columns, a heuristic for Sudoku's nonpositive objectives) is rounded to a dyadic
     grid and corrected exactly on an independent subset of the support columns, as in the 42a
     exporter. Both results are checked exactly here; None when both fail."""
     from sudoku_lp.lp_benchmark_external import exact_zero_dual  # local: that module is heavy
@@ -236,7 +238,15 @@ def zero_dual_certificate(marginals, matrix, rhs, cost, support=None, denominato
     certificate = exact_zero_dual(marginals, matrix, rhs, cost)
     if certificate is not None:
         return certificate, "rationalized"
-    cost = np.asarray(cost).astype(np.int64)
+    if not isinstance(denominator, int) or denominator < 1:
+        raise ValueError("The rationalization denominator must be a positive integer")
+    matrix = matrix.tocsr()
+    exact_data = (matrix.data, np.asarray(rhs), np.asarray(cost))
+    if any(not np.isfinite(values).all() or np.any(values != np.trunc(values))
+           or np.any(np.abs(values.astype(float)) >= 2.0 ** 62) for values in exact_data):
+        return None, "failed"
+    matrix = matrix.astype(np.int64)
+    cost = np.asarray(cost, dtype=np.int64)
     support = (cost == 0).astype(int) if support is None else np.asarray(support)
     y, info = strict_slack_dual_robust(matrix, cost.astype(float), support, time_limit=3600)
     if y is None or info["status"] != "Optimal" or info["delta"] <= 1e-9:
@@ -244,13 +254,18 @@ def zero_dual_certificate(marginals, matrix, rhs, cost, support=None, denominato
     try:
         tight = independent_tight_columns(matrix, np.flatnonzero(support))
         transposed = matrix.T.tocsr()
-        column_count = int(np.diff(matrix.tocsc().indptr).max())
-        while float(np.abs(y).max()) * denominator * column_count >= 2.0 ** 62:
+        column_norm = float(np.asarray(abs(matrix).astype(float).sum(axis=0)).max(initial=0))
+        arithmetic_scale = max(float(np.abs(y).max(initial=0)) * max(1, column_norm),
+                               float(np.abs(cost).max(initial=0)))
+        while denominator and arithmetic_scale * denominator >= 2.0 ** 60:
             denominator //= 2
+        if not denominator:
+            return None, "failed"
         scaled = np.rint(y * denominator).astype(np.int64)
         residual = cost[tight] * denominator - transposed[tight] @ scaled
-        chosen = choose_rows(matrix, tight)
-        correction = exact_solve(matrix[chosen][:, tight].T.tocsr(), [Fraction(int(v), denominator) for v in residual])
+        chosen = choose_rows(matrix, tight) if len(tight) else []
+        correction = exact_solve(matrix[chosen][:, tight].T.tocsr(),
+                                 [Fraction(int(v), denominator) for v in residual]) if len(tight) else []
     except RuntimeError:
         return None, "failed"
     dual = {int(r): Fraction(int(scaled[r]), denominator) for r in np.flatnonzero(scaled)}

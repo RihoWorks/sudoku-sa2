@@ -4785,7 +4785,7 @@ Lemma kehtib igas tõstetud LP-s, mis sisaldab \(t\) ankruridu kõigi gruppide �
   - 4 COUNT-laual (64–128 ankrut) õnnestus ka ilma sihtridadeta. Seal ei teinud ümardus tegelikult tööd.
   - Kõigil 5 vormingu 1 paketil kontrollvariant ebaõnnestus: duaali LP oli `Infeasible`.
   - Järelanalüüs, mida ei eelregistreeritud ([`lifted_conditioning_control_bound.py`](experiments/lifted_conditioning_control_bound.py)): ilma sihtridadeta lubab kontroll-LP valedel kandidaatidel kogukaalu **43,6–52,5**. Sihtide suurim kaal optimumis on 0,05–0,57. Need mudelid olid kaugel tihedast. Ümardus tegi neis päriselt tööd ja sihtide ankrureadad asendavad selle täielikult.
-- Viis vormingu 1 tõstetud paketti on kokku 4,3 MB ja asuvad kaustas `certificates/lifted/` (Gitis). Neli COUNT-paketti on kaustas `certificates/forum_sample/count/*_lifted_*` (Gitist väljas).
+- Viis vormingu 1 lähtepaketist tõstetud vormingu 2 paketti on kokku 4,3 MB ja asuvad kaustas `certificates/lifted/` (Gitis). Neli mitme lahendiga COUNT-paketti on kaustas `certificates/forum_sample/count/*_lifted_*` (Gitist väljas).
 
 ### Interpretatsioon
 
@@ -4795,7 +4795,7 @@ Lemma kehtib igas tõstetud LP-s, mis sisaldab \(t\) ankruridu kõigi gruppide �
   Ahel on: tugev propagatsioon (põhi-LP duaal) ja üks hõre SA-2 tõste tugevatel domeenidel.
 - Väide on täpselt järgmine. **Hõre SA-2 relaksatsioon ankruhulgaga \(A\cup T\) tugeva propagatsiooni domeenidel** on lahenditega kooskõlas ja tõendab arvu. Selle read on tõelised SA-2 read, mis on rakendatud kõigile lahenditele.
 - Täis-SA-2 algsetel domeenidel tuleneb sellest paberargumendiga. Tugevalt välistatud kandidaadi \(e\) puhul annab \(e\) ankrurida \(a\) lahtri grupi üle \(y_{a,e}\le x_e=0\). Seda sammu ei ole eraldi masinkontrollitud.
-- Ülejäänud ~220 unikaalse laua kohta, mille paketid pole eksporditud, kehtib väide konditsioneerimise lemma kaudu paberil.
+- Ülejäänud unikaalsete laudade puhul, millel on täpne konditsioneerimisjärgne tõend, kannab lemma sama järelduse paberil üle algsele mudelile. Ligikaudu 220 on kogu katsetatud unikaalsete laudade hulk.
 - Kontrollvariant näitab, et sihtridade „hind“ on väike. Ankruid tuleb juurde 1–28, ridu kuni 2,2 korda rohkem ja need on endiselt väikesed LP-d. Seda tasub kasutada vaikimisi ekspordis.
 
 ### Otsused

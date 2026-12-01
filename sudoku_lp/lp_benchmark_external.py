@@ -98,12 +98,23 @@ def exact_witness(point, matrix, rhs, wrong):
 
 def exact_zero_dual(marginals, matrix, rhs, cost):
     columns = matrix.tocsc()
+    if len(marginals) != matrix.shape[0] or len(rhs) != matrix.shape[0] or len(cost) != matrix.shape[1]:
+        raise ValueError("Dual, matrix and objective dimensions differ")
+    if any(not np.isfinite(values).all() for values in (marginals, columns.data, rhs, cost)):
+        return None
+
+    def exact(value):
+        return int(value) if int(value) == value else Fraction(value)
+
+    coefficients = list(map(exact, columns.data.tolist()))
+    rhs = list(map(exact, np.asarray(rhs).tolist()))
+    cost = list(map(exact, np.asarray(cost).tolist()))
     for denominator in (10_000, 100_000, 1_000_000):
-        dual = [value.limit_denominator(denominator) for value in map(Fraction, marginals.tolist())]
-        if sum(value for value, target in zip(dual, rhs) if target) != 0:
+        dual = [value.limit_denominator(denominator) for value in map(Fraction, np.asarray(marginals).tolist())]
+        if sum(value * target for value, target in zip(dual, rhs, strict=True)) != 0:
             continue
-        if all(sum(int(value) * dual[row] for row, value in
-                   zip(columns.indices[start:end].tolist(), columns.data[start:end].tolist())) <= int(target)
+        if all(sum(value * dual[row] for row, value in
+                   zip(columns.indices[start:end], coefficients[start:end], strict=True)) <= target
                for start, end, target in zip(columns.indptr[:-1], columns.indptr[1:], cost)):
             return [[row, str(value)] for row, value in enumerate(dual) if value]
     return None

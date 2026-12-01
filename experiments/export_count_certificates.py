@@ -9,8 +9,8 @@ extended verifier (verifier/verify_adaptive_certificate.py, format_version 2) ch
 givens onward with the Python standard library only.
 
 What the package proves, and how the verifier argues (all arithmetic exact):
-  1. Preprocessing (as in format 1): the strong-propagation dual and the conditional passes show
-     that every eliminated candidate is 0 in every point of the base LP, hence in every solution.
+  1. Preprocessing (as in format 1): the strong-propagation dual proves zeros in the base LP.
+     The conditional passes give bounds below one, hence zeros in every integer Sudoku solution.
   2. The SA-2 rows are rebuilt from the givens and must equal the exported matrix M; every Sudoku
      solution of the givens lifts to a 0/1 point z with M z = b, z >= 0. So the projection P of
      {z >= 0 : M z = b} onto the candidates contains every solution.
@@ -282,8 +282,9 @@ def main():
     parser.add_argument("--boards", nargs="*", default=None)
     args = parser.parse_args()
     if args.smoke:
-        print(json.dumps(smoke(Path(args.smoke)), indent=1))
-        return
+        record = smoke(Path(args.smoke))
+        print(json.dumps(record, indent=1))
+        return int("error" in record)
     partial = OUTPUT.with_suffix(".jsonl")
     progress = OUTPUT.with_name(OUTPUT.stem + "_progress.log")
     key = lambda r: r["board"]  # noqa: E731
