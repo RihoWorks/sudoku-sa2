@@ -23,8 +23,9 @@ tried is **yes**, with a mathematically checkable proof attached:
 
 This README tells the story: the ideas, the mathematics, what worked, and the many things that did
 **not** work and why. The day-by-day lab notebook, with every hypothesis registered in advance,
-every result and every mistake, is [`RESEARCH_LOG.md`](RESEARCH_LOG.md). It is written in
-Estonian, the language of the collaboration.
+every result and every mistake, is [`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md) in English. The
+original, [`RESEARCH_LOG.md`](RESEARCH_LOG.md), is written in Estonian, the language of the
+collaboration; it is canonical, and both files get every new entry.
 
 > **Scope, said honestly.** This is not a proof that SA-2 decides *every* 9 × 9 Sudoku. We have
 > found no counterexample among the boards we tried, and every claim about a specific board is
@@ -691,7 +692,7 @@ modules that began as early experiments (steps 2–13) kept their names when the
 
 | Area | Files |
 | --- | --- |
-| Lab notebook (Estonian) | [`RESEARCH_LOG.md`](RESEARCH_LOG.md), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt), [`commit_hash_map.tsv`](docs/commit_hash_map.tsv) (commit hashes cited before 2026-12-01 → current ones) |
+| Lab notebook | [`RESEARCH_LOG.en.md`](RESEARCH_LOG.en.md) (English), [`RESEARCH_LOG.md`](RESEARCH_LOG.md) (Estonian, canonical), [`check_log_translation.py`](docs/check_log_translation.py) (keeps them in step), [`AGENTS.md`](AGENTS.md) (logging rules), [`preregistration_hashes.txt`](docs/preregistration_hashes.txt), [`commit_hash_map.tsv`](docs/commit_hash_map.tsv) (commit hashes cited before 2026-12-01 → current ones) |
 | Model building | [`lp_experiment_adaptive_9x9.py`](sudoku_lp/lp_experiment_adaptive_9x9.py) (`Rows`, product rows), [`lp_anchor_lookahead_experiment.py`](sudoku_lp/lp_anchor_lookahead_experiment.py) (`keys_for`) |
 | Preprocessing | [`lp_experiment_rules_9x9.py`](sudoku_lp/lp_experiment_rules_9x9.py), [`lp_experiment_quadratic_9x9.py`](sudoku_lp/lp_experiment_quadratic_9x9.py) (LP conditioning) |
 | Exact certificates | [`lp_strict_dual.py`](sudoku_lp/lp_strict_dual.py), [`export_adaptive_certificate.py`](sudoku_lp/export_adaptive_certificate.py), [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py), [`check_verifier_tamper.py`](verifier/check_verifier_tamper.py), [`ADAPTIVE_CERTIFICATE.md`](docs/ADAPTIVE_CERTIFICATE.md) |
