@@ -4362,3 +4362,38 @@ Kas täiendav projektsioonisuund, mis on lahendite afiinsest tasandist väljas, 
 ### Reprodutseeritavus
 
 Katse commit db3c336a16101c2b2ded5affa934eecf7b9126b5. Paigalda requirements-incremental.txt ja käivita python -B demo/build_geometry.py. Kohaliku .deps kasutamisel lisa see PYTHONPATH-i. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeme 26012026. Vaheetappides 576 sihifunktsiooni optimeerimist. Ava demo/index.html ja vali geomeetriavaates laud.
+
+## 2026-12-01 · Demo · Ühe ankru samm ja täpne üleminek 19-lt 20-le
+
+### Hüpotees
+
+Nelja ankruringiga mõõtmine võib järsud muutused peita. Vaatame mõlemal demonstratsioonilaual projektsiooni iga ankru lisamise järel ning kontrollime ühe lahendiga laua punktiks kahanemist kogu kandidaadiruumis.
+
+### Metoodika
+
+Säilitasime eelmise geomeetriavaate telgede määramise, 64 nurka ja lõpptõendite ankrujärjekorrad. Ühe lahendiga laual optimeerisime kõigil 24 mitteterminaalsel tasemel 64 projektsioonisuunda. PCA aluse 0, 8 ja 16 ankruga ringides kasutasime 32 juhuslikku sihti ning uutes ringides kaheksat sama sihti. Kolme lahendiga laual hoidsime 0, 8, 24 ja 96 ankruga alusmõõtmised. Võrdsete suunapiiridega vahemikus pärandasime rangema ringi teostatava punkti ja lõdvema ringi suunapiiri. Muutuvate piiride puhul optimeerisime suuna keskmises ringis ja kordasime loendust mõlemas pooles. Nähtav sisemine kumer kate sisaldab ka rangemate ringide punkte, sest need jäävad vähemate ankrutega teostatavaks. Esitusnäpp vahetab valmis mõõtekaadreid, kujud on interpoleerimata.
+
+19 ja 20 ankru juures maksimeerisime eraldi teadaolevast lahendist erinevate kandidaatide kogukaalu. 19 ankru punkt ratsionaliseeriti ja kontrolliti täpselt kõigi LP võrrandite suhtes. 20 ankru nullipiirile taastati ratsionaalne duaaltõend ja kontrolliti seda standardteegi verifieriga.
+
+### Tulemused
+
+- [Geomeetriavaates](demo/index.html#geometry) on nüüd ühe lahendiga laual 25 ja kolme lahendiga laual 97 kaadrit. Iga liigutus lisab ühe ankru.
+- Esimesel laual vähenes sisemise katte pindala 17. ankru juures ligikaudu 30,30-lt 17,69-le. 19 ankruga leidus täpselt teostatav murdarvuline punkt, mille valede kandidaatide mass on 1636/35. [20 ankru sertifikaat](certificates/geometry_20_certificate.json) tõendab nullmassi kogu kandidaadiruumis. Ankrute pesastuvus välistab sama järjekorra varasema kokkuvarisemise.
+- Kolme lahendiga laual tehti lisaks 193 suunaoptimeerimist. Kõik vajalikud suunad saadi lõpuks mõõdetud või võrdsete piiridega vahemikust. Suurim kuvatud sisemise katte pindala muutus oli 78. ankru juures ligikaudu 0,71 ruutühikut. 96 ankru kolmnurk on endiselt täpselt tõendatud.
+- Sõltumatu andmekontroll võrdles kõiki kaadreid [kandidaatvektoritega](demo/geometry-points.npz), kontrollis baasvõrrandite jääke ning sise- ja välispiire. Chrome'is kontrolliti mõlemal laual liugurit, klaviatuuri, esitust ja mobiilipaigutust.
+
+### Interpretatsioon
+
+20 ankrut on selle kindla järjestuse esimene piisav prefiks. Teistsuguse ankrukomplekti võimalik vähim suurus jääb lahtiseks. Kolme lahendiga laua mõõdetud piiride kokkulangevus mõnel vahemikul käib 64 suuna ja valitud tasandi kohta.
+
+### Otsused
+
+Mõlemal laual kasutatakse sama ühe ankru sammuga juhtimist. Vaheetapis võib korraga näha algset, eelmist ja aktiivset kuju. 20 ankru täpne tõend on demo kaudu avatav.
+
+### Lahtised küsimused
+
+Kui sageli toimub ühese lahendiga laudadel viimane kitsenemine ühe ankru lisamisel ning kui palju sõltub lävi ankrujärjekorrast?
+
+### Reprodutseeritavus
+
+Katse commit b4210ab85f2f45ec91e33efc56063be3c2f4b99f. Käsud python -B demo/build_geometry.py ja python -B demo/certify_geometry_jump.py --verify-only. Kolme lahendiga laua mõõtmisi saab olemasolevatest alusandmetest korrata lipuga --densify-triangle. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1 ja HiGHS 1.16.0. Juhuarvuseeme 26012026.
