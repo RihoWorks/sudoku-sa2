@@ -1,0 +1,285 @@
+Verified 290 propagation eliminations, 28 conditional eliminations, and the exact 5704 × 4795 LP proof.
+adaptive_certificate.json: PASS
+  unchanged: VALID
+  bump_dual: INVALID: Lift dual violates a column bound
+  drop_dual_row: INVALID: Lift dual violates a column bound
+  swap_solution: INVALID: Invalid completion
+  zero_wrong_objective: INVALID: Objective differs from the wrong-candidate test
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: INVALID: Conditioning bound is not strict
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file adaptive_certificate.mtx is missing
+Verified 290 propagation eliminations, 28 conditional eliminations, and the exact 4792 × 4072 LP proof.
+geometry_20_certificate.json: PASS
+  unchanged: VALID
+  bump_dual: INVALID: Lift dual violates a column bound
+  drop_dual_row: INVALID: Lift dual violates a column bound
+  swap_solution: INVALID: Invalid completion
+  zero_wrong_objective: INVALID: Objective differs from the wrong-candidate test
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: INVALID: Conditioning bound is not strict
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file geometry_20_certificate.mtx is missing
+Verified 316 propagation eliminations, 5 conditional eliminations, and the exact 3744 × 3096 LP proof.
+lookahead_norvig_hardest_2_certificate.json: PASS
+  unchanged: VALID
+  bump_dual: INVALID: Lift dual violates a column bound
+  drop_dual_row: INVALID: Lift dual violates a column bound
+  swap_solution: INVALID: Invalid completion
+  zero_wrong_objective: INVALID: Objective differs from the wrong-candidate test
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: INVALID: Conditioning bound is not strict
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_norvig_hardest_2_certificate.mtx is missing
+Verified 305 propagation eliminations, 8 conditional eliminations, and the exact 3588 × 3068 LP proof.
+lookahead_norvig_hardest_6_certificate.json: PASS
+  unchanged: VALID
+  bump_dual: INVALID: Lift dual violates a column bound
+  drop_dual_row: INVALID: Lift dual violates a column bound
+  swap_solution: INVALID: Completion is not a Sudoku solution
+  zero_wrong_objective: INVALID: Objective differs from the wrong-candidate test
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: INVALID: Base dual violates a column bound
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_norvig_hardest_6_certificate.mtx is missing
+Verified 288 propagation eliminations, 6 conditional eliminations, and the exact 3196 × 3084 LP proof.
+lookahead_tdoku_1106_2_certificate.json: PASS
+  unchanged: VALID
+  bump_dual: INVALID: Lift dual violates a column bound
+  drop_dual_row: INVALID: Lift dual violates a column bound
+  swap_solution: INVALID: Invalid completion
+  zero_wrong_objective: INVALID: Objective differs from the wrong-candidate test
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: INVALID: Conditioning bound is not strict
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_tdoku_1106_2_certificate.mtx is missing
+Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 12088 × 10785 LP checks: exactly 1 solutions (simplex).
+adaptive_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: not applicable
+  drop_solution: not applicable
+  repeat_solution: not applicable
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: not applicable
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file adaptive_lifted_certificate.mtx is missing
+Verified 290 propagation eliminations, 0 conditional eliminations, 1 exact 11176 × 10062 LP checks: exactly 1 solutions (simplex).
+geometry_20_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: not applicable
+  drop_solution: not applicable
+  repeat_solution: not applicable
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: not applicable
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file geometry_20_lifted_certificate.mtx is missing
+Verified 316 propagation eliminations, 0 conditional eliminations, 1 exact 4844 × 4039 LP checks: exactly 1 solutions (simplex).
+lookahead_norvig_hardest_2_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: not applicable
+  drop_solution: not applicable
+  repeat_solution: not applicable
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: not applicable
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_norvig_hardest_2_lifted_certificate.mtx is missing
+Verified 305 propagation eliminations, 0 conditional eliminations, 1 exact 5380 × 4656 LP checks: exactly 1 solutions (simplex).
+lookahead_norvig_hardest_6_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: not applicable
+  drop_solution: not applicable
+  repeat_solution: not applicable
+  swap_count_solution: INVALID: Completion is not a Sudoku solution
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: not applicable
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_norvig_hardest_6_lifted_certificate.mtx is missing
+Verified 288 propagation eliminations, 0 conditional eliminations, 1 exact 4564 × 4446 LP checks: exactly 1 solutions (simplex).
+lookahead_tdoku_1106_2_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: not applicable
+  drop_solution: not applicable
+  repeat_solution: not applicable
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: not applicable
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file lookahead_tdoku_1106_2_lifted_certificate.mtx is missing
+Verified 286 propagation eliminations, 0 conditional eliminations, 4 exact 15316 × 13333 LP checks: exactly 3 solutions (simplex).
+forum1106_187_minus_64_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Completion is not a Sudoku solution
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_187_minus_64_lifted_certificate.mtx is missing
+Verified 305 propagation eliminations, 0 conditional eliminations, 5 exact 22972 × 17451 LP checks: exactly 4 solutions (simplex).
+forum1106_218_minus_41_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Completion is not a Sudoku solution
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_218_minus_41_lifted_certificate.mtx is missing
+Verified 273 propagation eliminations, 0 conditional eliminations, 6 exact 22740 × 19521 LP checks: exactly 5 solutions (simplex).
+forum1106_343_minus_68_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2, 3, 4]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_343_minus_68_lifted_certificate.mtx is missing
+Verified 296 propagation eliminations, 0 conditional eliminations, 5 exact 30396 × 22217 LP checks: exactly 4 solutions (simplex).
+forum1106_97_minus_37_lifted_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: Equalities on P do not cut out the affine hull of the solutions
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Completion is not a Sudoku solution
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2, 3]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_97_minus_37_lifted_certificate.mtx is missing
+Verified 290 propagation eliminations, 0 conditional eliminations, 9 exact 45552 × 28303 LP checks: exactly 8 solutions (6-dimensional polytope with 8 facets).
+forum1106_197_minus_0_count_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: No inequality certifies the facet through solutions [1, 3, 4, 5, 6, 7]
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Invalid completion
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2, 3, 4, 5, 6]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_197_minus_0_count_certificate.mtx is missing
+Verified 286 propagation eliminations, 0 conditional eliminations, 7 exact 15344 × 13732 LP checks: exactly 7 solutions (4-dimensional polytope with 6 facets).
+forum1106_219_minus_59_lowvar_mid_count_certificate.json: PASS
+  unchanged: VALID
+  bump_check_dual: INVALID: Check dual violates a column bound
+  raise_check_bound: INVALID: Check dual bound too weak
+  drop_solution: INVALID: No inequality certifies the facet through solutions [2, 3, 4, 5]
+  repeat_solution: INVALID: Solutions are missing or repeated
+  swap_count_solution: INVALID: Completion is not a Sudoku solution
+  drop_support_check: INVALID: No support check: candidates outside the solutions are not shown to be 0
+  drop_facet_check: INVALID: No inequality certifies the facet through solutions [1, 2, 3, 4, 6]
+  drop_affine_side: not applicable
+  bump_strong_dual: INVALID: Base dual violates a column bound
+  drop_conditional_dual: not applicable
+  unsorted_pair: INVALID: Invalid pair columns (each must be [a, b] with integers a < b)
+  zero_denominator_dual: INVALID: Invalid strong dual
+  float_anchor: INVALID: Invalid rows
+  missing_field: INVALID: Missing fields: ['rhs']
+  flip_matrix_entry: INVALID: Matrix differs from the Sudoku equations
+  missing_matrix_file: INVALID: Matrix file forum1106_219_minus_59_lowvar_mid_count_certificate.mtx is missing
+tamper exit 0

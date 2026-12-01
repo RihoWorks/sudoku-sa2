@@ -7,7 +7,7 @@ into a higher-dimensional space where hidden structure becomes linear. **Could a
 representation do the same for a Sudoku, so that the solution simply *appears* without any
 search?**
 
-Four days, 42 numbered experiments and about 175 commits later, the answer for the boards we
+Four days, 42 numbered experiments and about 190 commits later, the answer for the boards we
 tried is **yes**, with a mathematically checkable proof attached:
 
 - Write a Sudoku as a 0/1 linear program and lift it to the **degree-2 Sherali–Adams relaxation
@@ -17,7 +17,7 @@ tried is **yes**, with a mathematically checkable proof attached:
   were decided earlier by propagation and LP conditioning; the hard ones are where SA-2 was
   needed.
 - That claim comes with an **exact rational certificate**: an integer/fraction dual vector that a
-  ~300-line verifier using only the Python standard library can check.
+  ~400-line verifier using only the Python standard library can check.
 - No branching and no backtracking happen inside the method. A solver can find the solution and
   prove its uniqueness with **about 130 linear programs and 1–3 minutes per hard board**.
 
@@ -84,7 +84,7 @@ run `python -B demo/certify_geometry_jump.py --verify-only`.
 | --- | --- |
 | Does the plain LP relaxation of Sudoku pin down the solution? | On 4 × 4, always. On hard 9 × 9, **no**: fractional points survive. |
 | Does the degree-2 lift (SA-2) pin it down? | **Yes, on every unique 9 × 9 board tried** (~220, incl. 55 that needed the full machinery). |
-| Can we prove it, not just observe it numerically? | **Yes**: exact rational duals, checked by a standalone verifier. 100+ proof packages. |
+| Can we prove it, not just observe it numerically? | **Yes**: exact rational duals, checked by a standalone verifier. All 898 proof packages re-checked with the current verifier. |
 | Do we need *all* the pair variables? | No. Typically 64–128 well-chosen "anchors" out of ~230 suffice. |
 | How do we choose them? | Run 128 tiny random LPs on the plain relaxation and take the candidates whose value **varies least**, stable fractional ones first (`lowvar_mid`, steps 40–40b). |
 | How fast? | 25–200 s per hard board on one desktop core, including the proof. |
