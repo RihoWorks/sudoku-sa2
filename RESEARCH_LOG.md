@@ -4817,3 +4817,81 @@ Lemma kehtib igas tõstetud LP-s, mis sisaldab \(t\) ankruridu kõigi gruppide �
   - järelanalüüs `python lifted_conditioning_control_bound.py`.
 - Kontroll: `python -I -S verifier/verify_adaptive_certificate.py certificates/lifted/adaptive_lifted_certificate.json`.
 - Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuslikkust pole: mudel on ankrute järgi deterministlik.
+
+## 2026-12-01 · Audit · Välise auditi parandused: kontrollija vead, väite ulatus ja koodikvaliteet
+
+### Hüpotees
+
+Kaks välist auditit (Claude'i veebiversioon, 2026-12-01) leidsid, et kontrollija loogika on korrektne: vastu võetud pakett tõendab ainulisuse või täpse lahendite arvu. Lisaks tõid auditid välja kitsaskohad.
+
+- Tingimuslik samm on ümardus. See lahendati sammus 42c.
+- Vigane sisend võis kontrollija kokku jooksutada ega lõppenud `ValueError`-iga. Võltsingurakend püüdis ainult `ValueError`-it.
+- `export_count_certificates.py` docstring oli vananenud ja `highspy` puudus sõltuvuste hulgast.
+- Ajalimiidid on seinakellaajas ja „murdtipp“ on numbriline väide.
+- `exact_zero_dual` sõltub nimetajaheuristikast.
+- `run_size` ei kontrollinud ümardatud punkte grupivõrranditega.
+
+Eesmärk oli parandada need nii, et ükski senine tõend ei muutuks kehtetuks.
+
+### Metoodika
+
+- **Kontrollija.** `check_schema` kontrollib enne igasugust arvutamist iga välja tüübi:
+  - täisarvud, aga mitte `bool`;
+  - ratsionaalarvud kujul `p` või `p/q`, kus \(q>0\);
+  - paarid `[a, b]` tingimusega \(a<b\);
+  - failinimed ilma kaustata;
+  - puuduvad väljad ja puuduv maatriksifail.
+  
+  Väljumiskood on 0 VALID, 1 INVALID (iga `ValueError`) ja 2 ERROR (muu erind ehk kontrollija viga; pakett jääb siis otsustamata).
+- **Võltsingurakend.** Rakendil on kolm olekut ja ainult INVALID loetakse tagasilükkamiseks. Uued võltsingud: `unsorted_pair`, `zero_denominator_dual`, `float_anchor`, `missing_field` ja `missing_matrix_file`. Rakendit proovisime ka vana kontrollijaga.
+- **Tugev duaal.** Uus funktsioon `zero_dual_certificate` (`sudoku_lp/lp_strict_dual.py`) proovib esmalt ratsionaliseeritud marginaale. Kui need ei sobi, kasutab see strict-slack duaali nullkuluga veergudel. Lahendus ümardatakse diaadilisele võrgule ja parandatakse täpselt sõltumatutel veergudel, nagu 42a eksportijas. Funktsiooni kasutavad mõlemad eksportijad. Varulahenduse proovimiseks andsime sisse nullmarginaalid.
+- **Ümardatud punktid.** `rounded_point` asub `lp_multi_solution.py`-s ja seda kasutab ka `_timed` variant. Ümardatud LP-punkt peab rahuldama iga grupivõrrandi, muidu tekib `RuntimeError`.
+- **Muud parandused.**
+  - Eksportija salvestab ebaõnnestunud duaali korral `check_records`.
+  - Docstring kirjeldab nüüd 42b kontrollijat.
+  - `requirements.txt` sisaldab `highspy==1.16.0`.
+  - Eelarve antakse `lp_219_diagnosis`-es parameetrina; monkeypatch on eemaldatud.
+- **Koodikvaliteet.**
+  - Eemaldasime 63 kasutamata importi ja 2 kasutamata muutujat. `ROOT` re-eksport kadus, nii et `lp_lowvar_pipeline` võtab `ROOT`-i nüüd moodulist `sudoku_lp.paths`.
+  - Lisasime `.gitattributes` (LF), `pyproject.toml` (`pip install -e .`) ja GitHub Actionsi töövoo `verify.yml`. Selles on kontrollija ja võltsingud jälgitavatel pakettidel, pyflakes ning Nasty COUNT(1) ekspordi suitsutest.
+  - README sai platvormiülesed käivitusjuhised ja jaotise „What is exact and what is measured“.
+- **Kordusotsus.** Uue kontrollijaga kontrolliti kõik 898 kohalikku paketti. Võltsingud tehti 16 paketil: 10 jälgitavat, 4 tõstetud COUNT-paketti, #197−0 ja #219−59.
+
+### Tulemused
+
+- Kõik **898/898** paketti olid VALID.
+- Võltsingukontroll läbis kõigil **16/16** paketil: 194 rakendatavat võltsingut lükati tagasi INVALID-ina ja ERROR-eid oli 0.
+- Vana kontrollija andis viiel uuel võltsingul ERROR-i (`KeyError`, `ZeroDivisionError`, `TypeError`, `KeyError`, `FileNotFoundError`). Uus lükkab need kõik tagasi INVALID-ina.
+- Jõuga käivitatud strict-slack varulahendus andis 324 kordajaga tugeva duaali, mille kontrollija võttis vastu. Esimene katse ebaõnnestus, sest põhi-LP tihedad veerud on sõltuvad (`choose_rows`). See parandati sõltumatute veergude valikuga.
+- `rounded_point` andis #311−56 laual 64 ankru juures mõlemas torujuhtmes 2 lahendit, nagu varem.
+- pyflakes oli kõigil jälgitavatel Pythoni failidel puhas. Kõik moodulid impordivad. Kolm skripti teevad tööd juba impordi ajal, nagu ka varem.
+- Kontrollitud audititähelepanekud koodis:
+  - lookahead-i `solve` viskab LP vea korral erindi, adaptive teeb `break` ja salvestab staatuse;
+  - ajapiir on 15 s LP kohta;
+  - tulemustes on 17 LP-staatust 1 (ajapiir) sammudes 8, 11 ja 24;
+  - lõplik torujuhe (samm 34 ja hiljem) kasutas strict-slack varulahendust juba enne auditit.
+
+### Interpretatsioon
+
+Ükski parandus ei muutnud ühegi tõendi kehtivust. Muutus see, kuidas vigasele sisendile reageeritakse, ja see, et ümardusvabad paketid (42c) on nüüd avaldatud põhitõendid. Ajaloolised määrad (sertifitseeritud protsendid, ankrute arvud) jäävad mõõtmisteks, mis sõltuvad masinast, koormusest ja varasemate sammude nimetajaheuristikast. README ütleb seda nüüd otse. CI-d ja `pip install -e .` ei saanud kohapeal käivitada; need jooksevad esimese GitHubi pushi järel.
+
+### Otsused
+
+- Edaspidi lisatakse uued katsed nii, et jagatud kood läheb `sudoku_lp/`-sse. Olemasolevaid faile ei tõsteta ümber, sest logi käsud ja eelregistreeringu räsid viitavad praegustele teedele.
+- Eelregistreeringu räsid kehtivad koristuse-eelsete versioonide kohta: commit'id kuni `4a3c440`; koristus `8ed09ae`.
+
+### Lahtised küsimused
+
+- Kas CI läheb GitHubis esimesel korral läbi (Linux, `pip install -e .`, HiGHS-i versioon)?
+- Kas multi-solution torujuhe peaks salvestama täpsed murdarvulised tunnistajad (`exact_witness`) väidetele „murdtipp k ankru juures“?
+
+### Reprodutseeritavus
+
+- Commit'id:
+  - `4cd8b6b` (kontrollija, rakend, eksportijad, varulahendus, `rounded_point`, README);
+  - `8ed09ae` (impordid ja eelarveparameeter);
+  - `e9ac4f4` (CI, `.gitattributes`);
+  - `13ffc60` (`pyproject.toml`, juhised);
+  - `f73bf23` (kordusotsuse väljund).
+- Kordusotsus repo juurest: `sh results/step42/run_audit_reverify.sh`. Väljund on failides `results/step42/audit_verify_all.txt` ja `audit_tamper.txt`.
+- Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, pyflakes 4.0.3. Juhuslikkust pole.
