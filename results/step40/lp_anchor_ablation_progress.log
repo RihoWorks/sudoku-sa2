@@ -1,0 +1,59 @@
+1/44 step40 line 7454 kept 16 225s
+2/44 step40 line 9499 RuntimeError: Stored diagnostics not reproduced 4s
+3/44 step40 line 11581 RuntimeError: Stored diagnostics not reproduced 6s
+4/44 step40 line 3890 kept 23 237s
+5/44 step40 line 16426 RuntimeError: Stored diagnostics not reproduced 2s
+6/44 step40 line 18523 RuntimeError: Stored diagnostics not reproduced 2s
+7/44 step40 line 18175 RuntimeError: Stored diagnostics not reproduced 4s
+8/44 step40 line 21317 RuntimeError: Stored diagnostics not reproduced 2s
+9/44 step40 line 20541 RuntimeError: Stored diagnostics not reproduced 6s
+10/44 step40 line 22849 RuntimeError: Stored diagnostics not reproduced 4s
+11/44 step40 line 26719 RuntimeError: Stored diagnostics not reproduced 4s
+12/44 step40 line 28907 RuntimeError: Stored diagnostics not reproduced 4s
+13/44 step40 line 30212 RuntimeError: Stored diagnostics not reproduced 2s
+14/44 step40 line 34593 RuntimeError: Stored diagnostics not reproduced 3s
+15/44 step40 line 39660 RuntimeError: Stored diagnostics not reproduced 4s
+16/44 step40 line 40633 RuntimeError: Stored diagnostics not reproduced 4s
+17/44 step40 line 42055 RuntimeError: Stored diagnostics not reproduced 5s
+18/44 step40 line 8520 kept 23 307s
+19/44 step40 line 8422 kept 44 308s
+20/44 step40 line 3220 kept 48 458s
+21/44 step40b line 1216 kept 25 345s
+22/44 step40b line 2169 kept 50 539s
+23/44 step40b line 1710 kept 50 559s
+24/44 step40b line 6482 kept 52 344s
+25/44 step40b line 1203 kept 37 778s
+26/44 step40b line 8127 kept 14 213s
+27/44 step40b line 9838 kept 21 199s
+28/44 step40b line 8208 kept 49 357s
+29/44 step40b line 3908 kept 50 823s
+30/44 step40b line 10182 kept 31 291s
+31/44 step40b line 14790 kept 34 245s
+32/44 step40b line 17497 kept 15 267s
+33/44 step40b line 10998 kept 46 542s
+34/44 step40b line 18500 kept 53 407s
+35/44 step40b line 14171 kept 47 668s
+36/44 step40b line 18607 kept 44 380s
+37/44 step40b line 25011 kept 23 145s
+38/44 step40b line 20932 kept 42 415s
+39/44 step40b line 36300 kept 43 253s
+40/44 step40b line 28545 kept 50 543s
+41/44 step40b line 21807 kept 53 841s
+42/44 step40b line 23645 kept 56 739s
+43/44 step40b line 39918 kept 52 641s
+44/44 step40b line 47461 kept 50 518s
+1/15 step40 line 11581 kept 16 175s
+2/15 step40 line 16426 kept 29 257s
+3/15 step40 line 9499 kept 55 258s
+4/15 step40 line 20541 kept 13 87s
+5/15 step40 line 18523 kept 58 380s
+6/15 step40 line 18175 kept 37 533s
+7/15 step40 line 22849 kept 31 364s
+8/15 step40 line 21317 kept 53 388s
+9/15 step40 line 28907 kept 36 319s
+10/15 step40 line 26719 kept 54 568s
+11/15 step40 line 30212 kept 45 494s
+12/15 step40 line 34593 kept 50 449s
+13/15 step40 line 39660 kept 54 452s
+14/15 step40 line 40633 kept 54 465s
+15/15 step40 line 42055 kept 20 339s
