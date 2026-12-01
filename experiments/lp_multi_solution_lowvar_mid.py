@@ -74,7 +74,7 @@ def sign_test(results, boards):
     better = worse = 0
     for board in boards:
         r = results.get(board)
-        size = r.get("anchors") if r and r.get("outcome", "").endswith("verified") else None
+        size = r.get("anchors") if r and r.get("outcome", "").startswith("COUNT(") else None
         a, b = rank(size), rank(BASELINE[board])
         better += a < b
         worse += a > b
@@ -117,7 +117,7 @@ def main():
                       f"count={item.get('count')} ref={item.get('reference_count')} {item.get('seconds', 0):.0f}s\n")
             log.flush()
     results = {r["board"]: r for r in resume_latest(resume_load(partial, key, lambda r: True)[0], key)}
-    verified = [b for b, r in results.items() if r.get("outcome", "").endswith("verified")]
+    verified = [b for b, r in results.items() if r.get("outcome", "").startswith("COUNT(")]
     wrong = [b for b in verified if results[b]["count"] != results[b].get("reference_count")]
     report = {
         "H1_all": sign_test(results, list(BASELINE)),

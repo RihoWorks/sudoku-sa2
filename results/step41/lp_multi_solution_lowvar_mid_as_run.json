@@ -1,0 +1,2786 @@
+{
+ "H1_all": {
+  "boards": 17,
+  "lowvar_mid_smaller": 11,
+  "var_low_smaller": 0,
+  "ties": 6,
+  "p_one_sided": 0.00048828125
+ },
+ "H1_unseen": {
+  "boards": 15,
+  "lowvar_mid_smaller": 9,
+  "var_low_smaller": 0,
+  "ties": 6,
+  "p_one_sided": 0.001953125
+ },
+ "verified": 17,
+ "verified_with_reference_count": 17,
+ "wrong": [],
+ "results": [
+  {
+   "part": "C",
+   "board": "forum1106_219_minus_59",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "columns": 13732,
+     "lp_calls": 29,
+     "assemble_seconds": 0.04792579999775626,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 149.40538729997934,
+       "max": 11.19297760000336
+      },
+      "check": {
+       "count": 13,
+       "seconds": 114.42346359993098,
+       "max": 10.220739499985939
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 7,
+     "union": 97,
+     "dimension": 4,
+     "residual_equations": 0,
+     "facets": 6,
+     "seconds": 265.5346886999905
+    }
+   ],
+   "reference_count": 7,
+   "candidates": 254,
+   "count": 7,
+   "anchors": 64,
+   "solutions": [
+    "123467589456198237789325416234786951697251843815934672342819765571642398968573124",
+    "123467589457198236689325417932786154746251893815934672394812765571649328268573941",
+    "123456789457189236689327415234768951796215843815934672342891567571642398968573124",
+    "123467589456198237789325416932786154647251893815934672394812765571649328268573941",
+    "123465789457198236689327415234786951796251843815934672342819567571642398968573124",
+    "123467589457198236689325417234786951796251843815934672342819765571642398968573124",
+    "123465789457198236689327415932786154746251893815934672394812567571649328268573941"
+   ],
+   "export": {
+    "board": "forum1106_219_minus_59",
+    "anchors": 64,
+    "count": 7,
+    "union": 97,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 6,
+    "checks": 7,
+    "candidates": 254,
+    "rows": 15344,
+    "columns": 13732,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1631,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 14.258538299996872
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1525,
+        "status": "Optimal",
+        "delta": 0.9999999999999997,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 22.579000900004758
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1432,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 13.984312899992801
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1601,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 22.129358700010926
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1060,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.290589500014903
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1510,
+        "status": "Optimal",
+        "delta": 0.9999999999999997,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 19.48914349998813
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1476,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 13.276729299977887
+     }
+    ],
+    "package": "forum_sample/count/forum1106_219_minus_59_lowvar_mid_count_certificate.json",
+    "package_bytes": 4997660,
+    "interior_checks": 0,
+    "reference_count": 7,
+    "seconds": 123.63849979999941
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 286 propagation eliminations, 0 conditional eliminations, 7 exact 15344 \u00d7 13732 LP checks: exactly 7 solutions (4-dimensional polytope with 6 facets).",
+    "seconds": 1.726697999984026
+   },
+   "outcome": "COUNT(7) verified",
+   "seconds": 391.8943400999997
+  },
+  {
+   "part": "C",
+   "board": "forum1106_343_minus_42",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 14287,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05519099999219179,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.6093783999967854,
+       "max": 4.6093783999967854
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.665480099996785
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 19892,
+     "lp_calls": 20,
+     "assemble_seconds": 0.058836700016399845,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 431.56227120003314,
+       "max": 29.581381700001657
+      },
+      "check": {
+       "count": 4,
+       "seconds": 102.72469079995062,
+       "max": 27.574901299987687
+      }
+     },
+     "sampled_solutions": 3,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 3,
+     "union": 87,
+     "dimension": 2,
+     "residual_equations": 0,
+     "facets": 3,
+     "seconds": 534.9874446000031
+    }
+   ],
+   "reference_count": 3,
+   "candidates": 264,
+   "count": 3,
+   "anchors": 96,
+   "solutions": [
+    "123456789457189236869327154271845963384692517695731842512964378736218495948573621",
+    "123456789457981236869327154271895463384672915695134872512769348736248591948513627",
+    "123456789754981236869327154241875963387692415695134872512769348436218597978543621"
+   ],
+   "export": {
+    "board": "forum1106_343_minus_42",
+    "anchors": 96,
+    "count": 3,
+    "union": 87,
+    "dimension": 2,
+    "residual_equations": 0,
+    "facets": 3,
+    "checks": 4,
+    "candidates": 264,
+    "rows": 22508,
+    "columns": 19892,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1646,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 36.81311879999703
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1350,
+        "status": "Optimal",
+        "delta": 0.24324324324322802,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 28.561859899986302
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1374,
+        "status": "Optimal",
+        "delta": 0.3970588235295889,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 32.735194499982754
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1260,
+        "status": "Optimal",
+        "delta": 0.5595854922279608,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 36.94906790001551
+     }
+    ],
+    "package": "forum_sample/count/forum1106_343_minus_42_lowvar_mid_count_certificate.json",
+    "package_bytes": 4997839,
+    "interior_checks": 0,
+    "reference_count": 3,
+    "seconds": 140.59189609999885
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 267 propagation eliminations, 0 conditional eliminations, 4 exact 22508 \u00d7 19892 LP checks: exactly 3 solutions (simplex).",
+    "seconds": 1.6232487999950536
+   },
+   "outcome": "COUNT(3) verified",
+   "seconds": 683.012788699998
+  },
+  {
+   "part": "C",
+   "board": "forum1106_371_minus_28",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 14390,
+     "lp_calls": 1,
+     "assemble_seconds": 0.048010500002419576,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 3.887655500002438,
+       "max": 3.887655500002438
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 3.936330500000622
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 20016,
+     "lp_calls": 22,
+     "assemble_seconds": 0.056823199993232265,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 345.3772473000572,
+       "max": 24.855856700014556
+      },
+      "check": {
+       "count": 6,
+       "seconds": 121.45105329999933,
+       "max": 23.781340799992904
+      }
+     },
+     "sampled_solutions": 5,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 5,
+     "union": 88,
+     "dimension": 4,
+     "residual_equations": 0,
+     "facets": 5,
+     "seconds": 467.48989710002206
+    }
+   ],
+   "reference_count": 5,
+   "candidates": 265,
+   "count": 5,
+   "anchors": 96,
+   "solutions": [
+    "123456789456789123798213564264197835531824697987635412379568241642971358815342976",
+    "132456789456789123798213564241697835587134692963825417379568241624971358815342976",
+    "183456729456729183792813564241697835537184692968235417379568241624971358815342976",
+    "132456789456789123798213564241697835583124697967835412379568241624971358815342976",
+    "138456729456729183792813564241697835587134692963285417379568241624971358815342976"
+   ],
+   "export": {
+    "board": "forum1106_371_minus_28",
+    "anchors": 96,
+    "count": 5,
+    "union": 88,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 5,
+    "checks": 6,
+    "candidates": 265,
+    "rows": 22508,
+    "columns": 20016,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1970,
+        "status": "Optimal",
+        "delta": 0.6605362577470019,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 31.532764799980214
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1913,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 59.9281503999955
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1925,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 46.66260660000262
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1860,
+        "status": "Optimal",
+        "delta": 0.9999999999999994,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 51.95171940000728
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1926,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 47.496956000017235
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1675,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 31.650161499972455
+     }
+    ],
+    "package": "forum_sample/count/forum1106_371_minus_28_lowvar_mid_count_certificate.json",
+    "package_bytes": 6694786,
+    "interior_checks": 0,
+    "reference_count": 5,
+    "seconds": 273.86748700001044
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 274 propagation eliminations, 0 conditional eliminations, 6 exact 22508 \u00d7 20016 LP checks: exactly 5 solutions (simplex).",
+    "seconds": 2.2308247999753803
+   },
+   "outcome": "COUNT(5) verified",
+   "seconds": 748.4564365999831
+  },
+  {
+   "part": "C",
+   "board": "forum1106_343_minus_68",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 13888,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05084300000453368,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 3.413892799988389,
+       "max": 3.413892799988389
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 3.465587900020182
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 19280,
+     "lp_calls": 23,
+     "assemble_seconds": 0.06030310000642203,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 358.8844296000316,
+       "max": 24.318876200006343
+      },
+      "check": {
+       "count": 7,
+       "seconds": 146.42926720000105,
+       "max": 24.13984379998874
+      }
+     },
+     "sampled_solutions": 4,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 5,
+     "union": 115,
+     "dimension": 4,
+     "residual_equations": 0,
+     "facets": 5,
+     "seconds": 508.47209060000023
+    }
+   ],
+   "reference_count": 5,
+   "candidates": 257,
+   "count": 5,
+   "anchors": 96,
+   "solutions": [
+    "861423759754981236923657184247518963389246517615739842592164378136872495478395621",
+    "861423957754981236923657184249518763387246519615739842592164378136872495478395621",
+    "123456789457189236869327154271845963384692517695731842512964378736218495948573621",
+    "861423957457189236923657184279518463384276519615934872592761348136842795748395621",
+    "861423759457981236923657184274518963389246517615739842592164378136872495748395621"
+   ],
+   "export": {
+    "board": "forum1106_343_minus_68",
+    "anchors": 96,
+    "count": 5,
+    "union": 115,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 5,
+    "checks": 6,
+    "candidates": 257,
+    "rows": 22508,
+    "columns": 19280,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2867,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 46.66416680000839
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2789,
+        "status": "Optimal",
+        "delta": 0.9999999999999994,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 52.58115129999351
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2394,
+        "status": "Optimal",
+        "delta": 0.9999999999999992,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 37.016320599999744
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1946,
+        "status": "Optimal",
+        "delta": 0.9999999999999997,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 34.602298899990274
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2788,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 34.105525399994804
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2795,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 59.88956379998126
+     }
+    ],
+    "package": "forum_sample/count/forum1106_343_minus_68_lowvar_mid_count_certificate.json",
+    "package_bytes": 6620072,
+    "interior_checks": 0,
+    "reference_count": 5,
+    "seconds": 274.4362509000057
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 273 propagation eliminations, 1 conditional eliminations, 6 exact 22508 \u00d7 19280 LP checks: exactly 5 solutions (simplex).",
+    "seconds": 2.1764379999949597
+   },
+   "outcome": "COUNT(5) verified",
+   "seconds": 789.4654126999958
+  },
+  {
+   "part": "C",
+   "board": "forum1106_257_minus_68",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "columns": 14876,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05533149998518638,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 6.748366799991345,
+       "max": 6.748366799991345
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 6.80450669999118
+    },
+    {
+     "anchors": 96,
+     "rows": 22896,
+     "columns": 20739,
+     "lp_calls": 21,
+     "assemble_seconds": 0.08267119998345152,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 399.46031869997387,
+       "max": 30.198434099991573
+      },
+      "check": {
+       "count": 5,
+       "seconds": 281.5756816000212,
+       "max": 200.92074319999665
+      }
+     },
+     "sampled_solutions": 4,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 4,
+     "union": 112,
+     "dimension": 3,
+     "residual_equations": 0,
+     "facets": 4,
+     "seconds": 682.1709092000092
+    }
+   ],
+   "reference_count": 4,
+   "candidates": 273,
+   "count": 4,
+   "anchors": 96,
+   "solutions": [
+    "523614789417589236968723154249165873835947621176832495354271968692458317781396542",
+    "123456789457189236968327154249561873576938412831742695314275968695814327782693541",
+    "593614782417285936268793154942561873835947621176832495354179268629458317781326549",
+    "523614789417589236968723154249165873835947612176832495354271968691458327782396541"
+   ],
+   "export": {
+    "board": "forum1106_257_minus_68",
+    "anchors": 96,
+    "count": 4,
+    "union": 112,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "checks": 5,
+    "candidates": 273,
+    "rows": 22896,
+    "columns": 20739,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2370,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 35.15925899997819
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2260,
+        "status": "Optimal",
+        "delta": 0.5204449095152903,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 27.432970800000476
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1766,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 32.35806629998842
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1817,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 30.96837229997618
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2223,
+        "status": "Optimal",
+        "delta": 0.9999999999999989,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 53.89927950000856
+     }
+    ],
+    "package": "forum_sample/count/forum1106_257_minus_68_lowvar_mid_count_certificate.json",
+    "package_bytes": 5933602,
+    "interior_checks": 0,
+    "reference_count": 4,
+    "seconds": 185.46567619999405
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 267 propagation eliminations, 0 conditional eliminations, 5 exact 22896 \u00d7 20739 LP checks: exactly 4 solutions (simplex).",
+    "seconds": 1.9695907999994233
+   },
+   "outcome": "COUNT(4) verified",
+   "seconds": 878.2912162000139
+  },
+  {
+   "part": "C",
+   "board": "forum1106_318_minus_34",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 13215,
+     "lp_calls": 20,
+     "assemble_seconds": 0.04577009999775328,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 134.2860706000065,
+       "max": 9.885164700011956
+      },
+      "check": {
+       "count": 4,
+       "seconds": 33.5104276999773,
+       "max": 9.235108499997295
+      }
+     },
+     "sampled_solutions": 3,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 3,
+     "union": 99,
+     "dimension": 2,
+     "residual_equations": 0,
+     "facets": 3,
+     "seconds": 168.74868170000263
+    }
+   ],
+   "reference_count": 3,
+   "candidates": 246,
+   "count": 3,
+   "anchors": 64,
+   "solutions": [
+    "123754869456982137789136245267491583834265791915873624372619458548327916691548372",
+    "123457869456982137789136245264791583837265491915843672372614958548329716691578324",
+    "123456789456789132789132546264971853837265491915843627378694215542317968691528374"
+   ],
+   "export": {
+    "board": "forum1106_318_minus_34",
+    "anchors": 64,
+    "count": 3,
+    "union": 99,
+    "dimension": 2,
+    "residual_equations": 0,
+    "facets": 3,
+    "checks": 4,
+    "candidates": 246,
+    "rows": 15084,
+    "columns": 13215,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1347,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 12.055166100006318
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 967,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.01536479999777
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1009,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.305302399996435
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1089,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.141174899996258
+     }
+    ],
+    "package": "forum_sample/count/forum1106_318_minus_34_lowvar_mid_count_certificate.json",
+    "package_bytes": 3256657,
+    "interior_checks": 0,
+    "reference_count": 3,
+    "seconds": 50.77476850000676
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 285 propagation eliminations, 0 conditional eliminations, 4 exact 15084 \u00d7 13215 LP checks: exactly 3 solutions (simplex).",
+    "seconds": 1.100557600002503
+   },
+   "outcome": "COUNT(3) verified",
+   "seconds": 221.8594676000066
+  },
+  {
+   "part": "C",
+   "board": "forum1106_101_minus_20",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "columns": 13636,
+     "lp_calls": 1,
+     "assemble_seconds": 0.039956599997822195,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.803673400019761,
+       "max": 4.803673400019761
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.844446300005075
+    },
+    {
+     "anchors": 96,
+     "rows": 22896,
+     "columns": 18886,
+     "lp_calls": 1,
+     "assemble_seconds": 0.07254059999831952,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 7.63126620001276,
+       "max": 7.63126620001276
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 7.704581400001189
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "columns": 23155,
+     "lp_calls": 19,
+     "assemble_seconds": 0.07729710001149215,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 446.6083967999439,
+       "max": 32.37984549999237
+      },
+      "check": {
+       "count": 3,
+       "seconds": 96.28925160001381,
+       "max": 33.63733960001264
+      }
+     },
+     "sampled_solutions": 2,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 2,
+     "union": 95,
+     "dimension": 1,
+     "residual_equations": 0,
+     "facets": 2,
+     "seconds": 543.6565056999971
+    }
+   ],
+   "reference_count": 2,
+   "candidates": 252,
+   "count": 2,
+   "anchors": 128,
+   "solutions": [
+    "123456789457189236869723145215837964638914572974265318396578421582341697741692853",
+    "123457869497168235865293147756832914238914576914675328379526481582741693641389752"
+   ],
+   "export": {
+    "board": "forum1106_101_minus_20",
+    "anchors": 128,
+    "count": 2,
+    "union": 95,
+    "dimension": 1,
+    "residual_equations": 0,
+    "facets": 2,
+    "checks": 3,
+    "candidates": 252,
+    "rows": 30448,
+    "columns": 23155,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2734,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 121.27387669999734
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1424,
+        "status": "Optimal",
+        "delta": 0.05343511450380667,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 114.455323400005
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1530,
+        "status": "Optimal",
+        "delta": 0.0581395348837525,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 117.7378215000208
+     }
+    ],
+    "package": "forum_sample/count/forum1106_101_minus_20_lowvar_mid_count_certificate.json",
+    "package_bytes": 5713011,
+    "interior_checks": 0,
+    "reference_count": 2,
+    "seconds": 359.0014682000037
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 288 propagation eliminations, 0 conditional eliminations, 3 exact 30448 \u00d7 23155 LP checks: exactly 2 solutions (simplex).",
+    "seconds": 1.7445388000051025
+   },
+   "outcome": "COUNT(2) verified",
+   "seconds": 917.9709886000201
+  },
+  {
+   "part": "C",
+   "board": "forum1106_97_minus_37",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 12917,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05094889999600127,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 3.952620600000955,
+       "max": 3.952620600000955
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.004339900013292
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 17839,
+     "lp_calls": 2,
+     "assemble_seconds": 0.05610379998688586,
+     "times": {
+      "sample": {
+       "count": 2,
+       "seconds": 23.88854960000026,
+       "max": 15.615280199999688
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 1,
+     "sampled_solutions": 1,
+     "seconds": 23.945767600002
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "columns": 21762,
+     "lp_calls": 21,
+     "assemble_seconds": 0.08060479999403469,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 535.5142935000185,
+       "max": 40.45529819998774
+      },
+      "check": {
+       "count": 5,
+       "seconds": 593.3463096999621,
+       "max": 436.59429909999017
+      }
+     },
+     "sampled_solutions": 4,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 4,
+     "union": 91,
+     "dimension": 3,
+     "residual_equations": 0,
+     "facets": 4,
+     "seconds": 1129.6556457999977
+    }
+   ],
+   "reference_count": 4,
+   "candidates": 241,
+   "count": 4,
+   "anchors": 128,
+   "solutions": [
+    "123496587847153296596872314439518762258647931671239845364925178715384629982761453",
+    "123456987547189236896372514439518762258647391671293845364825179715934628982761453",
+    "123456789457189236896372514249518367538647921671293845364925178715834692982761453",
+    "123456987547189236896372514439518762258647391671293845364925178715834629982761453"
+   ],
+   "export": {
+    "board": "forum1106_97_minus_37",
+    "anchors": 128,
+    "count": 4,
+    "union": 91,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "checks": 5,
+    "candidates": 241,
+    "rows": 29932,
+    "columns": 21762,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2689,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 192.8329125000164
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2660,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 209.33673710000585
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2114,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 196.52493000001414
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2531,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 216.51540030000615
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2187,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 205.20661809999729
+     }
+    ],
+    "package": "forum_sample/count/forum1106_97_minus_37_lowvar_mid_count_certificate.json",
+    "package_bytes": 7649344,
+    "interior_checks": 0,
+    "reference_count": 4,
+    "seconds": 1028.6200955999957
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 296 propagation eliminations, 2 conditional eliminations, 5 exact 29932 \u00d7 21762 LP checks: exactly 4 solutions (simplex).",
+    "seconds": 2.3877635000098962
+   },
+   "outcome": "COUNT(4) verified",
+   "seconds": 2189.4995018999907
+  },
+  {
+   "part": "C",
+   "board": "forum1106_284_minus_45",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "columns": 12547,
+     "lp_calls": 1,
+     "assemble_seconds": 0.04043329998967238,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.705207699997118,
+       "max": 4.705207699997118
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.746830699994462
+    },
+    {
+     "anchors": 96,
+     "rows": 22120,
+     "columns": 17264,
+     "lp_calls": 32,
+     "assemble_seconds": 0.07824669999536127,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 302.30145540004014,
+       "max": 20.460745000018505
+      },
+      "check": {
+       "count": 16,
+       "seconds": 369.9140745999757,
+       "max": 88.0147166000097
+      }
+     },
+     "sampled_solutions": 7,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 8,
+     "union": 135,
+     "dimension": 7,
+     "residual_equations": 3,
+     "facets": 8,
+     "seconds": 677.20935249998
+    }
+   ],
+   "reference_count": 8,
+   "candidates": 235,
+   "count": 8,
+   "anchors": 96,
+   "solutions": [
+    "123456789457189236689327415275831964836974152941265378318692547562743891794518623",
+    "923458761857169432641327985275681394138974256469235178316892547592746813784513629",
+    "923456781457189236681327495275831964836974152149265378318692547562743819794518623",
+    "923456781458179236671328594245781963837964152169235478516892347392647815784513629",
+    "329456781457189236681327594295861473836974152174235968518692347962743815743518629",
+    "923456781458179236671382495265831974837964152149725368316298547592647813784513629",
+    "923456781457189236681327495295861374836974152174235968318692547562743819749518623",
+    "923456781457189236681327495275831964836974152194265378318692547562743819749518623"
+   ],
+   "export": {
+    "board": "forum1106_284_minus_45",
+    "anchors": 96,
+    "count": 8,
+    "union": 135,
+    "dimension": 7,
+    "residual_equations": 3,
+    "facets": 8,
+    "checks": 15,
+    "candidates": 235,
+    "rows": 22120,
+    "columns": 17264,
+    "error": "RuntimeError: No exact dual for a facet check",
+    "seconds": 900.1213470999792
+   },
+   "outcome": "hull reached, not verified",
+   "seconds": 1583.143976499996
+  },
+  {
+   "part": "C",
+   "board": "forum1106_187_minus_64",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 13097,
+     "lp_calls": 20,
+     "assemble_seconds": 0.06464880000567064,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 136.14412509999238,
+       "max": 9.779918599990197
+      },
+      "check": {
+       "count": 4,
+       "seconds": 34.80672449996928,
+       "max": 9.771129000000656
+      }
+     },
+     "sampled_solutions": 3,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 3,
+     "union": 111,
+     "dimension": 2,
+     "residual_equations": 0,
+     "facets": 3,
+     "seconds": 172.43911440001102
+    }
+   ],
+   "reference_count": 3,
+   "candidates": 244,
+   "count": 3,
+   "anchors": 64,
+   "solutions": [
+    "123456789457189236896237514289741653574693821631528947368912475715864392942375168",
+    "143256789267849531895137264789621453514793826632584917378412695451968372926375148",
+    "143256789867149235295837614789621453514793826632584971458912367371468592926375148"
+   ],
+   "export": {
+    "board": "forum1106_187_minus_64",
+    "anchors": 64,
+    "count": 3,
+    "union": 111,
+    "dimension": 2,
+    "residual_equations": 0,
+    "facets": 3,
+    "checks": 4,
+    "candidates": 244,
+    "rows": 15084,
+    "columns": 13097,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1884,
+        "status": "Optimal",
+        "delta": 0.04817351041249382,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.832107900001574
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1516,
+        "status": "Optimal",
+        "delta": 0.36650343936139756,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 10.00977370000328
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1490,
+        "status": "Optimal",
+        "delta": 0.3894867812390996,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 10.10807770001702
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1118,
+        "status": "Optimal",
+        "delta": 0.160574412528161,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 14.306373800005531
+     }
+    ],
+    "package": "forum_sample/count/forum1106_187_minus_64_lowvar_mid_count_certificate.json",
+    "package_bytes": 3242635,
+    "interior_checks": 0,
+    "reference_count": 3,
+    "seconds": 54.63267349998932
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 286 propagation eliminations, 1 conditional eliminations, 4 exact 15084 \u00d7 13097 LP checks: exactly 3 solutions (simplex).",
+    "seconds": 1.1463331000122707
+   },
+   "outcome": "COUNT(3) verified",
+   "seconds": 229.2566516000079
+  },
+  {
+   "part": "C",
+   "board": "forum1106_218_minus_41",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 12384,
+     "lp_calls": 1,
+     "assemble_seconds": 0.06542050000280142,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.203983300016262,
+       "max": 4.203983300016262
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.270194300013827
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 17012,
+     "lp_calls": 21,
+     "assemble_seconds": 0.05319089998374693,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 301.1756667000009,
+       "max": 22.14281970000593
+      },
+      "check": {
+       "count": 5,
+       "seconds": 161.4631756999588,
+       "max": 89.30084130002069
+      }
+     },
+     "sampled_solutions": 4,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 4,
+     "union": 123,
+     "dimension": 3,
+     "residual_equations": 0,
+     "facets": 4,
+     "seconds": 464.59902710001916
+    }
+   ],
+   "reference_count": 4,
+   "candidates": 232,
+   "count": 4,
+   "anchors": 96,
+   "solutions": [
+    "123456789456789123798231645241395876679824531835167492387612954514973268962548317",
+    "153482769496571328728639145371845296549726831862193457687354912214967583935218674",
+    "135482769496571328728639145371845296549726831862193457687354912214967583953218674",
+    "153482769496571328278639145731845296549726831862193457687254913314967582925318674"
+   ],
+   "export": {
+    "board": "forum1106_218_minus_41",
+    "anchors": 96,
+    "count": 4,
+    "union": 123,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "checks": 5,
+    "candidates": 232,
+    "rows": 22508,
+    "columns": 17012,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2595,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 44.027958599996055
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2275,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 40.47116669997922
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2482,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 47.700495500001125
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2527,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 50.25725719999173
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1383,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 41.09876449999865
+     }
+    ],
+    "package": "forum_sample/count/forum1106_218_minus_41_lowvar_mid_count_certificate.json",
+    "package_bytes": 5672377,
+    "interior_checks": 0,
+    "reference_count": 4,
+    "seconds": 231.74501869999222
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 305 propagation eliminations, 2 conditional eliminations, 5 exact 22508 \u00d7 17012 LP checks: exactly 4 solutions (simplex).",
+    "seconds": 2.022394700004952
+   },
+   "outcome": "COUNT(4) verified",
+   "seconds": 703.8065970000171
+  },
+  {
+   "part": "C",
+   "board": "forum1106_339_minus_62",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 14564,
+     "columns": 13969,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05262500001117587,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.258779600000707,
+       "max": 4.258779600000707
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.312260599981528
+    },
+    {
+     "anchors": 96,
+     "rows": 21732,
+     "columns": 19406,
+     "lp_calls": 18,
+     "assemble_seconds": 0.05899600000702776,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 324.5512331999198,
+       "max": 22.908878899994306
+      },
+      "check": {
+       "count": 2,
+       "seconds": 38.77340949999052,
+       "max": 20.008252900006482
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "fractional_vertex_in_check",
+     "check": "affine_min",
+     "solutions": 6,
+     "seconds": 363.97504699998535
+    },
+    {
+     "anchors": 128,
+     "rows": 28900,
+     "columns": 23881,
+     "lp_calls": 27,
+     "assemble_seconds": 0.08536769999773242,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 786.2829020999197,
+       "max": 55.27778239999316
+      },
+      "check": {
+       "count": 11,
+       "seconds": 547.7981598999759,
+       "max": 57.76239570000325
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 6,
+     "union": 95,
+     "dimension": 5,
+     "residual_equations": 2,
+     "facets": 6,
+     "seconds": 1335.0079388000013
+    }
+   ],
+   "reference_count": 6,
+   "candidates": 259,
+   "count": 6,
+   "anchors": 128,
+   "solutions": [
+    "123456789457189236698327541236875194984213675571694328742568913815932467369741852",
+    "123456987457189236698723541276835194389214675541697328732568419815942763964371852",
+    "123456987457189236698327541236875194984213675571694328712538469845962713369741852",
+    "123456987457189236698327541246875193389214675571693428712548369835962714964731852",
+    "123456789457189236698723541276835194389214675541697328712548963835962417964371852",
+    "123456789457189236698327541246875193389214675571693428732568914815942367964731852"
+   ],
+   "export": {
+    "board": "forum1106_339_minus_62",
+    "anchors": 128,
+    "count": 6,
+    "union": 95,
+    "dimension": 5,
+    "residual_equations": 2,
+    "facets": 6,
+    "checks": 11,
+    "candidates": 259,
+    "rows": 28900,
+    "columns": 23881,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2975,
+        "status": "Optimal",
+        "delta": 0.9999999999999994,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 161.09094829999958
+     },
+     {
+      "kind": "affine_min",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2975,
+        "status": "Optimal",
+        "delta": 0.9999999999999998,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 159.79306360002374
+     },
+     {
+      "kind": "affine_max",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2975,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 161.08964200000628
+     },
+     {
+      "kind": "affine_min",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2975,
+        "status": "Optimal",
+        "delta": 0.9999999999999998,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 150.10854409998865
+     },
+     {
+      "kind": "affine_max",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2975,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 139.71926120002172
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2850,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 128.6858506000135
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2859,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 132.41724439998507
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2879,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 130.16328519998933
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2811,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 125.33149529999355
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2865,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 147.44170880000456
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 2802,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 125.4152986999834
+     }
+    ],
+    "package": "forum_sample/count/forum1106_339_minus_62_lowvar_mid_count_certificate.json",
+    "package_bytes": 13427701,
+    "interior_checks": 0,
+    "reference_count": 6,
+    "seconds": 1567.1370114999881
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 278 propagation eliminations, 0 conditional eliminations, 11 exact 28900 \u00d7 23881 LP checks: exactly 6 solutions (simplex).",
+    "seconds": 4.9167071999982
+   },
+   "outcome": "COUNT(6) verified",
+   "seconds": 3276.332783299993
+  },
+  {
+   "part": "C",
+   "board": "nasty_minus_top_left_7",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "columns": 13107,
+     "lp_calls": 1,
+     "assemble_seconds": 0.05750900000566617,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 5.035424200003035,
+       "max": 5.035424200003035
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 5.09368109999923
+    },
+    {
+     "anchors": 96,
+     "rows": 22896,
+     "columns": 18117,
+     "lp_calls": 22,
+     "assemble_seconds": 0.09529269998893142,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 344.34128940006485,
+       "max": 22.907048799999757
+      },
+      "check": {
+       "count": 6,
+       "seconds": 118.84340740001062,
+       "max": 20.426209400000516
+      }
+     },
+     "sampled_solutions": 5,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 5,
+     "union": 98,
+     "dimension": 4,
+     "residual_equations": 0,
+     "facets": 5,
+     "seconds": 464.15017790001
+    }
+   ],
+   "reference_count": 5,
+   "candidates": 244,
+   "count": 5,
+   "anchors": 96,
+   "solutions": [
+    "346729158718654932952381746624598371879143265531276489497815623283967514165432897",
+    "348679152716254938952381746624598371879143265531726489497815623283967514165432897",
+    "346279158718654932952381746624598371879143265531726489497815623283967514165432897",
+    "743829156518647932962351748624598371879134265351276489496715823287963514135482697",
+    "348679152716254839952381746624598371879143265531726498497815623283967514165432987"
+   ],
+   "export": {
+    "board": "nasty_minus_top_left_7",
+    "anchors": 96,
+    "count": 5,
+    "union": 98,
+    "dimension": 4,
+    "residual_equations": 0,
+    "facets": 5,
+    "checks": 6,
+    "candidates": 244,
+    "rows": 22896,
+    "columns": 18117,
+    "error": "RuntimeError: No exact dual for a facet check",
+    "seconds": 472.9505575999792
+   },
+   "outcome": "hull reached, not verified",
+   "seconds": 943.4609609000036
+  },
+  {
+   "part": "C",
+   "board": "forum1106_284_minus_4",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 14824,
+     "columns": 12382,
+     "lp_calls": 21,
+     "assemble_seconds": 0.04156029998557642,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 97.1568007999449,
+       "max": 7.546532600012142
+      },
+      "check": {
+       "count": 5,
+       "seconds": 33.84873009999865,
+       "max": 8.192698800005019
+      }
+     },
+     "sampled_solutions": 4,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 4,
+     "union": 94,
+     "dimension": 3,
+     "residual_equations": 0,
+     "facets": 4,
+     "seconds": 131.75058660001378
+    }
+   ],
+   "reference_count": 4,
+   "candidates": 232,
+   "count": 4,
+   "anchors": 64,
+   "solutions": [
+    "123456789457189236689327415275831964836974152941265378318692547562743891794518623",
+    "183462795457189236629357481275831964836974152941625378318296547562743819794518623",
+    "183426795457189236629357481275831964836974152941265378318692547562743819794518623",
+    "123486795458179236679352481265831974837964152941725368316298547592647813784513629"
+   ],
+   "export": {
+    "board": "forum1106_284_minus_4",
+    "anchors": 64,
+    "count": 4,
+    "union": 94,
+    "dimension": 3,
+    "residual_equations": 0,
+    "facets": 4,
+    "checks": 5,
+    "candidates": 232,
+    "rows": 14824,
+    "columns": 12382,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1468,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.71335309999995
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1004,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.049516099999892
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1431,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 16.186913200013805
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1317,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 10.424022699997295
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 1353,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 11.098779399995692
+     }
+    ],
+    "package": "forum_sample/count/forum1106_284_minus_4_lowvar_mid_count_certificate.json",
+    "package_bytes": 3685868,
+    "interior_checks": 0,
+    "reference_count": 4,
+    "seconds": 64.7170380000025
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 298 propagation eliminations, 0 conditional eliminations, 5 exact 14824 \u00d7 12382 LP checks: exactly 4 solutions (simplex).",
+    "seconds": 1.1697403000143822
+   },
+   "outcome": "COUNT(4) verified",
+   "seconds": 198.7089323999826
+  },
+  {
+   "part": "C",
+   "board": "forum1106_311_minus_56",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 13113,
+     "lp_calls": 19,
+     "assemble_seconds": 0.036620099999709055,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 114.5048598999565,
+       "max": 8.473375300003681
+      },
+      "check": {
+       "count": 3,
+       "seconds": 24.610363599960692,
+       "max": 8.436266199976671
+      }
+     },
+     "sampled_solutions": 2,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 2,
+     "union": 63,
+     "dimension": 1,
+     "residual_equations": 0,
+     "facets": 2,
+     "seconds": 139.4153899999801
+    }
+   ],
+   "reference_count": 2,
+   "candidates": 244,
+   "count": 2,
+   "anchors": 64,
+   "solutions": [
+    "123456789457189236698273145264718593531692478789534612375921864842367951916845327",
+    "123456789475189236698273145264718593531692478789534612357921864842367951916845327"
+   ],
+   "export": {
+    "board": "forum1106_311_minus_56",
+    "anchors": 64,
+    "count": 2,
+    "union": 63,
+    "dimension": 1,
+    "residual_equations": 0,
+    "facets": 2,
+    "checks": 3,
+    "candidates": 244,
+    "rows": 15084,
+    "columns": 13113,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 836,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 9.5694674999977
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 735,
+        "status": "Optimal",
+        "delta": 0.07920792079207606,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 9.350781799992546
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 780,
+        "status": "Optimal",
+        "delta": 0.14285714285715612,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 8.821874699991895
+     }
+    ],
+    "package": "forum_sample/count/forum1106_311_minus_56_lowvar_mid_count_certificate.json",
+    "package_bytes": 2744219,
+    "interior_checks": 0,
+    "reference_count": 2,
+    "seconds": 31.85613210001611
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 295 propagation eliminations, 0 conditional eliminations, 3 exact 15084 \u00d7 13113 LP checks: exactly 2 solutions (simplex).",
+    "seconds": 0.807965600019088
+   },
+   "outcome": "COUNT(2) verified",
+   "seconds": 173.06848700001137
+  },
+  {
+   "part": "C",
+   "board": "forum1106_318_minus_54",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15084,
+     "columns": 13092,
+     "lp_calls": 2,
+     "assemble_seconds": 0.06279259998700581,
+     "times": {
+      "sample": {
+       "count": 2,
+       "seconds": 10.471887199993944,
+       "max": 6.422388099977979
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 1,
+     "sampled_solutions": 1,
+     "seconds": 10.535955100000137
+    },
+    {
+     "anchors": 96,
+     "rows": 22508,
+     "columns": 18089,
+     "lp_calls": 17,
+     "assemble_seconds": 0.09024429999408312,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 355.1185874999792,
+       "max": 23.250582899985602
+      },
+      "check": {
+       "count": 1,
+       "seconds": 22.196324199991068,
+       "max": 22.196324199991068
+      }
+     },
+     "sampled_solutions": 5,
+     "duplicate_vertices": 0,
+     "outcome": "fractional_vertex_in_check",
+     "check": "support",
+     "solutions": 5,
+     "seconds": 379.9902132000134
+    },
+    {
+     "anchors": 128,
+     "rows": 29932,
+     "columns": 22122,
+     "lp_calls": 24,
+     "assemble_seconds": 0.10424290000810288,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 742.492630600027,
+       "max": 50.493892700003926
+      },
+      "check": {
+       "count": 8,
+       "seconds": 422.14545529999305,
+       "max": 136.07646159999422
+      }
+     },
+     "sampled_solutions": 5,
+     "duplicate_vertices": 0,
+     "ipm_errors": [
+      "LP status 4: (HiGHS Status 4: Solve error)"
+     ],
+     "simplex_fallbacks": 1,
+     "outcome": "hull_numerical",
+     "solutions": 5,
+     "union": 133,
+     "dimension": 4,
+     "residual_equations": 1,
+     "facets": 5,
+     "seconds": 1167.3623517000233
+    }
+   ],
+   "reference_count": 5,
+   "candidates": 244,
+   "count": 5,
+   "anchors": 128,
+   "solutions": [
+    "128734569456289137739156248284961753367425891915873624873692415542317986691548372",
+    "128734569456982137739156248267491853384265791915873624873629415542317986691548372",
+    "128437569456982137739156248264791853387265491915843672873624915542319786691578324",
+    "124756839356489127789132546237961458618245793495873612573694281842317965961528374",
+    "123456789456789132789132546264971853837265491915843627378694215542317968691528374"
+   ],
+   "export": {
+    "board": "forum1106_318_minus_54",
+    "anchors": 128,
+    "count": 5,
+    "union": 133,
+    "dimension": 4,
+    "residual_equations": 1,
+    "facets": 5,
+    "checks": 8,
+    "candidates": 244,
+    "rows": 29932,
+    "columns": 22122,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4589,
+        "status": "Optimal",
+        "delta": 0.9999999999999992,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 213.0439373999834
+     },
+     {
+      "kind": "affine_min",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4589,
+        "status": "Optimal",
+        "delta": 0.9999999999999982,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 205.93174129998079
+     },
+     {
+      "kind": "affine_max",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4589,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 204.6464183999924
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 3836,
+        "status": "Optimal",
+        "delta": 0.999999999999999,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 180.71817919999012
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 3670,
+        "status": "Optimal",
+        "delta": 0.9999999999999801,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 161.5761058999924
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4085,
+        "status": "Optimal",
+        "delta": 0.9999999999999853,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 146.18696429999545
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4294,
+        "status": "Optimal",
+        "delta": 0.9999999999999896,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 157.446348700003
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4136,
+        "status": "Optimal",
+        "delta": 0.9999999999999685,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 146.6392319999868
+     }
+    ],
+    "package": "forum_sample/count/forum1106_318_minus_54_lowvar_mid_count_certificate.json",
+    "package_bytes": 10980895,
+    "interior_checks": 0,
+    "reference_count": 5,
+    "seconds": 1422.9338386000018
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 287 propagation eliminations, 0 conditional eliminations, 8 exact 29932 \u00d7 22122 LP checks: exactly 5 solutions (simplex).",
+    "seconds": 3.391211599984672
+   },
+   "outcome": "COUNT(5) verified",
+   "seconds": 2985.3421084000147
+  },
+  {
+   "part": "C",
+   "board": "forum1106_197_minus_0",
+   "ordering": "lowvar_mid",
+   "sizes": [
+    {
+     "anchors": 64,
+     "rows": 15344,
+     "columns": 13474,
+     "lp_calls": 1,
+     "assemble_seconds": 0.04790130001492798,
+     "times": {
+      "sample": {
+       "count": 1,
+       "seconds": 4.7271704000013415,
+       "max": 4.7271704000013415
+      }
+     },
+     "outcome": "fractional_vertex_in_sample",
+     "sample_seed": 0,
+     "sampled_solutions": 0,
+     "seconds": 4.775818699999945
+    },
+    {
+     "anchors": 96,
+     "rows": 22896,
+     "columns": 18654,
+     "lp_calls": 17,
+     "assemble_seconds": 0.06529689999297261,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 370.59398859989597,
+       "max": 25.40831819997402
+      },
+      "check": {
+       "count": 1,
+       "seconds": 24.238492700009374,
+       "max": 24.238492700009374
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "fractional_vertex_in_check",
+     "check": "support",
+     "solutions": 6,
+     "seconds": 397.1661541000067
+    },
+    {
+     "anchors": 128,
+     "rows": 30448,
+     "columns": 22866,
+     "lp_calls": 17,
+     "assemble_seconds": 0.1511811999953352,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 631.2390218000219,
+       "max": 46.394221700000344
+      },
+      "check": {
+       "count": 1,
+       "seconds": 36.90184410000802,
+       "max": 36.90184410000802
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "fractional_vertex_in_check",
+     "check": "support",
+     "solutions": 6,
+     "seconds": 669.778996900015
+    },
+    {
+     "anchors": 192,
+     "rows": 45552,
+     "columns": 28334,
+     "lp_calls": 35,
+     "assemble_seconds": 0.12900159999844618,
+     "times": {
+      "sample": {
+       "count": 16,
+       "seconds": 1976.883232400054,
+       "max": 141.16181280001183
+      },
+      "check": {
+       "count": 19,
+       "seconds": 1900.4527653999685,
+       "max": 130.98154000000795
+      }
+     },
+     "sampled_solutions": 6,
+     "duplicate_vertices": 0,
+     "outcome": "hull_numerical",
+     "solutions": 8,
+     "union": 128,
+     "dimension": 6,
+     "residual_equations": 0,
+     "facets": 8,
+     "seconds": 3882.827482499997
+    }
+   ],
+   "reference_count": 8,
+   "candidates": 250,
+   "count": 8,
+   "anchors": 192,
+   "solutions": [
+    "413256798257189436689473251321795684896341527745628913938564172562817349174932865",
+    "413256789257189436689473251321895674976341528845627913738564192562918347194732865",
+    "123456789457189236689273451231895674796341528845627913378564192562918347914732865",
+    "213546798457189236689273514321894657896357421745621983938465172562718349174932865",
+    "213654798457189236689273451321597684896341527745826913938465172562718349174932865",
+    "312456789457189362689273451231895674796341528845627913928564137573918246164732895",
+    "213456789457189236689273451321895674976341528845627913738564192562918347194732865",
+    "213456798457189236689273451321795684896341527745628913938564172562817349174932865"
+   ],
+   "export": {
+    "board": "forum1106_197_minus_0",
+    "anchors": 192,
+    "count": 8,
+    "union": 128,
+    "dimension": 6,
+    "residual_equations": 0,
+    "facets": 8,
+    "checks": 9,
+    "candidates": 250,
+    "rows": 45552,
+    "columns": 28334,
+    "check_records": [
+     {
+      "kind": "support",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5473,
+        "status": "Optimal",
+        "delta": 0.9999999999999992,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 1155.9330274999957
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5409,
+        "status": "Optimal",
+        "delta": 0.9999999999999999,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 1162.927002500015
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4739,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 1156.190792999987
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5114,
+        "status": "Optimal",
+        "delta": 0.9999999999999961,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 911.1918400000432
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 4731,
+        "status": "Optimal",
+        "delta": 0.9999999999999979,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 1111.0452439000364
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5108,
+        "status": "Optimal",
+        "delta": 0.9999999999999913,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 828.6250403000158
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5116,
+        "status": "Optimal",
+        "delta": 0.9999999999999509,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 729.2549888999783
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5128,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 1000000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 870.2447020999971
+     },
+     {
+      "kind": "facet",
+      "tries": [
+       {
+        "support": "lifted",
+        "size": 5057,
+        "status": "Optimal",
+        "delta": 1.0,
+        "bound": 10000.0
+       }
+      ],
+      "support": "lifted",
+      "seconds": 1774.862340199994
+     }
+    ],
+    "package": "forum_sample/count/forum1106_197_minus_0_lowvar_mid_count_certificate.json",
+    "package_bytes": 18416240,
+    "interior_checks": 0,
+    "reference_count": 8,
+    "seconds": 9705.681229500013
+   },
+   "verifier": {
+    "exit": 0,
+    "output": "Verified 290 propagation eliminations, 0 conditional eliminations, 9 exact 45552 \u00d7 28334 LP checks: exactly 8 solutions (6-dimensional polytope with 8 facets).",
+    "seconds": 7.562568299996201
+   },
+   "outcome": "COUNT(8) verified",
+   "seconds": 14668.925474499993
+  }
+ ],
+ "verdict": {
+  "H1": true,
+  "H2": true,
+  "H3": true
+ }
+}

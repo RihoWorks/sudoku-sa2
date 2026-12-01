@@ -1,0 +1,17 @@
+1/17 forum1106_219_minus_59 COUNT(7) verified anchors=64 var_low=None count=7 ref=7 392s
+2/17 forum1106_343_minus_42 COUNT(3) verified anchors=96 var_low=192 count=3 ref=3 683s
+3/17 forum1106_371_minus_28 COUNT(5) verified anchors=96 var_low=192 count=5 ref=5 748s
+4/17 forum1106_343_minus_68 COUNT(5) verified anchors=96 var_low=192 count=5 ref=5 789s
+5/17 forum1106_257_minus_68 COUNT(4) verified anchors=96 var_low=192 count=4 ref=4 878s
+6/17 forum1106_318_minus_34 COUNT(3) verified anchors=64 var_low=128 count=3 ref=3 222s
+7/17 forum1106_101_minus_20 COUNT(2) verified anchors=128 var_low=128 count=2 ref=2 918s
+8/17 forum1106_97_minus_37 COUNT(4) verified anchors=128 var_low=128 count=4 ref=4 2189s
+9/17 forum1106_284_minus_45 hull reached, not verified anchors=96 var_low=128 count=8 ref=8 1583s
+10/17 forum1106_187_minus_64 COUNT(3) verified anchors=64 var_low=96 count=3 ref=3 229s
+11/17 forum1106_218_minus_41 COUNT(4) verified anchors=96 var_low=96 count=4 ref=4 704s
+12/17 forum1106_339_minus_62 COUNT(6) verified anchors=128 var_low=192 count=6 ref=6 3276s
+13/17 nasty_minus_top_left_7 hull reached, not verified anchors=96 var_low=96 count=5 ref=5 943s
+14/17 forum1106_284_minus_4 COUNT(4) verified anchors=64 var_low=96 count=4 ref=4 199s
+15/17 forum1106_311_minus_56 COUNT(2) verified anchors=64 var_low=96 count=2 ref=2 173s
+16/17 forum1106_318_minus_54 COUNT(5) verified anchors=128 var_low=128 count=5 ref=5 2985s
+17/17 forum1106_197_minus_0 COUNT(8) verified anchors=192 var_low=192 count=8 ref=8 14669s
