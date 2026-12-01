@@ -7,6 +7,13 @@ the repository with `python -m http.server 8000` and visit
 `http://localhost:8000/demo/`. To refresh the data from the repository's artifacts,
 run `python -B demo/build_data.py` from the repository root.
 
+The [geometry panel](demo/index.html#geometry) uses common 2D coordinates for
+all rounds of each board. It shows the convex hull of feasible points and a
+numerical outer approximation from 64 support directions. Exact certificates
+give the final point and triangle. To regenerate the projections and the
+downloadable candidate-space points, install `requirements-incremental.txt`
+and run `python -B demo/build_geometry.py`.
+
 It started, as in [xkcd 356](https://xkcd.com/356/), with an innocent question about support vector machines. Kernel methods lift data
 into a higher-dimensional space where hidden structure becomes linear. **Could a lifted
 representation do the same for a Sudoku, so that the solution simply *appears* without any
