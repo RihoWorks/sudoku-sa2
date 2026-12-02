@@ -4959,3 +4959,47 @@ Results and certificates do not change.
 ## 2026-12-01 · Repo · Correction: multi-solution packages and rounding in the README
 
 The README fix of the previous entry was imprecise. The sentence "the multi-solution packages are chains of exact LP duals only" does not hold at the package level. `export_count_certificates.py` still writes `conditional_passes`, and the COUNT packages of four boards (#187−64, #218−41, #343−68, #97−37; both the `var_low` and the `lowvar_mid` package) contain 1–2 conditional eliminations. Only the `*_lifted_*` packages of these boards are rounding-free (step 42c). The README now says: every package whose `conditional_passes` is empty is rounding-free; that holds for the folder `certificates/lifted/`, the four `*_lifted_*` packages and the multi-solution packages of 13 boards. Found by an external check.
+
+## 2026-12-02 · Step 43 · Model, pipeline and checker for n × n boards
+
+### Hypothesis
+
+The model hardcodes the 9 × 9 board (81 cells, 324 groups, symbols 1–9). If the geometry comes from the board size, the same pipeline and the same checker work on 16 × 16 boards, and the 9 × 9 results do not change.
+
+### Method
+
+- **Geometry.** The new module [`board.py`](sudoku_lp/board.py) gives the units, peers, base-matrix rows, labels, symbols `1-9A-P` and a bit-mask completion search of an n × n board. `BOARD9` repeats the constants of the module `lp_experiment_9x9`.
+- **Pipeline and export.** `collection_job` picks the board from the number of givens. The uniqueness pre-check stays for the 9 × 9 board only, because on the 16 × 16 board plain search did not finish within 100 seconds. For other sizes the first integral scout point is the reference and the certificate proves uniqueness. `export()` writes the field `size` only when the board is not 9 × 9.
+- **Checker.** [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py) reads the field `size` (default 9; allowed 4, 9, 16 and 25) and derives the group layout, the symbols and the matrix dimensions from it. The checker still uses only the standard library.
+- **Controls.** All 898 local packages were checked with the new checker, and the tampers were run on the same 16 packages as in the audit. The Nasty board was rerun with both orderings. The new test [`test_board.py`](tests/test_board.py) compares the 9 × 9 geometry with the old constants and the checker's groups with the matrix rows for sizes 4, 9 and 16.
+- **16 × 16 board.** The board `scaled_16x16_000001` of the Scaled Sudoku Instances dataset (94 givens) ran through the pipeline unchanged.
+
+### Results
+
+| Check | Result |
+|---|---|
+| Local packages | 898 / 898 VALID |
+| Tampers (16 packages) | exit code 0, 226 INVALID |
+| Nasty `var_low` | 96 anchors, 132 LPs, package identical byte for byte |
+| Nasty `lowvar_mid` | 64 anchors, 131 LPs, package identical byte for byte |
+| `scaled_16x16_000001` | 148 open cells → 0 after conditional LPs, 26 s |
+
+There are 32 more tampers than in the audit (194), because the harness now has two new cases per package: `missing_pair_column` and `unsafe_matrix_name`. No line of the audit output disappeared. The artifacts are in the folder [`results/step43`](results/step43).
+
+### Interpretation
+
+The generalization did not change the 9 × 9 results. The 16 × 16 board was already decided by conditional LPs, so the 16 × 16 SA-2 export and checker have not yet been tried on a real board. For now only the unit test checks them.
+
+### Decisions
+
+- 9 × 9 packages stay the same; packages of other sizes carry the field `size`.
+- Harder 16 × 16 boards are made from the existing board by removing givens, without downloading new data.
+
+### Open questions
+
+- **Running:** [`harder_16x16.py`](experiments/harder_16x16.py) removes givens in a random order (seed 43). A removal is kept when propagation and conditional LPs still decide the board uniquely. The result is a board that no further removal leaves decided by conditional LPs.
+- **Planned:** the variants of that board with one given fewer go into the SA-2 pipeline. If a certificate appears, it is the first 16 × 16 SA-2 proof; if not, it stays open whether the board has several solutions.
+
+### Reproducibility
+
+Experiment commit 0de52be. Run from the repository root `sh results/step43/run_regression.sh`, `python experiments/lp_user_puzzle.py --out results/step43/nasty_regression.json nasty`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16.json scaled16` and `python -m unittest discover -s tests`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Random seed 43 (`harder_16x16.py`).

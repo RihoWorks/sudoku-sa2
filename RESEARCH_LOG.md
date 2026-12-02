@@ -4957,3 +4957,47 @@ Tulemusi ega tõendeid see ei muuda.
 ## 2026-12-01 · Repo · Parandus: mitme lahendiga paketid ja ümardus README-s
 
 Eelmise sissekande README parandus oli ebatäpne. Lause „the multi-solution packages are chains of exact LP duals only“ ei kehti paketi tasemel. `export_count_certificates.py` kirjutab endiselt `conditional_passes`, ja nelja laua COUNT-pakettides (#187−64, #218−41, #343−68, #97−37; nii `var_low` kui ka `lowvar_mid` paketis) on 1–2 tingimuslikku välistust. Ümardusvabad on ainult nende laudade `*_lifted_*` paketid (samm 42c). README ütleb nüüd: ümardusvaba on iga pakett, mille `conditional_passes` on tühi; see kehtib kausta `certificates/lifted/`, nelja `*_lifted_*` paketi ja 13 laua mitme lahendiga pakettide kohta. Leidis väline kontroll.
+
+## 2026-12-02 · Samm 43 · Mudel, torujuhe ja kontrollija n × n laudadele
+
+### Hüpotees
+
+Mudelis on 9 × 9 laud kõvasti sisse kirjutatud (81 lahtrit, 324 rühma, sümbolid 1–9). Kui geomeetria tuleb laua suurusest, siis saab sama torujuhet ja sama kontrollijat kasutada 16 × 16 laudadel, ilma et 9 × 9 tulemused muutuksid.
+
+### Metoodika
+
+- **Geomeetria.** Uus moodul [`board.py`](sudoku_lp/board.py) annab n × n laua ühikud, naabrid, baasmaatriksi read, märgendid, sümbolid `1-9A-P` ja bitimaskiga lahendiotsingu. `BOARD9` kordab mooduli `lp_experiment_9x9` konstante.
+- **Torujuhe ja eksport.** `collection_job` valib laua vihjete arvu järgi. Ühesuse eelkontroll jääb ainult 9 × 9 lauale, sest 16 × 16 laual ei lõpetanud tavaline otsing 100 sekundiga. Muudel suurustel saab viiteks esimene täisarvuline skautpunkt ja ühesust tõendab sertifikaat. `export()` kirjutab välja `size` ainult siis, kui laud pole 9 × 9.
+- **Kontrollija.** [`verify_adaptive_certificate.py`](verifier/verify_adaptive_certificate.py) loeb välja `size` (vaikimisi 9; lubatud 4, 9, 16 ja 25) ja tuletab sellest rühmade paigutuse, sümbolid ning maatriksi mõõtmed. Kontrollija kasutab endiselt ainult standardteeki.
+- **Kontrollkatsed.** Kõik 898 kohalikku paketti kontrolliti uue kontrollijaga ja võltsingud tehti samadele 16 paketile mis auditi ajal. Nasty-laud jooksis uuesti mõlema järjestusega. Uus test [`test_board.py`](tests/test_board.py) võrdleb 9 × 9 geomeetriat vanade konstantidega ning kontrollija rühmi maatriksi ridadega suurustel 4, 9 ja 16.
+- **16 × 16 laud.** Andmestiku Scaled Sudoku Instances laud `scaled_16x16_000001` (94 vihjet) jooksis torujuhtme kaudu muutmata.
+
+### Tulemused
+
+| Kontroll | Tulemus |
+|---|---|
+| Kohalikud paketid | 898 / 898 VALID |
+| Võltsingud (16 paketti) | lõppkood 0, 226 INVALID |
+| Nasty `var_low` | 96 ankrut, 132 LP-d, pakett baithaaval sama |
+| Nasty `lowvar_mid` | 64 ankrut, 131 LP-d, pakett baithaaval sama |
+| `scaled_16x16_000001` | 148 lahtist lahtrit → 0 pärast tingimuslikke LP-sid, 26 s |
+
+Võltsinguid on 32 rohkem kui auditi ajal (194), sest testikomplektis on paketi kohta kaks uut juhtumit: `missing_pair_column` ja `unsafe_matrix_name`. Auditi väljundist ei kadunud ühtegi rida. Artefaktid on kaustas [`results/step43`](results/step43).
+
+### Interpretatsioon
+
+Üldistus ei muutnud 9 × 9 tulemusi. 16 × 16 laud lahenes juba tingimuslike LP-dega, nii et 16 × 16 SA-2 eksport ja kontrollija pole päris laual veel läbi proovitud. Neid kontrollib praegu ainult ühiktest.
+
+### Otsused
+
+- 9 × 9 paketid jäävad samaks; teiste suuruste paketid kannavad välja `size`.
+- Raskemad 16 × 16 lauad tehakse olemasolevast lauast vihjete eemaldamisega, uusi andmeid alla laadimata.
+
+### Lahtised küsimused
+
+- **Käimas:** [`harder_16x16.py`](experiments/harder_16x16.py) eemaldab vihjeid juhuslikus järjekorras (seeme 43). Eemaldus jääb kehtima, kui propagatsioon ja tingimuslikud LP-d lahendavad laua endiselt üheselt. Tulemuseks on laud, mida ükski edasine eemaldus tingimuslike LP-dega ei lahenda.
+- **Kavandatud:** selle laua ühe vihje võrra väiksemad variandid lähevad SA-2 torujuhtmesse. Kui sertifikaat tekib, on see esimene 16 × 16 SA-2 tõend; kui ei teki, jääb lahtiseks, kas laual on mitu lahendit.
+
+### Reprodutseeritavus
+
+Katse commit 0de52be. Käivita repo juurest `sh results/step43/run_regression.sh`, `python experiments/lp_user_puzzle.py --out results/step43/nasty_regression.json nasty`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16.json scaled16` ja `python -m unittest discover -s tests`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseeme 43 (`harder_16x16.py`).
