@@ -5048,3 +5048,50 @@ The hypothesis did not hold. The original board is minimal: removing any given c
 ### Reproducibility
 
 Experiment commit 06d809f. From the repository root: `python experiments/harder_16x16.py --seed 43`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16_minus_r7c15.json results/step43/scaled16_minus_r7c15.sdk.txt`, `python experiments/count_solutions_milp.py results/step43/scaled16_minus_r7c15.sdk.txt --limit 10` and `python experiments/count_solutions_milp.py data/scaled_16x16_000001.sdk.txt --children`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Random seed 43; scout point seed 0.
+
+## 2026-12-02 · Step 43c · 16 × 16: is the fractional scout point in the convex hull of the solutions?
+
+Corrects the interpretation of step 43b. The question was raised by the co-author: a fractional point on a board with several solutions may be a convex combination of the solutions. Only a point outside the convex hull of the solutions would be a counterexample.
+
+### Hypothesis
+
+The fractional scout point of the full lift in step 43b (var_low, all 413 anchors) belongs to the convex hull of the solution set S. If the LP value for the objective c is smaller than the minimum of c·x over S, the point is outside the hull and SA-2 is not exact on this board.
+
+### Method
+
+- **Board and preprocessing:** the same as in step 43b (`scaled16_minus_r7c15`; 116 open cells, 413 candidates).
+- **All solutions:** MILP with no-good cuts, without an upper limit. This only classifies the experiment and is not part of a proof.
+- **Scout LP:** the var_low ordering from 128 base points, the full lift (190,444 × 83,301) and the same scout cost c (seed 0) as in the pipeline, HiGHS IPM with crossover.
+- **Comparison:** the LP value vs the exact minimum of c·x over S. When S is complete, the L1 distance of the point from the convex hull is also computed (an LP over the weights). The script [`hull_check_16x16.py`](experiments/hull_check_16x16.py) was committed before the run.
+
+### Results
+
+| Quantity | Value |
+|---|---|
+| Solutions (complete list) | 548, 6 min |
+| Scout LP value | −1381.9999995 |
+| Minimum of c·x over S | −1382 (attained by one solution) |
+| Gap | \(4.7\cdot10^{-7}\) |
+| L1 distance from the hull | 0 (\(-1.2\cdot10^{-7}\)) |
+| Largest deviation from an integer | \(1.007\cdot10^{-8}\) |
+| Scout LP time | 1710 s |
+
+Artifacts: [`hull_check.jsonl`](results/step43/hull_check.jsonl) and the point `hull_check_point.npy`.
+
+### Interpretation
+
+The point is not outside the hull: the LP value equals the minimum over S within numerical precision, and the point is the one solution that attains the minimum. The largest deviation of this point from an integer is \(1.007\cdot10^{-8}\), but the pipeline's integrality threshold is \(10^{-8}\). So the "fractional" point of step 43b was probably a rounding error around a large LP, not truly fractional. The point of step 43b was not saved, so it cannot be checked directly. No counterexample was found on this board. This does not prove that the SA-2 projection is the convex hull of S; it only shows that the optimum for this objective lies in the hull.
+
+### Decisions
+
+- The word "fractional" in step 43b should be read as: the \(10^{-8}\) threshold was exceeded, and the point may be integral within numerical error.
+- From now on, 16 × 16 runs save the largest deviation of the scout point from an integer. The threshold is changed only by a pre-registered decision, because it is part of the pipeline.
+
+### Open questions
+
+- Does the numerical precision of a larger lift need a different threshold (for example \(10^{-6}\) with an exact check), so that 16 × 16 boards with one solution are not wrongly left "open"?
+- The exactness of SA-2 on 16 × 16 boards with several solutions (COUNT): a board with 548 solutions is too large for that; boards with 2–3 solutions are needed.
+
+### Reproducibility
+
+Experiment commit 48b2c6e (script before the run), results f868ad4. From the repository root: `python experiments/hull_check_16x16.py`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Scout point seed 0, base point seeds 0–127.

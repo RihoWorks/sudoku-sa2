@@ -5046,3 +5046,50 @@ Hüpotees ei pidanud. Algne laud on minimaalne: iga vihje eemaldamisel tekib mit
 ### Reprodutseeritavus
 
 Katse commit 06d809f. Repo juurest: `python experiments/harder_16x16.py --seed 43`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16_minus_r7c15.json results/step43/scaled16_minus_r7c15.sdk.txt`, `python experiments/count_solutions_milp.py results/step43/scaled16_minus_r7c15.sdk.txt --limit 10` ja `python experiments/count_solutions_milp.py data/scaled_16x16_000001.sdk.txt --children`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseeme 43; skautpunkti seeme 0.
+
+## 2026-12-02 · Samm 43c · 16 × 16: kas murdosaline skautpunkt on lahendite kumeras kattes?
+
+Parandab sammu 43b tõlgendust. Küsimuse tõstatas kaasautor: murdosaline punkt mitme lahendiga laual võib olla lahendite kumer kombinatsioon. Vastunäide oleks ainult punkt, mis jääb lahendite kumerast kattest väljapoole.
+
+### Hüpotees
+
+Sammu 43b täieliku tõste murdosaline skautpunkt (var_low, kõik 413 ankrut) kuulub lahendite hulga S kumerasse kattesse. Kui LP väärtus sihifunktsiooniga c on väiksem kui c·x miinimum üle S, on punkt kattest väljas ja SA-2 pole sellel laual täpne.
+
+### Metoodika
+
+- **Laud ja eeltöötlus:** sama, mis sammus 43b (`scaled16_minus_r7c15`; 116 lahtist lahtrit, 413 kandidaati).
+- **Kõik lahendid:** MILP koos välistavate lõigetega ilma ülempiirita. See on ainult katse liigitamiseks, mitte tõestuse osa.
+- **Skaut-LP:** var_low järjestus 128 baaspunktist, täielik tõste (190 444 × 83 301) ja sama skautkulu c (seeme 0) nagu torujuhtmes, HiGHS IPM koos crossoveriga.
+- **Võrdlus:** LP väärtus vs c·x täpne miinimum üle S. Kui S on täielik, arvutatakse ka punkti L1-kaugus kumerast kattest (LP kaalude üle). Skript [`hull_check_16x16.py`](experiments/hull_check_16x16.py) commititi enne jooksu.
+
+### Tulemused
+
+| Suurus | Väärtus |
+|---|---|
+| Lahendeid (täielik loend) | 548, 6 min |
+| Skaut-LP väärtus | −1381,9999995 |
+| c·x miinimum üle S | −1382 (saavutab üks lahend) |
+| Vahe | \(4{,}7\cdot10^{-7}\) |
+| L1-kaugus kattest | 0 (\(-1{,}2\cdot10^{-7}\)) |
+| Suurim kõrvalekalle täisarvust | \(1{,}007\cdot10^{-8}\) |
+| Skaut-LP aeg | 1710 s |
+
+Artefaktid: [`hull_check.jsonl`](results/step43/hull_check.jsonl) ja punkt `hull_check_point.npy`.
+
+### Interpretatsioon
+
+Punkt ei ole kattest väljas: LP väärtus võrdub numbrilise täpsuse piires miinimumiga üle S ja punkt on see üks lahend, mis miinimumi saavutab. Selle punkti suurim kõrvalekalle täisarvust on \(1{,}007\cdot10^{-8}\), aga torujuhtme täisarvulisuse lävi on \(10^{-8}\). Seega oli sammu 43b „murdosaline“ punkt tõenäoliselt ümardusviga suure LP ümber, mitte tõeliselt murdosaline. Sammu 43b punkti ei salvestatud, nii et seda ei saa otse kontrollida. Sellel laual vastunäidet ei leitud. See ei tõesta, et SA-2 projektsioon on S kumer kate; see näitab vaid, et selle sihifunktsiooni optimum on kattes.
+
+### Otsused
+
+- Sammu 43b sõna „murdosaline“ tuleb lugeda nii: lävi \(10^{-8}\) ületati, punkt võib olla täisarvuline numbrilise vea piires.
+- 16 × 16 jooksudel salvestatakse edaspidi skautpunkti suurim kõrvalekalle täisarvust. Läve muudetakse ainult eelnevalt registreeritud otsusega, sest see on osa torujuhtmest.
+
+### Lahtised küsimused
+
+- Kas suurema tõste numbriline täpsus vajab teistsugust läve (näiteks \(10^{-6}\) koos täpse kontrolliga), et ühese lahendiga 16 × 16 laudu mitte valesti „lahtiseks“ jätta?
+- SA-2 täpsus mitme lahendiga 16 × 16 laudadel (COUNT): 548 lahendiga laud on selleks liiga suur; vaja on 2–3 lahendiga laudu.
+
+### Reprodutseeritavus
+
+Katse commit 48b2c6e (skript enne jooksu), tulemused f868ad4. Repo juurest: `python experiments/hull_check_16x16.py`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Skautpunkti seeme 0, baaspunktide seemned 0–127.
