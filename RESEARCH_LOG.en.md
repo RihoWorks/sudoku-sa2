@@ -5175,3 +5175,39 @@ H1 and H2 hold. Two thirds of the hardest class of the dataset are already decid
 ### Reproducibility
 
 Screening commit 396590f. Run: `python experiments/scaled16_screen.py C:\stuff\scaled-sudoku-instances --count 30`. SA-2 run: `python experiments/lp_user_puzzle.py --out results/step44/sa2.json` and the boards in the file `sa2_order.txt`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. No random seeds were added.
+
+## 2026-12-02 · Planned research direction · Finding the smallest sufficient anchor set
+
+This is a planned direction, not a finished experiment. The user proposed it during the step 44b run: after the 16 × 16 experiments, go back to anchor choice and develop a method that finds the smallest anchor set a proof needs. Step 44b runs to the end unchanged.
+
+### Goal
+
+Find an anchor set \(S\) for which the uniqueness LP of the sparse lift has zero wrong mass, with \(|S|\) as small as possible. The end result is a rule that picks such a set without solving the full lift. The smallest sets found with expensive methods are the data for evaluating that rule.
+
+### What earlier steps say
+
+- **The row ℓ1 dual is not sparse in anchors (step 27a).** On board no. 196 the ℓ1-minimal dual used 228 anchors of 232.
+- **Reweighting anchor groups shrinks the set (steps 30a and 31b).** On board no. 196 the set shrank in five rounds from 220 to 83, and the 83-anchor proof was verified. The shrinking slowed down, and every round was a full-model LP (1,138–2,019 s under load). 83 is an upper bound, not the minimum.
+- **Ablation (step 40c (c)).** On the 44 boards that `lowvar_mid` proved with 64 anchors, removal in reverse order left a median of 44.5 anchors. The distribution was bimodal: 13–25 and 45–58. Other orders were not tried.
+- **No board has a lower bound.** All numbers so far are upper bounds.
+
+### Planned parts
+
+1. **Upper bounds.** On one set of boards, compare anchor-group reweighting, ablation in several orders, and their combination (reweighting, then ablation of the remaining set).
+2. **Lower bounds.** An essential anchor is one without which even all the other anchors do not suffice. Every sufficient set contains all essential anchors, so their number is a lower bound. The exact minimum could come from a mixed-integer model with binary anchor variables on the dual. This must first be agreed with the collaborator, because MILP has so far been allowed only for classification. Here it would choose anchors; the proof would still be the LP dual of the chosen set.
+3. **Predictive rule.** Can the structure of the smallest sets (position, units, roles in the sense of step 35, the linked pairs of step 40c) be predicted without the full lift? The rule is pre-registered and evaluated on new boards.
+4. **GPU as an accelerator.** The reweighting rounds are full-lift LPs, over an hour on 16 × 16 boards (step 44b). A first-order method (PDLP) on the GPU could solve them approximately. An approximate dual is enough to choose anchors, because the proof is made exactly on the CPU for the chosen set and the verifier stays the same. The GPU result is not part of the chain of proof.
+
+### Planned order
+
+1. A light check with no new LPs: how many of the 96 anchors the dual of the exact proof of board `puzzle-000146` uses (step 44b).
+2. A 9 × 9 comparison on the 44 boards of step 40c (c): reweighting, random ablation orders and the lower bound from essential anchors.
+3. GPU feasibility: solve one 9 × 9 full-lift LP with GPU PDLP and compare accuracy and time with HiGHS. Permission for the download is asked separately.
+4. The 16 × 16 boards that step 44b did not prove: anchors chosen with the GPU and an exact proof on the CPU.
+
+### Limitations
+
+- Every experiment is pre-registered. The heuristic is not tuned per board.
+- Adding anchors should only strengthen the lift. This monotonicity must be checked before the lower bounds are used.
+- The dual is not unique, so one dual gives one sufficient set, not necessarily the smallest.
+- PDLP accuracy is about \(10^{-4}\)–\(10^{-8}\). The threshold for the dual support affects the choice and must be fixed before the experiment.

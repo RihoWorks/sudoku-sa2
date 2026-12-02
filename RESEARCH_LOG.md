@@ -5173,3 +5173,39 @@ H1 ja H2 kehtivad. Kaks kolmandikku andmestiku raskeimast klassist lahenevad jub
 ### Reprodutseeritavus
 
 Sõelumise commit 396590f. Käivitus: `python experiments/scaled16_screen.py C:\stuff\scaled-sudoku-instances --count 30`. SA-2 jooks: `python experiments/lp_user_puzzle.py --out results/step44/sa2.json` ja failis `sa2_order.txt` olevad lauad. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseemneid ei lisatud.
+
+## 2026-12-02 · Kavandatud uurimissuund · Väikseima piisava ankruhulga leidmine
+
+See on kavandatud suund, mitte tehtud katse. Ettepaneku tegi kasutaja sammu 44b jooksu ajal: pärast 16 × 16 katseid minna tagasi ankrute valiku juurde ja töötada välja meetod, mis leiab tõendi jaoks väikseima vajaliku ankruhulga. Samm 44b jookseb muutmata kujul lõpuni.
+
+### Eesmärk
+
+Leida ankrute hulk \(S\), mille korral hõreda tõste ühesus-LP väärkaal on null, ja seda võimalikult väikese \(|S|\)-ga. Lõpptulemuseks on reegel, mis valib sellise hulga ilma täielikku tõstet lahendamata. Väikseimad hulgad, mis leitakse kallite meetoditega, on selle reegli hindamise andmed.
+
+### Mida varasemad sammud ütlevad
+
+- **Ridade ℓ1-duaal ei ole ankrute mõttes hõre (samm 27a).** Laual nr 196 kasutas ℓ1-minimaalne duaal 228 ankrut 232-st.
+- **Ankrugruppide ümberkaalumine vähendab hulka (sammud 30a ja 31b).** Laual nr 196 vähenes hulk viie vooruga 220-lt 83-le ja 83 ankru tõend kontrolliti. Vähenemine aeglustus ja iga voor oli täismudeli LP (1 138–2 019 s koormuse all). 83 on ülempiir, mitte miinimum.
+- **Ablatsioon (samm 40c (c)).** 44 laual, kus `lowvar_mid` tõestas 64 ankruga, jäi pärast eemaldamist pöördjärjekorras alles mediaanina 44,5 ankrut. Jaotus oli kahetipuline: 13–25 ja 45–58. Teisi järjekordi ei proovitud.
+- **Alampiiri pole ühelgi laual.** Kõik senised arvud on ülempiirid.
+
+### Kavandatud osad
+
+1. **Ülempiirid.** Ühel laudade komplektil võrreldakse ankrugruppide ümberkaalumist, ablatsiooni mitmes järjekorras ja nende kombinatsiooni (ümberkaalumine, siis allesjäänud hulga ablatsioon).
+2. **Alampiirid.** Hädavajalik ankur on selline, ilma milleta ei piisa ka kõigist ülejäänud ankrutest. Iga piisav hulk sisaldab kõiki hädavajalikke ankruid, nii et nende arv on alampiir. Täpse miinimumi võiks anda segatäisarvuline mudel ankrute binaarmuutujatega duaalil. Enne seda tuleb kaasuurijaga kokku leppida, sest MILP-i on seni lubatud ainult liigitamiseks. Siin valiks see ankruid, tõend oleks endiselt valitud hulga LP duaal.
+3. **Ennustav reegel.** Kas väikseimate hulkade struktuuri (paiknemine, üksused, rollid sammu 35 mõttes, sammu 40c seotud paarid) saab ennustada ilma täieliku tõsteta? Reegel eelregistreeritakse ja seda hinnatakse uutel laudadel.
+4. **GPU kiirendina.** Ümberkaalumise voorud on täieliku tõste LP-d, 16 × 16 laudadel üle tunni (samm 44b). Esimest järku meetod (PDLP) GPU-l võiks need lahendada ligikaudu. Ligikaudsest duaalist piisab ankrute valimiseks, sest tõend tehakse valitud hulgal CPU-l täpselt ja kontrollija jääb samaks. GPU tulemus ei ole tõendusahela osa.
+
+### Kavandatud järjekord
+
+1. Kerge kontroll ilma uute LP-deta: mitu ankrut 96-st kasutab laua `puzzle-000146` täpse tõendi duaal (samm 44b).
+2. 9 × 9 võrdlus sammu 40c (c) 44 laual: ümberkaalumine, juhuslikud ablatsioonijärjekorrad ja hädavajalike ankrute alampiir.
+3. GPU teostatavus: ühe 9 × 9 täieliku tõste LP lahendamine GPU PDLP-ga ning täpsuse ja aja võrdlus HiGHS-iga. Allalaadimiseks küsitakse luba eraldi.
+4. 16 × 16 lauad, mida samm 44b ei tõestanud: GPU-ga valitud ankrud ja täpne tõend CPU-l.
+
+### Piirangud
+
+- Iga katse eelregistreeritakse. Heuristikat ei häälestata laua kaupa.
+- Ankrute lisamine peaks tõstet ainult tugevdama. See monotoonsus tuleb enne alampiiride kasutamist kontrollida.
+- Duaal ei ole ühene, seega annab üks duaal ühe piisava hulga, mitte tingimata väikseima.
+- PDLP täpsus on ligikaudu \(10^{-4}\)–\(10^{-8}\). Duaali toe lävi mõjutab valikut ja tuleb fikseerida enne katset.
