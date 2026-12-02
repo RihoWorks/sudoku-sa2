@@ -12,11 +12,11 @@ import json
 import numpy as np
 from scipy.optimize import linprog
 
+from sudoku_lp.board import BOARD9
 from sudoku_lp.lp_experiment import propagate
-from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, build_matrix, candidate_label
 from sudoku_lp.lp_experiment_adaptive_9x9 import REFERENCE, Rows, exact_feasible
 from sudoku_lp.lp_experiment_quadratic_9x9 import candidate_list, project_by_conditioning
-from sudoku_lp.lp_experiment_rules_9x9 import decode, stronger_domains
+from sudoku_lp.lp_experiment_rules_9x9 import stronger_domains
 from sudoku_lp.lp_strict_dual import zero_dual_certificate
 
 
@@ -34,13 +34,16 @@ def write_matrix(path, matrix):
             stream.write(f"{row + 1} {column + 1} {int(value)}\n")
 
 
-def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name, folder=CERTIFICATES):
-    givens = {cell: digit for cell, digit in enumerate(decode(source["givens"])) if digit >= 0}
-    initial = [{givens[cell]} if cell in givens else set(DIGITS) for cell in range(81)]
-    singles = propagate(givens, units=UNITS, peers=PEERS, digits=DIGITS)
-    strong = stronger_domains(singles, use_matching=True)
+def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_name, base_name, folder=CERTIFICATES,
+           board=BOARD9):
+    """Write a format 1 package. ``board`` gives the size (9 × 9 by default; other sizes add a "size" field)."""
+    givens = {cell: digit for cell, digit in enumerate(board.decode(source["givens"])) if digit >= 0}
+    initial = [{givens[cell]} if cell in givens else set(board.digits) for cell in board.cells]
+    singles = propagate(givens, units=board.units, peers=board.peers, digits=board.digits)
+    strong = stronger_domains(singles, use_matching=True, units=board.units, peers=board.peers,
+                              digits=board.digits, overlaps=board.overlaps)
     variables = candidate_list(initial)
-    ordinary, _ = build_matrix(variables)
+    ordinary, _ = board.build_matrix(variables)
     ordinary_rhs = np.ones(ordinary.shape[0], dtype=int)
     objective = np.array([-int(digit not in strong[cell]) for cell, digit in variables])
     result = linprog(objective, A_eq=ordinary, b_eq=ordinary_rhs, method="highs")
@@ -50,18 +53,20 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
     if strong_dual is None:
         raise RuntimeError("Could not reconstruct the exact strong propagation certificate")
     conditioning = []
-    domains, _ = project_by_conditioning(strong, certificate_sink=conditioning.append)
-    if domains != [{int(digit) - 1 for digit in domain} for domain in source["lift"]["domains_after_certified_zeros"]]:
+    domains, _ = project_by_conditioning(strong, matrix_builder=board.build_matrix, label=board.label,
+                                         certificate_sink=conditioning.append)
+    archived = source["lift"]["domains_after_certified_zeros"]
+    if domains != [{board.symbols.index(symbol) for symbol in domain} for domain in archived]:
         raise RuntimeError("Preprocessing disagrees with the archived proof")
 
-    rows = Rows.from_domains(domains)
-    by_label = {candidate_label(*candidate): index for index, candidate in enumerate(rows.candidates)}
+    rows = Rows.from_domains(domains, matrix_builder=board.build_matrix)
+    by_label = {board.label(*candidate): index for index, candidate in enumerate(rows.candidates)}
     keys = [(None, group) for group in range(len(rows.groups))]
     for label in anchor_labels:
         keys.extend(rows.anchor_keys(by_label[label]))
     model = rows.assemble(keys)
     matrix, rhs, pairs = model
-    cost = exact_feasible(rows, model, decode(solution))
+    cost = exact_feasible(rows, model, board.decode(solution))
     folder.mkdir(parents=True, exist_ok=True)  # certificates/forum_sample/ is git-ignored, so absent in a fresh clone
     write_matrix(folder / base_name, ordinary)
     write_matrix(folder / matrix_name, matrix)
@@ -73,6 +78,8 @@ def export(source, anchor_labels, solution, dual, *, certificate_name, matrix_na
         "rows": [[anchor, rows.original_groups[group]] for anchor, group in keys],
         "rhs": rhs.tolist(), "objective": cost.tolist(), "dual": dual,
     }
+    if board.size != 9:  # 9 x 9 packages keep their original form
+        package = {"format_version": 1, "size": board.size, **{k: v for k, v in package.items() if k != "format_version"}}
     (folder / certificate_name).write_text(json.dumps(package, separators=(",", ":")) + "\n",
                                          encoding="utf-8", newline="\n")
     print(f"{certificate_name}: {matrix.shape[0]} equations, {matrix.shape[1]} columns, "

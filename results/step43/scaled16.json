@@ -1,0 +1,15 @@
+{
+ "results": [
+  {
+   "collection": "user",
+   "line": "scaled16",
+   "ordering": "var_low",
+   "size": 16,
+   "open_after_propagation": 148,
+   "open_after_conditioning": 0,
+   "preprocessing_seconds": 25.51250529999379,
+   "outcome": "conditioning",
+   "seconds": 25.51250589999836
+  }
+ ]
+}

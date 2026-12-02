@@ -57,7 +57,7 @@ from sudoku_lp.lp_anchor_lookahead_experiment import keys_for  # noqa: E402
 from sudoku_lp.lp_benchmark_external import exact_zero_dual  # noqa: E402
 from lp_doubling import ZERO, lp, scout_cost  # noqa: E402
 from sudoku_lp.lp_experiment import propagate  # noqa: E402
-from sudoku_lp.lp_experiment_9x9 import DIGITS, PEERS, UNITS, candidate_label, completions  # noqa: E402
+from sudoku_lp.board import BOARD9, board_for_givens  # noqa: E402
 from sudoku_lp.lp_experiment_adaptive_9x9 import Rows, exact_feasible, integral_completion  # noqa: E402
 from sudoku_lp.paths import ROOT  # noqa: E402
 from sudoku_lp.lp_experiment_quadratic_9x9 import project_by_conditioning  # noqa: E402
@@ -96,8 +96,11 @@ def make_order(points, kind):
     return sorted(range(size), key=lambda a: (not mid[a], var[a], a))
 
 
-def pipeline(rows, reference, givens, domains_text, kind, stem):
-    """Run the pipeline; return a record (stages, proof size, package) without raising."""
+def pipeline(rows, reference, givens, domains_text, kind, stem, board=BOARD9):
+    """Run the pipeline; return a record (stages, proof size, package) without raising.
+
+    ``reference`` may be None (boards larger than 9 × 9, where exhaustive search is slow): the first
+    integral scout point is then the reference, and the exact certificate proves it is the only one."""
     started = perf_counter()
     out = {"ordering": kind, "candidates": len(rows.candidates), "stages": [], "lp_calls": 0}
     try:
@@ -116,6 +119,9 @@ def pipeline(rows, reference, givens, domains_text, kind, stem):
             stage = {"anchors": k, "rows": model[0].shape[0], "columns": model[0].shape[1],
                      "integral": solution is not None}
             if solution is not None:
+                if reference is None:
+                    reference = tuple(solution)
+                    out["reference"] = "self-found"
                 if tuple(solution) != tuple(reference):
                     raise RuntimeError("Self-found solution disagrees with the reference")
                 cost = exact_feasible(rows, model, solution)
@@ -136,12 +142,12 @@ def pipeline(rows, reference, givens, domains_text, kind, stem):
                             method = "strict_slack"
                     if certificate is not None:
                         verify_and_select(rows, keys, certificate, solution)
-                        labels = [candidate_label(*rows.candidates[a]) for a in order[:k]]
+                        labels = [board.label(*rows.candidates[a]) for a in order[:k]]
                         source = {"givens": givens, "lift": {"domains_after_certified_zeros": domains_text}}
                         name = f"{stem}_{kind}_{k}"
-                        export(source, labels, "".join(str(d + 1) for d in reference), certificate, folder=PACKAGE_DIR,
+                        export(source, labels, board.encode(reference), certificate, folder=PACKAGE_DIR,
                                certificate_name=f"{name}_certificate.json", matrix_name=f"{name}_certificate.mtx",
-                               base_name=f"{name}_base_matrix.mtx")
+                               base_name=f"{name}_base_matrix.mtx", board=board)
                         verify(PACKAGE_DIR / f"{name}_certificate.json")
                         stage.update(package=f"{name}_certificate.json", anchor_labels=labels)
                     stage.update(certificate_seconds=perf_counter() - t, exact=certificate is not None, method=method)
@@ -169,28 +175,37 @@ def budget_job(task):
 
 
 def collection_job(task):
+    """One board of any size n x n (n = 4, 9, 16, 25); the size follows from the givens string."""
     collection, line, givens_text, kind = task
     started = perf_counter()
     out = {"collection": collection, "line": line, "ordering": kind}
     try:
-        givens = decode(givens_text)
-        found = completions(givens, limit=2)
-        if len(found) != 1:
-            raise RuntimeError("Puzzle does not have exactly one completion")
-        reference = tuple(found[0])
+        board = board_for_givens(givens_text)
+        out["size"] = board.size
+        givens = board.decode(givens_text)
+        reference = None
+        if board is BOARD9:  # uniqueness pre-check for comparison only; too slow by plain search beyond 9 x 9
+            found = board.completions(givens, limit=2)
+            if len(found) != 1:
+                raise RuntimeError("Puzzle does not have exactly one completion")
+            reference = tuple(found[0])
         clues = {cell: digit for cell, digit in enumerate(givens) if digit >= 0}
-        strong = stronger_domains(propagate(clues, units=UNITS, peers=PEERS, digits=DIGITS), use_matching=True)
+        singles = propagate(clues, units=board.units, peers=board.peers, digits=board.digits)
+        if singles is None:
+            raise RuntimeError("Propagation found a contradiction")
+        strong = stronger_domains(singles, use_matching=True, units=board.units, peers=board.peers,
+                                  digits=board.digits, overlaps=board.overlaps)
         out["open_after_propagation"] = sum(len(d) > 1 for d in strong)
         if out["open_after_propagation"] == 0:
             return {**out, "outcome": "propagation", "seconds": perf_counter() - started}
-        domains, _ = project_by_conditioning(strong)
+        domains, _ = project_by_conditioning(strong, matrix_builder=board.build_matrix, label=board.label)
         out["open_after_conditioning"] = sum(len(d) > 1 for d in domains)
         out["preprocessing_seconds"] = perf_counter() - started
         if out["open_after_conditioning"] == 0:
             return {**out, "outcome": "conditioning", "seconds": perf_counter() - started}
-        domains_text = ["".join(str(d + 1) for d in sorted(domain)) for domain in domains]
-        result = pipeline(Rows.from_domains(domains), reference, givens_text, domains_text, kind,
-                          f"{collection}_{line}_pipeline")
+        domains_text = ["".join(board.symbols[d] for d in sorted(domain)) for domain in domains]
+        result = pipeline(Rows.from_domains(domains, matrix_builder=board.build_matrix), reference, givens_text,
+                          domains_text, kind, f"{collection}_{line}_pipeline", board=board)
         out.update(result)
         # An exception inside pipeline() (for example while writing the package) is an error, not an open board.
         out["outcome"] = ("pipeline_error" if "error" in result

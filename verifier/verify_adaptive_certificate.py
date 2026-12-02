@@ -50,6 +50,10 @@ def file_name(value):
             and not any(ch in value for ch in "/\\:\0"))
 
 
+SYMBOLS = "123456789ABCDEFGHIJKLMNOP"
+SIZES = (4, 9, 16, 25)  # n x n boards with sqrt(n) x sqrt(n) boxes; packages without "size" are 9 x 9
+
+
 def check_schema(proof):
     """Every field the verifier reads must have the expected type, so that a malformed package is
     rejected with ValueError before any arithmetic (and never crashes with another exception)."""
@@ -61,6 +65,7 @@ def check_schema(proof):
     extra = ["solution", "objective", "dual"] if version == 1 else ["claim", "solutions", "checks"]
     missing = [key for key in common + extra if key not in proof]
     require(not missing, f"Missing fields: {missing}")
+    require("size" not in proof or (is_int(proof["size"]) and proof["size"] in SIZES), "Unsupported board size")
     require(isinstance(proof["givens"], str), "Invalid givens")
     require(isinstance(proof["strong_domains"], list) and all(int_list(d) for d in proof["strong_domains"]),
             "Invalid strong domains")
@@ -92,10 +97,14 @@ def check_schema(proof):
             for c in proof["checks"]), "Invalid checks")
 
 
-def groups_for(cell, digit):
-    row, col = divmod(cell, 9)
-    box = 3 * (row // 3) + col // 3
-    return {cell, 81 + 9 * row + digit, 162 + 9 * col + digit, 243 + 9 * box + digit}
+def groups_for(cell, digit, size):
+    """Base-matrix rows of a candidate: its cell, then one row per (unit, digit) with units ordered
+    rows, columns, boxes. For size 9: {cell, 81 + 9 row + d, 162 + 9 col + d, 243 + 9 box + d}."""
+    row, col = divmod(cell, size)
+    side = SIZES.index(size) + 2
+    box = side * (row // side) + col // side
+    cells = size * size
+    return {cell, cells + size * row + digit, 2 * cells + size * col + digit, 3 * cells + size * box + digit}
 
 
 def columns_of(domains):
@@ -108,26 +117,28 @@ def sparse_dual(entries, size):
     return values
 
 
-def check_base_dual(columns, entries, targets):
-    dual = sparse_dual(entries, 324)
+def check_base_dual(columns, entries, targets, size):
+    dual = sparse_dual(entries, 4 * size * size)
     for cell, digit in columns:
-        value = sum(dual.get(row, 0) for row in groups_for(cell, digit))
+        value = sum(dual.get(row, 0) for row in groups_for(cell, digit, size))
         require(value <= -int((cell, digit) in targets), "Base dual violates a column bound")
     return sum(dual.values())
 
 
-def check_preprocessing(proof, base_path):
+def check_preprocessing(proof, base_path, size):
     givens = proof["givens"]
-    require(len(givens) == 81 and all(symbol in ".123456789" for symbol in givens), "Invalid givens")
-    start = [{int(value) - 1} if value != "." else set(range(9)) for value in givens]
+    symbols = SYMBOLS[:size]
+    require(len(givens) == size * size and all(symbol in "." + symbols for symbol in givens), "Invalid givens")
+    start = [{symbols.index(value)} if value != "." else set(range(size)) for value in givens]
     strong = [set(domain) for domain in proof["strong_domains"]]
-    require(len(strong) == 81 and all(new and new <= old for old, new in zip(start, strong)), "Invalid strong domains")
+    require(len(strong) == size * size and all(new and new <= old for old, new in zip(start, strong)),
+            "Invalid strong domains")
     removed = {(cell, digit) for cell, (old, new) in enumerate(zip(start, strong)) for digit in old - new}
     columns = columns_of(start)
     height, width, entries = read_matrix(base_path)
-    expected = {(group, index): 1 for index, item in enumerate(columns) for group in groups_for(*item)}
-    require((height, width) == (324, len(columns)) and entries == expected, "Base matrix changed")
-    require(check_base_dual(columns, proof["strong_dual"], removed) == 0, "Strong dual is not zero")
+    expected = {(group, index): 1 for index, item in enumerate(columns) for group in groups_for(*item, size)}
+    require((height, width) == (4 * size * size, len(columns)) and entries == expected, "Base matrix changed")
+    require(check_base_dual(columns, proof["strong_dual"], removed, size) == 0, "Strong dual is not zero")
     count = 0
     for batch in proof["conditional_passes"]:
         columns = columns_of(strong)
@@ -135,7 +146,7 @@ def check_preprocessing(proof, base_path):
         for step in batch:
             target = tuple(step["candidate"])
             require(target in columns and target not in targets, "Invalid conditioning target")
-            require(check_base_dual(columns, step["dual"], {target}) > -1, "Conditioning bound is not strict")
+            require(check_base_dual(columns, step["dual"], {target}, size) > -1, "Conditioning bound is not strict")
             targets.add(target)
         for cell, digit in targets:
             strong[cell].remove(digit)
@@ -159,26 +170,26 @@ def read_matrix(path):
     return height, width, entries
 
 
-def expected_matrix(proof, domains):
+def expected_matrix(proof, domains, size):
     candidates = [item for item in columns_of(domains) if len(domains[item[0]]) > 1]
     require(candidates == [tuple(item) for item in proof["projection_columns"]], "Projection columns changed")
-    memberships = [groups_for(*item) for item in candidates]
+    memberships = [groups_for(*item, size) for item in candidates]
     group_columns = {}
     for column, groups in enumerate(memberships):
         for group in groups:
             group_columns.setdefault(group, []).append(column)
     active_groups = group_columns.keys()
     fixed_groups = [group for cell, domain in enumerate(domains) if len(domain) == 1
-                    for group in groups_for(cell, next(iter(domain)))]
+                    for group in groups_for(cell, next(iter(domain)), size)]
     require(len(fixed_groups) == len(set(fixed_groups)) and active_groups.isdisjoint(fixed_groups)
-            and active_groups | set(fixed_groups) == set(range(324)), "Fixed groups do not separate cleanly")
+            and active_groups | set(fixed_groups) == set(range(4 * size * size)), "Fixed groups do not separate cleanly")
     pairs = {tuple(pair): index for index, pair in enumerate(proof["pair_columns"], start=len(candidates))}
     require(len(pairs) == len(proof["pair_columns"]), "Duplicate pair column")
     entries = {}
     expected_rhs = []
     used_pairs = set()
     for row, (anchor, group) in enumerate(proof["rows"]):
-        require(0 <= group < 324, "Invalid original group")
+        require(0 <= group < 4 * size * size, "Invalid original group")
         partners = group_columns.get(group, ())
         require(bool(partners), "Row has no active candidates")
         expected_rhs.append(int(anchor is None))
@@ -269,23 +280,25 @@ def hull_facets(points):
     return d, facets
 
 
-def completion(text, domains):
-    digits = [int(symbol) - 1 for symbol in text]
-    require(len(digits) == 81 and all(digit in domain for digit, domain in zip(digits, domains)), "Invalid completion")
-    group_counts = [0] * 324
+def completion(text, domains, size):
+    symbols = SYMBOLS[:size]
+    require(len(text) == size * size and all(symbol in symbols for symbol in text), "Invalid completion")
+    digits = [symbols.index(symbol) for symbol in text]
+    require(all(digit in domain for digit, domain in zip(digits, domains)), "Invalid completion")
+    group_counts = [0] * (4 * size * size)
     for cell, digit in enumerate(digits):
-        for group in groups_for(cell, digit):
+        for group in groups_for(cell, digit, size):
             group_counts[group] += 1
-    require(group_counts == [1] * 324, "Completion is not a Sudoku solution")
+    require(group_counts == [1] * (4 * size * size), "Completion is not a Sudoku solution")
     return digits
 
 
-def verify_count(proof, path, domains, propagated, conditioned):
+def verify_count(proof, path, domains, propagated, conditioned, size):
     """Format 2: the givens have exactly len(solutions) Sudoku solutions (see docs/ADAPTIVE_CERTIFICATE.md)."""
     require(proof.get("claim") == "count", "Unsupported claim")
     texts = proof["solutions"]
     require(len(texts) >= 1 and len(set(texts)) == len(texts), "Solutions are missing or repeated")
-    candidates, expected = expected_matrix(proof, domains)
+    candidates, expected = expected_matrix(proof, domains, size)
     height, width, entries = read_matrix(path.with_name(proof["matrix"]))
     require(entries == expected and height == len(proof["rows"]) and
             width == len(candidates) + len(proof["pair_columns"]), "Matrix differs from the Sudoku equations")
@@ -293,7 +306,7 @@ def verify_count(proof, path, domains, propagated, conditioned):
     rhs = proof["rhs"]
     points = []
     for text in texts:
-        digits = completion(text, domains)
+        digits = completion(text, domains, size)
         x = [int(digits[cell] == digit) for cell, digit in candidates]
         rank_one = x + [x[a] * x[b] for a, b in proof["pair_columns"]]
         rows_value = [0] * height
@@ -357,12 +370,13 @@ def verify(path):
     except RecursionError as error:
         raise ValueError("Package JSON is nested too deeply") from error
     check_schema(proof)
-    domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]))
+    size = proof.get("size", 9)
+    domains, propagated, conditioned = check_preprocessing(proof, path.with_name(proof["base_matrix"]), size)
     if proof["format_version"] == 2:
-        verify_count(proof, path, domains, propagated, conditioned)
+        verify_count(proof, path, domains, propagated, conditioned, size)
         return
-    solution = completion(proof["solution"], domains)
-    candidates, expected = expected_matrix(proof, domains)
+    solution = completion(proof["solution"], domains, size)
+    candidates, expected = expected_matrix(proof, domains, size)
     height, width, entries = read_matrix(path.with_name(proof["matrix"]))
     require(entries == expected and height == len(proof["rows"]) and
             width == len(candidates) + len(proof["pair_columns"]), "Matrix differs from the Sudoku equations")

@@ -176,7 +176,7 @@ def integral_completion(rows, point):
         raise RuntimeError("Rounded point is inconsistent with a Sudoku constraint")
     digits = dict(rows.fixed)
     digits.update((cell, digit) for index, (cell, digit) in enumerate(rows.candidates) if x[index] == 1)
-    return tuple(digits[cell] for cell in range(81))
+    return tuple(digits[cell] for cell in sorted(digits))  # every cell of an n x n board
 
 
 def conflict_neighborhoods(rows):
