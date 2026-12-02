@@ -5095,3 +5095,40 @@ The point is not outside the hull: the LP value equals the minimum over S within
 ### Reproducibility
 
 Experiment commit 48b2c6e (script before the run), results f868ad4. From the repository root: `python experiments/hull_check_16x16.py`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Scout point seed 0, base point seeds 0–127.
+
+## 2026-12-02 · Step 44 · Pre-registration: the hardest Scaled Sudoku 16 × 16 boards
+
+Written before any result was seen. Continues the decision of step 43b to look for 16 × 16 boards with one solution elsewhere.
+
+### Hypothesis
+
+- **H1.** On every chosen board the published solution is correct and MILP finds exactly one solution.
+- **H2.** At least one chosen board stays open after propagation and conditional LPs.
+- The numbers of open cells and the times are descriptive.
+
+### Method
+
+- **Data.** [Scaled Sudoku Instances](https://github.com/zayenz/scaled-sudoku-instances/tree/a8596ccaa29587c821c1ccf29225a66a7b4d5a13) commit a8596cc (MIT), folder `base/16x16`: 10,000 minimal boards with one solution. Hardness classes of the dataset: DomBS 6579, DomDS 1885, UNSOLVED 1514, BndDS 12, BndBS 6, Dom 4. The board used so far, `puzzle-000001`, is in the class DomBS.
+- **Selection.** The first 30 boards of the class UNSOLVED (no propagation of the dataset solves them without search) in file path order. No selection is made with our method.
+- **Screening.** [`scaled16_screen.py`](experiments/scaled16_screen.py): check of the published solution, the MILP number of solutions (up to 2, classification only), open cells after propagation and conditional LPs.
+- **Next (step 44b).** Boards that stay open go into the SA-2 pipeline unchanged: orderings var_low and lowvar_mid, anchor steps 64, 96, 128 and all, integrality threshold \(10^{-8}\). In addition the largest deviation of the scout point from an integer is saved. The threshold is not changed.
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet.
+
+### Decisions
+
+- The data is outside the repository (`C:\stuff\scaled-sudoku-instances`, a sparse clone of the folder `base/16x16`); the repository refers to the commit.
+
+### Open questions
+
+- **Planned:** screening (30 boards), then SA-2 on the open boards.
+
+### Reproducibility
+
+The script is committed before the run; the hash goes into the results entry. Data: `git clone --filter=blob:none --sparse https://github.com/zayenz/scaled-sudoku-instances.git`, `git sparse-checkout set base/16x16`, `git checkout a8596ccaa29587c821c1ccf29225a66a7b4d5a13`. Run: `python experiments/scaled16_screen.py PATH --count 30`. No random seeds are used.

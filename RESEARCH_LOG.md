@@ -5093,3 +5093,40 @@ Punkt ei ole kattest väljas: LP väärtus võrdub numbrilise täpsuse piires mi
 ### Reprodutseeritavus
 
 Katse commit 48b2c6e (skript enne jooksu), tulemused f868ad4. Repo juurest: `python experiments/hull_check_16x16.py`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Skautpunkti seeme 0, baaspunktide seemned 0–127.
+
+## 2026-12-02 · Samm 44 · Eelregistreering: raskeimad Scaled Sudoku 16 × 16 lauad
+
+Kirjutatud enne ühegi tulemuse nägemist. Jätkab sammu 43b otsust otsida ühese lahendiga 16 × 16 laudu mujalt.
+
+### Hüpotees
+
+- **H1.** Kõigil valitud laudadel on avaldatud lahend korrektne ja MILP leiab täpselt ühe lahendi.
+- **H2.** Vähemalt üks valitud laud jääb pärast propagatsiooni ja tingimuslikke LP-sid lahtiseks.
+- Lahtiste lahtrite arvud ja ajad on kirjeldavad.
+
+### Metoodika
+
+- **Andmed.** [Scaled Sudoku Instances](https://github.com/zayenz/scaled-sudoku-instances/tree/a8596ccaa29587c821c1ccf29225a66a7b4d5a13) commit a8596cc (MIT), kaust `base/16x16`: 10 000 minimaalset ühese lahendiga lauda. Andmestiku raskusklassid: DomBS 6579, DomDS 1885, UNSOLVED 1514, BndDS 12, BndBS 6, Dom 4. Senine laud `puzzle-000001` on klassis DomBS.
+- **Valik.** Klassi UNSOLVED (ükski andmestiku propagatsioon ei lahenda ilma otsinguta) 30 esimest lauda failitee järjekorras. Meie meetodiga valikut ei tehta.
+- **Sõelumine.** [`scaled16_screen.py`](experiments/scaled16_screen.py): avaldatud lahendi kontroll, MILP lahendite arv (kuni 2, ainult liigitamiseks), lahtised lahtrid pärast propagatsiooni ja tingimuslikke LP-sid.
+- **Edasi (samm 44b).** Lahtiseks jäänud lauad lähevad SA-2 torujuhtmesse muutmata kujul: järjestused var_low ja lowvar_mid, ankrute sammud 64, 96, 128 ja kõik, täisarvulisuse lävi \(10^{-8}\). Lisaks salvestatakse skautpunkti suurim kõrvalekalle täisarvust. Läve ei muudeta.
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole.
+
+### Otsused
+
+- Andmed on väljaspool repot (`C:\stuff\scaled-sudoku-instances`, hõre kloon kaustast `base/16x16`); repo viitab commitile.
+
+### Lahtised küsimused
+
+- **Kavandatud:** sõelumine (30 lauda), siis SA-2 lahtistel laudadel.
+
+### Reprodutseeritavus
+
+Skript commititakse enne jooksu; räsi tuleb tulemuste sissekandesse. Andmed: `git clone --filter=blob:none --sparse https://github.com/zayenz/scaled-sudoku-instances.git`, `git sparse-checkout set base/16x16`, `git checkout a8596ccaa29587c821c1ccf29225a66a7b4d5a13`. Käivitus: `python experiments/scaled16_screen.py PATH --count 30`. Juhuarvuseemneid ei kasutata.
