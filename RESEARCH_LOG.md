@@ -5130,3 +5130,46 @@ Veel pole.
 ### Reprodutseeritavus
 
 Skript commititakse enne jooksu; räsi tuleb tulemuste sissekandesse. Andmed: `git clone --filter=blob:none --sparse https://github.com/zayenz/scaled-sudoku-instances.git`, `git sparse-checkout set base/16x16`, `git checkout a8596ccaa29587c821c1ccf29225a66a7b4d5a13`. Käivitus: `python experiments/scaled16_screen.py PATH --count 30`. Juhuarvuseemneid ei kasutata.
+
+## 2026-12-02 · Samm 44 · Tulemused: sõelumine ja SA-2 jooksu algus
+
+Sammu 44 eelregistreeringu tulemused (commit 396590f).
+
+### Hüpotees
+
+Sama mis eelregistreeringus: H1 (avaldatud lahend korrektne ja üks lahend) ja H2 (vähemalt üks laud jääb pärast tingimuslikke LP-sid lahtiseks).
+
+### Metoodika
+
+Nagu eelregistreeringus. 30 lauda klassist UNSOLVED, `chunk-0001` failid `puzzle-000004` … `puzzle-000172`. Lahtiseks jäänud lauad läksid SA-2 torujuhtmesse kandidaatide arvu kasvavas järjekorras ([`sa2_order.txt`](results/step44/sa2_order.txt)). Torujuhe salvestab nüüd iga etapi skautpunkti suurima kõrvalekalde täisarvust (`max_deviation`); otsustes seda ei kasutata.
+
+### Tulemused
+
+| Mõõdik | Tulemus |
+|---|---|
+| Avaldatud lahend korrektne | 30 / 30 |
+| MILP: täpselt üks lahend | 30 / 30 |
+| Lahtised lahtrid pärast propagatsiooni | 118–153 |
+| Lahendatud tingimuslike LP-dega | 20 / 30 |
+| Lahtiseks jäänud | 10 / 30 |
+| Lahtiseid lahtreid lahtistel laudadel | 116–149 |
+| Kandidaate lahtistel laudadel | 450–647 |
+| Tingimuslike LP-de aeg laua kohta | 13–66 s |
+
+Lahtised lauad: `puzzle-000146` (450 kandidaati), `000158` (479), `000063` (491), `000004` (567), `000100` (574), `000087` (599), `000085` (617), `000143` (617), `000141` (634), `000079` (647). Andmed: [`scaled16_screen.jsonl`](results/step44/scaled16_screen.jsonl).
+
+### Interpretatsioon
+
+H1 ja H2 kehtivad. Kaks kolmandikku andmestiku raskeimast klassist lahenevad juba tingimuslike LP-dega; ülejäänud kümme on esimesed ühese lahendiga 16 × 16 lauad, kus on vaja SA-2 tõstet. Kõigil neist on kandidaate rohkem kui sammu 43c laual (413), kus täielik tõste võttis 29–41 minutit.
+
+### Otsused
+
+- SA-2 torujuhe jookseb kõigil kümnel laual järjest, ühes protsessis (samm 44b).
+
+### Lahtised küsimused
+
+- **Käimas:** samm 44b. Mitmel laual tuleb tõend ankrute etappidel 64–128 ja kas täielik tõste mahub ühe tunni LP piiri sisse?
+
+### Reprodutseeritavus
+
+Sõelumise commit 396590f. Käivitus: `python experiments/scaled16_screen.py C:\stuff\scaled-sudoku-instances --count 30`. SA-2 jooks: `python experiments/lp_user_puzzle.py --out results/step44/sa2.json` ja failis `sa2_order.txt` olevad lauad. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseemneid ei lisatud.

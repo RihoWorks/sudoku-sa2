@@ -5132,3 +5132,46 @@ None yet.
 ### Reproducibility
 
 The script is committed before the run; the hash goes into the results entry. Data: `git clone --filter=blob:none --sparse https://github.com/zayenz/scaled-sudoku-instances.git`, `git sparse-checkout set base/16x16`, `git checkout a8596ccaa29587c821c1ccf29225a66a7b4d5a13`. Run: `python experiments/scaled16_screen.py PATH --count 30`. No random seeds are used.
+
+## 2026-12-02 · Step 44 · Results: screening and the start of the SA-2 run
+
+Results of the step 44 pre-registration (commit 396590f).
+
+### Hypothesis
+
+The same as in the pre-registration: H1 (the published solution is correct and there is one solution) and H2 (at least one board stays open after conditional LPs).
+
+### Method
+
+As in the pre-registration. 30 boards of the class UNSOLVED, `chunk-0001` files `puzzle-000004` … `puzzle-000172`. The boards that stayed open went into the SA-2 pipeline in increasing order of the number of candidates ([`sa2_order.txt`](results/step44/sa2_order.txt)). The pipeline now saves, for every stage, the largest deviation of the scout point from an integer (`max_deviation`); it is not used in decisions.
+
+### Results
+
+| Measure | Result |
+|---|---|
+| Published solution correct | 30 / 30 |
+| MILP: exactly one solution | 30 / 30 |
+| Open cells after propagation | 118–153 |
+| Decided by conditional LPs | 20 / 30 |
+| Left open | 10 / 30 |
+| Open cells on the open boards | 116–149 |
+| Candidates on the open boards | 450–647 |
+| Conditional LP time per board | 13–66 s |
+
+Open boards: `puzzle-000146` (450 candidates), `000158` (479), `000063` (491), `000004` (567), `000100` (574), `000087` (599), `000085` (617), `000143` (617), `000141` (634), `000079` (647). Data: [`scaled16_screen.jsonl`](results/step44/scaled16_screen.jsonl).
+
+### Interpretation
+
+H1 and H2 hold. Two thirds of the hardest class of the dataset are already decided by conditional LPs; the other ten are the first 16 × 16 boards with one solution that need the SA-2 lift. All of them have more candidates than the board of step 43c (413), where the full lift took 29–41 minutes.
+
+### Decisions
+
+- The SA-2 pipeline runs on all ten boards in sequence, in one process (step 44b).
+
+### Open questions
+
+- **Running:** step 44b. On how many boards do proofs come at the anchor stages 64–128, and does the full lift fit within the one-hour LP limit?
+
+### Reproducibility
+
+Screening commit 396590f. Run: `python experiments/scaled16_screen.py C:\stuff\scaled-sudoku-instances --count 30`. SA-2 run: `python experiments/lp_user_puzzle.py --out results/step44/sa2.json` and the boards in the file `sa2_order.txt`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. No random seeds were added.

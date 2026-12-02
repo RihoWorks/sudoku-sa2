@@ -128,7 +128,8 @@ def pipeline(rows, reference, givens, domains_text, kind, stem, board=BOARD9):
             out["lp_calls"] += 1
             solution = integral_completion(rows, point)
             stage = {"anchors": k, "rows": model[0].shape[0], "columns": model[0].shape[1],
-                     "integral": solution is not None}
+                     "integral": solution is not None,
+                     "max_deviation": float(np.max(np.abs(point - np.round(point))))}  # recorded, not used
             if solution is not None:
                 if reference is None:
                     reference = tuple(solution)
