@@ -5001,3 +5001,48 @@ Võltsinguid on 32 rohkem kui auditi ajal (194), sest testikomplektis on paketi 
 ### Reprodutseeritavus
 
 Katse commit 0de52be. Käivita repo juurest `sh results/step43/run_regression.sh`, `python experiments/lp_user_puzzle.py --out results/step43/nasty_regression.json nasty`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16.json scaled16` ja `python -m unittest discover -s tests`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseeme 43 (`harder_16x16.py`).
+
+## 2026-12-02 · Samm 43b · 16 × 16: vihjete eemaldamine ja esimene SA-2 jooks
+
+Jätk sammule 43 (seal „käimas“ ja „kavandatud“).
+
+### Hüpotees
+
+Laualt `scaled_16x16_000001` vihjeid eemaldades saab ühese lahendiga laua, mida tingimuslikud LP-d ei lahenda. Sellisel laual peaks SA-2 torujuhe andma täpse tõendi.
+
+### Metoodika
+
+- **Eemaldamine.** [`harder_16x16.py`](experiments/harder_16x16.py) proovis kõik 94 vihjet juhuslikus järjekorras (seeme 43). Eemaldus jääb kehtima, kui propagatsioon ja tingimuslikud LP-d lahendavad laua.
+- **SA-2.** Variant, kus pärast tingimuslikke LP-sid jäi kõige vähem lahtiseid lahtreid (eemaldatud r7c15=E), läks torujuhtmesse `lp_user_puzzle.py` mõlema järjestusega.
+- **Sõltumatu kontroll.** Uus skript [`count_solutions_milp.py`](experiments/count_solutions_milp.py) loendab lahendeid täisarvulise programmeerimisega (HiGHS MIP ja välistavad lõiked), SA-2-st sõltumatult. Kontrollisime algset lauda, SA-2 varianti (kuni 10 lahendit) ja kõiki 94 ühe vihje võrra väiksemat varianti (kuni 2 lahendit).
+
+### Tulemused
+
+| Kontroll | Tulemus |
+|---|---|
+| Eemaldamine, 94 katset | 0 jäi kehtima; lahtiseid lahtreid 116–155, 67 min |
+| r7c15=E eemaldatud, `var_low` | 128 ankrut: täisarvuline skautpunkt, valede kandidaatide mass 86; kõik 413 kandidaati (190 444 rida): murdosaline, 41 min |
+| r7c15=E eemaldatud, `lowvar_mid` | täielik tõste: LP ajapiir 3600 s |
+| MILP, algne laud | 1 lahend, 2 s |
+| MILP, r7c15=E eemaldatud | ≥ 10 lahendit, 10 s |
+| MILP, kõik 94 varianti | igaühel ≥ 2 lahendit, 87 s |
+
+Artefaktid on kaustas [`results/step43`](results/step43). Fail `harder16_seed43_minimal.sdk.txt` on algne laud, sest ühtegi vihjet ei eemaldatud.
+
+### Interpretatsioon
+
+Hüpotees ei pidanud. Algne laud on minimaalne: iga vihje eemaldamisel tekib mitu lahendit. Seega ei saa sellest lauast eemaldamisega raskemat ühese lahendiga lauda. SA-2 jooksu murdosaline punkt oli mitme lahendiga laual ega ole vastunäide ühese lahendiga laudade kohta käivale väitele. Jooks näitas ka mahtu: täielik 16 × 16 tõste võttis 41 minutit ja teise järjestusega ületas ajapiiri.
+
+### Otsused
+
+- Raskemaid ühese lahendiga 16 × 16 laudu tuleb otsida mujalt: kas genereerida või võtta teisi andmestiku laudu.
+- Kõigepealt kontrollib lahendite arvu MILP ja alles siis lähevad lauad SA-2 torujuhtmesse.
+
+### Lahtised küsimused
+
+- **Kavandatud:** ühese lahendiga lauad, mida tingimuslikud LP-d ei lahenda. Valikud on lahendusruudustikust vihjete eemaldamine MILP ühesuskontrolliga või teised Scaled Sudoku Instances lauad (allalaadimiseks on vaja luba).
+- Kas täielik 16 × 16 tõste mahub ühe tunni LP piiri sisse, kui lahtiseid kandidaate on 400 või rohkem?
+
+### Reprodutseeritavus
+
+Katse commit 06d809f. Repo juurest: `python experiments/harder_16x16.py --seed 43`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16_minus_r7c15.json results/step43/scaled16_minus_r7c15.sdk.txt`, `python experiments/count_solutions_milp.py results/step43/scaled16_minus_r7c15.sdk.txt --limit 10` ja `python experiments/count_solutions_milp.py data/scaled_16x16_000001.sdk.txt --children`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Juhuarvuseeme 43; skautpunkti seeme 0.

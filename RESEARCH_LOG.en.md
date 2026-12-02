@@ -5003,3 +5003,48 @@ The generalization did not change the 9 × 9 results. The 16 × 16 board was alr
 ### Reproducibility
 
 Experiment commit 0de52be. Run from the repository root `sh results/step43/run_regression.sh`, `python experiments/lp_user_puzzle.py --out results/step43/nasty_regression.json nasty`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16.json scaled16` and `python -m unittest discover -s tests`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Random seed 43 (`harder_16x16.py`).
+
+## 2026-12-02 · Step 43b · 16 × 16: clue removal and the first SA-2 run
+
+Continuation of step 43 (there "running" and "planned").
+
+### Hypothesis
+
+Removing givens from the board `scaled_16x16_000001` gives a board with one solution that conditional LPs do not decide. On such a board the SA-2 pipeline should give an exact proof.
+
+### Method
+
+- **Removal.** [`harder_16x16.py`](experiments/harder_16x16.py) tried all 94 givens in a random order (seed 43). A removal is kept when propagation and conditional LPs decide the board.
+- **SA-2.** The variant with the fewest open cells after conditional LPs (r7c15=E removed) went into the pipeline `lp_user_puzzle.py` with both orderings.
+- **Independent check.** The new script [`count_solutions_milp.py`](experiments/count_solutions_milp.py) counts solutions by integer programming (HiGHS MIP and no-good cuts), independently of SA-2. We checked the original board, the SA-2 variant (up to 10 solutions) and all 94 variants with one given fewer (up to 2 solutions).
+
+### Results
+
+| Check | Result |
+|---|---|
+| Removal, 94 tries | 0 kept; open cells 116–155, 67 min |
+| r7c15=E removed, `var_low` | 128 anchors: integral scout point, wrong-candidate mass 86; all 413 candidates (190,444 rows): fractional, 41 min |
+| r7c15=E removed, `lowvar_mid` | full lift: LP time limit 3600 s |
+| MILP, original board | 1 solution, 2 s |
+| MILP, r7c15=E removed | ≥ 10 solutions, 10 s |
+| MILP, all 94 variants | each has ≥ 2 solutions, 87 s |
+
+The artifacts are in the folder [`results/step43`](results/step43). The file `harder16_seed43_minimal.sdk.txt` is the original board, because no given was removed.
+
+### Interpretation
+
+The hypothesis did not hold. The original board is minimal: removing any given creates several solutions. So removal cannot turn this board into a harder board with one solution. The fractional point of the SA-2 run was on a board with several solutions and is not a counterexample to the claim about boards with one solution. The run also showed the scale: the full 16 × 16 lift took 41 minutes, and with the second ordering it exceeded the time limit.
+
+### Decisions
+
+- Harder 16 × 16 boards with one solution must come from elsewhere: either generated or taken from other boards of the dataset.
+- MILP checks the number of solutions first, and only then do boards go into the SA-2 pipeline.
+
+### Open questions
+
+- **Planned:** boards with one solution that conditional LPs do not decide. The options are removing givens from a solution grid with a MILP uniqueness check, or other Scaled Sudoku Instances boards (downloading needs permission).
+- Does the full 16 × 16 lift fit within the one-hour LP limit when there are 400 or more open candidates?
+
+### Reproducibility
+
+Experiment commit 06d809f. From the repository root: `python experiments/harder_16x16.py --seed 43`, `python experiments/lp_user_puzzle.py --out results/step43/scaled16_minus_r7c15.json results/step43/scaled16_minus_r7c15.sdk.txt`, `python experiments/count_solutions_milp.py results/step43/scaled16_minus_r7c15.sdk.txt --limit 10` and `python experiments/count_solutions_milp.py data/scaled_16x16_000001.sdk.txt --children`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Random seed 43; scout point seed 0.
