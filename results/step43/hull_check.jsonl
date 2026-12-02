@@ -1,0 +1,6 @@
+{"time": "2026-12-02 11:51:29", "event": "preprocessing", "open_cells": 116, "candidates": 413, "seconds": 34.4}
+{"time": "2026-12-02 11:57:35", "event": "completions", "count": 548, "complete": true, "seconds": 366.4}
+{"time": "2026-12-02 11:57:37", "event": "lift_built", "rows": 190444, "columns": 83301, "seconds": 1.9}
+{"time": "2026-12-02 12:26:08", "event": "scout_lp", "value": -1381.9999995311662, "fractional_candidates": 0, "seconds": 1710.3}
+{"time": "2026-12-02 12:26:08", "event": "comparison", "lp_value": -1381.9999995311662, "min_over_completions": -1382, "gap": -4.688338322011987e-07, "completions_at_min": 1, "outside_hull": false}
+{"time": "2026-12-02 12:26:08", "event": "hull_distance", "l1": -1.1768383534870285e-07}
