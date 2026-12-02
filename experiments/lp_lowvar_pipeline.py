@@ -47,7 +47,7 @@ from argparse import ArgumentParser  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
 import json  # noqa: E402
 import sys  # noqa: E402
-from time import perf_counter  # noqa: E402
+from time import perf_counter, strftime  # noqa: E402
 
 import numpy as np  # noqa: E402
 
@@ -96,6 +96,15 @@ def make_order(points, kind):
     return sorted(range(size), key=lambda a: (not mid[a], var[a], a))
 
 
+PROGRESS = None  # optional JSONL path: one line per finished step, written as it happens
+
+
+def note(**event):
+    if PROGRESS is not None:
+        with open(PROGRESS, "a", encoding="utf-8", newline="\n") as stream:
+            stream.write(json.dumps({"time": strftime("%Y-%m-%d %H:%M:%S"), **event}) + "\n")
+
+
 def pipeline(rows, reference, givens, domains_text, kind, stem, board=BOARD9):
     """Run the pipeline; return a record (stages, proof size, package) without raising.
 
@@ -107,10 +116,12 @@ def pipeline(rows, reference, givens, domains_text, kind, stem, board=BOARD9):
         points = base_points(rows)
         out["lp_calls"] += POINTS
         out["points_seconds"] = perf_counter() - started
+        note(stem=stem, ordering=kind, event="points", seconds=out["points_seconds"])
         order = make_order(points, kind)
         size = len(rows.candidates)
         for k in (*[s for s in (64, 96, 128) if s < size], size):
             t = perf_counter()
+            note(stem=stem, ordering=kind, event="stage_start", anchors=k)
             keys = keys_for(rows, order[:k])
             model = rows.assemble(keys)
             point = lp(scout_cost(size, len(model[2])), model).x[:size]
@@ -152,12 +163,14 @@ def pipeline(rows, reference, givens, domains_text, kind, stem, board=BOARD9):
                         stage.update(package=f"{name}_certificate.json", anchor_labels=labels)
                     stage.update(certificate_seconds=perf_counter() - t, exact=certificate is not None, method=method)
                     out["stages"].append(stage)
+                    note(stem=stem, ordering=kind, event="stage_done", **stage)
                     if certificate is not None:
                         out.update(proved_at=k, exact=True)
                         break
                     continue
             stage["lp_seconds"] = perf_counter() - t
             out["stages"].append(stage)
+            note(stem=stem, ordering=kind, event="stage_done", **stage)
     except Exception as error:  # recorded, never silently dropped
         out["error"] = f"{type(error).__name__}: {error}"
     out["seconds"] = perf_counter() - started
@@ -201,6 +214,8 @@ def collection_job(task):
         domains, _ = project_by_conditioning(strong, matrix_builder=board.build_matrix, label=board.label)
         out["open_after_conditioning"] = sum(len(d) > 1 for d in domains)
         out["preprocessing_seconds"] = perf_counter() - started
+        note(line=line, ordering=kind, event="preprocessing", open=out["open_after_conditioning"],
+             seconds=out["preprocessing_seconds"])
         if out["open_after_conditioning"] == 0:
             return {**out, "outcome": "conditioning", "seconds": perf_counter() - started}
         domains_text = ["".join(board.symbols[d] for d in sorted(domain)) for domain in domains]

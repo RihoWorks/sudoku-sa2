@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 import sys
 
+import lp_lowvar_pipeline
 from lp_lowvar_pipeline import collection_job
 
 PUZZLES = {
@@ -40,6 +41,8 @@ def main():
     if args[:1] == ["--out"]:  # keep the step 37 record when running other boards
         output, args = Path(args[1]), args[2:]
     names = args or ["nasty", "nasty_minus_top_left_7"]  # the step 37 default
+    lp_lowvar_pipeline.PROGRESS = output.with_suffix(".progress.jsonl")  # stage lines while running
+    output.parent.mkdir(parents=True, exist_ok=True)
     results = []
     for name in names:
         for kind in ("var_low", "lowvar_mid"):
