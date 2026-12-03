@@ -5366,3 +5366,53 @@ $env:PYTHONPATH = ".deps;."
 python experiments/anchor_minimal_000146.py C:\stuff\scaled-sudoku-instances --smoke
 python experiments/group_sparse_diag_000146.py
 ```
+
+## 2026-12-03 · Step 46 · Pre-registration: the smallest sufficient anchor set on 9 × 9 boards with an upper and a lower bound
+
+Written before the run. Continues the decision of step 45b (16 × 16 is too slow) and the open questions of step 40c (c). Code: [`lp_anchor_minimal_9x9.py`](experiments/lp_anchor_minimal_9x9.py).
+
+### Hypothesis
+
+- **H1.** Reweighting followed by ablation gives a smaller set than the ablation of step 40c (c) alone: \(U < K_{40}\) on more boards than \(U > K_{40}\) (exact two-sided sign test on the boards that differ, p < 0.05). The direction is reported.
+- **H2** (descriptive). The lower bound \(L\), the gap \(U - L\), the number of boards with \(U = L\) (minimum within the 64 anchors proved), the set sizes of part A by round.
+- **H3.** Every final set gets a checked exact certificate.
+
+Decision rule: H1 → reweighting and ablation replace plain ablation on 9 × 9 boards; H1 does not hold → plain ablation stays. If \(U = L\) on many boards, the next step studies what the essential anchors have in common; if the gap is large, better lower bounds are sought.
+
+### Method
+
+- **Data:** the 44 boards of step 40c (c) (steps 40 and 40b, lowvar_mid proved with 64 anchors). The preprocessing, the base points and the ordering are computed again as in step 40c (c), and the stored diagnostics must match. The pool \(P\) is the first 64 lowvar_mid anchors.
+- **Check:** the uniqueness LP of the model of set \(S\) (HiGHS IPM); \(S\) suffices if the wrong mass is \(\le 10^{-6}\).
+- **Part A, reweighting:** the method of step 30a unchanged on the model of \(P\), time limit 3600 s. In round 0 the weights are 1, then \(w_a = 1/(t_a + 10^{-3})\). 6 rounds; it stops earlier only if the LP gives no solution. (In the first smoke test part A stopped already in round 0 because of the rule "the set does not shrink", since round 0 kept all 64 anchors; this rule was removed before the commit.) The set \(S_r\) is the anchors with \(t_a > 10^{-6}\); every \(S_r\) is checked. A is the smallest \(S_r\) that passed (\(P\) if none passed).
+- **Part B, ablation:** anchors are removed one by one from A in reverse lowvar_mid order as in step 40c (c). An LP error means "not removed". \(U = \lvert B\rvert\) is the upper bound.
+- **Part C, essential anchors:** for every \(a \in P\), \(P \setminus \{a\}\) is checked. If the wrong mass is \(> 10^{-6}\), \(a\) is essential: it is in every sufficient subset of \(P\), because a relaxation with fewer anchors is weaker. An LP error means "unknown", not essential. \(L\) = the number of essential anchors is a lower bound for the smallest sufficient subset of \(P\) (not of all candidates). It is checked that every essential anchor is in set B.
+- **End:** B is proved exactly with the function `prove()` of step 40 at size \(\lvert B\rvert\) and checked with the standard-library verifier.
+- **Comparison:** \(K_{40}\) is the size of the remaining set of the same board in the file `results/step40/lp_anchor_ablation.json`.
+- **Run:** 5 workers, no other heavy jobs at the same time.
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34. Part A 6 rounds: 64 → 62 → 44 → 35 → 30 → 27 anchors, all passed the check; ablation reached 11 anchors; 0 essential anchors; the exact proof of the 11-anchor set (rationalization) passed the verifier; 445 s. In the first version (without reweighting) the ablation went from 64 to 24 anchors. The packages were deleted. Output: [`lp_anchor_minimal_9x9_smoke.json`](results/step46/lp_anchor_minimal_9x9_smoke.json).
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet. \(L\) is a lower bound only within the pool of 64 anchors.
+
+### Decisions
+
+None yet.
+
+### Open questions
+
+- **Planned:** ablation with random orders; the same method on 16 × 16 boards after the numerical problems of step 45b are solved.
+
+### Reproducibility
+
+Code: commit ceeb7dcf97abed0fba1598304d73f4a3b28fadd9. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds as in steps 40 and 40b, no new randomness. The smoke test uses the file `data.zip` of step 16 (Tdoku, SHA-256 `9be0601c…`).
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_minimal_9x9.py
+python experiments/lp_anchor_minimal_9x9.py --smoke --zip <path>\data.zip
+```

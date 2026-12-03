@@ -5364,3 +5364,53 @@ $env:PYTHONPATH = ".deps;."
 python experiments/anchor_minimal_000146.py C:\stuff\scaled-sudoku-instances --smoke
 python experiments/group_sparse_diag_000146.py
 ```
+
+## 2026-12-03 · Samm 46 · Eelregistreering: väikseim piisav ankruhulk 9 × 9 laudadel ülem- ja alampiiriga
+
+Kirjutatud enne jooksu. Jätkab sammu 45b otsust (16 × 16 on liiga aeglane) ja sammu 40c (c) lahtisi küsimusi. Kood: [`lp_anchor_minimal_9x9.py`](experiments/lp_anchor_minimal_9x9.py).
+
+### Hüpotees
+
+- **H1.** Ümberkaalumine ja sellele järgnev ablatsioon annavad väiksema hulga kui sammu 40c (c) ablatsioon üksi: \(U < K_{40}\) rohkematel laudadel kui \(U > K_{40}\) (täpne kahepoolne märgitest erinevatel laudadel, p < 0,05). Suund raporteeritakse.
+- **H2** (kirjeldav). Alampiir \(L\), lõhe \(U - L\), nende laudade arv, kus \(U = L\) (miinimum 64 ankru hulgas tõestatud), osa A hulkade suurused voorude kaupa.
+- **H3.** Iga lõplik hulk saab kontrollitud täpse tõendi.
+
+Otsustusreegel: H1 → ümberkaalumine ja ablatsioon asendavad 9 × 9 laudadel lihtsa ablatsiooni; H1 ei kehti → lihtne ablatsioon jääb. Kui \(U = L\) paljudel laudadel, uurib järgmine samm, mis on asendamatutel ankrutel ühist; kui lõhe on suur, otsitakse paremaid alampiire.
+
+### Metoodika
+
+- **Andmed:** sammu 40c (c) 44 lauda (sammud 40 ja 40b, lowvar_mid tõestas 64 ankruga). Eeltöötlus, baaspunktid ja järjestus arvutatakse uuesti nagu sammus 40c (c) ning salvestatud diagnostika peab kattuma. Kogum \(P\) on esimesed 64 lowvar_mid ankrut.
+- **Kontroll:** hulga \(S\) mudeli ühesus-LP (HiGHS IPM); \(S\) piisab, kui väärkaal on \(\le 10^{-6}\).
+- **Osa A, ümberkaalumine:** sammu 30a meetod muutmata kujul \(P\) mudelil, ajapiir 3600 s. Voorus 0 on kaalud 1, edasi \(w_a = 1/(t_a + 10^{-3})\). 6 vooru; varem peatub ainult siis, kui LP ei anna lahendit. (Esimeses suitsutestis peatus osa A reegli „hulk ei vähene“ tõttu juba voorus 0, sest voor 0 jättis kõik 64 ankrut alles; see reegel eemaldati enne commit'i.) Hulk \(S_r\) on ankrud, mille \(t_a > 10^{-6}\); iga \(S_r\) kontrollitakse. A on väikseim läbinud \(S_r\) (kui ükski ei läbi, siis \(P\)).
+- **Osa B, ablatsioon:** hulgast A eemaldatakse ankruid ükshaaval lowvar_mid pöördjärjekorras nagu sammus 40c (c). LP viga tähendab „ei eemaldata“. \(U = \lvert B\rvert\) on ülempiir.
+- **Osa C, asendamatud ankrud:** iga \(a \in P\) korral kontrollitakse \(P \setminus \{a\}\). Kui väärkaal on \(> 10^{-6}\), on \(a\) asendamatu: see on igas piisavas \(P\) alamhulgas, sest vähemate ankrutega lõdvendus on nõrgem. LP viga tähendab „teadmata“, mitte asendamatu. \(L\) = asendamatute arv on \(P\) väikseima piisava alamhulga alampiir (mitte kõigi kandidaatide oma). Kontrollitakse, et iga asendamatu ankur on hulgas B.
+- **Lõpp:** B tõestatakse täpselt sammu 40 funktsiooniga `prove()` suurusel \(\lvert B\rvert\) ja kontrollitakse standardteegi kontrollijaga.
+- **Võrdlus:** \(K_{40}\) on sama laua järelejäänud hulga suurus failis `results/step40/lp_anchor_ablation.json`.
+- **Jooks:** 5 töötajat, muid raskeid töid samal ajal ei jookse.
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814. Osa A 6 vooru: 64 → 62 → 44 → 35 → 30 → 27 ankrut, kõik läbisid kontrolli; ablatsioon jõudis 11 ankruni; asendamatuid ankruid 0; 11 ankru hulga täpne tõend (ratsionaliseerimine) läbis kontrollija; 445 s. Esimeses versioonis (ilma ümberkaalumiseta) jõudis ablatsioon 64-st 24 ankruni. Paketid kustutati. Väljund: [`lp_anchor_minimal_9x9_smoke.json`](results/step46/lp_anchor_minimal_9x9_smoke.json).
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole. \(L\) on alampiir ainult 64 ankru kogumi sees.
+
+### Otsused
+
+Veel pole.
+
+### Lahtised küsimused
+
+- **Kavandatud:** ablatsioon juhuslike järjekordadega; sama meetod 16 × 16 laudadel pärast sammu 45b numbriliste probleemide lahendamist.
+
+### Reprodutseeritavus
+
+Kood: commit ceeb7dcf97abed0fba1598304d73f4a3b28fadd9. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned nagu sammudes 40 ja 40b, uut juhuslikkust ei ole. Suitsutest kasutab sammu 16 faili `data.zip` (Tdoku, SHA-256 `9be0601c…`).
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_minimal_9x9.py
+python experiments/lp_anchor_minimal_9x9.py --smoke --zip <path>\data.zip
+```
