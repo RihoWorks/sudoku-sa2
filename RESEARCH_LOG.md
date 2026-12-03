@@ -5812,3 +5812,47 @@ Kood: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a (eelregistreering), tulemu
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_joint_9x9.py
 ```
+
+## 2026-12-03 · Samm 48c · Eelregistreering: kust tulevad gruppide täpselt konstantsed kombinatsioonid (uuriv analüüs)
+
+Kirjutatud enne jooksu. Jätkab sammu 48b (viide: „Samm 48b · Tulemused“): 14 % gruppidest sisaldab baasvõrranditel täpselt konstantset kombinatsiooni, juhuslikes hulkades 4,3 %. Kasutaja nõusolek: „Jah, kontrolli“. Kood: [`lp_group_exact_9x9.py`](experiments/lp_group_exact_9x9.py).
+
+### Hüpotees
+
+Uuriv analüüs. Küsimus: kas need kombinatsioonid on lokaalsed – terve baasmudeli grupivõrrand (ühe lahtri või ühe numbri kõik avatud kandidaadid reas, veerus või kastis) grupi sees või täpne paariseos \(x_a \pm x_b\) = konst (samm 40c) – või tuletatud mitmest võrrandist? Selge vastus „enamasti seletatud“ annaks mehhanismi, mida kontrollida värsketel laudadel.
+
+### Metoodika
+
+- **Andmed, kogum, grupid ja baasmudel** nagu sammudes 48 ja 48b (diagnostika ja gruppide märgendid peavad kattuma); 380 mitmeliikmelist gruppi.
+- **Grupi kohta:** `exact_dim` nagu sammus 48b; `full` = baasvõrrandid, mille kõik avatud kandidaadid on grupis; `pairs` = täpsed paariseosed grupis (sama sammu 40c klass, summa või vahe); `local_dim` = täisvõrrandite indikaatorvektorite ja paarivektorite (\(e_a + e_b\) või \(e_a - e_b\)) astak grupi koordinaatides. Need on täpselt konstantsed kombinatsioonid, seega `local_dim` ≤ `exact_dim` (kontrollitakse; rikkumine on viga).
+- **Klass** gruppidele, kus `exact_dim` > 0: „seletatud“ (`local_dim` = `exact_dim`), „osaliselt“ (0 < `local_dim` < `exact_dim`), „tuletatud“ (`local_dim` = 0).
+- **Võrdlus:** N1 ja N2 nagu sammus 48, 1000 juhuslikku hulka grupi kohta, seeme `default_rng([4803, rida])`; osad: `exact_dim` > 0, sisaldab täisvõrrandit, sisaldab täpset paariseost. Laua kohta tegelik osa miinus nullvalimi keskmine osa, kahepoolne Wilcoxoni test laudade üle (kirjeldav). Lisaks täisvõrrandite suurused ja liigid (lahter või ühiku number) ning mitu gruppi on täpselt üks täisvõrrand.
+- **Jooks:** 5 töötajat, kerge töö.
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814 sammu 47 suitsutesti 4 grupiga, 2,9 s. Ainus täpse kombinatsiooniga grupp (12 liiget, `exact_dim` = 1) on „seletatud“ ühe täpse paariseosega; täisvõrrandeid gruppides ei olnud.
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole.
+
+### Otsused
+
+Veel pole.
+
+### Lahtised küsimused
+
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+
+### Reprodutseeritavus
+
+Kood: commit e91474e50cd2a26824a49b56b3475401e547684c. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, kontrollvalim `default_rng([4803, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_exact_9x9.py
+python experiments/lp_group_exact_9x9.py --smoke --zip <path>\data.zip
+```

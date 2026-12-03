@@ -5814,3 +5814,47 @@ Code: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a (pre-registration), result
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_joint_9x9.py
 ```
+
+## 2026-12-03 · Step 48c · Pre-registration: where do the exactly constant combinations of the groups come from (exploratory analysis)
+
+Written before the run. Continues step 48b (reference: "Step 48b · Results"): 14 % of the groups contain a combination that is exactly constant on the base equations, 4.3 % of random sets. The user's consent: "Jah, kontrolli". Code: [`lp_group_exact_9x9.py`](experiments/lp_group_exact_9x9.py).
+
+### Hypothesis
+
+Exploratory analysis. Question: are these combinations local – a whole base-model group equation (all open candidates of one cell or of one digit in a row, column or box) inside the group, or an exact pair relation \(x_a \pm x_b\) = const (step 40c) – or derived from several equations? A clear answer "mostly explained" would give a mechanism to check on fresh boards.
+
+### Method
+
+- **Data, pool, groups and base model** as in steps 48 and 48b (the diagnostics and group labels must match); 380 multi-member groups.
+- **Per group:** `exact_dim` as in step 48b; `full` = base equations whose open candidates are all in the group; `pairs` = exact pair relations in the group (the same step 40c class, sum or difference); `local_dim` = the rank of the indicator vectors of the full equations and the pair vectors (\(e_a + e_b\) or \(e_a - e_b\)) in the group's coordinates. These are exactly constant combinations, so `local_dim` ≤ `exact_dim` (checked; a violation is an error).
+- **Class** for groups with `exact_dim` > 0: "explained" (`local_dim` = `exact_dim`), "partly" (0 < `local_dim` < `exact_dim`), "derived" (`local_dim` = 0).
+- **Comparison:** N1 and N2 as in step 48, 1000 random sets per group, seed `default_rng([4803, line])`; shares: `exact_dim` > 0, contains a full equation, contains an exact pair relation. Per board the real share minus the mean null share, a two-sided Wilcoxon test over the boards (descriptive). Also the sizes and kinds (cell or unit digit) of the full equations and how many groups are exactly one full equation.
+- **Run:** 5 workers, a light job.
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34 with the 4 groups of the step 47 smoke test, 2.9 s. The only group with an exact combination (12 members, `exact_dim` = 1) is "explained" by one exact pair relation; there were no full equations in the groups.
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet.
+
+### Decisions
+
+None yet.
+
+### Open questions
+
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+
+### Reproducibility
+
+Code: commit e91474e50cd2a26824a49b56b3475401e547684c. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, control sample `default_rng([4803, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_exact_9x9.py
+python experiments/lp_group_exact_9x9.py --smoke --zip <path>\data.zip
+```
