@@ -5416,3 +5416,61 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_minimal_9x9.py
 python experiments/lp_anchor_minimal_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Step 46 · Results: reweighting and ablation give a smaller set, the single-anchor lower bound is mostly zero
+
+Pre-registration: the entry "Step 46 · Pre-registration" of the same day, code in commit ceeb7dc.
+
+### Hypothesis
+
+H1: \(U < K_{40}\) on more boards than \(U > K_{40}\). H2 descriptive: \(L\), \(U - L\), the rounds of part A. H3: every final set gets a checked exact certificate.
+
+### Method
+
+As in the pre-registration. **Deviation and fix:** in the first run 15 boards of step 40 aborted at once because of the reconstruction check ("Stored diagnostics not reproduced"). The reason was the same as in step 40c (c): `prove()` changes the value of `step40.SIZES` in the worker, and the diagnostics of the same worker's next step-40 board were computed with the wrong sizes. The check worked correctly; no board passed wrongly. The fix (commit 9d96b32) restores `SIZES = (64, 96, 128)` at the start of every job; the resume logic reran only these 15 boards. The 29 results of the first run were left unchanged. 5 workers, no other heavy jobs at the same time.
+
+### Results
+
+[Results](results/step46/lp_anchor_minimal_9x9.json) · [Progress](results/step46/lp_anchor_minimal_9x9_progress.log)
+
+- **Sample:** 44/44 boards, 0 errors, 0 check-LP errors.
+- **H1 was confirmed:** \(U < K_{40}\) on 31 boards, \(U > K_{40}\) on 1 board (line 42055: 21 vs 20), equal on 12 boards; p = \(1.5 \cdot 10^{-8}\). Median \(U\) = 38.5 (range 8–56), median \(K_{40}\) 44.5. Median difference \(K_{40} - U\) 4.5, largest 29 (line 36300: 14 vs 43).
+- **H3 was confirmed:** all 44 final sets got an exact certificate (13 by rationalization, 31 by the strict-slack method), and all 44 packages passed the standard-library verifier run separately (`python -I -S`).
+- **Part A:**
+
+  | Round | 0 | 1 | 2 | 3 | 4 | 5 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Boards | 39 | 39 | 39 | 38 | 38 | 38 |
+  | Median set | 64 | 61 | 55 | 50.5 | 45 | 44.5 |
+
+  All sets found passed the check. On five boards HiGHS gave the status "Infeasible" already in round 0 (lines 21807, 26719, 28545, 30212, 47461), and A stayed 64 there; on line 39918 this happened in round 3. Median of part A 46.5. No \(t_a\) outside the 64 anchors was nonzero.
+- **H2, lower bound:** \(L > 0\) on 20 boards, \(L = 0\) on 24 boards; median 0, largest 35 (line 26719, \(U\) = 54). Median gap \(U - L\) 26.5, smallest 8 (line 3890: \(U = 8\), \(L = 0\)). \(U = L\) on no board. All essential anchors were in set B (0 contradictions).
+- **Times:** median per board 692 s, 11.3 worker hours in total; medians of parts A, B and C 109 s, 109 s and 447 s. Median reweighting LP 14 s, longest 950 s.
+
+### Interpretation
+
+- **Reweighting before ablation clearly helps.** The result of ablation depends on the starting set: from a smaller and "sparser" starting set the same reverse-order ablation reaches a smaller final set. The largest gain is on easy boards (14 vs 43, 20 vs 42, 8 vs 23); on harder boards, where A stays close to 64, the result is mostly the same.
+- **The lower bound from removing single anchors is weak.** On half of the boards every anchor of the 64 can be replaced by some other one, so \(L = 0\). This does not mean that few anchors suffice, but that replaceability comes in groups: for example two anchors that replace each other, one of which must be present (the user's example A, B, C). A stronger lower bound needs group information.
+- **The HiGHS "Infeasible" in the sparse dual problem** also occurred on 9 × 9 boards, and exactly on the harder boards (large \(L\)). Step 45b showed that such a problem is feasible, so this is a numerical failure.
+- **Scope:** one ordering (lowvar_mid), the pool of 64 anchors, one ablation order. \(U\) is still an upper bound and \(L\) holds only within the pool of 64 anchors.
+
+### Decisions
+
+- By the pre-registered rule: H1 → reweighting and ablation replace plain ablation as the anchor-minimizing method on 9 × 9 boards.
+- The gap is large (median 26.5), so better lower bounds are sought. The user's proposal: study groups of anchors and replaceability.
+
+### Open questions
+
+- **Planned:** a lower bound from LPs already solved. Because of monotonicity every failed check (set F does not suffice) gives the rule "a sufficient set contains at least one anchor outside F"; the covering problem of these rules gives a lower bound without new LPs. Solving it exactly as an integer problem needs prior agreement with the collaborator.
+- **Planned:** replacement groups: for every \(a \in B\) and every \(x \notin B\), a check of \(B - \{a\} + \{x\}\), starting with the boards with a short B (lines 3890, 17497, 20541).
+- Why does HiGHS give "Infeasible" in the sparse dual problem, and does a bound on \(\lvert y\rvert\) or a strict-slack starting point help?
+
+### Reproducibility
+
+Code: commit ceeb7dcf97abed0fba1598304d73f4a3b28fadd9 (pre-registration), fix 9d96b32ba177891b409e62353dca1ce78ab3044d, results 86e2bf7db1eacac89b72035ed84585e7b0ccd0a0. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds as in steps 40 and 40b. Packages: `certificates/forum_sample/step46/`, outside Git.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_minimal_9x9.py
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/step46/<pakett>_certificate.json
+```

@@ -5414,3 +5414,61 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_minimal_9x9.py
 python experiments/lp_anchor_minimal_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Samm 46 · Tulemused: ümberkaalumine ja ablatsioon annavad väiksema hulga, üksikute ankrute alampiir on enamasti null
+
+Eelregistreering: sama päeva sissekanne „Samm 46 · Eelregistreering“, kood commit'is ceeb7dc.
+
+### Hüpotees
+
+H1: \(U < K_{40}\) rohkematel laudadel kui \(U > K_{40}\). H2 kirjeldav: \(L\), \(U - L\), osa A voorud. H3: iga lõplik hulk saab kontrollitud täpse tõendi.
+
+### Metoodika
+
+Nagu eelregistreeringus. **Kõrvalekalle ja parandus:** esimeses jooksus katkesid sammu 40 15 lauda kohe ülesehituse kontrolli tõttu („Stored diagnostics not reproduced“). Põhjus oli sama mis sammus 40c (c): `prove()` muudab töötajas väärtust `step40.SIZES` ja sama töötaja järgmise sammu 40 laua diagnostika arvutati valede suurustega. Kontroll töötas õigesti, ükski laud ei läinud valesti läbi. Parandus (commit 9d96b32) taastab `SIZES = (64, 96, 128)` iga töö alguses; jätkamisloogika arvutas uuesti ainult need 15 lauda. Esimese jooksu 29 tulemust jäid muutmata. 5 töötajat, muid raskeid töid samal ajal ei jooksnud.
+
+### Tulemused
+
+[Tulemused](results/step46/lp_anchor_minimal_9x9.json) · [Edenemine](results/step46/lp_anchor_minimal_9x9_progress.log)
+
+- **Valim:** 44/44 lauda, 0 viga, 0 kontroll-LP viga.
+- **H1 kinnitus:** \(U < K_{40}\) 31 laual, \(U > K_{40}\) 1 laual (rida 42055: 21 vs 20), võrdne 12 laual; p = \(1{,}5 \cdot 10^{-8}\). Mediaan \(U\) = 38,5 (vahemik 8–56), \(K_{40}\) mediaan 44,5. Vahe \(K_{40} - U\) mediaan 4,5, suurim 29 (rida 36300: 14 vs 43).
+- **H3 kinnitus:** kõik 44 lõplikku hulka said täpse tõendi (13 ratsionaliseerimisega, 31 range vahega meetodiga) ja kõik 44 paketti läbisid eraldi käivitatud standardteegi kontrollija (`python -I -S`).
+- **Osa A:**
+
+  | Voor | 0 | 1 | 2 | 3 | 4 | 5 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Laudu | 39 | 39 | 39 | 38 | 38 | 38 |
+  | Hulga mediaan | 64 | 61 | 55 | 50,5 | 45 | 44,5 |
+
+  Kõik leitud hulgad läbisid kontrolli. Viiel laual andis HiGHS juba voorus 0 oleku „Infeasible“ (read 21807, 26719, 28545, 30212, 47461), nendel jäi A = 64; real 39918 juhtus see voorus 3. Osa A mediaan 46,5. Ükski \(t_a\) väljaspool 64 ankrut polnud nullist erinev.
+- **H2, alampiir:** \(L > 0\) 20 laual, \(L = 0\) 24 laual; mediaan 0, suurim 35 (rida 26719, \(U\) = 54). Lõhe \(U - L\) mediaan 26,5, väikseim 8 (rida 3890: \(U = 8\), \(L = 0\)). \(U = L\) ei olnud ühelgi laual. Kõik asendamatud ankrud olid hulgas B (vastuolusid 0).
+- **Ajad:** laua mediaan 692 s, kokku 11,3 töötajatundi; osade A, B ja C mediaanid 109 s, 109 s ja 447 s. Ümberkaalumise LP mediaan 14 s, pikim 950 s.
+
+### Interpretatsioon
+
+- **Ümberkaalumine enne ablatsiooni aitab selgelt.** Ablatsiooni tulemus sõltub alghulgast: väiksemast ja „hõredamast“ alghulgast jõuab sama pöördjärjekorras ablatsioon väiksema lõpphulgani. Suurim võit on lihtsatel laudadel (14 vs 43, 20 vs 42, 8 vs 23); raskematel laudadel, kus A jääb 64 lähedale, on tulemus enamasti sama.
+- **Üksikute ankrute eemaldamise alampiir on nõrk.** Pooltel laudadel on iga ankur 64 hulgas asendatav mõne teisega, nii et \(L = 0\). See ei tähenda, et vähe ankruid piisaks, vaid et asendatavus on grupiti: näiteks kaks teineteist asendavat ankrut, millest üks peab olemas olema (kasutaja näide A, B, C). Tugevam alampiir vajab grupiteavet.
+- **HiGHS-i „Infeasible“ hõreda duaali ülesandes** esines ka 9 × 9 laudadel, ja just raskematel laudadel (suur \(L\)). Sammus 45b näidati, et selline ülesanne on lubatav, seega on see numbriline tõrge.
+- **Ulatus:** üks järjestus (lowvar_mid), 64 ankru kogum, üks ablatsioonijärjekord. \(U\) on endiselt ülempiir ja \(L\) kehtib ainult 64 ankru kogumi sees.
+
+### Otsused
+
+- Eelregistreeritud reegli järgi: H1 → ümberkaalumine ja ablatsioon asendavad 9 × 9 laudadel lihtsa ablatsiooni ankrute minimeerimise meetodina.
+- Lõhe on suur (mediaan 26,5), seega otsitakse paremaid alampiire. Kasutaja ettepanek: uurida ankrute gruppe ja asendatavust.
+
+### Lahtised küsimused
+
+- **Kavandatud:** alampiir juba lahendatud LP-dest. Iga ebaõnnestunud kontroll (hulk F ei piisa) annab monotoonsuse tõttu reegli „piisav hulk sisaldab vähemalt üht ankrut väljaspool F-i“; nende reeglite katmisülesanne annab alampiiri ilma uute LP-deta. Täpne lahendamine täisarvuülesandena vajab enne kolleegiga kokkulepet.
+- **Kavandatud:** asendajagrupid: iga \(a \in B\) ja iga \(x \notin B\) korral kontroll \(B - \{a\} + \{x\}\), alustades lühikese B-ga laudadest (read 3890, 17497, 20541).
+- Miks annab HiGHS hõreda duaali ülesandes „Infeasible“ ja kas piir \(\lvert y\rvert\)-le või range vahega alguspunkt aitab?
+
+### Reprodutseeritavus
+
+Kood: commit ceeb7dcf97abed0fba1598304d73f4a3b28fadd9 (eelregistreering), parandus 9d96b32ba177891b409e62353dca1ce78ab3044d, tulemused 86e2bf7db1eacac89b72035ed84585e7b0ccd0a0. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned nagu sammudes 40 ja 40b. Paketid: `certificates/forum_sample/step46/`, väljaspool Giti.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_minimal_9x9.py
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/step46/<pakett>_certificate.json
+```
