@@ -5523,3 +5523,60 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_groups_9x9.py
 python experiments/lp_anchor_groups_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Samm 47 · Tulemused: asendajagrupid tõstavad alampiiri, aga lõhe jääb suureks
+
+Eelregistreering: sama päeva sissekanne „Samm 47 · Eelregistreering“, kood commit'is 630731d.
+
+### Hüpotees
+
+H1: \(LB - L\) mediaan vähemalt 5. H2: \(U - LB\) mediaan kuni 13. H3: iga grupp lõikub sammu 46 hulgaga B.
+
+### Metoodika
+
+Nagu eelregistreeringus, kõrvalekaldeid ei olnud. 5 töötajat, muid raskeid töid samal ajal ei jooksnud.
+
+### Tulemused
+
+[Tulemused](results/step47/lp_anchor_groups_9x9.json) · [Edenemine](results/step47/lp_anchor_groups_9x9_progress.log)
+
+- **Valim:** 44/44 lauda, 0 viga, 0 kontroll-LP viga, 0 kontrolli ebaselges vahemikus. Väikseim ebaõnnestunud eemaldamise väärkaal oli 11,5, seega kõik ebaõnnestumised on künnisest \(10^{-4}\) kaugel.
+- **H1 kinnitus:** \(LB - L\) mediaan 8 (vahemik 2–19), vähemalt 5 34 laual. \(LB\) mediaan 10 (vahemik 2–44), sammu 46 \(L\) mediaan 0.
+- **H2 ei kinnitunud:** \(U - LB\) mediaan 19 (vahemik 5–40; sammus 46 \(U - L\) mediaan 26,5), kuni 13 15 laual. \(LB = U\) ei olnud ühelgi laual; väikseim lõhe 5 (read 3890: 3 vs 8, 1216: 20 vs 25, 17497: 4 vs 9). \(LB / U\) mediaan 0,31.
+- **H3 kinnitus:** 0 vastuolu, iga grupp lõikub hulgaga B.
+- **Grupid:** kokku 566, neist 186 üksikgruppi (sammu 46 asendamatud ankrud) ja 380 mitmeliikmelist gruppi. Mitmeliikmeliste suuruste mediaan 4:
+
+  | Suurus | 2 | 3 | 4 | 5 | 6 | 7 | 8–10 | 11–22 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | Gruppe | 99 | 71 | 45 | 43 | 37 | 18 | 28 | 39 |
+
+  Ainult 36 mitmeliikmelist gruppi 380-st on kõik samas lahtris (3), reas (18), veerus (15) või kastis (15) (üks grupp võib olla mitmes loendis).
+- **Kulu:** LP-sid laua kohta mediaan 151,5 (vahemik 69–249); laua aja mediaan 1306 s, pikim 3746 s, kokku 17,1 töötajatundi.
+
+### Interpretatsioon
+
+- **Asendajagrupid on nõrga alampiiri peamine põhjus.** Üksikute ankrute eemaldamine ei näe gruppe, mille liikmed teineteist asendavad; gruppide eemaldamine tõstab alampiiri mediaanis 0-lt 10-le.
+- **Lõhe jääb suureks.** Lõikumatud grupid annavad mediaanis kolmandiku \(U\)-st. Ei ole teada, kas lõhe tuleb nõrgast alampiirist (lõikumatute gruppide nõue, üks otsingujärjekord) või liiga suurest ülempiirist (ablatsioon pole minimaalne). Mõlemat tuleb eraldi kontrollida.
+- **Grupid ei ole enamasti geomeetrilised.** Üle 90 % mitmeliikmelistest gruppidest ei ole samas lahtris, reas, veerus ega kastis, nii et lihtne reegel „üks ankur igast reast/kastist“ asendatavust ei kirjelda.
+- **Ulatus:** \(LB\) kehtib ainult 64 ankru kogumi \(P\) sees ja on numbriline (täpset ebapiisavuse tõendit ei ole).
+
+### Otsused
+
+- Eelregistreeritud reegli järgi: H1 ilma H2-ta → alampiir vajab teist ideed. Grupi eemaldamine jääb alampiiri osaks, aga lõikumatute gruppide loendus üksi ei sulge lõhet.
+- Järgmise sammu valik arutatakse kasutaja ja kolleegiga; uut katset ei ole alustatud.
+
+### Lahtised küsimused
+
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast, kokku pandud murdosalise katmise LP-ga (\(\min \sum x_a\), \(\sum_{a \in G} x_a \ge 1\), \(0 \le x \le 1\)); see on kehtiv alampiir ja tavaline LP. Täpne täisarvuline katmine vajab enne kolleegiga kokkulepet.
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend: täpne murdosaline punkt mudelis \(P \setminus G\), mille väärkaal on positiivne (sisemisema punkti ratsionaliseerimine ja jäägi täpne parandamine).
+- Kas ülempiiri saab vähendada, näiteks ablatsiooniga teises järjekorras või gruppide teadmisel?
+- Kas juhuslike baas-LP optimumide kovariatsioon ennustab asendajagruppe (kolleegi ettepanek)?
+
+### Reprodutseeritavus
+
+Kood: commit 630731d38a6db0926691c0681518ddde54eedca4 (eelregistreering), tulemused 3de496a05a9e54b8a9e2b7869908e3fa4fa4f0a3. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned nagu sammudes 40 ja 40b, uut juhuslikkust ei ole.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_groups_9x9.py
+```

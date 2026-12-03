@@ -5525,3 +5525,60 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_groups_9x9.py
 python experiments/lp_anchor_groups_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Step 47 · Results: replacement groups raise the lower bound, but the gap stays large
+
+Pre-registration: the same day's entry "Step 47 · Pre-registration", code in commit 630731d.
+
+### Hypothesis
+
+H1: the median of \(LB - L\) is at least 5. H2: the median of \(U - LB\) is at most 13. H3: every group meets the step 46 set B.
+
+### Method
+
+As pre-registered, no deviations. 5 workers, no other heavy jobs at the same time.
+
+### Results
+
+[Results](results/step47/lp_anchor_groups_9x9.json) · [Progress](results/step47/lp_anchor_groups_9x9_progress.log)
+
+- **Sample:** 44/44 boards, 0 errors, 0 check-LP errors, 0 checks in the unclear band. The smallest wrong mass of a failed removal was 11.5, so all failures are far from the threshold \(10^{-4}\).
+- **H1 confirmed:** median \(LB - L\) 8 (range 2–19), at least 5 on 34 boards. Median \(LB\) 10 (range 2–44), step 46 median \(L\) 0.
+- **H2 not confirmed:** median \(U - LB\) 19 (range 5–40; in step 46 median \(U - L\) 26.5), at most 13 on 15 boards. \(LB = U\) on no board; smallest gap 5 (lines 3890: 3 vs 8, 1216: 20 vs 25, 17497: 4 vs 9). Median \(LB / U\) 0.31.
+- **H3 confirmed:** 0 contradictions, every group meets B.
+- **Groups:** 566 in total, of which 186 single groups (the step 46 essential anchors) and 380 groups with several members. Median size of the multi-member groups 4:
+
+  | Size | 2 | 3 | 4 | 5 | 6 | 7 | 8–10 | 11–22 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | Groups | 99 | 71 | 45 | 43 | 37 | 18 | 28 | 39 |
+
+  Only 36 of the 380 multi-member groups are all in the same cell (3), row (18), column (15) or box (15) (a group can be in several counts).
+- **Cost:** LPs per board median 151.5 (range 69–249); board time median 1306 s, longest 3746 s, 17.1 worker-hours in total.
+
+### Interpretation
+
+- **Replacement groups are the main reason for the weak lower bound.** Removing single anchors does not see groups whose members replace each other; removing groups raises the median lower bound from 0 to 10.
+- **The gap stays large.** Disjoint groups give a third of \(U\) at the median. It is not known whether the gap comes from a weak lower bound (the disjointness requirement, one search order) or from a too large upper bound (the ablation is not minimal). Both need to be checked separately.
+- **The groups are mostly not geometric.** Over 90 % of the multi-member groups are not in the same cell, row, column or box, so a simple rule "one anchor from each row/box" does not describe the replaceability.
+- **Scope:** \(LB\) holds only within the 64-anchor pool \(P\) and is numerical (there is no exact proof of insufficiency).
+
+### Decisions
+
+- By the pre-registered rule: H1 without H2 → the lower bound needs another idea. Group removal stays part of the lower bound, but counting disjoint groups alone does not close the gap.
+- The choice of the next step is discussed with the user and the collaborator; no new experiment has been started.
+
+### Open questions
+
+- **Planned:** overlapping groups from several search orders, combined with a fractional covering LP (\(\min \sum x_a\), \(\sum_{a \in G} x_a \ge 1\), \(0 \le x \le 1\)); this is a valid lower bound and an ordinary LP. An exact integer covering needs prior agreement with the collaborator.
+- **Planned (47b):** an exact proof of the failures: an exact fractional point in the model of \(P \setminus G\) with positive wrong mass (rationalizing a more interior point and repairing the residual exactly).
+- Can the upper bound be reduced, for example with ablation in another order or using the groups?
+- Does the covariance of random base-LP optima predict replacement groups (the collaborator's proposal)?
+
+### Reproducibility
+
+Code: commit 630731d38a6db0926691c0681518ddde54eedca4 (pre-registration), results 3de496a05a9e54b8a9e2b7869908e3fa4fa4f0a3. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds as in steps 40 and 40b, no new randomness.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_groups_9x9.py
+```
