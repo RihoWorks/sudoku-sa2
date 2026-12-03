@@ -5272,3 +5272,42 @@ $env:PYTHONPATH = ".deps;."
 python experiments/lp_user_puzzle.py --out results/step44/sa2.json (Get-Content results/step44/sa2_order.txt)
 python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json
 ```
+
+## 2026-12-03 · Samm 45a · Kas `000146` tõendi duaal näitab vajalikke ankruid?
+
+Kavandatud suuna „Väikseima piisava ankruhulga leidmine“ (2026-12-02) esimene samm. Uusi LP-sid ei lahendatud.
+
+### Hüpotees
+
+Kui sammu 44b täpse tõendi duaalis on ankruid, mille kõigi ridade kordaja on null, ei ole neid ankruid tõendis vaja. Nende arv oleks väikseima piisava hulga esimene ülempiir.
+
+### Metoodika
+
+Loeti laua `puzzle-000146` kaks paketti (lowvar_mid 96 ja var_low 128 ankruga) ja loendati duaali nullist erinevad kordajad ning ankrud, millel on vähemalt üks nullist erinev kordaja.
+
+### Tulemused
+
+| Pakett | Ridu | Nullist erinev duaal | Ankruid | Duaalis kasutatud ankruid |
+|---|---:|---:|---:|---:|
+| lowvar_mid 96 | 44 624 | 44 624 | 96 | 96 |
+| var_low 128 | 59 344 | 59 344 | 128 | 128 |
+
+### Interpretatsioon
+
+Mõlema paketi duaalis on kõik kordajad nullist erinevad. See tuleneb meetodist: range vahega duaal (samm 29) otsib sisepunkti, mitte hõredat duaali. Seetõttu ei ütle olemasolev tõend midagi selle kohta, milliseid ankruid on vaja. Hüpotees jäi kontrollimata, mitte ei lükatud ümber.
+
+### Otsused
+
+- Vajalike ankrute leidmiseks on vaja hõredat duaali (sammu 30a ankrugruppide ümberkaalumine, [`lp_group_sparse_dual.py`](experiments/lp_group_sparse_dual.py)) või ablatsiooni (samm 40c (c), [`lp_anchor_ablation.py`](experiments/lp_anchor_ablation.py)). Mõlemad vajavad uusi LP-sid ja eelregistreeringut.
+
+### Lahtised küsimused
+
+- **Kavandatud:** ümberkaalumine ja ablatsioon laua `000146` 96 ankru mudelil ning sammu 40c (c) 44 laual.
+
+### Reprodutseeritavus
+
+Paketid tulevad koodist commit'is 4326544ab549f0ad92479a4e0398f1735dbfd19a (samm 44b). Loendus: [`count_dual_anchors.py`](experiments/count_dual_anchors.py), commit deda5f726737fdd5725d29b3e707119bd531370d, Python 3.12.10, ainult standardteek. Juhuarvuseemneid ei kasutatud.
+
+```powershell
+python experiments/count_dual_anchors.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json certificates/forum_sample/user_puzzle-000146.sdk_pipeline_var_low_128_certificate.json
+```

@@ -5274,3 +5274,42 @@ $env:PYTHONPATH = ".deps;."
 python experiments/lp_user_puzzle.py --out results/step44/sa2.json (Get-Content results/step44/sa2_order.txt)
 python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json
 ```
+
+## 2026-12-03 · Step 45a · Does the dual of the `000146` proof show the needed anchors?
+
+The first step of the planned direction "Finding the smallest sufficient anchor set" (2026-12-02). No new LPs were solved.
+
+### Hypothesis
+
+If the dual of the exact proof of step 44b has anchors whose rows all have a zero multiplier, those anchors are not needed for the proof. Their number would be the first upper bound on the smallest sufficient set.
+
+### Method
+
+The two packages of board `puzzle-000146` (lowvar_mid with 96 and var_low with 128 anchors) were read, and the nonzero dual multipliers were counted, as well as the anchors with at least one nonzero multiplier.
+
+### Results
+
+| Package | Rows | Nonzero dual | Anchors | Anchors used in the dual |
+|---|---:|---:|---:|---:|
+| lowvar_mid 96 | 44,624 | 44,624 | 96 | 96 |
+| var_low 128 | 59,344 | 59,344 | 128 | 128 |
+
+### Interpretation
+
+In the dual of both packages all multipliers are nonzero. This follows from the method: the strict-slack dual (step 29) looks for an interior point, not a sparse dual. Therefore the existing proof says nothing about which anchors are needed. The hypothesis was left untested, not rejected.
+
+### Decisions
+
+- Finding the needed anchors requires a sparse dual (the anchor-group reweighting of step 30a, [`lp_group_sparse_dual.py`](experiments/lp_group_sparse_dual.py)) or ablation (step 40c (c), [`lp_anchor_ablation.py`](experiments/lp_anchor_ablation.py)). Both need new LPs and a pre-registration.
+
+### Open questions
+
+- **Planned:** reweighting and ablation on the 96-anchor model of board `000146` and on the 44 boards of step 40c (c).
+
+### Reproducibility
+
+The packages come from the code in commit 4326544ab549f0ad92479a4e0398f1735dbfd19a (step 44b). Count: [`count_dual_anchors.py`](experiments/count_dual_anchors.py), commit deda5f726737fdd5725d29b3e707119bd531370d, Python 3.12.10, standard library only. No random seeds were used.
+
+```powershell
+python experiments/count_dual_anchors.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json certificates/forum_sample/user_puzzle-000146.sdk_pipeline_var_low_128_certificate.json
+```
