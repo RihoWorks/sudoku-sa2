@@ -5913,3 +5913,55 @@ Kood: commit e91474e50cd2a26824a49b56b3475401e547684c (eelregistreering), tulemu
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_exact_9x9.py
 ```
+
+## 2026-12-03 · Samm 49 · Otsingujärjekorra suitsutest ja ankrute miinimumi suuna lõpetamine
+
+Sisaldab sammu 49 suitsutesti (põhijooksu ei tehtud), parandust sammu 48c interpretatsioonile ja sammude 46–48c kokkuvõtet koos otsusega see suund lõpetada. Kood: [`lp_group_orders_9x9.py`](experiments/lp_group_orders_9x9.py).
+
+### Hüpotees
+
+Kolleegi küsimus pärast sammu 48c: kas sammu 47 grupid on laua omadus või otsingualgoritmi tulemus? Kui grupid muutuvad järjestusega tugevalt, aga alampiir jääb sarnaseks, ei ole selgelt piiritletud asendajagruppe. Siis moodustavad vajalikud grupid hüpergraafi: tipud on ankrud, hüperservad vajalikud grupid ja piisav hulk peab lõikuma iga hüperservaga.
+
+### Metoodika
+
+- **Kavandatud põhijooks (tegemata):** sammu 47 44 lauda LB järgi järjestatuna, kvantiilidel 0,1/0,3/0,5/0,7/0,9 olevad lauad (sammu 40b rida 9838, sammu 40 read 8520, 40633, 18523, sammu 40b rida 28545). Järjestused: sammu 47 pöördjärjestus (salvestatud grupid), lowvar_mid edasi ja kolm juhuslikku permutatsiooni (`default_rng(4900 + s)`, s = 0, 1, 2). Otsing nagu sammus 47. Kirjeldavad näitajad: LB järjestuste kaupa, parim Jaccard gruppide vahel, koos esinevad paarid, hüperservade ühend ja selle murdosaline katmise alampiir (tavaline LP). Lugemisreegel: grupid „stabiilsed“, kui keskmine parim Jaccard on vähemalt 0,8; LB „sarnane“, kui (max − min)/mediaan on kuni 0,2.
+- **Suitsutest, valimist väljas:** sammu 34 rida 1814, järjestus lowvar_mid edasi, võrreldud sammu 47 suitsutesti gruppidega (pöördjärjestus).
+
+### Tulemused
+
+[Suitsutest](results/step49/lp_group_orders_9x9_smoke.json)
+
+- 96 LP-d, 818 s, 0 viga, 0 kontrolli ebaselges vahemikus.
+- LB mõlemas järjestuses 4; gruppide suurused 5, 12, 10, 6 (pöördjärjestus) ja 7, 7, 10, 11 (edasi).
+- Ükski grupp ei kordu; keskmine parim Jaccard 0,33. Hüperservi kokku 8, mitmes hüperservas on 25 ankrut. Murdosaline katmine 8 hüperserva üle annab 4,0, ehk sama kui kumbki järjestus eraldi. Kõik hüperservad lõikuvad sammu 46 hulgaga B. Lugemisreegli järgi: grupid pole stabiilsed, LB on sarnane.
+- **Parandus sammu 48c interpretatsioonile (kolleegi märkus):** sellest, et 86 % gruppidest ei sisalda baasmudelis täpset lineaarset seost, ei järeldu, et nende asendatavus tuleb ainult SA-2 mudeli struktuurist. Baasmudelis võib olla keerulisemaid, näiteks võrratustega väljendatavaid sõltuvusi, mida me ei mõõtnud. Õige sõnastus: täpsed lineaarsed seosed asendatavust ei seleta.
+
+### Interpretatsioon
+
+- **Suitsutest viitab, et grupid ei ole stabiilne objekt.** Sama alampiir tuleb täiesti erinevatest gruppidest. See sobib hüpergraafi vaatega, kuid on üks laud väljaspool valimit ega ole tulemus.
+- **Sammude 46–48c kokkuvõte:**
+  - Samm 46 on praktiline tulemus: väiksemad ankruhulgad (mediaan 38,5 vs 44,5) koos täpse tõendiga.
+  - Samm 47 tõstis alampiiri mediaanis 0-lt 10-le (numbriliselt, kogumi \(P\) sees). Lõhe ülempiiriga jäi suureks (mediaan 19).
+  - Sammudes 48–48c proovisime umbes 20 odavat baasmudeli tunnust. Signaalid on nõrgad (protsentiil 0,58–0,66) ja osa neist osutus otsingujärjekorra artefaktiks. Valikumeetodit nendest ei tule.
+- **Põhimõtteline põhjus:** väikseima piisava ankruhulga leidmine on katmisülesanne, kus iga kontroll on SA-2 LP. Kui odavad tunnused struktuuri peaaegu ei näe, jääb täpne miinimum kalliks. Algne eesmärk oli 16 × 16 arvutuskoormus, kus kitsaskoht on ühe LP lahendamise aeg (samm 45b), mitte ankrute arv. 9 × 9 laudadel on võit umbes 15 % vähem ankruid.
+- Sammud 48–48c hakkasid meenutama mustrit, kus nõrgast signaalist sünnib järjest uusi seletusi, aga praktiline eesmärk ei liigu edasi. N2 kontrollvalim hoidis ära vale teooria täpsete lineaarsete seoste rollist; see oli metoodiliselt väärtuslik.
+
+### Otsused
+
+- **Ankrute miinimumi ja asendajagruppide uurimise suund lõpetatakse.** Sammu 49 põhijooksu ei tehta; 47b (sertifitseerimine), lõikuvate gruppide katmise LP ja sammude 48–48c kandidaatsignaalide kontroll värsketel laudadel jäävad tegemata.
+- Praktiliseks tulemuseks jääb sammu 46 meetod (ümberkaalumine ja ablatsioon) 9 × 9 laudadel.
+- **Reegel edaspidi:** iga uus katse peab enne käivitamist ütlema, milline tulemus paneb meid lõpetama, ja selle tulemus peab olema praktiline (näiteks „heuristika X tõestab värsketel laudadel sama eelarvega rohkem laudu kui lowvar_mid, muidu stop“). Puhtalt kirjeldav uurimine seda tingimust ei täida.
+
+### Lahtised küsimused
+
+- 16 × 16 laudade juurde tullakse tagasi ainult konkreetse hüpoteesiga, mis puudutab ühe LP lahendamise aega.
+- Hüpergraafi vaade jääb kontrollimata hüpoteesiks (üks suitsutesti laud).
+
+### Reprodutseeritavus
+
+Kood ja suitsutest: commit ec2e092d3bbec0fbe51dd2fa0a0bbfd200734244. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, juhuslikud järjestused `default_rng(4900 + s)`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_orders_9x9.py --smoke --zip <path>\data.zip
+```

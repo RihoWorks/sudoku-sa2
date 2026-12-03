@@ -5915,3 +5915,55 @@ Code: commit e91474e50cd2a26824a49b56b3475401e547684c (pre-registration), result
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_exact_9x9.py
 ```
+
+## 2026-12-03 · Step 49 · Search-order smoke test and ending the anchor-minimum direction
+
+Contains the step 49 smoke test (the main run was not done), a correction to the interpretation of step 48c and a summary of steps 46–48c with the decision to end this direction. Code: [`lp_group_orders_9x9.py`](experiments/lp_group_orders_9x9.py).
+
+### Hypothesis
+
+The collaborator's question after step 48c: are the step 47 groups a property of the board or a result of the search algorithm? If the groups change strongly with the order but the lower bound stays similar, there are no clearly bounded replacement groups. Then the necessary groups form a hypergraph: the vertices are anchors, the hyperedges necessary groups, and a sufficient set must meet every hyperedge.
+
+### Method
+
+- **Planned main run (not done):** the 44 boards of step 47 sorted by LB, the boards at the quantiles 0.1/0.3/0.5/0.7/0.9 (step 40b line 9838, step 40 lines 8520, 40633, 18523, step 40b line 28545). Orders: the reverse order of step 47 (stored groups), lowvar_mid forward and three random permutations (`default_rng(4900 + s)`, s = 0, 1, 2). The search as in step 47. Descriptive measures: LB per order, the best Jaccard between groups, pairs occurring together, the union of hyperedges and its fractional covering lower bound (an ordinary LP). Reading rule: groups "stable" if the mean best Jaccard is at least 0.8; LB "similar" if (max − min)/median is at most 0.2.
+- **Smoke test, outside the sample:** line 1814 of step 34, order lowvar_mid forward, compared with the groups of the step 47 smoke test (reverse order).
+
+### Results
+
+[Smoke test](results/step49/lp_group_orders_9x9_smoke.json)
+
+- 96 LPs, 818 s, 0 errors, 0 checks in the unclear band.
+- LB 4 in both orders; group sizes 5, 12, 10, 6 (reverse order) and 7, 7, 10, 11 (forward).
+- No group repeats; mean best Jaccard 0.33. 8 hyperedges in total, 25 anchors are in several hyperedges. The fractional covering over the 8 hyperedges gives 4.0, i.e. the same as either order separately. All hyperedges meet the step 46 set B. By the reading rule: the groups are not stable, the LB is similar.
+- **Correction to the interpretation of step 48c (the collaborator's remark):** that 86 % of the groups contain no exact linear relation in the base model does not imply that their replaceability comes only from the structure of the SA-2 model. The base model may contain more complex dependencies, for example ones expressed by inequalities, which we did not measure. The correct wording: exact linear relations do not explain the replaceability.
+
+### Interpretation
+
+- **The smoke test suggests that the groups are not a stable object.** The same lower bound comes from completely different groups. This fits the hypergraph view, but it is one board outside the sample and not a result.
+- **Summary of steps 46–48c:**
+  - Step 46 is a practical result: smaller anchor sets (median 38.5 vs 44.5) with an exact certificate.
+  - Step 47 raised the lower bound from a median of 0 to 10 (numerically, within the pool \(P\)). The gap to the upper bound stayed large (median 19).
+  - In steps 48–48c we tried about 20 cheap base-model features. The signals are weak (percentile 0.58–0.66) and some of them turned out to be search-order artefacts. No selection method comes from them.
+- **The fundamental reason:** finding the smallest sufficient anchor set is a covering problem where every check is an SA-2 LP. If cheap features hardly see the structure, the exact minimum stays expensive. The original goal was the computational load on 16 × 16, where the bottleneck is the time to solve one LP (step 45b), not the number of anchors. On 9 × 9 boards the gain is about 15 % fewer anchors.
+- Steps 48–48c began to resemble a pattern where a weak signal gives rise to one explanation after another while the practical goal does not move. The N2 control sample prevented a false theory about the role of exact linear relations; that was methodologically valuable.
+
+### Decisions
+
+- **The direction of anchor minimization and replacement groups is ended.** The main run of step 49 is not done; 47b (certification), the covering LP of overlapping groups and the check of the step 48–48c candidate signals on fresh boards stay undone.
+- The practical result is the step 46 method (reweighting and ablation) on 9 × 9 boards.
+- **Rule from now on:** every new experiment must state before it is started which result makes us stop, and its outcome must be practical (for example "heuristic X proves more boards than lowvar_mid at the same budget on fresh boards, otherwise stop"). Purely descriptive study does not meet this condition.
+
+### Open questions
+
+- We return to 16 × 16 boards only with a concrete hypothesis about the time to solve one LP.
+- The hypergraph view stays an unchecked hypothesis (one smoke-test board).
+
+### Reproducibility
+
+Code and smoke test: commit ec2e092d3bbec0fbe51dd2fa0a0bbfd200734244. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, random orders `default_rng(4900 + s)`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_orders_9x9.py --smoke --zip <path>\data.zip
+```
