@@ -5582,3 +5582,60 @@ Code: commit 630731d38a6db0926691c0681518ddde54eedca4 (pre-registration), result
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_groups_9x9.py
 ```
+
+## 2026-12-03 · Step 48 · Pre-registration: what do the replacement groups have in common (exploratory analysis)
+
+Written before the run. The collaborator's proposal after step 47: finding the groups took a median of 152 SA-2 LPs and 22 minutes per board, so it is not a selection method. The results of steps 46 and 47 are treated as training data: do the members of a group share properties that can be read from cheap base-model data? Code: [`lp_group_structure_9x9.py`](experiments/lp_group_structure_9x9.py).
+
+### Hypothesis
+
+Exploratory analysis, no confirmatory hypotheses. Questions (the collaborator's table):
+
+| Property | Question | Features |
+|---|---|---|
+| Covariance | Are the members of a group more strongly related than random candidates? | `cov_mean`, `abs_corr_mean` |
+| Sign of the correlation | Does replaceability go with positive or negative correlation? | `corr_mean`, `neg_corr_share` |
+| Variance | Do the members of a group have similar stability? | `var_spread`, `var_mean` |
+| LP maximum | Do the members of a group have similar maximum values? | `lpmax_spread`, `lpmax_mean` |
+| Relation graph | Are the members of a group related indirectly, through other candidates? | `graph_distance`, `adjacent_share`, `relation_share` |
+| Control sample | Do the properties distinguish real groups from random groups of the same size on the same board? | N1, N2 |
+
+Also location: `mu_mean`. **Candidate signal:** a feature with p < 0.05/24 under both N1 and N2 and in the same direction. Candidate signals are hypotheses for a new pre-registered step on fresh boards; no signal → these groups are not described by cheap base-model features.
+
+### Method
+
+- **Data:** the 44 boards and the groups of step 47 (380 multi-member groups, 186 single groups). On each board the step 40 preprocessing, the 128 base-model points (Gaussian objectives, seeds 0–127) and the orderings are rebuilt; the stored diagnostics must match and every stored group label must match its rank in the rebuilt pool \(P\). No SA-2 LPs are solved.
+- **Anchor data in \(P\):** mean \(\mu_a\), variance \(C_{aa}\) over the 128 points, base-model LP maximum \(\max x_a\) (one HiGHS IPM LP per anchor).
+- **Pair data:** covariance \(C_{ab}\) and correlation \(R_{ab}\) over the 128 points; distance in the candidate graph (all open candidates, two candidates are neighbours if they are together in one base-model group equation: the same cell or the same digit in the same row, column or box); exact affine relation (\(x_a - x_b\) or \(x_a + x_b\) is constant on the base equations, the classes of step 40c).
+- **Group features** (over the pairs or members within the group): `cov_mean`, `corr_mean`, `abs_corr_mean`, `neg_corr_share`; `var_spread` = standard deviation of \(\log_{10}(C_{aa} + 10^{-12})\); `lpmax_spread`; `graph_distance` (mean distance), `adjacent_share`, `relation_share`; `var_mean`, `lpmax_mean`, `mu_mean`.
+- **Control samples** (for each real group the same board, the same size, 1000 random sets, seed `default_rng([48, line])`): N1 – random subsets of \(P\); N2 – random subsets between the smallest and the largest rank of the group. The step 47 search takes groups from prefixes of the reverse order, so the members of a group are close in the lowvar_mid order, i.e. in variance; N2 removes this artefact. Groups whose rank window has no other subsets are left out of N2 and counted.
+- **Statistic:** for each group and feature the mid-rank percentile of the real value among the null sample; per board the mean of the percentiles; over the 44 boards a two-sided Wilcoxon signed-rank test (board mean − 0.5). 12 features × 2 null samples = 24 tests. Descriptively also the median of the group percentiles, the share below 0.05 and above 0.95, the distribution of pairwise graph distances in real groups and in N1, and the percentile of \(C_{aa}\), the LP maximum and \(\mu_a\) of the single groups (the essential anchors of step 46) among the 64 anchors.
+- **Run:** 5 workers, a light job (about 5 s per board).
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34 with the 4 groups of the step 47 smoke test (sizes 5, 12, 10, 6), 5.3 s. Two things appeared. (1) The `var_spread` percentile was 0.015 under N1 but 0.68 under N2: the similar variance comes from the search order, not from the group; this is why a signal must hold under both null samples. (2) The base-model LP maximum of all 64 anchors was 1 (range 1.0–1.0), so the LP maximum features distinguish nothing there. The features stay in as registered; if this repeats, the answer to the question "LP maximum" is negative at the base-model level.
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet. Exploratory analysis: no result is confirmatory and candidate signals must be checked on fresh boards.
+
+### Decisions
+
+None yet.
+
+### Open questions
+
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+
+### Reproducibility
+
+Code: commit f47c67db1eefa30e453c32de0201ce261adb45d7. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Base point seeds as in step 40 (0–127, tie seed 1000); control sample seed `default_rng([48, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_structure_9x9.py
+python experiments/lp_group_structure_9x9.py --smoke --zip <path>\data.zip
+```

@@ -5580,3 +5580,60 @@ Kood: commit 630731d38a6db0926691c0681518ddde54eedca4 (eelregistreering), tulemu
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_groups_9x9.py
 ```
+
+## 2026-12-03 · Samm 48 · Eelregistreering: mis on asendajagruppidel ühist (uuriv analüüs)
+
+Kirjutatud enne jooksu. Kolleegi ettepanek pärast sammu 47: gruppide leidmine võttis laua kohta mediaanis 152 SA-2 LP-d ja 22 minutit, seega ei ole see valikumeetod. Sammude 46 ja 47 tulemusi käsitletakse treeningandmetena: kas grupi liikmetel on ühiseid omadusi, mida saab lugeda odavatest baasmudeli andmetest? Kood: [`lp_group_structure_9x9.py`](experiments/lp_group_structure_9x9.py).
+
+### Hüpotees
+
+Uuriv analüüs, kinnitavaid hüpoteese ei ole. Küsimused (kolleegi tabel):
+
+| Omadus | Küsimus | Tunnused |
+|---|---|---|
+| Kovariatsioon | Kas grupi liikmed on tugevamalt seotud kui juhuslikud kandidaadid? | `cov_mean`, `abs_corr_mean` |
+| Korrelatsiooni märk | Kas asendatavus käib positiivse või negatiivse korrelatsiooniga? | `corr_mean`, `neg_corr_share` |
+| Dispersioon | Kas grupi liikmed on sarnase stabiilsusega? | `var_spread`, `var_mean` |
+| LP maksimum | Kas grupi liikmetel on sarnased maksimaalsed väärtused? | `lpmax_spread`, `lpmax_mean` |
+| Seosegraaf | Kas grupi liikmed on seotud kaudselt, teiste kandidaatide kaudu? | `graph_distance`, `adjacent_share`, `relation_share` |
+| Kontrollvalim | Kas omadused eristavad tegelikke gruppe sama suurusega juhuslikest gruppidest samal laual? | N1, N2 |
+
+Lisaks asukoht: `mu_mean`. **Kandidaatsignaal:** tunnus, mille korral p < 0,05/24 nii N1 kui ka N2 all ja samas suunas. Kandidaatsignaalid on hüpoteesid uuele eelregistreeritud sammule värsketel laudadel; signaali puudumine → neid gruppe odavad baasmudeli tunnused ei kirjelda.
+
+### Metoodika
+
+- **Andmed:** sammu 47 44 lauda ja grupid (380 mitmeliikmelist, 186 üksikgruppi). Igal laual ehitatakse uuesti sammu 40 eeltöötlus, 128 baasmudeli punkti (Gaussi sihifunktsioonid, seemned 0–127) ja järjestused; salvestatud diagnostika peab kattuma ja iga salvestatud grupi märgend peab vastama oma järjekohale uuesti ehitatud kogumis \(P\). SA-2 LP-sid ei lahendata.
+- **Ankru andmed \(P\)-s:** keskmine \(\mu_a\), dispersioon \(C_{aa}\) 128 punkti üle, baasmudeli LP maksimum \(\max x_a\) (üks HiGHS IPM LP ankru kohta).
+- **Paaride andmed:** kovariatsioon \(C_{ab}\) ja korrelatsioon \(R_{ab}\) 128 punkti üle; kaugus kandidaatide graafis (kõik avatud kandidaadid, kaks kandidaati on naabrid, kui nad on koos ühes baasmudeli grupivõrrandis: sama lahter või sama number samas reas, veerus või kastis); täpne afiinne seos (\(x_a - x_b\) või \(x_a + x_b\) on baasvõrranditel konstantne, sammu 40c klassid).
+- **Grupi tunnused** (grupi sees olevate paaride või liikmete üle): `cov_mean`, `corr_mean`, `abs_corr_mean`, `neg_corr_share`; `var_spread` = \(\log_{10}(C_{aa} + 10^{-12})\) standardhälve; `lpmax_spread`; `graph_distance` (keskmine kaugus), `adjacent_share`, `relation_share`; `var_mean`, `lpmax_mean`, `mu_mean`.
+- **Kontrollvalimid** (iga tegeliku grupi kohta sama laud, sama suurus, 1000 juhuslikku hulka, seeme `default_rng([48, rida])`): N1 – juhuslikud alamhulgad \(P\)-st; N2 – juhuslikud alamhulgad grupi väikseima ja suurima järjekoha vahelt. Sammu 47 otsing võtab grupid pöördjärjekorra eesliidetest, seega on grupi liikmed lowvar_mid järjestuses ehk dispersioonis lähestikku; N2 eemaldab selle artefakti. Grupid, mille järjekohtade aknas teisi alamhulki pole, jäetakse N2-st välja ja loendatakse.
+- **Statistik:** iga grupi ja tunnuse kohta tegeliku väärtuse keskmise järgu protsentiil nullvalimi seas; laua kohta protsentiilide keskmine; 44 laua üle kahepoolne Wilcoxoni märgistatud astakute test (laua keskmine − 0,5). 12 tunnust × 2 nullvalimit = 24 testi. Kirjeldavalt ka gruppide protsentiilide mediaan, osa alla 0,05 ja üle 0,95, paaride graafikauguste jaotus tegelikes gruppides ja N1-s ning üksikgruppide (sammu 46 asendamatud ankrud) \(C_{aa}\), LP maksimumi ja \(\mu_a\) protsentiil 64 ankru seas.
+- **Jooks:** 5 töötajat, kerge töö (umbes 5 s laua kohta).
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814 sammu 47 suitsutesti 4 grupiga (suurused 5, 12, 10, 6), 5,3 s. Ilmnes kaks asja. (1) `var_spread` protsentiil oli N1 all 0,015, aga N2 all 0,68: sarnane dispersioon tuleb otsingujärjekorrast, mitte grupist; seepärast nõutakse signaalilt mõlemat nullvalimit. (2) Kõigi 64 ankru baasmudeli LP maksimum oli 1 (vahemik 1,0–1,0), nii et LP maksimumi tunnused ei erista seal midagi. Tunnused jäävad registreeritult sisse; kui see kordub, on vastus küsimusele „LP maksimum“ negatiivne baasmudeli tasemel.
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole. Uuriv analüüs: ükski tulemus ei ole kinnitav ja kandidaatsignaalid tuleb kontrollida värsketel laudadel.
+
+### Otsused
+
+Veel pole.
+
+### Lahtised küsimused
+
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+
+### Reprodutseeritavus
+
+Kood: commit f47c67db1eefa30e453c32de0201ce261adb45d7. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Baaspunktide seemned nagu sammus 40 (0–127, viigiseeme 1000); kontrollvalimi seeme `default_rng([48, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_structure_9x9.py
+python experiments/lp_group_structure_9x9.py --smoke --zip <path>\data.zip
+```
