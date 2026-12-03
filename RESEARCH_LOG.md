@@ -5637,3 +5637,65 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_structure_9x9.py
 python experiments/lp_group_structure_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Samm 48 · Tulemused: nõrgad, aga järjekindlad signaalid – suurem absoluutne korrelatsioon ja lühem graafikaugus
+
+Eelregistreering: sama päeva sissekanne „Samm 48 · Eelregistreering“, kood commit'is f47c67d.
+
+### Hüpotees
+
+Uuriv analüüs; kandidaatsignaal on tunnus, mille korral p < 0,05/24 nii N1 kui ka N2 all ja samas suunas.
+
+### Metoodika
+
+Nagu eelregistreeringus, kõrvalekaldeid ei olnud. 44 lauda, 5 töötajat, kokku 313 s (laua mediaan 7,1 s).
+
+### Tulemused
+
+[Tulemused](results/step48/lp_group_structure_9x9.json)
+
+- **Valim:** 44/44 lauda, 0 viga; 380 mitmeliikmelist gruppi (N2-s 306, 74 grupil polnud järjekohtade aknas teisi alamhulki), 186 üksikgruppi.
+- **Kandidaatsignaalid:** `abs_corr_mean` ja `graph_distance`.
+
+  | Tunnus | Nullvalim | Laua keskmise mediaan | Laudu > 0,5 | p | Gruppe < 0,05 / > 0,95 |
+  |---|---|---:|---:|---:|---|
+  | `abs_corr_mean` | N1 | 0,618 | 38 | \(3{,}6 \cdot 10^{-9}\) | 3,9 % / 19,2 % |
+  | `abs_corr_mean` | N2 | 0,576 | 33 | \(4{,}3 \cdot 10^{-5}\) | 5,2 % / 7,8 % |
+  | `graph_distance` | N1 | 0,411 | 10 | \(6{,}8 \cdot 10^{-6}\) | 6,8 % / 2,6 % |
+  | `graph_distance` | N2 | 0,422 | 8 | \(5{,}9 \cdot 10^{-6}\) | 8,2 % / 1,6 % |
+
+  Tegelike gruppide `abs_corr_mean` mediaan on 0,13 ja `graph_distance` mediaan 2,82. Paaride graafikauguste jaotus (1/2/3/4/5): tegelikes gruppides 6,3 %/26,5 %/48,1 %/19,1 %/0,1 %, N1-s 5,7 %/24,2 %/49,2 %/20,7 %/0,2 %.
+- **Ainult ühe nullvalimi all:** `relation_share` N1 p = \(1{,}8 \cdot 10^{-7}\), N2 p = 0,0033; `corr_mean` N2 p = 0,00094, N1 p = 0,021; `cov_mean` N2 p = 0,0012, N1 p = 0,026. Märk: `neg_corr_share` p = 0,49 (N1) ja 0,37 (N2).
+- **Vastupidise suunaga N1 ja N2 all (järjekorra artefakt):** `var_spread` laua keskmise mediaan N1 all 0,055, N2 all 0,79; `var_mean` 0,61 ja 0,30; `mu_mean` 0,55 (p = 0,0016) ja 0,47 (p = 0,0091).
+- **LP maksimum:** kõigi 44 laua kõigi 64 ankru baasmudeli LP maksimum on 1 (väikseim \(1 - 9 \cdot 10^{-16}\)); `lpmax_spread` ja `lpmax_mean` protsentiil 0,5, N2 p = 0,021 tuleneb ümardusmürast.
+- **Üksikgrupid:** asendamatute ankrute protsentiil 64 ankru seas: \(C_{aa}\) mediaan 0,43, \(\mu_a\) 0,51, LP maksimum 0,5.
+- **Täpsed seosed:** \(P\) sees on laua kohta mediaanis 4 täpse afiinse seosega paari.
+
+### Interpretatsioon
+
+- **Grupi liikmed on veidi tugevamini seotud ja graafis veidi lähemal kui juhuslikud ankrud.** Mõlemad signaalid püsivad ka järjekorraga sobitatud nullvalimi N2 all. Mõju on aga väike: tegelike gruppide absoluutse korrelatsiooni mediaan on 0,13 ja graafikauguste jaotus erineb juhuslikust mõne protsendipunkti võrra. Nendest tunnustest üksi gruppe ära ei tunne.
+- **Korrelatsiooni märk ei eristu.** Asendatavus ei käi süstemaatiliselt positiivse ega negatiivse korrelatsiooniga; signaal on absoluutväärtuses.
+- **Dispersioon ja keskmine on otsingu artefaktid.** N1 all näivad grupid sarnase stabiilsusega, N2 all on nad akna sees hoopis hajusamad. See kinnitab, et N2 oli vajalik.
+- **LP maksimum on baasmudelis informatiivne pole:** lowvar_mid kogumi iga ankur saab baasmudelis väärtuse 1. Sisukas maksimum oleks alles SA-2 mudelis.
+- **Ulatus:** uuriv analüüs 44 laual, kus grupid leiti ühe otsingujärjekorraga. Kandidaatsignaalid on hüpoteesid, mitte tulemused.
+
+### Otsused
+
+- Eelregistreeringu järgi: `abs_corr_mean` ja `graph_distance` on hüpoteesid uuele sammule värsketel laudadel. Mõju suurus on väike, seega eraldi valikumeetodiks need tõenäoliselt ei sobi.
+- LP maksimum baasmudelis jäetakse kõrvale.
+
+### Lahtised küsimused
+
+- **Kasutaja ettepanek:** Mahalanobise kaugus. Paarikaupa korrelatsioon ei arvesta, et kaks ankrut võivad olla seotud kolmandate kaudu; täppismaatriksi (kovariatsiooni pöördmaatriksi) põhine osakorrelatsioon või Mahalanobise kaugus mõõdaks otsest seost. Probleem: baaspunktid asuvad afiinses alamruumis \(A x = 1\) ja punkte on 128, seega on kovariatsioon singulaarne; vaja on pseudopöördmaatriksit alamruumis või kahandamist (nt Ledoit–Wolf).
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+- Kas SA-2 mudeli (mitte baasmudeli) duaalsed või primaalsed andmed eristavad gruppe paremini?
+
+### Reprodutseeritavus
+
+Kood: commit f47c67db1eefa30e453c32de0201ce261adb45d7 (eelregistreering), tulemused c3cd2a3d4dc127d8e49fcf0147c8cbab9de4c2b3. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, kontrollvalim `default_rng([48, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_structure_9x9.py
+```

@@ -5639,3 +5639,65 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_structure_9x9.py
 python experiments/lp_group_structure_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Step 48 · Results: weak but consistent signals – higher absolute correlation and shorter graph distance
+
+Pre-registration: the same day's entry "Step 48 · Pre-registration", code in commit f47c67d.
+
+### Hypothesis
+
+Exploratory analysis; a candidate signal is a feature with p < 0.05/24 under both N1 and N2 and in the same direction.
+
+### Method
+
+As pre-registered, no deviations. 44 boards, 5 workers, 313 s in total (board median 7.1 s).
+
+### Results
+
+[Results](results/step48/lp_group_structure_9x9.json)
+
+- **Sample:** 44/44 boards, 0 errors; 380 multi-member groups (306 in N2, 74 groups had no other subsets in their rank window), 186 single groups.
+- **Candidate signals:** `abs_corr_mean` and `graph_distance`.
+
+  | Feature | Null sample | Median of board means | Boards > 0.5 | p | Groups < 0.05 / > 0.95 |
+  |---|---|---:|---:|---:|---|
+  | `abs_corr_mean` | N1 | 0.618 | 38 | \(3.6 \cdot 10^{-9}\) | 3.9 % / 19.2 % |
+  | `abs_corr_mean` | N2 | 0.576 | 33 | \(4.3 \cdot 10^{-5}\) | 5.2 % / 7.8 % |
+  | `graph_distance` | N1 | 0.411 | 10 | \(6.8 \cdot 10^{-6}\) | 6.8 % / 2.6 % |
+  | `graph_distance` | N2 | 0.422 | 8 | \(5.9 \cdot 10^{-6}\) | 8.2 % / 1.6 % |
+
+  The median `abs_corr_mean` of the real groups is 0.13 and the median `graph_distance` 2.82. Distribution of pairwise graph distances (1/2/3/4/5): in real groups 6.3 %/26.5 %/48.1 %/19.1 %/0.1 %, in N1 5.7 %/24.2 %/49.2 %/20.7 %/0.2 %.
+- **Under one null sample only:** `relation_share` N1 p = \(1.8 \cdot 10^{-7}\), N2 p = 0.0033; `corr_mean` N2 p = 0.00094, N1 p = 0.021; `cov_mean` N2 p = 0.0012, N1 p = 0.026. Sign: `neg_corr_share` p = 0.49 (N1) and 0.37 (N2).
+- **Opposite directions under N1 and N2 (order artefact):** `var_spread` median of board means 0.055 under N1, 0.79 under N2; `var_mean` 0.61 and 0.30; `mu_mean` 0.55 (p = 0.0016) and 0.47 (p = 0.0091).
+- **LP maximum:** the base-model LP maximum of all 64 anchors on all 44 boards is 1 (smallest \(1 - 9 \cdot 10^{-16}\)); the `lpmax_spread` and `lpmax_mean` percentile is 0.5, the N2 p = 0.021 comes from rounding noise.
+- **Single groups:** percentile of the essential anchors among the 64 anchors: \(C_{aa}\) median 0.43, \(\mu_a\) 0.51, LP maximum 0.5.
+- **Exact relations:** within \(P\) there is a median of 4 pairs with an exact affine relation per board.
+
+### Interpretation
+
+- **The members of a group are slightly more strongly related and slightly closer in the graph than random anchors.** Both signals also hold under the order-matched null sample N2. The effect is small, however: the median absolute correlation of the real groups is 0.13 and the distribution of graph distances differs from random by a few percentage points. These features alone do not recognize the groups.
+- **The sign of the correlation does not differ.** Replaceability does not go systematically with positive or negative correlation; the signal is in the absolute value.
+- **Variance and mean are search artefacts.** Under N1 the groups look like they have similar stability, under N2 they are actually more spread within the window. This confirms that N2 was needed.
+- **The LP maximum is not informative in the base model:** every anchor of the lowvar_mid pool reaches the value 1 in the base model. A meaningful maximum would only be in the SA-2 model.
+- **Scope:** an exploratory analysis on 44 boards where the groups were found with one search order. The candidate signals are hypotheses, not results.
+
+### Decisions
+
+- By the pre-registration: `abs_corr_mean` and `graph_distance` are hypotheses for a new step on fresh boards. The effect size is small, so they are probably not suitable as a selection method on their own.
+- The base-model LP maximum is set aside.
+
+### Open questions
+
+- **User's proposal:** the Mahalanobis distance. Pairwise correlation does not account for two anchors being related through third ones; a partial correlation or Mahalanobis distance based on the precision matrix (the inverse of the covariance) would measure the direct relation. Problem: the base points lie in the affine subspace \(A x = 1\) and there are 128 points, so the covariance is singular; a pseudo-inverse within the subspace or shrinkage (e.g. Ledoit–Wolf) is needed.
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+- Do the dual or primal data of the SA-2 model (not the base model) distinguish the groups better?
+
+### Reproducibility
+
+Code: commit f47c67db1eefa30e453c32de0201ce261adb45d7 (pre-registration), results c3cd2a3d4dc127d8e49fcf0147c8cbab9de4c2b3. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, control sample `default_rng([48, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_structure_9x9.py
+```
