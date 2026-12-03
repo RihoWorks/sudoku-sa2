@@ -1,0 +1,176 @@
+{
+ "boards": 1,
+ "done": 1,
+ "errors": [],
+ "lb_median": 4.0,
+ "lb_minus_l_median": 4.0,
+ "gap_median": 7.0,
+ "lb_equals_u": [],
+ "group_size_counts": {
+  "5": 1,
+  "6": 1,
+  "10": 1,
+  "12": 1
+ },
+ "multi_groups_sharing": {
+  "cell": 0,
+  "row": 0,
+  "column": 0,
+  "box": 0
+ },
+ "multi_groups": 4,
+ "contradictions": 0,
+ "lp_count_median": 141.0,
+ "unclear_checks": 0,
+ "lp_errors": 0,
+ "verdict": {
+  "H1": false,
+  "H2": true,
+  "H3": true
+ },
+ "results": [
+  {
+   "source": "smoke_step34",
+   "line": 1814,
+   "groups": [
+    {
+     "ranks": [
+      57,
+      56,
+      50,
+      46,
+      43
+     ],
+     "wrong_mass": 39.560042653218325,
+     "source": "search",
+     "labels": [
+      "r8c7=1",
+      "r7c7=2",
+      "r3c7=2",
+      "r6c4=5",
+      "r8c1=2"
+     ],
+     "same": {
+      "cell": false,
+      "row": false,
+      "column": false,
+      "box": false
+     },
+     "meets_b": true
+    },
+    {
+     "ranks": [
+      47,
+      42,
+      41,
+      40,
+      39,
+      38,
+      36,
+      35,
+      34,
+      33,
+      30,
+      29
+     ],
+     "wrong_mass": 38.249130060616345,
+     "source": "search",
+     "labels": [
+      "r5c1=3",
+      "r9c1=4",
+      "r4c6=1",
+      "r5c1=1",
+      "r9c9=1",
+      "r9c2=4",
+      "r6c1=4",
+      "r9c1=1",
+      "r3c7=1",
+      "r8c7=4",
+      "r5c4=5",
+      "r5c4=4"
+     ],
+     "same": {
+      "cell": false,
+      "row": false,
+      "column": false,
+      "box": false
+     },
+     "meets_b": true
+    },
+    {
+     "ranks": [
+      45,
+      32,
+      26,
+      23,
+      22,
+      21,
+      18,
+      17,
+      16,
+      15
+     ],
+     "wrong_mass": 38.53632615593842,
+     "source": "search",
+     "labels": [
+      "r8c6=4",
+      "r4c6=6",
+      "r3c1=1",
+      "r7c4=1",
+      "r7c7=9",
+      "r6c7=4",
+      "r3c4=1",
+      "r8c6=8",
+      "r9c4=1",
+      "r8c3=2"
+     ],
+     "same": {
+      "cell": false,
+      "row": false,
+      "column": false,
+      "box": false
+     },
+     "meets_b": true
+    },
+    {
+     "ranks": [
+      19,
+      12,
+      11,
+      8,
+      7,
+      6
+     ],
+     "wrong_mass": 37.180864575072384,
+     "source": "search",
+     "labels": [
+      "r5c8=3",
+      "r8c1=4",
+      "r7c4=4",
+      "r9c1=2",
+      "r2c6=6",
+      "r4c6=4"
+     ],
+     "same": {
+      "cell": false,
+      "row": false,
+      "column": false,
+      "box": false
+     },
+     "meets_b": true
+    }
+   ],
+   "lb": 4,
+   "upper": 11,
+   "lower": 0,
+   "contradictions": 0,
+   "lps": {
+    "count": 141,
+    "seconds": 603.02255170024,
+    "unclear": 0,
+    "errors": 0
+   },
+   "seconds": 605.4320806000032
+  }
+ ]
+}
