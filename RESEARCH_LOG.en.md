@@ -5967,3 +5967,42 @@ Code and smoke test: commit ec2e092d3bbec0fbe51dd2fa0a0bbfd200734244. Python 3.1
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_orders_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Final claims before opening the hold-out sample
+
+The project is being ended (see "Step 49 · Search-order smoke test and ending the anchor-minimum direction"). Before that, one confirmatory run is done on the locked hold-out sample (`data/holdout_forum_hardest_1905.json`, locked on 2026-12-01 in commit 76116d2). The claims are in the file [`docs/FINAL_CLAIMS.md`](docs/FINAL_CLAIMS.md).
+
+### Hypothesis
+
+The final pipeline (README section 4, ordering lowvar_mid) gives the following results on the open hold-out boards:
+
+- **V1:** an exact, verifier-accepted certificate for every open board, 0 failures;
+- **V2:** at least 90 % of the open boards get a certificate with at most 96 anchors;
+- **V3:** at least 35 % get a certificate with 64 anchors;
+- **V4:** the median board time is at most 120 s.
+
+If there are fewer than 20 open boards, V2–V4 are not counted as confirmed or refuted.
+
+### Method
+
+The claims and thresholds were chosen from the development samples (steps 40, 40b, 40d) before the content of the hold-out file was ever looked at; only the SHA-256 of the file was looked at (it matches the locked value). The pipeline and the thresholds do not change after the opening. The run script is committed separately before the run and its SHA-256 is added to the file `docs/preregistration_hashes.txt`.
+
+### Results
+
+None yet; the run has not been done.
+
+### Interpretation
+
+None yet.
+
+### Decisions
+
+The claims were agreed with the user ("Sobivad, commit'i"). Next step: the hold-out run script, its commit and then the run.
+
+### Open questions
+
+- The difficulty of the hold-out boards is unknown: they come from the collection `puzzles4`, from which the `puzzles5` (11+) boards are excluded, so a large share of the boards may be solved by preprocessing already.
+
+### Reproducibility
+
+Claims: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be; SHA-256 in the file `docs/preregistration_hashes.txt`.

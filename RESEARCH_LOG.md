@@ -5965,3 +5965,42 @@ Kood ja suitsutest: commit ec2e092d3bbec0fbe51dd2fa0a0bbfd200734244. Python 3.12
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_orders_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Lõppväited enne hold-out valimi avamist
+
+Projekt lõpetatakse (vt „Samm 49 · Otsingujärjekorra suitsutest ja ankrute miinimumi suuna lõpetamine“). Enne seda tehakse lukustatud hold-out valimil (`data/holdout_forum_hardest_1905.json`, lukustatud 2026-12-01 commit'is 76116d2) üks kinnitav jooks. Väited on kirjas failis [`docs/FINAL_CLAIMS.md`](docs/FINAL_CLAIMS.md).
+
+### Hüpotees
+
+Lõplik torujuhe (README jaotis 4, järjestus lowvar_mid) annab lahtistel hold-out laudadel järgmised tulemused:
+
+- **V1:** täpne, kontrollija aktsepteeritud tõend igale lahtisele lauale, 0 ebaõnnestumist;
+- **V2:** vähemalt 90 % lahtistest laudadest saab tõendi kuni 96 ankruga;
+- **V3:** vähemalt 35 % saab tõendi 64 ankruga;
+- **V4:** laua aja mediaan on kuni 120 s.
+
+Kui lahtiseid laudu on alla 20, ei loeta V2–V4 kinnitatuks ega ümberlükatuks.
+
+### Metoodika
+
+Väited ja lävendid on valitud arendusvalimite põhjal (sammud 40, 40b, 40d), enne kui hold-out faili sisu on kordagi vaadatud; vaadatud on ainult faili SHA-256 (klapib lukustatud väärtusega). Torujuhe ja lävendid pärast avamist ei muutu. Jooksu skript commit'itakse enne jooksu eraldi ja selle SHA-256 lisatakse faili `docs/preregistration_hashes.txt`.
+
+### Tulemused
+
+Veel pole; jooksu pole tehtud.
+
+### Interpretatsioon
+
+Veel pole.
+
+### Otsused
+
+Väited on kasutajaga kokku lepitud („Sobivad, commit'i“). Järgmine samm: hold-out jooksu skript, selle commit ja seejärel jooks.
+
+### Lahtised küsimused
+
+- Hold-out laudade raskus on teadmata: need on kogust `puzzles4`, millest `puzzles5` (11+) lauad on välja jäetud, seega võib suur osa laudu laheneda juba eeltöötlusega.
+
+### Reprodutseeritavus
+
+Väited: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be; SHA-256 failis `docs/preregistration_hashes.txt`.
