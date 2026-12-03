@@ -1,0 +1,59 @@
+1/44 step40 line 3890 A 14 U 8 L 0 K40 23 469s
+2/44 step40 line 9499 RuntimeError: Stored diagnostics not reproduced 3s
+3/44 step40 line 11581 RuntimeError: Stored diagnostics not reproduced 5s
+4/44 step40 line 16426 RuntimeError: Stored diagnostics not reproduced 2s
+5/44 step40 line 18175 RuntimeError: Stored diagnostics not reproduced 4s
+6/44 step40 line 18523 RuntimeError: Stored diagnostics not reproduced 2s
+7/44 step40 line 20541 RuntimeError: Stored diagnostics not reproduced 5s
+8/44 step40 line 21317 RuntimeError: Stored diagnostics not reproduced 2s
+9/44 step40 line 22849 RuntimeError: Stored diagnostics not reproduced 3s
+10/44 step40 line 26719 RuntimeError: Stored diagnostics not reproduced 3s
+11/44 step40 line 28907 RuntimeError: Stored diagnostics not reproduced 4s
+12/44 step40 line 30212 RuntimeError: Stored diagnostics not reproduced 2s
+13/44 step40 line 34593 RuntimeError: Stored diagnostics not reproduced 3s
+14/44 step40 line 39660 RuntimeError: Stored diagnostics not reproduced 4s
+15/44 step40 line 40633 RuntimeError: Stored diagnostics not reproduced 3s
+16/44 step40 line 42055 RuntimeError: Stored diagnostics not reproduced 4s
+17/44 step40 line 7454 A 22 U 11 L 0 K40 16 563s
+18/44 step40 line 8422 A 55 U 44 L 0 K40 44 641s
+19/44 step40 line 3220 A 54 U 46 L 0 K40 48 832s
+20/44 step40 line 8520 A 37 U 17 L 0 K40 23 913s
+21/44 step40b line 1216 A 49 U 25 L 11 K40 25 589s
+22/44 step40b line 2169 A 48 U 43 L 1 K40 50 740s
+23/44 step40b line 1710 A 54 U 47 L 3 K40 50 966s
+24/44 step40b line 6482 A 45 U 40 L 5 K40 52 756s
+25/44 step40b line 3908 A 50 U 39 L 6 K40 50 1023s
+26/44 step40b line 8127 A 28 U 14 L 0 K40 14 515s
+27/44 step40b line 8208 A 50 U 40 L 0 K40 49 716s
+28/44 step40b line 9838 A 21 U 17 L 0 K40 21 514s
+29/44 step40b line 10182 A 41 U 26 L 0 K40 31 634s
+30/44 step40b line 1203 A 43 U 34 L 8 K40 37 2296s
+31/44 step40b line 14790 A 31 U 21 L 0 K40 34 601s
+32/44 step40b line 17497 A 17 U 9 L 0 K40 15 493s
+33/44 step40b line 10998 A 45 U 38 L 0 K40 46 1020s
+34/44 step40b line 14171 A 50 U 43 L 6 K40 47 925s
+35/44 step40b line 18500 A 48 U 41 L 0 K40 53 607s
+36/44 step40b line 20932 A 27 U 20 L 0 K40 42 576s
+37/44 step40b line 18607 A 51 U 39 L 0 K40 44 681s
+38/44 step40b line 25011 A 19 U 10 L 0 K40 23 432s
+39/44 step40b line 36300 A 28 U 14 L 0 K40 43 553s
+40/44 step40b line 28545 A 64 U 50 L 10 K40 50 1077s
+41/44 step40b line 23645 A 61 U 56 L 7 K40 56 2096s
+42/44 step40b line 21807 A 64 U 53 L 31 K40 53 2838s
+43/44 step40b line 47461 A 64 U 50 L 25 K40 50 1751s
+44/44 step40b line 39918 A 62 U 52 L 2 K40 52 2195s
+1/15 step40 line 11581 A 31 U 15 L 0 K40 16 513s
+2/15 step40 line 16426 A 35 U 20 L 0 K40 29 529s
+3/15 step40 line 18175 A 32 U 24 L 1 K40 37 654s
+4/15 step40 line 20541 A 14 U 9 L 0 K40 13 285s
+5/15 step40 line 18523 A 62 U 55 L 0 K40 58 908s
+6/15 step40 line 9499 A 61 U 55 L 12 K40 55 1034s
+7/15 step40 line 21317 A 58 U 53 L 2 K40 53 696s
+8/15 step40 line 22849 A 36 U 30 L 0 K40 31 626s
+9/15 step40 line 28907 A 44 U 27 L 0 K40 36 669s
+10/15 step40 line 34593 A 44 U 25 L 3 K40 50 907s
+11/15 step40 line 39660 A 57 U 45 L 1 K40 54 882s
+12/15 step40 line 40633 A 49 U 44 L 3 K40 54 688s
+13/15 step40 line 26719 A 64 U 54 L 35 K40 54 1829s
+14/15 step40 line 42055 A 45 U 21 L 0 K40 20 498s
+15/15 step40 line 30212 A 64 U 45 L 14 K40 45 1923s
