@@ -5754,7 +5754,7 @@ python experiments/lp_group_joint_9x9.py
 python experiments/lp_group_joint_9x9.py --smoke --zip <path>\data.zip
 ```
 
-## 2026-12-03 · Samm 48b · Tulemused: osakorrelatsioon annab veidi tugevama signaali, stabiilne kombinatsioon on kui see esineb, täpne
+## 2026-12-03 · Samm 48b · Tulemused: osakorrelatsioon annab veidi tugevama signaali, stabiilne kombinatsioon on, kui see esineb, täpne
 
 Eelregistreering: sama päeva sissekanne „Samm 48b · Eelregistreering“, kood commit'is f1257c1.
 
