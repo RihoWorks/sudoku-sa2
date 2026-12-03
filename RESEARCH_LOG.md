@@ -5856,3 +5856,60 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_exact_9x9.py
 python experiments/lp_group_exact_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Samm 48c · Tulemused: täpsed kombinatsioonid on peaaegu alati täpsed paariseosed ja nende rohkus tuleb suuresti järjestusest
+
+Eelregistreering: sama päeva sissekanne „Samm 48c · Eelregistreering“, kood commit'is e91474e.
+
+### Hüpotees
+
+Uuriv analüüs: kas gruppide täpselt konstantsed kombinatsioonid on lokaalsed (täisvõrrand või täpne paariseos) või tuletatud?
+
+### Metoodika
+
+Nagu eelregistreeringus, kõrvalekaldeid ei olnud. 44 lauda, 5 töötajat, kokku 44 s (laua mediaan 4,5 s).
+
+### Tulemused
+
+[Tulemused](results/step48/lp_group_exact_9x9.json)
+
+- **Valim:** 44/44 lauda, 0 viga, 380 mitmeliikmelist gruppi; neist 53-l `exact_dim` > 0 (`exact_dim` 1: 35, 2: 13, 3: 3, 4: 1, 5: 1). Kontroll `local_dim` ≤ `exact_dim` ei andnud ühtegi rikkumist.
+- **Klassid:** „seletatud“ 52, „osaliselt“ 1, „tuletatud“ 0. 40 grupis on ainult täpsed paariseosed (mediaan 1 paar grupi kohta), 13 grupis ka täisvõrrand.
+- **Täisvõrrandid:** 23, neist 22 kahe kandidaadiga ühiku-numbri võrrandit (need on ühtlasi summaseosed \(x_a + x_b = 1\)) ja 1 kolme kandidaadiga lahtrivõrrand. Ükski grupp ei ole täpselt üks täisvõrrand.
+- **Võrdlus nullvalimitega:**
+
+  | Osa | Tegelik | N1 | p (N1) | Tegelik (N2 grupid) | N2 | p (N2) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `exact_dim` > 0 | 13,9 % | 4,3 % | \(4{,}8 \cdot 10^{-7}\) | 16,0 % | 13,2 % | 0,012 |
+  | täpne paariseos | 13,9 % | 3,8 % | \(1{,}8 \cdot 10^{-7}\) | 16,0 % | 13,0 % | 0,0099 |
+  | täisvõrrand | 3,4 % | 2,4 % | 0,36 | 4,2 % | 8,1 % | 0,00097 |
+
+  Laudu, kus tegelik osa on suurem / väiksem: `exact_dim` N1 34/9, N2 26/15; paariseos N1 34/7, N2 26/14; täisvõrrand N1 11/31, N2 8/30.
+
+### Interpretatsioon
+
+- **Täpsed kombinatsioonid on lokaalsed:** peaaegu kõik on seletatud täpsete paariseostega \(x_a \pm x_b\) = konst; mitme võrrandi kaudu tuletatud kombinatsioone ei leitud. Täisvõrrandid on haruldased ja peaaegu kõik on ise paariseosed.
+- **Rohkus tuleb suuresti järjestusest.** Täpse seosega paaril on sama dispersioon (\(C_{aa} = C_{bb}\), samm 40c), seega asetab lowvar_mid nad kõrvuti ja sammu 47 pöördjärjekorras otsing haarab nad samasse eesliitesse. Järjekorraga sobitatud N2 all jääb paariseoste ülekaal väikeseks (16,0 % vs 13,0 %, p = 0,0099) ja täisvõrrandeid on gruppides hoopis vähem kui juhuslikes hulkades akna sees.
+- **Seega ei ole täpsed kombinatsioonid tõenäoliselt asendatavuse peamine põhjus.** Need seletavad 14 % gruppidest ja sellestki suur osa on otsingu kõrvalmõju. Ülejäänud 86 % gruppidest ei sisalda baasmudeli tasemel täpset seost; nende asendatavus tuleb SA-2 mudeli enda struktuurist.
+- **Ulatus:** uuriv analüüs, 44 lauda, grupid ühest otsingujärjekorrast.
+
+### Otsused
+
+- Sammu 48b hüpotees „täpsed kombinatsioonid grupis“ jäetakse värskete laudade kontrolliks kõrvale, sest see on suures osas järjestuse artefakt. Osakorrelatsioon (samm 48b) ja graafikaugus (samm 48) jäävad hüpoteesideks.
+- Sammude 48–48c kokkuvõte: odavad baasmudeli tunnused eristavad asendajagruppe juhuslikest järjekindlalt, aga nõrgalt. Grupivalikumeetod vajab tõenäoliselt SA-2 mudeli enda informatsiooni.
+
+### Lahtised küsimused
+
+- Kas SA-2 mudeli informatsioon (nt duaalmuutujad ankrute ridadel kogumi \(P\) uniqueness-LP-s) eristab gruppe tugevamalt kui baasmudeli tunnused?
+- Kas grupid on stabiilsed, kui otsing teha teises järjekorras (samm 47 kasutas ühte)? See on ka lõikuvate gruppide eeldus.
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+
+### Reprodutseeritavus
+
+Kood: commit e91474e50cd2a26824a49b56b3475401e547684c (eelregistreering), tulemused db974f3f1d2ecfb7cc4d349b599083c7bc12d468. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, kontrollvalim `default_rng([4803, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_exact_9x9.py
+```

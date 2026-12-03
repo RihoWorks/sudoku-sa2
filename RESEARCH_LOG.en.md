@@ -5858,3 +5858,60 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_exact_9x9.py
 python experiments/lp_group_exact_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Step 48c · Results: the exact combinations are almost always exact pair relations and their frequency comes largely from the ordering
+
+Pre-registration: the same day's entry "Step 48c · Pre-registration", code in commit e91474e.
+
+### Hypothesis
+
+Exploratory analysis: are the exactly constant combinations of the groups local (a full equation or an exact pair relation) or derived?
+
+### Method
+
+As pre-registered, no deviations. 44 boards, 5 workers, 44 s in total (board median 4.5 s).
+
+### Results
+
+[Results](results/step48/lp_group_exact_9x9.json)
+
+- **Sample:** 44/44 boards, 0 errors, 380 multi-member groups; 53 of them with `exact_dim` > 0 (`exact_dim` 1: 35, 2: 13, 3: 3, 4: 1, 5: 1). The check `local_dim` ≤ `exact_dim` gave no violations.
+- **Classes:** "explained" 52, "partly" 1, "derived" 0. 40 groups contain only exact pair relations (median 1 pair per group), 13 groups also a full equation.
+- **Full equations:** 23, of which 22 unit-digit equations with two candidates (these are also sum relations \(x_a + x_b = 1\)) and 1 cell equation with three candidates. No group is exactly one full equation.
+- **Comparison with the null samples:**
+
+  | Share | Real | N1 | p (N1) | Real (N2 groups) | N2 | p (N2) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `exact_dim` > 0 | 13.9 % | 4.3 % | \(4.8 \cdot 10^{-7}\) | 16.0 % | 13.2 % | 0.012 |
+  | exact pair relation | 13.9 % | 3.8 % | \(1.8 \cdot 10^{-7}\) | 16.0 % | 13.0 % | 0.0099 |
+  | full equation | 3.4 % | 2.4 % | 0.36 | 4.2 % | 8.1 % | 0.00097 |
+
+  Boards where the real share is higher / lower: `exact_dim` N1 34/9, N2 26/15; pair relation N1 34/7, N2 26/14; full equation N1 11/31, N2 8/30.
+
+### Interpretation
+
+- **The exact combinations are local:** almost all are explained by exact pair relations \(x_a \pm x_b\) = const; no combinations derived through several equations were found. Full equations are rare and almost all of them are pair relations themselves.
+- **The frequency comes largely from the ordering.** A pair with an exact relation has the same variance (\(C_{aa} = C_{bb}\), step 40c), so lowvar_mid places them next to each other and the reverse-order search of step 47 takes them into the same prefix. Under the order-matched N2 the excess of pair relations stays small (16.0 % vs 13.0 %, p = 0.0099), and full equations are even rarer in the groups than in random sets within the window.
+- **So the exact combinations are probably not the main reason for the replaceability.** They explain 14 % of the groups, and a large part of even that is a side effect of the search. The remaining 86 % of the groups contain no exact relation at the base-model level; their replaceability comes from the structure of the SA-2 model itself.
+- **Scope:** exploratory analysis, 44 boards, groups from one search order.
+
+### Decisions
+
+- The step 48b hypothesis "exact combinations in a group" is set aside from the fresh-board check, because it is largely an ordering artefact. The partial correlation (step 48b) and the graph distance (step 48) remain hypotheses.
+- Summary of steps 48–48c: cheap base-model features distinguish replacement groups from random ones consistently but weakly. A group selection method probably needs the SA-2 model's own information.
+
+### Open questions
+
+- Does the information of the SA-2 model (e.g. the dual variables on the anchor rows in the uniqueness LP of the pool \(P\)) distinguish the groups more strongly than the base-model features?
+- Are the groups stable if the search is done in another order (step 47 used one)? This is also a prerequisite for overlapping groups.
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+
+### Reproducibility
+
+Code: commit e91474e50cd2a26824a49b56b3475401e547684c (pre-registration), results db974f3f1d2ecfb7cc4d349b599083c7bc12d468. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, control sample `default_rng([4803, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_exact_9x9.py
+```
