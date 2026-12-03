@@ -5474,3 +5474,54 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_minimal_9x9.py
 python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/step46/<pakett>_certificate.json
 ```
+
+## 2026-12-03 · Step 47 · Pre-registration: a lower bound from disjoint replacement groups
+
+Written before the run. Continues the open question of step 46 and the user's proposal to study groups of anchors. Code: [`lp_anchor_groups_9x9.py`](experiments/lp_anchor_groups_9x9.py).
+
+### Hypothesis
+
+**Pre-analysis without new LPs.** The covering rules obtained from the failed checks of step 46 give a lower bound of exactly \(L + 1\) on all 44 boards. A small failed set F only says that a sufficient set has some anchor outside F, and almost every anchor is outside F. A strong rule comes from a large failed set \(P \setminus G\) with a small group G: then every sufficient set must contain at least one anchor of G (the user's example: A and B replace each other, neither is essential, but one of them is needed). Disjoint such groups give a lower bound without an integer problem: \(\lvert S\rvert \ge\) the number of groups.
+
+- **H1.** The median of \(LB - L\) is at least 5.
+- **H2.** The median gap \(U - LB\) is at most 13 (half of the step 46 median 26.5).
+- **H3.** On every board every group meets the set B of step 46 (0 contradictions).
+- Descriptive: \(LB\), \(U - LB\), the boards with \(LB = U\) (minimum within the pool \(P\) shown numerically), the group sizes, whether the anchors of a group are in the same cell, row, column or box, the number of LPs and the times, the checks in the unclear band \((10^{-6}, 10^{-4}]\).
+
+Decision rule: H1 and H2 → group removal is the lower-bound method of the anchor minimization and the next step studies the structure of the groups; H1 without H2 → the lower bound needs another idea; H1 does not hold → replacement groups are not the reason for the weak lower bound.
+
+### Method
+
+- **Data:** the 44 boards of step 46; the pool \(P\) (64 lowvar_mid anchors) is built again as in step 46 and the stored diagnostics must match. The set B of step 46 must be within \(P\).
+- **Check:** as in step 46. Monotonicity: if \(S \subseteq T\) and \(S\) suffices, then \(T\) suffices too. A set **fails** only if the wrong mass is \(> 10^{-4}\) (a margin against numerical noise); a wrong mass in \((10^{-6}, 10^{-4}]\) or an LP error means "failure not shown" and is recorded. A group is recorded only on the basis of a shown failure.
+- **Groups:** first the essential anchors of step 46 as single groups (if the wrong mass there was \(\le 10^{-4}\), it is checked again). R is the remaining anchors in reverse lowvar_mid order. Repeatedly: (1) if \(P \setminus R\) does not fail, stop; (2) by binary search the shortest prefix \(\{r_1, \dots, r_k\}\) whose removal fails; (3) shrinking: every member of the prefix except \(r_k\) is left out if the removal still fails without it; (4) group G is recorded, \(R \leftarrow R \setminus G\). \(LB\) = the number of groups.
+- **Numerical and certified lower bound** (the collaborator's clarification): \(LB\) is numerical, because it rests on the result of the LP solver and a conservative threshold. A certified lower bound needs an exact witness for every group: a rational point of the model of \(P \setminus G\) with \(Ax = b\), \(x \ge 0\) and positive wrong mass. This is done afterwards from the stored groups in step 47b. Every removal is made from the whole pool \(P\), not from an already reduced set; necessity with respect to all candidates is not checked.
+- **Run:** 5 workers, no other heavy jobs at the same time.
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34 (the smoke-test board of step 46). 4 groups of size 5, 6, 10 and 12 anchors, \(LB = 4\) (\(L = 0\), \(U = 11\)); no group stayed within one cell, row, column or box; wrong mass of the failures 37–40; 141 LPs, 605 s. A second smoke test tried an exact witness by rationalizing the LP point (denominators up to 100,000): it succeeded for no group, because the vertex that maximizes the wrong mass is complex (about 3,900 distinct nonzero values). This part was removed before the commit and moved to step 47b.
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet. \(LB\) holds only within the pool \(P\), and the failures are numerical (there is no exact proof of insufficiency).
+
+### Decisions
+
+None yet.
+
+### Open questions
+
+- **Planned (47b):** a certified lower bound. For every stored group a point further inside (for example a convex combination of the vertex and random vertices), rationalization and an exact repair of the residual as for the dual in the function `exact_certificate`.
+- **Planned (the collaborator's question):** does the covariance of random optima of the base LP predict groups of replaceable anchors, if the groups do not stay within the same cell, row, column or box?
+
+### Reproducibility
+
+Code: commit 630731d38a6db0926691c0681518ddde54eedca4. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds as in steps 40 and 40b, no new randomness.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_groups_9x9.py
+python experiments/lp_anchor_groups_9x9.py --smoke --zip <path>\data.zip
+```

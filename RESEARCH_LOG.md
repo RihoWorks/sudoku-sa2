@@ -5472,3 +5472,54 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_anchor_minimal_9x9.py
 python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/step46/<pakett>_certificate.json
 ```
+
+## 2026-12-03 · Samm 47 · Eelregistreering: alampiir lõikumatutest asendajagruppidest
+
+Kirjutatud enne jooksu. Jätkab sammu 46 lahtist küsimust ja kasutaja ettepanekut uurida ankrute gruppe. Kood: [`lp_anchor_groups_9x9.py`](experiments/lp_anchor_groups_9x9.py).
+
+### Hüpotees
+
+**Eelanalüüs ilma uute LP-deta.** Sammu 46 ebaõnnestunud kontrollidest saadud katmisreeglid annavad igal 44 laual alampiiri täpselt \(L + 1\). Väike ebaõnnestunud hulk F ütleb ainult, et piisavas hulgas on mõni ankur väljaspool F-i, ja peaaegu iga ankur on väljaspool F-i. Tugeva reegli annab suur ebaõnnestunud hulk \(P \setminus G\) väikese grupiga G: siis peab iga piisav hulk sisaldama vähemalt üht G ankrut (kasutaja näide: A ja B asendavad teineteist, kumbki pole asendamatu, aga üks neist on vajalik). Lõikumatud sellised grupid annavad alampiiri ilma täisarvuülesandeta: \(\lvert S\rvert \ge\) gruppide arv.
+
+- **H1.** \(LB - L\) mediaan on vähemalt 5.
+- **H2.** Lõhe \(U - LB\) mediaan on kuni 13 (pool sammu 46 mediaanist 26,5).
+- **H3.** Igal laual lõikub iga grupp sammu 46 hulgaga B (0 vastuolu).
+- Kirjeldavad: \(LB\), \(U - LB\), lauad, kus \(LB = U\) (miinimum kogumis \(P\) numbriliselt näidatud), gruppide suurused, kas grupi ankrud on samas lahtris, reas, veerus või kastis, LP-de arv ja ajad, kontrollid ebaselges vahemikus \((10^{-6}, 10^{-4}]\).
+
+Otsustusreegel: H1 ja H2 → grupi eemaldamine on ankrute minimeerimise alampiiri meetod ja järgmine samm uurib gruppide struktuuri; H1 ilma H2-ta → alampiir vajab teist ideed; H1 ei kehti → asendajagrupid ei ole nõrga alampiiri põhjus.
+
+### Metoodika
+
+- **Andmed:** sammu 46 44 lauda; kogum \(P\) (64 lowvar_mid ankrut) ehitatakse uuesti nagu sammus 46 ja salvestatud diagnostika peab kattuma. Sammu 46 hulk B peab olema \(P\) sees.
+- **Kontroll:** nagu sammus 46. Monotoonsus: kui \(S \subseteq T\) ja \(S\) piisab, siis piisab ka \(T\). Hulk **ebaõnnestub** ainult siis, kui väärkaal on \(> 10^{-4}\) (varu numbrilise müra vastu); väärkaal vahemikus \((10^{-6}, 10^{-4}]\) või LP viga tähendab „ebaõnnestumine pole näidatud“ ja läheb kirja. Grupp kirjutatakse üles ainult näidatud ebaõnnestumise põhjal.
+- **Grupid:** alguses sammu 46 asendamatud ankrud üksikgruppidena (kui seal oli väärkaal \(\le 10^{-4}\), kontrollitakse uuesti). R on ülejäänud ankrud lowvar_mid pöördjärjekorras. Korduvalt: (1) kui \(P \setminus R\) ei ebaõnnestu, lõpp; (2) kahendotsinguga lühim eesliide \(\{r_1, \dots, r_k\}\), mille eemaldamine ebaõnnestub; (3) kahandamine: iga eesliite liige peale \(r_k\) jäetakse välja, kui ilma selleta eemaldamine ikka ebaõnnestub; (4) grupp G kirja, \(R \leftarrow R \setminus G\). \(LB\) = gruppide arv.
+- **Numbriline ja sertifitseeritud alampiir** (kolleegi täpsustus): \(LB\) on numbriline, sest põhineb LP lahendaja tulemusel ja konservatiivsel lävel. Sertifitseeritud alampiir vajab iga grupi jaoks täpset tunnistajat: ratsionaalset punkti \(P \setminus G\) mudelis, kus \(Ax = b\), \(x \ge 0\) ja väärkaal on positiivne. See tehakse tagantjärele salvestatud gruppidest sammus 47b. Iga eemaldamine tehakse kogu kogumist \(P\), mitte juba vähendatud hulgast; kõigi kandidaatide suhtes vajalikkust ei kontrollita.
+- **Jooks:** 5 töötajat, muid raskeid töid samal ajal ei jookse.
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814 (sammu 46 suitsutesti laud). 4 gruppi suurusega 5, 6, 10 ja 12 ankrut, \(LB = 4\) (\(L = 0\), \(U = 11\)); ükski grupp ei jäänud ühte lahtrisse, ritta, veergu ega kasti; ebaõnnestumiste väärkaal 37–40; 141 LP-d, 605 s. Teine suitsutest proovis täpset tunnistajat LP punkti ratsionaliseerimisega (nimetajad kuni 100 000): ühelgi grupil ei õnnestunud, sest väärkaalu maksimeeriv tipp on keeruline (umbes 3 900 erinevat nullist erinevat väärtust). See osa eemaldati enne commit'i ja viidi sammu 47b.
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole. \(LB\) kehtib ainult kogumi \(P\) sees ja ebaõnnestumised on numbrilised (ebapiisavuse täpset tõendit ei ole).
+
+### Otsused
+
+Veel pole.
+
+### Lahtised küsimused
+
+- **Kavandatud (47b):** sertifitseeritud alampiir. Iga salvestatud grupi jaoks punkt, mis on rohkem sisepunktis (näiteks tipu ja juhuslike tippude kumer kombinatsioon), ratsionaliseerimine ja jäägi täpne parandus nagu duaali puhul funktsioonis `exact_certificate`.
+- **Kavandatud (kolleegi küsimus):** kas baas-LP juhuslike optimumide kovariatsioon ennustab asendatavate ankrute gruppe, kui grupid ei jää samasse lahtrisse, ritta, veergu ega kasti?
+
+### Reprodutseeritavus
+
+Kood: commit 630731d38a6db0926691c0681518ddde54eedca4. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned nagu sammudes 40 ja 40b, uut juhuslikkust ei ole.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_anchor_groups_9x9.py
+python experiments/lp_anchor_groups_9x9.py --smoke --zip <path>\data.zip
+```
