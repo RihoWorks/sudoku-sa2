@@ -118,6 +118,9 @@ def smoke_task(archive):
 def job(task):
     started = perf_counter()
     out = {"source": task["source"], "line": task["line"], "k40": task["k40"]}
+    # prove() below narrows step40.SIZES in this worker; step 40's diagnostics need all three sizes
+    # (the same bug and fix as step 40c (c), commit 39c2c11; found in the first step 46 run).
+    step40.SIZES = (64, 96, 128)
     try:
         domains = rel.domains_for(task["givens"])
         rows = step40.Rows.from_domains(domains)
