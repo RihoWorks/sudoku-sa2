@@ -5209,3 +5209,66 @@ Leida ankrute hulk \(S\), mille korral hõreda tõste ühesus-LP väärkaal on n
 - Ankrute lisamine peaks tõstet ainult tugevdama. See monotoonsus tuleb enne alampiiride kasutamist kontrollida.
 - Duaal ei ole ühene, seega annab üks duaal ühe piisava hulga, mitte tingimata väikseima.
 - PDLP täpsus on ligikaudu \(10^{-4}\)–\(10^{-8}\). Duaali toe lävi mõjutab valikut ja tuleb fikseerida enne katset.
+
+## 2026-12-03 · Samm 44b · SA-2 kümnel lahtisel 16 × 16 laual: üks tõend, ülejäänud ajapiiril
+
+Sammu 44 eelregistreeringu teine osa (commit 396590f) ja sammu 44 tulemuste sissekande jätk. Jooks peatati kasutaja palvel pärast umbes 20 tundi; kolm lauda jäid jooksmata.
+
+### Hüpotees
+
+Eelregistreeringus oli see osa kirjeldav: kas SA-2 torujuhe tõestab lahtiseks jäänud lauad ja millisel ankrute etapil. Lisaks salvestati iga etapi `max_deviation`.
+
+### Metoodika
+
+- **Lauad:** sammu 44 kümme lahtist lauda kandidaatide arvu kasvavas järjekorras ([`sa2_order.txt`](results/step44/sa2_order.txt)).
+- **Torujuhe:** muutmata, commit 4326544. Järjestused var_low ja lowvar_mid, etapid 64, 96, 128 ja kõik kandidaadid, skautimis-LP seemnega 0, täisarvulisuse lävi \(10^{-8}\), ühe LP ajapiir 3 600 s. Üks protsess, muid raskeid töid samal ajal ei jooksnud.
+- **Kontroll:** tõendipaketid kontrolliti standardteegi kontrollijaga (`python -I -S`) ja lahendit võrreldi andmestiku `solution_grid`-iga.
+- **Kõrvalekalle eelregistreeringust:** jooks peatati 2026-12-03 kell 08:44 kasutaja palvel. Laua `000085` lowvar_mid jäi pooleli (täielik tõste oli jooksnud umbes 2 tundi) ning laudu `000143`, `000141` ja `000079` ei jooksutatud. Faili `sa2.json` ei kirjutatud, sest see kirjutatakse jooksu lõpus; tulemused on failides [`sa2_stdout.txt`](results/step44/sa2_stdout.txt) ja [`sa2.progress.jsonl`](results/step44/sa2.progress.jsonl).
+
+### Tulemused
+
+| Laud | Kandidaate | var_low | lowvar_mid |
+|---|---:|---|---|
+| `000146` | 450 | tõend 128 ankruga, 371 s | tõend 96 ankruga, 305 s |
+| `000158` | 479 | 128 ankru LP ajapiiril, 3 777 s | 96 ankru LP: HiGHS „Solve error“, 479 s |
+| `000063` | 491 | täielik tõste ajapiiril, 3 737 s | täielik tõste ajapiiril, 3 726 s |
+| `000004` | 567 | täielik tõste ajapiiril, 3 819 s | täielik tõste ajapiiril, 3 806 s |
+| `000100` | 574 | täielik tõste ajapiiril, 3 793 s | täielik tõste ajapiiril, 10 600 s |
+| `000087` | 599 | täielik tõste ajapiiril, 3 898 s | täielik tõste ajapiiril, 21 096 s |
+| `000085` | 617 | täielik tõste ajapiiril, 3 817 s | peatatud |
+| `000143`, `000141`, `000079` | 617–647 | jooksmata | jooksmata |
+
+- **`000146`:** mõlemad paketid on kehtivad (VALID): 59 344 × 48 321 (var_low) ja 44 624 × 37 963 (lowvar_mid), kummaski 1 997 propagatsiooni- ja 39 tingimuslikku välistust. Mõlema lahend langeb kokku avaldatud lahendiga.
+- **Murdosalised etapid:** kõik 64–128 ankru etapid, mis lõppesid, olid peale `000146` tõendite murdosalised. `max_deviation` oli 0,486–0,500; ainus erand oli `000146` var_low 96 ankruga (0,333).
+- **Sparse etappide LP ajad:** 11–223 s.
+- **Täielik tõste:** ükski täieliku tõste LP ei lõppenud; seega pole ühelgi laual teada, kas täielik tõste annab täisarvulise punkti.
+- **Ajapiiri ületamine:** kahel lowvar_mid jooksul (`000100` ja `000087`) teatas HiGHS ajapiirist alles 2,9 ja 5,9 tunni järel. Samal ajal kasutas protsess ühte tuuma ja 11,5 GB mälu.
+
+### Interpretatsioon
+
+- Kümnest lahtisest lauast tõestas torujuhe ühe. Kuuel ülejäänud laual, millel jooks algas, ei andnud ükski lõppenud 64–128 ankru etapp täisarvulist punkti ja täielik tõste (491–617 kandidaati) ei mahu CPU HiGHS-i sisepunktimeetodiga ühe tunni sisse.
+- See ei ole vastunäide meetodile: murdosalist täieliku tõste punkti ei nähtud. Tulemus näitab arvutusliku piiri, mitte relaksatsiooni nõrkust.
+- Ajapiiri ületamise põhjus on kinnitamata. Hüpotees: ajapiiri ei kontrollita mõnes HiGHS-i faasis (näiteks crossover'is). Täielik tõste on mõlemas järjestuses sama mudel teises reajärjekorras, nii et erinevus tuleb tõenäoliselt numbrikast, mitte mudelist.
+- Ulatus: üks andmestik, üks lahendaja, üks seeme.
+
+### Otsused
+
+- Jooks peatati; seda ei jätkata samal kujul.
+- Järgmine suund on kavandatud ankrute valik (kavandatud sissekanne „Väikseima piisava ankruhulga leidmine“, 2026-12-02) ja GPU kiirendina.
+- `000146` paketid jäävad Gitist välja jäetud kausta `certificates/forum_sample/`.
+
+### Lahtised küsimused
+
+- Kas täielik tõste tõestab laudu `000063`–`000085`, kui LP saab lõpuni joosta (ilma ajapiirita või GPU abil)? Eraldi eelregistreeritud katse.
+- Miks ületas HiGHS ajapiiri ja miks andis `000158` lowvar_mid 96 ankru juures „Solve error“? Kontrollida HiGHS-i logiga.
+- Kas `000146` pakett läheb jälgitavate pakettide hulka ja CI kontrolli?
+
+### Reprodutseeritavus
+
+Koodi commit 4326544ab549f0ad92479a4e0398f1735dbfd19a. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Intel i7-13700K. Skautimise seeme 0, muid juhuarvuseemneid ei kasutatud. Andmed: Scaled Sudoku Instances commit a8596cc.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_user_puzzle.py --out results/step44/sa2.json (Get-Content results/step44/sa2_order.txt)
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json
+```

@@ -5211,3 +5211,66 @@ Find an anchor set \(S\) for which the uniqueness LP of the sparse lift has zero
 - Adding anchors should only strengthen the lift. This monotonicity must be checked before the lower bounds are used.
 - The dual is not unique, so one dual gives one sufficient set, not necessarily the smallest.
 - PDLP accuracy is about \(10^{-4}\)–\(10^{-8}\). The threshold for the dual support affects the choice and must be fixed before the experiment.
+
+## 2026-12-03 · Step 44b · SA-2 on ten open 16 × 16 boards: one proof, the rest at the time limit
+
+The second part of the step 44 pre-registration (commit 396590f) and a continuation of the step 44 results entry. The run was stopped at the user's request after about 20 hours; three boards were not run.
+
+### Hypothesis
+
+In the pre-registration this part was descriptive: does the SA-2 pipeline prove the boards that stayed open, and at which anchor stage. In addition, `max_deviation` was saved for every stage.
+
+### Method
+
+- **Boards:** the ten open boards of step 44 in increasing order of the number of candidates ([`sa2_order.txt`](results/step44/sa2_order.txt)).
+- **Pipeline:** unchanged, commit 4326544. Orderings var_low and lowvar_mid, stages 64, 96, 128 and all candidates, scout LP with seed 0, integrality threshold \(10^{-8}\), time limit of 3,600 s per LP. One process, no other heavy jobs at the same time.
+- **Check:** the proof packages were checked with the standard-library verifier (`python -I -S`) and the solution was compared with the dataset `solution_grid`.
+- **Deviation from the pre-registration:** the run was stopped on 2026-12-03 at 08:44 at the user's request. lowvar_mid of board `000085` was left unfinished (the full lift had run for about 2 hours), and boards `000143`, `000141` and `000079` were not run. The file `sa2.json` was not written, because it is written at the end of the run; the results are in the files [`sa2_stdout.txt`](results/step44/sa2_stdout.txt) and [`sa2.progress.jsonl`](results/step44/sa2.progress.jsonl).
+
+### Results
+
+| Board | Candidates | var_low | lowvar_mid |
+|---|---:|---|---|
+| `000146` | 450 | proof with 128 anchors, 371 s | proof with 96 anchors, 305 s |
+| `000158` | 479 | 128-anchor LP at the time limit, 3,777 s | 96-anchor LP: HiGHS "Solve error", 479 s |
+| `000063` | 491 | full lift at the time limit, 3,737 s | full lift at the time limit, 3,726 s |
+| `000004` | 567 | full lift at the time limit, 3,819 s | full lift at the time limit, 3,806 s |
+| `000100` | 574 | full lift at the time limit, 3,793 s | full lift at the time limit, 10,600 s |
+| `000087` | 599 | full lift at the time limit, 3,898 s | full lift at the time limit, 21,096 s |
+| `000085` | 617 | full lift at the time limit, 3,817 s | stopped |
+| `000143`, `000141`, `000079` | 617–647 | not run | not run |
+
+- **`000146`:** both packages are valid (VALID): 59,344 × 48,321 (var_low) and 44,624 × 37,963 (lowvar_mid), each with 1,997 propagation and 39 conditional eliminations. The solution of both matches the published solution.
+- **Fractional stages:** all 64–128-anchor stages that finished, apart from the `000146` proofs, were fractional. `max_deviation` was 0.486–0.500; the only exception was `000146` var_low with 96 anchors (0.333).
+- **LP times of the sparse stages:** 11–223 s.
+- **Full lift:** no full-lift LP finished, so for no board is it known whether the full lift gives an integral point.
+- **Time limit exceeded:** in two lowvar_mid runs (`000100` and `000087`) HiGHS reported the time limit only after 2.9 and 5.9 hours. Meanwhile the process used one core and 11.5 GB of memory.
+
+### Interpretation
+
+- Of the ten open boards the pipeline proved one. On the six other boards where the run started, no finished 64–128-anchor stage gave an integral point, and the full lift (491–617 candidates) does not fit within one hour with the interior-point method of CPU HiGHS.
+- This is not a counterexample to the method: no fractional full-lift point was seen. The result shows a computational limit, not a weakness of the relaxation.
+- The reason for exceeding the time limit is unconfirmed. Hypothesis: the time limit is not checked in some phase of HiGHS (for example crossover). The full lift is the same model in both orderings with a different row order, so the difference probably comes from numerics, not from the model.
+- Scope: one dataset, one solver, one seed.
+
+### Decisions
+
+- The run was stopped; it is not continued in the same form.
+- The next direction is the planned anchor choice (planned entry "Finding the smallest sufficient anchor set", 2026-12-02) and the GPU as an accelerator.
+- The `000146` packages stay in the git-ignored folder `certificates/forum_sample/`.
+
+### Open questions
+
+- Does the full lift prove boards `000063`–`000085` if the LP can run to the end (without a time limit or with the GPU)? A separate pre-registered experiment.
+- Why did HiGHS exceed the time limit, and why did `000158` lowvar_mid give "Solve error" at 96 anchors? Check with the HiGHS log.
+- Does the `000146` package go among the tracked packages and the CI check?
+
+### Reproducibility
+
+Code commit 4326544ab549f0ad92479a4e0398f1735dbfd19a. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0, Intel i7-13700K. Scout seed 0, no other random seeds were used. Data: Scaled Sudoku Instances commit a8596cc.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/lp_user_puzzle.py --out results/step44/sa2.json (Get-Content results/step44/sa2_order.txt)
+python -I -S verifier/verify_adaptive_certificate.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json
+```
