@@ -5313,3 +5313,56 @@ The packages come from the code in commit 4326544ab549f0ad92479a4e0398f1735dbfd1
 ```powershell
 python experiments/count_dual_anchors.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json certificates/forum_sample/user_puzzle-000146.sdk_pipeline_var_low_128_certificate.json
 ```
+
+## 2026-12-03 · Step 45b · Anchor-group reweighting and ablation on board `000146`: the method does not scale to 16 × 16, at least for now
+
+Continues the decision of step 45a. The experiment only reached the smoke test; the pre-registration was not committed and no full run was made. This entry records what the smoke test and the diagnostic after it showed.
+
+### Hypothesis
+
+The anchor-group reweighting of step 30a (`group_sparse_dual`) and the ablation of step 40c (c) find a smaller set among the 96 lowvar_mid anchors of board `puzzle-000146` whose wrong mass is still zero. Planned hypotheses: H1 fewer than 96 anchors, H1b at most 64 anchors, H2 ablation removes more anchors after reweighting, H3 the proof of the final set passes the verifier.
+
+### Method
+
+- **Model:** the preprocessing, the 128 base points and the lowvar_mid order were computed again as in the pipeline; the labels of the 96 anchors had to match those of step 44b.
+- **Smoke test:** one reweighting round (weights 1) and two ablation steps, without a proof. HiGHS IPM as in the pipeline.
+- **Diagnostic after the smoke test:** the strict-slack dual of step 44b was computed again and checked against the constraints of the sparse dual; then `group_sparse_dual` was solved again with IPM without presolve and with simplex (time limit 3600 s).
+
+### Results
+
+| Step | Result | Time |
+|---|---|---:|
+| Rebuild, wrong mass with 96 anchors | labels match, wrong mass \(-1.3 \cdot 10^{-12}\) | 57 s |
+| Part A round 0, IPM | "Infeasible", 0 anchors chosen | 91 s |
+| Ablation step 1 (95 anchors), IPM | did not finish, stopped | over 2 h |
+| Strict-slack dual | Optimal, \(\delta = 1\); equality residual \(3.3 \cdot 10^{-8}\), inequalities satisfied | 149 s |
+| `group_sparse_dual`, IPM without presolve | "Infeasible" | 97 s |
+| `group_sparse_dual`, simplex | time limit | 3600 s |
+
+Model: 44,624 rows, 37,963 columns, 2,130 tight columns. Outputs: [`anchor_minimal_000146_smoke.jsonl`](results/step45/anchor_minimal_000146_smoke.jsonl), [`group_sparse_diag_000146.txt`](results/step45/group_sparse_diag_000146.txt).
+
+### Interpretation
+
+- The sparse dual problem is feasible, because the strict-slack dual satisfies its constraints (\(t_a\) is unbounded). The "Infeasible" from HiGHS is therefore a numerical failure, not a property of the problem.
+- Ablation with single LPs is too slow on a 16 × 16 board in its current form: the first 95-anchor LP did not finish in two hours, although the 96-anchor LP was solved in 57 seconds. 96 steps would take days.
+- The conclusion covers only this board and these HiGHS settings. H1–H3 were left untested, not rejected.
+
+### Decisions
+
+- Minimizing anchors on 16 × 16 is put on hold. Work continues on 9 × 9 boards (the 44 boards of step 40c (c)), where the LPs are fast and the method can be developed further.
+
+### Open questions
+
+- Does `group_sparse_dual` solve if \(y\) gets a bound as in the strict-slack method (\(|y| \le 10^4\)), the equalities are relaxed slightly, or the strict-slack dual is given as a starting point?
+- Why is the 95-anchor LP so much slower than the 96-anchor one? Probably the wrong mass there is nonzero and IPM converges badly, but this is untested.
+- A per-LP time limit for ablation, where an anchor stays in the set if the limit is exceeded (conservative).
+
+### Reproducibility
+
+Code and outputs: commit 9565844c103e364b83a0706f1b8c0037b4a9f9a6 ([`anchor_minimal_000146.py`](experiments/anchor_minimal_000146.py), [`group_sparse_diag_000146.py`](experiments/group_sparse_diag_000146.py)). Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Data: Scaled Sudoku Instances commit a8596cc. Base point seeds 0–127 as in the pipeline, no new random seeds. The corpus path is hard-coded in the diagnostic script.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/anchor_minimal_000146.py C:\stuff\scaled-sudoku-instances --smoke
+python experiments/group_sparse_diag_000146.py
+```

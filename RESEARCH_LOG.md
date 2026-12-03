@@ -5311,3 +5311,56 @@ Paketid tulevad koodist commit'is 4326544ab549f0ad92479a4e0398f1735dbfd19a (samm
 ```powershell
 python experiments/count_dual_anchors.py certificates/forum_sample/user_puzzle-000146.sdk_pipeline_lowvar_mid_96_certificate.json certificates/forum_sample/user_puzzle-000146.sdk_pipeline_var_low_128_certificate.json
 ```
+
+## 2026-12-03 · Samm 45b · Ankrugruppide ümberkaalumine ja ablatsioon laual `000146`: meetod ei skaleeru 16 × 16 peale, vähemalt hetkel
+
+Jätkab sammu 45a otsust. Katse jõudis ainult suitsutestini; eelregistreeringut ei commititud ja täisjooksu ei tehtud. Siin on kirjas, mida suitsutest ja sellele järgnenud diagnostika näitasid.
+
+### Hüpotees
+
+Sammu 30a ankrugruppide ümberkaalumine (`group_sparse_dual`) ja sammu 40c (c) ablatsioon leiavad laua `puzzle-000146` 96 lowvar_mid ankrust väiksema hulga, mille väärkaal on endiselt null. Kavandatud hüpoteesid: H1 alla 96 ankru, H1b kuni 64 ankrut, H2 ablatsioon eemaldab pärast ümberkaalumist veel ankruid, H3 lõpliku hulga tõend läbib kontrollija.
+
+### Metoodika
+
+- **Mudel:** eeltöötlus, 128 baaspunkti ja lowvar_mid järjestus arvutati uuesti nagu torujuhtmes; 96 ankru sildid pidid kattuma sammu 44b omadega.
+- **Suitsutest:** üks ümberkaalumise voor (kaalud 1) ja kaks ablatsioonisammu, ilma tõendita. HiGHS IPM nagu torujuhtmes.
+- **Diagnostika pärast suitsutesti:** sammu 44b range vahega duaal arvutati uuesti ja kontrolliti hõreda duaali kitsenduste vastu; seejärel lahendati `group_sparse_dual` uuesti IPM-iga ilma presolve'ita ja simpleksmeetodiga (ajapiir 3600 s).
+
+### Tulemused
+
+| Samm | Tulemus | Aeg |
+|---|---|---:|
+| Ümberehitus, 96 ankru väärkaal | sildid kattuvad, väärkaal \(-1{,}3 \cdot 10^{-12}\) | 57 s |
+| Osa A voor 0, IPM | „Infeasible“, valitud 0 ankrut | 91 s |
+| Ablatsiooni 1. samm (95 ankrut), IPM | ei lõppenud, peatati | üle 2 h |
+| Range vahega duaal | Optimal, \(\delta = 1\); võrdusjääk \(3{,}3 \cdot 10^{-8}\), võrratused rahuldatud | 149 s |
+| `group_sparse_dual`, IPM ilma presolve'ita | „Infeasible“ | 97 s |
+| `group_sparse_dual`, simpleks | ajapiir | 3600 s |
+
+Mudel: 44 624 rida, 37 963 veergu, 2 130 tihedat veergu. Väljundid: [`anchor_minimal_000146_smoke.jsonl`](results/step45/anchor_minimal_000146_smoke.jsonl), [`group_sparse_diag_000146.txt`](results/step45/group_sparse_diag_000146.txt).
+
+### Interpretatsioon
+
+- Hõreda duaali ülesanne on lubatav, sest range vahega duaal rahuldab selle kitsendusi (\(t_a\) on piiramata). HiGHS-i „Infeasible“ on seega numbriline tõrge, mitte ülesande omadus.
+- Ablatsioon üksikute LP-dega on 16 × 16 laual praegusel kujul liiga aeglane: esimene 95 ankru LP ei lõppenud kahe tunniga, kuigi 96 ankru LP lahenes 57 sekundiga. 96 sammu võtaks päevi.
+- Järeldus ulatub ainult sellele lauale ja nendele HiGHS-i seadistustele. H1–H3 jäid kontrollimata, mitte ei lükatud ümber.
+
+### Otsused
+
+- 16 × 16 ankrute minimeerimine pannakse ootele. Järgmisena jätkatakse 9 × 9 laudadega (sammu 40c (c) 44 lauda), kus LP-d on kiired ja meetodit saab edasi arendada.
+
+### Lahtised küsimused
+
+- Kas `group_sparse_dual` lahendub, kui \(y\)-le lisada piir nagu range vahega meetodis (\(|y| \le 10^4\)), võrdusi veidi lõdvendada või anda alguspunktiks range vahega duaal?
+- Miks 95 ankru LP on nii palju aeglasem kui 96 ankru oma? Tõenäoliselt on väärkaal seal nullist erinev ja IPM koondub halvasti, kuid see on kontrollimata.
+- Ablatsioonile LP-põhine ajapiir, mille ületamisel ankur jääb hulka (konservatiivne).
+
+### Reprodutseeritavus
+
+Kood ja väljundid: commit 9565844c103e364b83a0706f1b8c0037b4a9f9a6 ([`anchor_minimal_000146.py`](experiments/anchor_minimal_000146.py), [`group_sparse_diag_000146.py`](experiments/group_sparse_diag_000146.py)). Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Andmed: Scaled Sudoku Instances commit a8596cc. Baaspunktide seemned 0–127 nagu torujuhtmes, uusi juhuarvuseemneid ei ole. Diagnostikaskriptis on korpuse tee kõvakodeeritud.
+
+```powershell
+$env:PYTHONPATH = ".deps;."
+python experiments/anchor_minimal_000146.py C:\stuff\scaled-sudoku-instances --smoke
+python experiments/group_sparse_diag_000146.py
+```
