@@ -5753,3 +5753,62 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_joint_9x9.py
 python experiments/lp_group_joint_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Samm 48b · Tulemused: osakorrelatsioon annab veidi tugevama signaali, stabiilne kombinatsioon on kui see esineb, täpne
+
+Eelregistreering: sama päeva sissekanne „Samm 48b · Eelregistreering“, kood commit'is f1257c1.
+
+### Hüpotees
+
+Uuriv analüüs; kandidaatsignaal on tunnus, mille korral p < 0,05/18 nii N1 kui ka N2 all ja samas suunas.
+
+### Metoodika
+
+Nagu eelregistreeringus, kõrvalekaldeid ei olnud. 44 lauda, 5 töötajat, kokku 55 s (laua mediaan 5,6 s).
+
+### Tulemused
+
+[Tulemused](results/step48/lp_group_joint_9x9.json)
+
+- **Valim:** 44/44 lauda, 0 viga, 380 mitmeliikmelist gruppi (N2-s 306). Kahandusteguri mediaan 0,29 (\(P\)) ja 0,28 (kõik kandidaadid).
+- **Kandidaatsignaalid:** `abs_corr_mean`, `partial_pool_abs_mean`, `partial_all_abs_mean`, `eig_min_ratio`.
+
+  | Tunnus | Tegelik mediaan | N1: laua kesk. mediaan / p | N2: laua kesk. mediaan / p | Gruppe > 0,95 (N1 / N2) |
+  |---|---:|---|---|---|
+  | `abs_corr_mean` | 0,130 | 0,622 / \(2{,}5 \cdot 10^{-9}\) | 0,579 / \(2{,}6 \cdot 10^{-5}\) | 18,9 % / 7,2 % |
+  | `partial_pool_abs_mean` | 0,055 | 0,640 / \(2{,}5 \cdot 10^{-8}\) | 0,594 / \(3{,}6 \cdot 10^{-7}\) | 18,4 % / 15,4 % |
+  | `partial_all_abs_mean` | 0,024 | 0,612 / \(3{,}7 \cdot 10^{-8}\) | 0,610 / \(1{,}7 \cdot 10^{-9}\) | 12,9 % / 13,1 % |
+  | `eig_min_ratio` | 0,143 | 0,439 / 0,0025 | 0,436 / 0,0001 | 10,0 % / 3,9 % |
+
+- **Ainult ühe nullvalimi all:** `exact_dim` N1 p = \(5{,}1 \cdot 10^{-7}\), N2 p = 0,0041; `mahalanobis_mean` N1 0,425, p = \(6{,}4 \cdot 10^{-6}\), N2 p = 0,053; `eff_dim_ratio` N2 0,402, p = \(1{,}2 \cdot 10^{-6}\), N1 p = 0,0079; `sum_var_ratio` N2 p = 0,00092, N1 p = 0,019. Ei eristu: `near_min_ratio` (N1 p = 0,68, N2 p = 0,016).
+- **Täpselt konstantsed kombinatsioonid:** `exact_dim` > 0 14,0 % tegelikest gruppidest (53 gruppi, suuruse mediaan 8), N1 hulkades keskmiselt 4,3 %. Gruppides, kus `exact_dim` = 0, on `eig_min_ratio` N1 protsentiili mediaan 0,569.
+- **Tegelike väärtuste mediaanid:** `mahalanobis_mean` 3,04, `eff_dim_ratio` 0,91, `sum_var_ratio` 1,005, `near_min_ratio` 0,158.
+
+### Interpretatsioon
+
+- **Regulariseeritud osakorrelatsioon annab veidi tugevama ja järjekorrast vähem sõltuva signaali kui Pearsoni korrelatsioon.** Toorväärtused on väiksemad (mediaan 0,055 ja 0,024 vs 0,13), aga suhtes juhuslike gruppidega on osakorrelatsioon N2 all selgemini kõrgem: grupi protsentiili mediaan 0,66 ja 0,63 vs 0,58, üle 0,95 13–15 % vs 7 % gruppidest. Erinevus on mõõdukas, mitte kvalitatiivne.
+- **Kolleegi küsimus stabiilse lineaarkombinatsiooni kohta:** jah, aga see on täpne, mitte ligikaudne. Baasvõrranditest tulenev täpselt konstantne kombinatsioon esineb tegelikes gruppides umbes kolm korda sagedamini kui juhuslikes (14 % vs 4,3 %) ja just see annab `eig_min_ratio` signaali; ilma täpse kombinatsioonita gruppides väikseim omaväärtus juhuslikust väiksem ei ole ja ligikaudset, mittestruktuurset stabiilset kombinatsiooni (`near_min_ratio`) ei leitud. N2 all jääb `exact_dim` piirist napilt üle (p = 0,0041), seega pole see eelregistreeritud mõttes kandidaatsignaal.
+- **Mahalanobise kaugus tunnusruumis** eristab ainult N1 all, seega on see suures osas otsingujärjekorra artefakt (tunnused sisaldavad dispersiooni).
+- **Grupi ühine struktuur:** N2 all on gruppide efektiivne dimensioon väiksem ja summa dispersioon suurem kui juhuslikes hulkades akna sees, kuid N1 all mitte piisavalt; liikmed kipuvad liikuma koos, mitte üksteist kompenseerima.
+- **Ulatus:** uuriv analüüs, 44 lauda, grupid ühest otsingujärjekorrast; kõik signaalid on hüpoteesid.
+
+### Otsused
+
+- Uued hüpoteesid värsketele laudadele: osakorrelatsioon (eriti kõigi kandidaatide kahandatud täppismaatriksist) ja täpselt konstantsete kombinatsioonide esinemine grupis.
+- Kõik signaalid on nõrgad kuni mõõdukad: ükski neist ei tuvasta gruppe üksi. Kui eesmärk on valida terve grupp korraga, tuleb ilmselt tunnuseid kombineerida või kasutada SA-2 mudeli enda (näiteks duaalset) informatsiooni.
+
+### Lahtised küsimused
+
+- Kas täpselt konstantsed kombinatsioonid (baasvõrrandite reavektorid grupi toel) on asendatavuse põhjus? Kontroll: kas grupid, kus `exact_dim` > 0, on need, mille liikmed paiknevad samas grupivõrrandis või selle lähedal.
+- Kas tunnuste kombinatsioon (osakorrelatsioon + graafikaugus + täpne kombinatsioon) ennustab gruppe paremini kui iga tunnus eraldi? See vajab eelregistreeritud mudelit ja värskeid laudu.
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+
+### Reprodutseeritavus
+
+Kood: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a (eelregistreering), tulemused d203078dedf4eb4f0ae59c09c401c437626386bd. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, kontrollvalim `default_rng([4802, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_joint_9x9.py
+```

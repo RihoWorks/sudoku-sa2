@@ -5755,3 +5755,62 @@ $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_joint_9x9.py
 python experiments/lp_group_joint_9x9.py --smoke --zip <path>\data.zip
 ```
+
+## 2026-12-03 · Step 48b · Results: partial correlation gives a slightly stronger signal, the stable combination is, when present, exact
+
+Pre-registration: the same day's entry "Step 48b · Pre-registration", code in commit f1257c1.
+
+### Hypothesis
+
+Exploratory analysis; a candidate signal is a feature with p < 0.05/18 under both N1 and N2 and in the same direction.
+
+### Method
+
+As pre-registered, no deviations. 44 boards, 5 workers, 55 s in total (board median 5.6 s).
+
+### Results
+
+[Results](results/step48/lp_group_joint_9x9.json)
+
+- **Sample:** 44/44 boards, 0 errors, 380 multi-member groups (306 in N2). Median shrinkage factor 0.29 (\(P\)) and 0.28 (all candidates).
+- **Candidate signals:** `abs_corr_mean`, `partial_pool_abs_mean`, `partial_all_abs_mean`, `eig_min_ratio`.
+
+  | Feature | Real median | N1: median of board means / p | N2: median of board means / p | Groups > 0.95 (N1 / N2) |
+  |---|---:|---|---|---|
+  | `abs_corr_mean` | 0.130 | 0.622 / \(2.5 \cdot 10^{-9}\) | 0.579 / \(2.6 \cdot 10^{-5}\) | 18.9 % / 7.2 % |
+  | `partial_pool_abs_mean` | 0.055 | 0.640 / \(2.5 \cdot 10^{-8}\) | 0.594 / \(3.6 \cdot 10^{-7}\) | 18.4 % / 15.4 % |
+  | `partial_all_abs_mean` | 0.024 | 0.612 / \(3.7 \cdot 10^{-8}\) | 0.610 / \(1.7 \cdot 10^{-9}\) | 12.9 % / 13.1 % |
+  | `eig_min_ratio` | 0.143 | 0.439 / 0.0025 | 0.436 / 0.0001 | 10.0 % / 3.9 % |
+
+- **Under one null sample only:** `exact_dim` N1 p = \(5.1 \cdot 10^{-7}\), N2 p = 0.0041; `mahalanobis_mean` N1 0.425, p = \(6.4 \cdot 10^{-6}\), N2 p = 0.053; `eff_dim_ratio` N2 0.402, p = \(1.2 \cdot 10^{-6}\), N1 p = 0.0079; `sum_var_ratio` N2 p = 0.00092, N1 p = 0.019. No difference: `near_min_ratio` (N1 p = 0.68, N2 p = 0.016).
+- **Exactly constant combinations:** `exact_dim` > 0 in 14.0 % of the real groups (53 groups, median size 8), in the N1 sets 4.3 % on average. In groups with `exact_dim` = 0 the median N1 percentile of `eig_min_ratio` is 0.569.
+- **Medians of the real values:** `mahalanobis_mean` 3.04, `eff_dim_ratio` 0.91, `sum_var_ratio` 1.005, `near_min_ratio` 0.158.
+
+### Interpretation
+
+- **The regularized partial correlation gives a slightly stronger and less order-dependent signal than the Pearson correlation.** The raw values are smaller (median 0.055 and 0.024 vs 0.13), but relative to random groups the partial correlation is more clearly higher under N2: median group percentile 0.66 and 0.63 vs 0.58, above 0.95 in 13–15 % vs 7 % of the groups. The difference is moderate, not qualitative.
+- **The collaborator's question about a stable linear combination:** yes, but it is exact, not approximate. An exactly constant combination following from the base equations occurs about three times more often in real groups than in random ones (14 % vs 4.3 %), and this is what gives the `eig_min_ratio` signal; in groups without an exact combination the smallest eigenvalue is not smaller than random, and no approximate, non-structural stable combination (`near_min_ratio`) was found. Under N2 `exact_dim` stays narrowly above the threshold (p = 0.0041), so it is not a candidate signal in the pre-registered sense.
+- **The Mahalanobis distance in the feature space** distinguishes only under N1, so it is largely a search-order artefact (the features include the variance).
+- **The joint structure of a group:** under N2 the groups have a smaller effective dimension and a larger variance of the sum than random sets within the window, but not sufficiently under N1; the members tend to move together, not to compensate each other.
+- **Scope:** exploratory analysis, 44 boards, groups from one search order; all signals are hypotheses.
+
+### Decisions
+
+- New hypotheses for fresh boards: the partial correlation (especially from the shrunk precision matrix of all candidates) and the presence of exactly constant combinations in a group.
+- All signals are weak to moderate: none of them identifies the groups alone. If the goal is to choose a whole group at once, the features probably need to be combined, or the SA-2 model's own (for example dual) information used.
+
+### Open questions
+
+- Are the exactly constant combinations (row vectors of the base equations supported on the group) the cause of the replaceability? Check: whether the groups with `exact_dim` > 0 are those whose members lie in the same group equation or near it.
+- Does a combination of features (partial correlation + graph distance + exact combination) predict the groups better than each feature separately? This needs a pre-registered model and fresh boards.
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+
+### Reproducibility
+
+Code: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a (pre-registration), results d203078dedf4eb4f0ae59c09c401c437626386bd. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, control sample `default_rng([4802, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_joint_9x9.py
+```
