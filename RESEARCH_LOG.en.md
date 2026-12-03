@@ -5701,3 +5701,57 @@ Code: commit f47c67db1eefa30e453c32de0201ce261adb45d7 (pre-registration), result
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_structure_9x9.py
 ```
+
+## 2026-12-03 · Step 48b · Pre-registration: partial correlation, Mahalanobis distance and the joint structure of a group (exploratory analysis)
+
+Written before the run. Continues step 48 (reference: "Step 48 · Results") at the proposal of the user and the collaborator. Code: [`lp_group_joint_9x9.py`](experiments/lp_group_joint_9x9.py).
+
+### Hypothesis
+
+Exploratory analysis, no confirmatory hypotheses. Questions:
+
+| Method | What we study | Feature |
+|---|---|---|
+| Absolute Pearson correlation | the general pairwise dependence of candidates (the step 48 reference) | `abs_corr_mean` |
+| Regularized partial correlation | the linear relation after accounting for the influence of the other candidates | `partial_pool_abs_mean`, `partial_all_abs_mean` |
+| Mahalanobis distance | the similarity of candidates in a multivariate feature space | `mahalanobis_mean` |
+| The group as a whole | eigenvalues, effective dimension, variance of the sum, an (almost) constant linear combination | `eig_min_ratio`, `exact_dim`, `near_min_ratio`, `eff_dim_ratio`, `sum_var_ratio` |
+
+The Mahalanobis distance and the partial correlation both use the inverse covariance, but they are not the same thing; the partial correlation is not read as a causal relation. The collaborator's specific question: after regularization, is the signal of the group members stronger than that of the absolute correlation of step 48 (median 0.13)? Partial correlations are generally smaller, so percentiles relative to the null sample are compared, not the raw values. **Candidate signal:** p < 0.05/18 under both N1 and N2 and in the same direction.
+
+### Method
+
+- **Data, pool, groups, base points, null samples N1 and N2 and the statistic** as in step 48 (the stored diagnostics and group labels must match); 1000 random sets per group, seed `default_rng([4802, line])`. 380 multi-member groups; single groups are not analysed.
+- **Partial correlation:** Ledoit–Wolf shrinkage of the correlation matrix of the standardized base points (target the identity matrix), inverse, \(-P_{ab}/\sqrt{P_{aa}P_{bb}}\). Two variants: the 64 anchors of the pool \(P\) and all open candidates of the board. The base points lie in the subspace \(A x = 1\) and there are 128 of them, so the sample covariance is singular; the shrinkage makes it invertible. Own implementation (sklearn is not a project dependency); checked against sklearn 1.9.0 `ledoit_wolf` on random data: largest difference \(5 \cdot 10^{-16}\).
+- **Mahalanobis distance** between pairs of members in a feature space (\(\mu_a\), \(\log_{10}\) variance, share of points \(\le 10^{-6}\), maximum over the points, degree in the candidate graph, number of open candidates in its cell); covariance of the features over all open candidates, pseudo-inverse.
+- **The group as a whole** (the group's 128 × s block of points): `eig_min_ratio` = smallest eigenvalue / trace; `exact_dim` = the number of linear combinations of the members that are exactly constant on the base equations (s minus the rank of the members' exact null-space rows, the step 40c algebra); `near_min_ratio` = the smallest eigenvalue after the exact ones (the (`exact_dim` + 1)-th smallest) / trace, i.e. an almost but not structurally constant combination; `eff_dim_ratio` = participation ratio \((\sum\lambda)^2/\sum\lambda^2\) divided by s; `sum_var_ratio` = variance of the sum of the members / sum of the variances (< 1: the members compensate each other).
+- **Descriptive:** medians of the real values, the share of groups with `exact_dim` > 0 (and the mean share of the N1 sets), the medians of the shrinkage factors, the weights of the most stable non-structural combination of some groups.
+- **Run:** 5 workers, a light job.
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34 with the 4 groups of the step 47 smoke test, 4.4 s. Shrinkage factor 0.29 (\(P\)) and 0.31 (all candidates). One group (12 members) had `exact_dim` = 1 and its smallest eigenvalue was \(3 \cdot 10^{-17}\) relative to the trace, so the exact algebra agrees with the points; the other groups had `exact_dim` = 0.
+
+### Results
+
+None yet.
+
+### Interpretation
+
+None yet. Exploratory analysis; candidate signals must be checked on fresh boards.
+
+### Decisions
+
+None yet.
+
+### Open questions
+
+- **Planned (47b):** an exact proof of the failures.
+- **Planned:** overlapping groups from several search orders and the fractional covering LP.
+
+### Reproducibility
+
+Code: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, control sample `default_rng([4802, line])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_joint_9x9.py
+python experiments/lp_group_joint_9x9.py --smoke --zip <path>\data.zip
+```

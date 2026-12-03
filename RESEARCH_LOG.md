@@ -5699,3 +5699,57 @@ Kood: commit f47c67db1eefa30e453c32de0201ce261adb45d7 (eelregistreering), tulemu
 $env:PYTHONPATH = ".deps;.;experiments"
 python experiments/lp_group_structure_9x9.py
 ```
+
+## 2026-12-03 · Samm 48b · Eelregistreering: osakorrelatsioon, Mahalanobise kaugus ja grupi ühine struktuur (uuriv analüüs)
+
+Kirjutatud enne jooksu. Jätkab sammu 48 (viide: „Samm 48 · Tulemused“) kasutaja ja kolleegi ettepanekul. Kood: [`lp_group_joint_9x9.py`](experiments/lp_group_joint_9x9.py).
+
+### Hüpotees
+
+Uuriv analüüs, kinnitavaid hüpoteese ei ole. Küsimused:
+
+| Meetod | Mida uurime? | Tunnus |
+|---|---|---|
+| Absoluutne Pearsoni korrelatsioon | kandidaatide üldine paarikaupa sõltuvus (sammu 48 võrdlus) | `abs_corr_mean` |
+| Regulariseeritud osakorrelatsioon | lineaarne seos pärast teiste kandidaatide mõju arvestamist | `partial_pool_abs_mean`, `partial_all_abs_mean` |
+| Mahalanobise kaugus | kandidaatide sarnasus mitmemõõtmelises tunnusruumis | `mahalanobis_mean` |
+| Grupp tervikuna | omaväärtused, efektiivne dimensioon, summa dispersioon, (peaaegu) konstantne lineaarkombinatsioon | `eig_min_ratio`, `exact_dim`, `near_min_ratio`, `eff_dim_ratio`, `sum_var_ratio` |
+
+Mahalanobise kaugus ja osakorrelatsioon kasutavad mõlemad pöördkovariatsiooni, aga ei ole sama asi; osakorrelatsiooni ei loeta põhjuslikuks seoseks. Kolleegi eriküsimus: kas pärast regulariseerimist on grupi liikmete signaal tugevam kui sammu 48 absoluutse korrelatsiooni oma (mediaan 0,13)? Osakorrelatsioonid on üldiselt väiksemad, seega võrreldakse protsentiile nullvalimi suhtes, mitte toorväärtusi. **Kandidaatsignaal:** p < 0,05/18 nii N1 kui ka N2 all ja samas suunas.
+
+### Metoodika
+
+- **Andmed, kogum, grupid, baaspunktid, nullvalimid N1 ja N2 ning statistik** nagu sammus 48 (salvestatud diagnostika ja gruppide märgendid peavad kattuma); 1000 juhuslikku hulka grupi kohta, seeme `default_rng([4802, rida])`. 380 mitmeliikmelist gruppi; üksikgruppe ei analüüsita.
+- **Osakorrelatsioon:** standardiseeritud baaspunktide korrelatsioonimaatriksi Ledoit–Wolfi kahandamine (sihtmaatriks ühikmaatriks), pöördmaatriks, \(-P_{ab}/\sqrt{P_{aa}P_{bb}}\). Kaks varianti: kogumi \(P\) 64 ankrut ja kõik laua avatud kandidaadid. Baaspunktid asuvad alamruumis \(A x = 1\) ja neid on 128, seega on valimi kovariatsioon singulaarne; kahandamine teeb selle pööratavaks. Oma teostus (sklearn ei ole projekti sõltuvus); kontrollitud sklearn 1.9.0 `ledoit_wolf` vastu juhuslikel andmetel: suurim erinevus \(5 \cdot 10^{-16}\).
+- **Mahalanobise kaugus** liikmete paaride vahel tunnusruumis (\(\mu_a\), \(\log_{10}\) dispersioon, punktide osa \(\le 10^{-6}\), maksimum punktide üle, aste kandidaatide graafis, avatud kandidaatide arv tema lahtris); tunnuste kovariatsioon kõigi avatud kandidaatide üle, pseudopöördmaatriks.
+- **Grupp tervikuna** (grupi 128 × s punktiplokk): `eig_min_ratio` = väikseim omaväärtus / jälg; `exact_dim` = liikmete lineaarkombinatsioonide arv, mis on baasvõrranditel täpselt konstantsed (s miinus liikmete täpsete nullruumi ridade astak, sammu 40c algebra); `near_min_ratio` = väikseim omaväärtus pärast täpseid ((`exact_dim` + 1)-s väikseim) / jälg, ehk peaaegu, aga mitte struktuurselt konstantne kombinatsioon; `eff_dim_ratio` = osalussuhe \((\sum\lambda)^2/\sum\lambda^2\) jagatud s-ga; `sum_var_ratio` = liikmete summa dispersioon / dispersioonide summa (< 1: liikmed kompenseerivad üksteist).
+- **Kirjeldavad:** tegelike väärtuste mediaanid, osa gruppe, kus `exact_dim` > 0 (ja N1 hulkade keskmine osa), kahandustegurite mediaanid, mõne grupi kõige stabiilsema mittestruktuurse kombinatsiooni kaalud.
+- **Jooks:** 5 töötajat, kerge töö.
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814 sammu 47 suitsutesti 4 grupiga, 4,4 s. Kahandustegur 0,29 (\(P\)) ja 0,31 (kõik kandidaadid). Ühel grupil (12 liiget) oli `exact_dim` = 1 ja selle väikseim omaväärtus \(3 \cdot 10^{-17}\) jälje suhtes, seega klapib täpne algebra punktidega; teistel gruppidel `exact_dim` = 0.
+
+### Tulemused
+
+Veel pole.
+
+### Interpretatsioon
+
+Veel pole. Uuriv analüüs; kandidaatsignaalid tuleb kontrollida värsketel laudadel.
+
+### Otsused
+
+Veel pole.
+
+### Lahtised küsimused
+
+- **Kavandatud (47b):** ebaõnnestumiste täpne tõend.
+- **Kavandatud:** lõikuvad grupid mitmest otsingujärjekorrast ja murdosalise katmise LP.
+
+### Reprodutseeritavus
+
+Kood: commit f1257c16940bb06b8c78b9c9e5c4328345ead69a. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, kontrollvalim `default_rng([4802, rida])`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_group_joint_9x9.py
+python experiments/lp_group_joint_9x9.py --smoke --zip <path>\data.zip
+```
