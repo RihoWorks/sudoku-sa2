@@ -1,0 +1,2 @@
+{"time": "2026-12-03 09:00:11", "part": "setup", "event": "rebuilt", "candidates": 450, "anchors_match": true, "wrong_mass_96": -1.2815876623359485e-12, "error": null, "lp_seconds": 56.9}
+{"time": "2026-12-03 09:01:42", "part": "A", "event": "round", "round": 0, "status": "Infeasible", "size": 0, "wrong_mass": 91.974358974359, "error": null, "zero": false, "lp_seconds": 90.7, "check_seconds": 0.0, "labels": []}

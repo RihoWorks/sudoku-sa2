@@ -1,0 +1,5 @@
+A (44624, 37963) nnz 213660 tight 2130 cost range 1.0
+strict slack Optimal delta 1.0 148.7 s
+eq residual max 3.2878233469091356e-08 ineq viol max 0.0
+ipm_nopresolve Infeasible anchors 450 97.3 s
+simplex Time limit reached anchors 0 3600.1 s
