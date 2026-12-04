@@ -1,0 +1,100 @@
+1/100 line 10023 conditioning  4s
+2/100 line 218056 pipeline_proof 64 22s
+3/100 line 238945 pipeline_proof 64 24s
+4/100 line 36317 pipeline_proof 96 48s
+5/100 line 81836 pipeline_proof 96 56s
+6/100 line 236808 pipeline_proof 96 54s
+7/100 line 208821 pipeline_proof 96 59s
+8/100 line 264012 pipeline_proof 64 21s
+9/100 line 254396 pipeline_proof 64 25s
+10/100 line 344231 conditioning  3s
+11/100 line 280998 pipeline_proof 64 23s
+12/100 line 292976 pipeline_proof 64 25s
+13/100 line 517028 pipeline_proof 64 24s
+14/100 line 489640 pipeline_proof 64 27s
+15/100 line 576228 pipeline_proof 64 19s
+16/100 line 551945 pipeline_proof 64 25s
+17/100 line 591181 pipeline_proof 64 20s
+18/100 line 298579 pipeline_proof 96 58s
+19/100 line 651153 pipeline_proof 64 24s
+20/100 line 661390 pipeline_proof 64 22s
+21/100 line 651911 pipeline_proof 64 29s
+22/100 line 762626 conditioning  6s
+23/100 line 718774 pipeline_proof 64 20s
+24/100 line 777858 pipeline_proof 64 31s
+25/100 line 707761 pipeline_proof 96 63s
+26/100 line 696784 pipeline_proof 96 65s
+27/100 line 822290 pipeline_proof 64 24s
+28/100 line 883744 conditioning  6s
+29/100 line 796687 pipeline_proof 96 72s
+30/100 line 838018 pipeline_proof 64 25s
+31/100 line 811170 pipeline_proof 96 64s
+32/100 line 885055 pipeline_proof 64 25s
+33/100 line 930860 pipeline_proof 64 26s
+34/100 line 940986 pipeline_proof 64 26s
+35/100 line 934221 pipeline_proof 64 27s
+36/100 line 1015706 conditioning  4s
+37/100 line 1008104 conditioning  5s
+38/100 line 881792 pipeline_proof 96 62s
+39/100 line 973810 pipeline_proof 64 29s
+40/100 line 991761 pipeline_proof 64 26s
+41/100 line 1078268 pipeline_proof 64 23s
+42/100 line 1076972 pipeline_proof 64 24s
+43/100 line 1122137 conditioning  5s
+44/100 line 1078533 pipeline_proof 64 25s
+45/100 line 1149043 conditioning  3s
+46/100 line 1094103 pipeline_proof 64 27s
+47/100 line 1102618 pipeline_proof 64 23s
+48/100 line 1110678 pipeline_proof 64 27s
+49/100 line 1125838 pipeline_proof 64 26s
+50/100 line 1197610 pipeline_proof 64 24s
+51/100 line 1211530 pipeline_proof 64 22s
+52/100 line 1215955 pipeline_proof 64 24s
+53/100 line 1259711 pipeline_proof 64 27s
+54/100 line 1249530 pipeline_proof 64 30s
+55/100 line 1277106 pipeline_proof 64 23s
+56/100 line 1177170 pipeline_proof 96 64s
+57/100 line 1307404 conditioning  8s
+58/100 line 1217825 pipeline_proof 64 48s
+59/100 line 1278790 pipeline_proof 64 27s
+60/100 line 1336846 pipeline_proof 64 22s
+61/100 line 1309219 pipeline_proof 64 24s
+62/100 line 1401000 conditioning  7s
+63/100 line 1352113 pipeline_proof 64 29s
+64/100 line 1386157 pipeline_proof 64 26s
+65/100 line 1473548 pipeline_proof 64 30s
+66/100 line 1485689 pipeline_proof 64 28s
+67/100 line 1551198 conditioning  2s
+68/100 line 1539553 pipeline_proof 64 27s
+69/100 line 1525110 pipeline_proof 64 32s
+70/100 line 1565242 pipeline_proof 64 25s
+71/100 line 1580818 pipeline_proof 64 24s
+72/100 line 1621938 pipeline_proof 64 21s
+73/100 line 1623782 conditioning  4s
+74/100 line 1670018 conditioning  5s
+75/100 line 1613179 pipeline_proof 64 31s
+76/100 line 1406039 pipeline_proof 96 72s
+77/100 line 1737259 conditioning  2s
+78/100 line 1659621 pipeline_proof 64 24s
+79/100 line 1677357 pipeline_proof 64 23s
+80/100 line 1731834 pipeline_proof 64 25s
+81/100 line 1819765 conditioning  4s
+82/100 line 1757448 pipeline_proof 64 28s
+83/100 line 1815411 pipeline_proof 64 27s
+84/100 line 1826720 pipeline_proof 64 28s
+85/100 line 1852318 pipeline_proof 64 29s
+86/100 line 1691620 pipeline_proof 96 66s
+87/100 line 1866483 pipeline_proof 64 28s
+88/100 line 1902900 pipeline_proof 64 6s
+89/100 line 1867470 pipeline_proof 64 25s
+90/100 line 1917263 conditioning  5s
+91/100 line 1886867 pipeline_proof 64 24s
+92/100 line 1884684 pipeline_proof 64 30s
+93/100 line 1917253 pipeline_proof 64 23s
+94/100 line 1761639 pipeline_proof 64 93s
+95/100 line 1971340 pipeline_proof 64 23s
+96/100 line 1925313 pipeline_proof 64 26s
+97/100 line 2103792 conditioning  4s
+98/100 line 1997686 pipeline_proof 64 24s
+99/100 line 2043876 pipeline_proof 64 25s
+100/100 line 2047249 pipeline_proof 64 19s
