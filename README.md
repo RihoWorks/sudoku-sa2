@@ -316,8 +316,14 @@ of them small, plus one strict-slack LP for the certificate.
 | Tdoku `magictour_top1465`, random 30 (step 34) | 30 | 13 / 17 | 0 | – |
 | "Nasty" Sudoku (step 37) | 1 | – | 1 | **1** |
 | Tdoku `forum_hardest_1905_11+`, 100 new boards (steps 40–40b) | 100 | 0 / 22 | 78 | **78** |
+| Tdoku `forum_hardest_1905` (rating below 11+), locked hold-out (final test) | 100 | 0 / 17 | 83 | **83** |
 
 **Counterexamples found: 0.**
+
+**Final hold-out test.** The claims in [`docs/FINAL_CLAIMS.md`](docs/FINAL_CLAIMS.md) were fixed and
+committed before a locked sample of 100 boards was opened. The unchanged `lowvar_mid` pipeline gave
+all 83 open boards an exact certificate accepted by the standalone verifier: 70 at 64 anchors and 13
+at 96; median 26 s per board (90th percentile 62 s). All four claims held.
 
 ### Boards with several solutions
 

@@ -6006,3 +6006,68 @@ The claims were agreed with the user ("Sobivad, commit'i"). Next step: the hold-
 ### Reproducibility
 
 Claims: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be; SHA-256 in the file `docs/preregistration_hashes.txt`.
+
+## 2026-12-04 · Final test: the locked hold-out sample confirms all four final claims
+
+Claims: the entry "Final claims before opening the hold-out sample" and the file [`docs/FINAL_CLAIMS.md`](docs/FINAL_CLAIMS.md) (commit 49679f7). Code: [`lp_holdout_final.py`](experiments/lp_holdout_final.py).
+
+### Hypothesis
+
+An open board has exactly one solution and is not solved by propagation or conditioning. The final lowvar_mid pipeline gives on the open hold-out boards:
+
+- **V1:** an exact certificate accepted by the standalone verifier for every open board (0 failures);
+- **V2:** at least 90 % proved with at most 96 anchors;
+- **V3:** at least 35 % proved with 64 anchors;
+- **V4:** a median board time of at most 120 s.
+
+V2–V4 count only if there are at least 20 open boards.
+
+### Method
+
+- **Checks before the run:** the SHA-256 of the hold-out file matches the locked value `aa307d35…`. The hashes of data.zip and of the member `data/puzzles4_forum_hardest_1905` match too, as does the hash of the selected puzzles stored in the hold-out file (recipe: the puzzles joined with newlines). The content of the file (its fields) was looked at only after the claims were committed.
+- **Pipeline:** the pipeline of README section 4 unchanged (`lp_lowvar_pipeline.collection_job` and `pipeline`): sizes 64, 96, 128, then all candidates. One clarification: `lp_lowvar_pipeline.make_order` breaks ties by index, whereas the claims and the development numbers (steps 40, 40b) used the step 40 lowvar_mid ordering with tie seed 1000. The script therefore uses the step 40 ordering function. This is stated in the script's docstring, which was committed and hashed before the run.
+- **Verifier:** every package was checked again after the run in a separate process: `python -I -S verifier/verify_adaptive_certificate.py`, exit code 0 = VALID.
+- **Run:** 5 workers, no other heavy jobs at the same time; i7-13700K; 2026-12-04, about 45 minutes.
+- **Smoke test before the commit, outside the sample:** line 1814 of step 34 from the collection `puzzles5` (it cannot belong to the hold-out). Proved with 64 anchors, standalone verifier VALID, 22 s.
+
+### Results
+
+[Results](results/final/lp_holdout_final.json) · [Progress](results/final/lp_holdout_final_progress.log)
+
+- **Sample:** 100 boards, 0 errors, all with exactly one solution. Propagation solved 0 boards, conditioning 17 boards (median 4.4 s). 83 open boards remained (median 217 candidates).
+
+  | Claim | Threshold | Result | Decision |
+  |---|---|---|---|
+  | V1 | 0 failures | 83/83 certificates, all VALID by the standalone verifier | **confirmed** |
+  | V2 | ≥ 90 % with at most 96 anchors | 83/83 = 100 % | **confirmed** |
+  | V3 | ≥ 35 % with 64 anchors | 70/83 = 84 % | **confirmed** |
+  | V4 | median ≤ 120 s | 25.8 s | **confirmed** |
+
+- **Proof sizes:** 64 anchors on 70 boards, 96 anchors on 13 boards; 128 anchors or all candidates were not needed on any board.
+- **Certificate method:** strict slack on 82 boards, rationalization on 1 board.
+- **Cost:** median 131 LPs; board time 5.7–93 s, 90th percentile 61.5 s; 0.75 worker-hours in total.
+- **Packages:** `certificates/forum_sample/holdout/`, outside Git.
+
+### Interpretation
+
+- The final pipeline worked on a sample never seen during development exactly as predicted. No board was left without a certificate and all certificates are checked in exact arithmetic.
+- The hold-out boards were easier than the development samples: 84 % were proved with 64 anchors, in development 54 %. The reason is probably that the `puzzles5` (11+) boards are excluded from the hold-out. The V3 threshold was chosen conservatively, so this result does not depend on that difference.
+- **Scope:** 9 × 9 boards from one collection, one machine. Times are measurements and the proof size is an upper bound.
+
+### Decisions
+
+- The final claims V1–V4 are confirmed; README section 5 got a hold-out row and a short paragraph.
+- With this the confirmatory part of the project is finished.
+
+### Open questions
+
+No confirmatory questions remain. Possible further work (without promises) is in README section 8.
+
+### Reproducibility
+
+Claims: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be. Script and smoke test: b50d293b601d5d180a73654fd5e4619545a31a53 (SHA-256 `40782c55…` in the file `docs/preregistration_hashes.txt`). Results: bf122130c48d281cdefaf4fff6dd0666499df562. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seeds: base points 0–127, tie seed 1000, hold-out `Random(2026)`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_holdout_final.py --zip <path>\data.zip
+```

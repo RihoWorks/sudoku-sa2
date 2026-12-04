@@ -6004,3 +6004,68 @@ Väited on kasutajaga kokku lepitud („Sobivad, commit'i“). Järgmine samm: h
 ### Reprodutseeritavus
 
 Väited: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be; SHA-256 failis `docs/preregistration_hashes.txt`.
+
+## 2026-12-04 · Lõpptest: lukustatud hold-out valim kinnitab kõik neli lõppväidet
+
+Väited: sissekanne „Lõppväited enne hold-out valimi avamist“ ja fail [`docs/FINAL_CLAIMS.md`](docs/FINAL_CLAIMS.md) (commit 49679f7). Kood: [`lp_holdout_final.py`](experiments/lp_holdout_final.py).
+
+### Hüpotees
+
+Lahtisel laual on täpselt üks lahend ja propageerimine ega tingimustamine seda ei lahenda. Lõplik lowvar_mid torujuhe annab lahtistel hold-out laudadel:
+
+- **V1:** täpse, eraldi kontrollija aktsepteeritud tõendi igale lahtisele lauale (0 ebaõnnestumist);
+- **V2:** vähemalt 90 % tõestatud kuni 96 ankruga;
+- **V3:** vähemalt 35 % tõestatud 64 ankruga;
+- **V4:** laua aja mediaan kuni 120 s.
+
+V2–V4 kehtivad ainult siis, kui lahtiseid laudu on vähemalt 20.
+
+### Metoodika
+
+- **Kontrollid enne jooksu:** hold-out faili SHA-256 klapib lukustatud väärtusega `aa307d35…`. Klapivad ka data.zip ja liikme `data/puzzles4_forum_hardest_1905` räsid ning hold-out faili salvestatud valitud mõistatuste räsi (retsept: mõistatused reavahetusega ühendatud). Faili sisu (väljad) vaadati alles pärast väidete commit'i.
+- **Torujuhe:** README jaotise 4 torujuhe muutmata kujul (`lp_lowvar_pipeline.collection_job` ja `pipeline`): suurused 64, 96, 128, siis kõik kandidaadid. Üks täpsustus: `lp_lowvar_pipeline.make_order` lahendab võrdsed väärtused indeksi järgi, väidetes ja arendusnumbrites (sammud 40, 40b) aga kasutati sammu 40 lowvar_mid järjestust viigiseemnega 1000. Seepärast kasutab skript sammu 40 järjestusfunktsiooni. See on kirjas skripti docstringis, mis on commit'itud ja räsitud enne jooksu.
+- **Kontrollija:** iga pakett kontrolliti pärast jooksu uuesti eraldi protsessis: `python -I -S verifier/verify_adaptive_certificate.py`, väljumiskood 0 = VALID.
+- **Jooks:** 5 töötajat, muid raskeid töid samal ajal ei jooksnud; i7-13700K; 2026-12-04, umbes 45 minutit.
+- **Suitsutest enne commit'i, valimist väljas:** sammu 34 rida 1814 kogust `puzzles5` (hold-out'i ei saa kuuluda). Tõestati 64 ankruga, eraldi kontrollija VALID, 22 s.
+
+### Tulemused
+
+[Tulemused](results/final/lp_holdout_final.json) · [Edenemine](results/final/lp_holdout_final_progress.log)
+
+- **Valim:** 100 lauda, 0 viga, kõigil täpselt üks lahend. Propageerimine lahendas 0 lauda, tingimustamine 17 lauda (mediaan 4,4 s). Lahtiseid laudu jäi 83 (kandidaatide mediaan 217).
+
+  | Väide | Lävend | Tulemus | Otsus |
+  |---|---|---|---|
+  | V1 | 0 ebaõnnestumist | 83/83 tõendit, kõik eraldi kontrollija järgi VALID | **kinnitatud** |
+  | V2 | ≥ 90 % kuni 96 ankruga | 83/83 = 100 % | **kinnitatud** |
+  | V3 | ≥ 35 % 64 ankruga | 70/83 = 84 % | **kinnitatud** |
+  | V4 | mediaan ≤ 120 s | 25,8 s | **kinnitatud** |
+
+- **Tõestamissuurused:** 64 ankrut 70 laual, 96 ankrut 13 laual; 128 ankrut ega kõiki kandidaate ei olnud vaja ühelgi laual.
+- **Tõendimeetod:** range vahega meetod 82 laual, ratsionaliseerimine 1 laual.
+- **Kulu:** LP-de mediaan 131; laua aeg 5,7–93 s, 90. protsentiil 61,5 s; kokku 0,75 töötajatundi.
+- **Paketid:** `certificates/forum_sample/holdout/`, väljaspool Giti.
+
+### Interpretatsioon
+
+- Lõplik torujuhe töötas valimil, mida arenduse ajal kunagi ei nähtud, täpselt nii nagu ette öeldud. Ükski laud ei jäänud tõendita ja kõik tõendid on kontrollitud täpses aritmeetikas.
+- Hold-out lauad olid arendusvalimitest kergemad: 64 ankruga tõestati 84 %, arenduses 54 %. Põhjus on tõenäoliselt see, et hold-out'ist on välja jäetud `puzzles5` (11+) lauad. V3 lävend oli valitud konservatiivne, nii et see tulemus ei sõltu sellest erinevusest.
+- **Ulatus:** 9 × 9 lauad ühest kogust, üks masin. Ajad on mõõtmised ja tõestamissuurus on ülempiir.
+
+### Otsused
+
+- Lõppväited V1–V4 on kinnitatud; README jaotis 5 sai hold-out rea ja lühikese lõiguga.
+- Sellega on projekti kinnitav osa lõpetatud.
+
+### Lahtised küsimused
+
+Kinnitavaid küsimusi ei jäänud. Võimalik edasine töö (ilma lubadusteta) on README jaotises 8.
+
+### Reprodutseeritavus
+
+Väited: commit 49679f745f8c8ea9c32da3eeeaa2e4c8f6cae3be. Skript ja suitsutest: b50d293b601d5d180a73654fd5e4619545a31a53 (SHA-256 `40782c55…` failis `docs/preregistration_hashes.txt`). Tulemused: bf122130c48d281cdefaf4fff6dd0666499df562. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, HiGHS 1.16.0. Seemned: baaspunktid 0–127, viigiseeme 1000, hold-out `Random(2026)`.
+
+```powershell
+$env:PYTHONPATH = ".deps;.;experiments"
+python experiments/lp_holdout_final.py --zip <path>\data.zip
+```
